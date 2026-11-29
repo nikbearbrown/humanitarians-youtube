@@ -24,6 +24,9 @@ Renewal requests: [renewal-requests/](renewal-requests/).
 - [Week 5: November 22](2026-11-22-rl-environments/): why QMIX collapsed in the RL Environments project and how two settings fixed it (grid QMIX 0.13 → 8.44/12), sampled scores as the headline, and the move to Nenyax-AI/team-work, plus a target-networks explainer. [Frictional log](2026-11-22-rl-environments/FRICTIONAL.md)
   - [ant-head-rl-research/](2026-11-22-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
   - [target-networks/](2026-11-22-rl-environments/target-networks/): explainer beat sheets, 16:9 and 9:16
+- [Week 6: November 29](2026-11-29-rl-environments/): requiring two pullers in the RL Environments free world (every learner loses 1.0–2.3 points; IQL stays level with VDN at 1M steps), sampled scores logged during training, and a PPO screen whose winner trailed the defaults on fresh seeds, plus a winner's-curse explainer. [Frictional log](2026-11-29-rl-environments/FRICTIONAL.md)
+  - [ant-head-rl-research/](2026-11-29-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
+  - [winners-curse/](2026-11-29-rl-environments/winners-curse/): explainer beat sheets, 16:9 and 9:16
 
 ## Voice
 
