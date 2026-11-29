@@ -1,0 +1,71 @@
+Freezing v1 and Running the Dev Window Unattended — AI Debt Tracker, week 7
+
+95 of 95 quarters, 0 crashes, 70 minutes, nobody watching. The tracker is frozen as version 1 (48 files hashed, the
+model digest, the settings) and ran every development quarter by itself: 25 AI companies, 4 at a time, one local model
+slot (qwen3:4b on an 8 GB laptop GPU), every decision made fresh. A new signal contract refused 1 of 95 records: a real
+bug, not a slip.
+
+THE OPENING READER'S MISSES, FIXED (code, on dev data). Same 94 reports, Week 6's model answers reused wherever the
+tables did not change (13 asked again):
+
+                          Week 6        Week 7
+  Bonds found (recall)    89.7%         96.8%
+  Precision               98.8%         99.1%
+  Total debt within 2%    37 of 76      52 of 76
+
+  P62  a debt table continued on the next page is read by code when the model names nothing from it
+  P63  a convertible notes table (carrying and fair values) is no longer scored off-topic
+  P64  total debt only from a row labelled total debt or principal, else summed from the balance sheet
+  P65  "$2,000 minimum denominations" (7) and deal totals (9) are recorded, not asked about
+
+THE WEEK 7 CHECK: LEFT ALONE.
+  Episodes completed          95 of 95     0 crashes, 70 min wall time, 1 session
+  Company signal records      94 of 95     valid against contracts/signals_v1.schema.json (draft 1.0)
+  Sector signal records       12 of 12     valid
+
+The refused record: TeraWulf, September 2024, total debt −$111.16 m. Opening total $72.3 m; three 8-Ks each reported a
+loan repayment, $183.5 m in all, and each was subtracted (P68, open: v1 is frozen). The contract did its job, so the
+contract half of the check is counted as not met. Signals computed by code per company-quarter: total debt and its split,
+net new borrowing, a maturity wall (to the year), average coupon, debt due against cash. Not computed in v1: debt against
+capex (95 of 95), the unannounced share (95 of 95).
+
+IS v1 BETTER? 45 quarters graded bond by bond, 79 on total debt, every row re-graded with this week's grader fix:
+
+                            recall    precision   total debt within 2%
+  v1, unattended            85.8%     93.8%       32 of 79
+  Week 6 agent start        90.1%     95.5%       26 of 79
+  Week 6 oracle start       97.9%     93.3%       44 of 79   (start borrowed from the answer key)
+  Carry forward (B0)        90.9%     92.8%       40 of 79   (also borrows its start)
+
+v1 against Week 6, paired: recall −4.3 points (−20.6 to +10.0), precision −1.6 (−5.5 to +0.9). No difference shown
+either way. v1 also chooses its own opening report, which Week 6 did not. Self-checks flagged 15 of the 47 quarters that
+ended wrong (32%).
+
+THE QUESTIONS. Investigators now search 12 years of older prospectuses, term sheets and 8-Ks: 135 opened, 5 repaid bonds
+found that the opening ledger never held (5 of 18), e.g. Dell's 5.85% 2025 notes in a 2023 424B3. 74 questions, 43
+settled, 31 open.
+
+THE ANSWER KEY, CHECKED AGAIN. A fresh held-out hand-check (5 reports drawn by seed before reading): 5 of 5 agree, four
+of them on totals only. Last week's Alphabet mismatch is fixed (P59). The first fix also moved Microsoft's euro
+offering (€4.1 bn deal, $2.7 bn left) and dropped the calibration set to 9 of 10. Narrowed, back to 10 of 10. Week 6's
+three unexplained additions: 2 are answer-key defects (Applied Digital; Cipher Mining, P67), 1 is the agent's (Digital
+Realty, a euro bond held in dollars, P66).
+
+LIMITS. Development quarters only; the test split is untouched. P62–P65 were fixed on the same data they are measured
+on. The grader narrowing came 10 minutes after the run started; the run never imports the grader, and the freeze
+manifest records it as an amendment. The v1 git tag is not made yet.
+
+NOT REVIEWED BY A PERSON. The week was handed to Claude end to end before it started. The hand-check transcriptions
+and the diagnoses are a model's reading. manifests/week7_gate.json records the week as DELEGATED, not CLEARED.
+
+NEXT. The test split: B0, B1, B2, v1 and ablations A1–A5, with confidence intervals and the cost table.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #LangGraph #LocalLLM #Evaluation #Baselines #HumanitariansAI #Mycroft
