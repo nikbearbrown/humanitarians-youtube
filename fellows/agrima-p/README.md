@@ -52,6 +52,8 @@ All videos: [Google Drive folder](https://drive.google.com/drive/folders/1evtv1v
 | 8–14 Nov | Weekly recap: real art | Recap | [folder](./2026-11-13-weekly-recap-real-art/) | [log](./2026-11-13-weekly-recap-real-art/FRICTIONAL.md) |
 | 15–20 Nov | We Ask the AI Now | Topic | [folder](./2026-11-19-we-ask-the-ai-now/) | [log](./2026-11-19-we-ask-the-ai-now/FRICTIONAL.md) |
 | 15–20 Nov | Weekly recap: we ask the AI | Recap | [folder](./2026-11-20-weekly-recap-we-ask/) | [log](./2026-11-20-weekly-recap-we-ask/FRICTIONAL.md) |
+| 21–27 Nov | Jobs Aren't Disappearing, They're Changing | Topic | [folder](./2026-11-26-jobs-arent-disappearing/) | [log](./2026-11-26-jobs-arent-disappearing/FRICTIONAL.md) |
+| 21–27 Nov | Weekly recap: jobs changing | Recap | [folder](./2026-11-27-weekly-recap-jobs-changing/) | [log](./2026-11-27-weekly-recap-jobs-changing/FRICTIONAL.md) |
 
 ## Next steps
 
