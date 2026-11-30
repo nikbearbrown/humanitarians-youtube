@@ -22,6 +22,8 @@ Work folders, one per report or video:
 - [2026-11-09-week-5-progress](2026-11-09-week-5-progress/README.md): Week 5 progress video
 - [2026-11-16-how-websites-know-im-not-a-robot](2026-11-16-how-websites-know-im-not-a-robot/README.md): Week 6 explainer, How Do Websites Know I'm Not a Robot?
 - [2026-11-16-week-6-progress](2026-11-16-week-6-progress/README.md): Week 6 progress video
+- [2026-11-23-why-a-like-count-looks-different](2026-11-23-why-a-like-count-looks-different/README.md): Week 7 explainer, Why a "Like" Count Looks Different on Two Phones
+- [2026-11-23-week-7-progress](2026-11-23-week-7-progress/README.md): Week 7 progress video
 - [HOURS.md](HOURS.md): weekly hours
 - [RENEWAL.md](RENEWAL.md): renewal request and weekly evidence index
 
