@@ -17,6 +17,20 @@ Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Ren
 - [weekly-hours/](weekly-hours/README.md) — weekly hours records
 - [renewal-requests/](renewal-requests/2026-09-28-renewal-request.md) — renewal request
 
+## Week of 2026-11-23
+
+One STEM explainer and one project update, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [BERT: Reading a Sentence in Both Directions](./2026-11-26-bert-reading-a-sentence-in-both-directions/) — why reading every word with its full context fixed searches that left-to-right models got wrong (`BERTReadingASentenceInBothDirections_LikhithR.mp4`)
+- [Project update: The Fellows YouTube Publishing Script](./2026-11-29-fellows-youtube-publishing-script/) — the Apps Script I built for Part 2 of the Fellows pipeline, which publishes every video that passed the 4K check to YouTube on its own (`FellowsYouTubePublishingScript_LikhithR.mp4`)
+
+## Week of 2026-11-16
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [YOLO: How AI Spots Every Object in Real Time](./2026-11-19-yolo-how-ai-spots-every-object/) — one look over a grid instead of thousands of regions, and why it matters who's watching (`YOLOHowAISpotsEveryObjectInRealTime_LikhithR.mp4`)
+- [DQN: How One AI Learned to Play Atari](./2026-11-21-dqn-how-one-ai-learned-to-play-atari/) — learning games from pixels and score, and where score alone fails (`DQNHowOneAILearnedToPlayAtari_LikhithR.mp4`)
+
 ## Week of 2026-11-09
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).

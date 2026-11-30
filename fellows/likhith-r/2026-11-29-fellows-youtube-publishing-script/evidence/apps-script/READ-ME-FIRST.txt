@@ -1,0 +1,54 @@
+HAI YouTube publish - files for the Apps Script project (Part 2)
+
+This is a separate Apps Script project from Part 1 (the 4K check). It watches
+Part 1's Pass folder and uploads new videos to YouTube as private videos, then
+adds them to a playlist.
+
+Each file here is plain text. Open it, select all, copy, and paste it into the
+Apps Script file with the matching name:
+
+  1-appsscript.json.txt  ->  appsscript.json  (Project Settings: tick "Show appsscript.json manifest file")
+  2-Main.js.txt          ->  Main      (rename the default Code.gs to Main)
+  3-Rules.js.txt         ->  Rules     (+ -> Script)
+  4-Config.js.txt        ->  Config    (+ -> Script)
+  5-Log.js.txt           ->  Log       (+ -> Script)
+  6-Folders.js.txt       ->  Folders   (+ -> Script)
+  7-Debug.js.txt         ->  Debug     (+ -> Script; optional troubleshooting helper)
+
+Before running setup():
+  1. Services (+) -> add "YouTube Data API v3" (Advanced Service). Drive should
+     already be enabled from Part 1's project, but this is a separate project,
+     so add it here too.
+  2. If Apps Script prompts that the YouTube Data API v3 needs enabling in the
+     linked Google Cloud project, follow the link it shows the first time you
+     call a YouTube.* method.
+  3. Project Settings -> Script properties, set:
+       PASS_FOLDER_ID   Part 1's PASS_ID value (open Part 1's project,
+                        Project Settings -> Script properties, copy PASS_ID)
+       PLAYLIST_ID      the target private playlist's id (from its URL)
+     Optional: MAX_UPLOAD_MB (default 45), INTERVAL_MIN (default 10)
+  4. Run setup() once by hand. Authorize under the same shared account used
+     for Part 1 and for the YouTube channel (it needs Editor access on the
+     Pass folder, and permission to upload videos and manage playlists on
+     the channel).
+
+What it does each run:
+  COLLECT  new shortcuts inside Pass since the last run -> log rows marked
+           PENDING, one row per Fellow's submitted video
+  PROCESS  each row:
+           - check the real video's file size; too large (over MAX_UPLOAD_MB)
+             -> TOO_LARGE, a shortcut is placed in Pass/TooLargeForUpload/<Fellow>
+             for a human to see, nothing is uploaded
+           - otherwise upload to YouTube as private, save the returned video
+             id (state UPLOADED) before attempting the playlist step, so a
+             failure adding it to the playlist never causes a re-upload on retry
+           - add it to the configured playlist -> PLAYLISTED (done)
+           - a shortcut, its target video, or the playlist step can each fail
+             permanently (deleted file, or the playlist add failing MAX_ATTEMPTS
+             times) -> GONE or PLAYLIST_FAILED, left for a human to check; a video
+             marked PLAYLIST_FAILED has already uploaded successfully, it just
+             needs adding to the playlist by hand
+
+A run cut off by Apps Script's 6-minute limit loses nothing: rows not yet at a
+final state are retried by the next run, resuming from whichever step they
+reached last.
