@@ -1,0 +1,10 @@
+# Weekly Hours Index
+
+| Week | Hours | Work | Frictional log | Time record |
+|---|---:|---|---|---|
+| 2026-11-16–2026-11-22 | 0 | Agreement started 2026-11-18; no project work logged this week. | — | — |
+| 2026-11-23–2026-11-29 | 1.0 | Onboarding | — | [Hours](2026-11-23-weekly-hours.md) |
+
+## Folder Contents
+
+Each YYYY-MM-DD-weekly-hours.md file contains that week's activity breakdown and direct evidence links.
