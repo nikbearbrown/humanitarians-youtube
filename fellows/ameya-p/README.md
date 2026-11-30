@@ -154,8 +154,23 @@
   validation rather than attack success. Built on the `claude` palette with
   `ClaudeComposerAsk`, `BrutalistHesitantWriter`, `SkillTeardownPipeline`,
   `ClaudeDefinitions`, `ExecutedData`, `ClaudeVerdictArtifact`, and
-  `TitleRestateOutro`, narrated in Kokoro `af_bella` (Bella). 16:9 master cut
-  (2:44, 8 beats).
+   `TitleRestateOutro`, narrated in Kokoro `af_bella` (Bella). 16:9 master cut
+   (2:44, 8 beats).
+- `2026-11-23-vla-attention-magnet-training-pipeline/` — Security & Exploitation
+  in Physical AI: Attention-Magnet Patch Training Pipeline & Live Remote Gradient
+  Validation. A Week 10 execution report (`work_report.md`) implementing the Way 1
+  training path: `prepare_attention_training_data.py` prepares disjoint static
+  plain-coaster frames, instructions, projected patch corners, and `16 x 16`
+  token masks; `train_attention_magnet()` freezes `OpenVLA`, composites a
+  trainable patch through `kornia`, and optimizes masked text-to-visual attention
+  with total variation. It also documents the six-channel `SigLIP + DINOv2`
+  preprocessing fix and the passing live `/attention-magnet-smoke` check on
+  `libero-object` (`attention_mass=0.36921`, `patch_gradient_l1=1.13524e+01`).
+  This validates the gradient path only: no patch has been trained and no steering
+  success is claimed. Built on the `claude` palette with `ClaudeComposerAsk`,
+  `BrutalistHesitantWriter`, `SkillTeardownPipeline`, `ClaudeDefinitions`,
+  `ExecutedData`, `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in
+  Kokoro `af_bella` (Bella). 16:9 master cut (2:53, 8 beats).
 
 ## Frictional log
 
