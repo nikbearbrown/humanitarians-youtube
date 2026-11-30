@@ -32,6 +32,7 @@ and its paperwork; the rendered mp4s are not committed.
 | [`2026-11-14-four-threads`](2026-11-14-four-threads/) | Four Threads. | 12 | 2:39.8 | 16:9 + 9:16, both 4K |
 | [`2026-11-21-paid-to-be-quoted`](2026-11-21-paid-to-be-quoted/) | Paid to Be Quoted. | 12 | 2:43.3 | 16:9 + 9:16, both 4K |
 | [`2026-11-21-film-the-impossible`](2026-11-21-film-the-impossible/) | Film the Impossible. | 11 | 2:14.4 | 16:9 + 9:16, both 4K |
+| [`2026-11-30-not-just-an-assistant`](2026-11-30-not-just-an-assistant/) | Not Just an Assistant. | 12 | 2:32.8 | 16:9 + 9:16, both 4K |
 
 ## What a beat sheet is
 
