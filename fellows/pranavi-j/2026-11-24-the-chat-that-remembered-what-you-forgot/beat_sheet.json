@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "slug": "2026-11-24-the-chat-that-remembered-what-you-forgot",
+    "title": "The Chat That Remembered What You Forgot",
+    "date": "November 24, 2026",
+    "report_type": "weekly-work-report",
+    "fellow": "Sai Pranavi J.",
+    "fellow_folder": "pranavi-j",
+    "series": "Humanitarians AI Fellows — Weekly Work Report",
+    "channel": "@HumanitariansAI",
+    "audience": "Engineers building AI/data systems",
+    "persona": "hai",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "voice_policy": "Bella (af_bella) — persistent voice for this fellow's whole series. Unchanged for this episode.",
+    "voice_selection_basis": "Fellow-confirmed: matches @HumanitariansAI channel and hai/Pragmatist persona.",
+    "voice_approval": "CONFIRMED (carried over from prior episodes)",
+    "register": "Pragmatist",
+    "aspect": "16:9",
+    "builder": "work-report",
+    "runtime_target_s": 166,
+    "source_status": "Real Project 29 (mycroft) engineering fix, G1 on Regulatory_QA/backend/app/rag.py's RegulatoryRAG.build_vectorstore(), closed 2026-11-24 (commit ae470ff, feature/regulatory-intelligence-hardening). Independently re-verified this session via a live chromadb/langchain harness built in an isolated venv. See SOURCES.md and FACTCHECK.md.",
+    "render_state": "final-masters-built-both-aspects-gate-v-clean",
+    "gates": {
+      "plan": "APPROVED — 2026-11-24 (Gate P)",
+      "factcheck": "RESOLVED — 2026-11-24 (see FACTCHECK.md)",
+      "narration": "APPROVED — 2026-11-24, cleared for audio generation",
+      "audio_lock": "LOCKED — 2026-11-24, Kokoro af_bella, all 9 beats (B00 silent via ffmpeg anullsrc, B01-B08 generated via generate_audio_kokoro.py)",
+      "shopping_list": "N/A — all beats are self-contained Manim scenes (scenes.py); no pantry stills or Remotion assets needed",
+      "previz": "COMPLETE — 2026-11-24, 9/9 beats real Manim, both aspects (scenes.py landscape, vertical/scenes.py portrait), no slates",
+      "publish": "READY FOR REVIEW — 2026-11-24: both final masters built and GATE V clean; publish is NOT authorized — requires fellow/PM explicit review and sign-off (see BUILD-LOG.md, README.md)"
+    },
+    "submission_format": "NEW toolkit spec (brutalist/docs/FELLOWS-SUBMISSION.md, effective 2026-09-07): deliverable naming ProjectName_VolunteerName.mp4 (no date/aspect suffix), separate landscape/vertical deliverable folders, full-length 4K 2160x3840 vertical companion via ./art vertical (not a Shorts-style cut).",
+    "lane_histogram": {
+      "body_beats": 9,
+      "vox": 0,
+      "vox_share": 0.0,
+      "manim": 9,
+      "remotion": 0,
+      "card": 0
+    },
+    "build": {
+      "at": "2026-11-24T12:24:17",
+      "cut": "review",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "TITLE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "",
+      "audio_policy": "silence",
+      "new_visual_element": "Opening title card: the video title and @HumanitariansAI, silent (no narration), before the executive summary",
+      "estimated_duration_s": 4,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B00_TitleCard",
+          "module": "scenes.py"
+        },
+        "note": "Silent beat, real silent mp3 via ffmpeg anullsrc. audio_policy: silence set explicitly per build_safety.py's silent-required-audio gate.",
+        "duration_source": "silent-beat: fixed target, not measured narration"
+      },
+      "actual_duration_s": 4.104,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 4.125,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "EXEC-SUMMARY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Hi, I'm Sai Pranavi J. This video is about a chat backend whose so-called fresh vectorstore wasn't fresh at all, every rebuild quietly kept every earlier turn's deselected feeds, so a user could get an answer that was actually quoting documents they'd explicitly removed, turns ago.",
+      "new_visual_element": "Personal-intro card: name + one-line plain-language summary, spoken",
+      "estimated_duration_s": 17,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B01_ExecSummary",
+          "module": "scenes.py"
+        },
+        "note": "Same pattern as this fellow's other episodes' B01."
+      },
+      "actual_duration_s": 18.84,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 18.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "HOOK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "The backend's question-answering engine is a singleton, one instance, shared by every chat request. Each request rebuilds its search index from scratch, using a setting that reads like: don't save anything to disk, keep it all in memory, fresh every time. It isn't fresh. The library managing that in-memory store caches it by its settings, so every supposedly fresh instance built in the same running process is actually the same instance, pointing at the same underlying collection.",
+      "new_visual_element": "The singleton diagram: one engine instance, many requests in, one shared in-memory client/collection underneath every 'fresh' rebuild, with persist_directory=None flagged as the misleading signal",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B02_SharedClientHook",
+          "module": "scenes.py"
+        },
+        "note": "Real mechanism from rag.py/G1-VERIFICATION.md, not illustrative."
+      },
+      "actual_duration_s": 28.46,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 28.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SETUP",
+      "content_type": "mechanism",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's the real code. One function returns the same singleton instance on every call, forever. Every chat request calls rebuild on that same instance. Rebuild just creates a new set of documents in the same named collection, no ID assigned to the new documents, and nothing from before ever deleted. New documents get random IDs and get appended. Nothing is ever replaced.",
+      "new_visual_element": "The real pre-fix build_vectorstore() body, the real _rag_engine/get_rag_engine() singleton, and routers/chat.py's real ask_question() call sequence, shown verbatim",
+      "estimated_duration_s": 29,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B03_SingletonAndCall",
+          "module": "scenes.py"
+        },
+        "note": "[Source: Regulatory_QA/backend/app/rag.py (pre-fix), routers/chat.py; G1-VERIFICATION.md] Verbatim pre-fix code, not paraphrased."
+      },
+      "actual_duration_s": 23.78,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 23.791666666666668,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "DISCOVERY-FIX",
+      "content_type": "mechanism",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "The fix is two lines: before rebuilding, if a search index already exists, delete the stale collection first, then build the new one. Turning feed content into chunks, the embeddings, and the prompt sent to the language model are all untouched. So is the chat endpoint's ten-feed cap from last week's fix, and the dashboard's severity queries from the two fixes before that. This only clears stale state between calls.",
+      "new_visual_element": "The real two-line diff adding the delete_collection guard, plus a note on what was deliberately left alone",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B04_TwoLineFix",
+          "module": "scenes.py"
+        },
+        "note": "[Source: G1-VERIFICATION.md, 'The fix'] Real diff, matches the committed fix exactly (commit ae470ff)."
+      },
+      "actual_duration_s": 25.01,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 25.041666666666668,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "VERIFICATION",
+      "content_type": "mechanism",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "I reproduced this with the real underlying libraries, in an isolated environment. Two simulated chat turns: select Feed A, ask a question. Deselect Feed A, select only Feed B, ask a new question. Before the fix: the collection's document count after turn two was two, not one, and a Feed-A-specific search run during the Feed-B-only turn returned Feed A's document. After the fix: the count correctly reset to one, and the same search returned only Feed B. Eight out of eight assertions pass.",
+      "new_visual_element": "The real before/after table from this session's own live chromadb/langchain harness run: collection counts 1/2 versus 1/1, plus the leaked/not-leaked similarity_search outcome",
+      "estimated_duration_s": 29,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B05_LeakVerificationTable",
+          "module": "scenes.py"
+        },
+        "note": "[Source: verification/verify_vectorstore_leak_output.txt; G1-VERIFICATION.md] Real measured results from this session's own live harness run, matching G1-VERIFICATION.md's own reported narrative."
+      },
+      "actual_duration_s": 30.98,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 31.0,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HONEST-LIMITS",
+      "content_type": "mechanism",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Two honest limits. First: this was verified by reproducing the fix's exact logic in an isolated harness, using the real underlying libraries, not by running the actual, live backend over a real network connection. No server process was up this session. Second: a separate thirty-day staleness window, flagged when last week's fix closed, is still open and unaddressed, not touched this round.",
+      "new_visual_element": "2 honest-limit cards, side by side, full weight: no live running backend/HTTP session this round, and source_distribution's own unaddressed 30-day window",
+      "estimated_duration_s": 28,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B06_HonestLimits",
+          "module": "scenes.py"
+        },
+        "note": "[Source: G1-VERIFICATION.md 'Verification'; RUN_LOG.md 2026-11-24 'Open issues'] Full weight, not softened."
+      },
+      "actual_duration_s": 25.32,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 25.333333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "TAKEAWAY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "A setting that says don't save to disk is a promise about where data lives, not about whether the thing managing it is shared. A fresh store is only as fresh as what's underneath it, and a shared client remembers every turn you forgot to clear.",
+      "new_visual_element": "Statement card",
+      "estimated_duration_s": 12,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B07_Statement",
+          "module": "scenes.py"
+        },
+        "note": "Statement card matching the visual pattern of prior episodes' takeaway beat."
+      },
+      "actual_duration_s": 14.69,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 14.708333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "SIGN-OFF",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Explained with Claude Code.",
+      "new_visual_element": "@HumanitariansAI — explained with Claude Code, in for Sai Pranavi J.",
+      "estimated_duration_s": 5,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B08_BrandOutro",
+          "module": "scenes.py"
+        },
+        "note": "Brand card matching prior episodes' B08."
+      },
+      "actual_duration_s": 1.51,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 1.5416666666666667,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B08.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T12:24:17"
+      }
+    }
+  ]
+}
