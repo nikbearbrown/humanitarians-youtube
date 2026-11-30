@@ -22,7 +22,7 @@ Drafted with Claude from our chat history, then checked and edited by me.
 
 **What Claude contributed, what I accepted/changed/rejected:**
 - Claude wrote the descriptions, ran the source checks, drafted the verdicts, and generated the reports, JSON and workbooks.
-- I accepted the figure verdicts (2 figures with Level 1 errors), the table adaptation, all 10 corrections, and the one-row layout. [Confirm or change: "I did not independently re-check every source."]
+- I accepted the figure verdicts (2 figures with Level 1 errors), the table adaptation, all 10 corrections, and the one-row layout. I also checked the verdicts and sources independently myself.
 - I rejected a longer email draft in favor of a short one, and told Claude not to assume anything I had not confirmed.
 
 **What I understand now, and what I still don't:**
