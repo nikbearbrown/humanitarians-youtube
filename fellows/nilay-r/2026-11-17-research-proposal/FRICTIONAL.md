@@ -42,11 +42,11 @@ Issues hit while setting up brutalist.art and building this reel. None were fixe
 
 ## 2026-11-29
 
-- **Work and expectation:**
-- **What I try:**
-- **Where it resists:**
-- **What I do next:**
-- **AI and other contributions:**
-- **What I understand:**
-- **Still unresolved:**
-- **Evidence:**
+- **Work and expectation:** I watched a set of onboarding videos from the Humanitarians AI YouTube channel to figure out where to start, since I don't know who my PM is yet. I expected the onboarding to be better documented and kept in one place. I followed Claude's suggestions to understand my steps, then set up my fellows folder.
+- **What I try:** Watched the fellows-folder, renewal, Addams and Brutalist tutorial videos. Studied example-f. Forked the repo and had Claude Code mirror example-f for my folder.
+- **Where it resists:** Two rules seemed to conflict: #system-broadcasts says not to contact Prof. Brown directly, while the program page says to CC the Project Leader on HR emails. I don't know who my PM is or which weekly meeting to attend. The hours format Claude first proposed didn't match example-f, so I switched to example-f's weekly files. The no-surnames rule conflicts with my proposal video, which already uses my full name. I can't change the published video, and I'm still not sure whether I need to.
+- **What I do next:** Redacted my surname to "Nilay R." in the copied files, flagged the video for PM review, and scheduled an email to HR with my open questions for 11/30.
+- **AI and other contributions:** Claude (chat) helped me draft the plan and organize my thinking about the work ahead. Claude Code flagged problems as I went and made the edits I approved.
+- **What I understand:** A fork is my own copy of the repo. My work sits on a branch, so it doesn't show on the fork's main page until I switch branches or it's merged through a pull request.
+- **Still unresolved:** Who my PM is, which weekly meeting to attend, and how work should be submitted (the pull request process). Also: Kokoro voice approval, whether the Addams /hai report is separate from this folder, and whether the video needs re-rendering.
+- **Evidence:** Commits 022ae5fa (folder setup) and 70c105fd (hours log). Folder: https://github.com/NilayRaut/humanitarians-youtube/tree/feat/nilay-r-fellows-folder/fellows/nilay-r
