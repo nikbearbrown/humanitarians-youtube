@@ -1,0 +1,51 @@
+== 0. consider_: which shortcuts become log rows ==
+  new shortcut in Pass/Fellow A: row result=PENDING, fellow=Fellow A
+  our own output (appProperties.haiUpload): null (ignored)
+  created before setup: null (ignored)
+  directly in Pass, no Fellow folder: null (ignored)
+  inside Pass/TooLargeForUpload: null (ignored)
+
+== 1. playlist step fails once, then succeeds ==
+  before run 1 | name=RagPipelines_FellowA.mp4 | fellow=Fellow A | sizeMB= | result=PENDING | youtubeId= | attempts=0 | reason=
+  after run 1 | name=RagPipelines_FellowA.mp4 | fellow=Fellow A | sizeMB=6.2 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=1 | reason=error, will retry: mock playlist error
+  run 1: finished rows=0, upload calls so far=1, playlist calls so far=1
+  after run 2 | name=RagPipelines_FellowA.mp4 | fellow=Fellow A | sizeMB=6.2 | result=PLAYLISTED | youtubeId=VIDEO_ID | attempts=2 | reason=live on the private playlist
+  run 2: finished rows=1, upload calls so far=1, playlist calls so far=2
+  after run 3 | name=RagPipelines_FellowA.mp4 | fellow=Fellow A | sizeMB=6.2 | result=PLAYLISTED | youtubeId=VIDEO_ID | attempts=2 | reason=live on the private playlist
+  run 3: finished rows=0, upload calls so far=1, playlist calls so far=2
+  upload request: title="Rag Pipelines" | description="Submitted by Fellow A via the Brutalist Fellows pipeline." | categoryId=27 | privacyStatus=private
+  RESULT: YouTube.Videos.insert called 1 time(s) (exactly once: PASS)
+
+== 2. 60 MB video ==
+  after run 1 | name=LongTalk_FellowB.mp4 | fellow=Fellow B | sizeMB=60 | result=TOO_LARGE | youtubeId= | attempts=1 | reason=60MB exceeds the 45MB upload limit; re-render shorter or at a lower bitrate
+  created: folder "TooLargeForUpload" in "Pass"
+  created: folder "Fellow B" in "TooLargeForUpload"
+  created: shortcut "LongTalk_FellowB.mp4" in "Fellow B" | description=60MB exceeds the 45MB upload limit; re-render shorter or at a lower bitrate
+  upload calls: 0
+
+== 3. deleted shortcut / deleted video ==
+  after run 1 | name=A_FellowA.mp4 | fellow=Fellow A | sizeMB= | result=GONE | youtubeId= | attempts=1 | reason=shortcut deleted before it was processed
+  after run 1 | name=B_FellowB.mp4 | fellow=Fellow B | sizeMB= | result=GONE | youtubeId= | attempts=1 | reason=source video permanently deleted
+
+== 4. upload fails every run ==
+  after run 1 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=PENDING | youtubeId= | attempts=1 | reason=error, will retry: mock upload error
+  after run 2 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=PENDING | youtubeId= | attempts=2 | reason=error, will retry: mock upload error
+  after run 3 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=PENDING | youtubeId= | attempts=3 | reason=error, will retry: mock upload error
+  after run 4 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=PENDING | youtubeId= | attempts=4 | reason=error, will retry: mock upload error
+  after run 5 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=PENDING | youtubeId= | attempts=5 | reason=error, will retry: mock upload error
+  after run 6 | name=C_FellowA.mp4 | fellow=Fellow A | sizeMB=8 | result=UPLOAD_FAILED | youtubeId= | attempts=6 | reason=gave up after 5 attempts
+  upload calls: 5
+
+== 5. playlist add fails every run ==
+  after run 1 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=1 | reason=error, will retry: mock playlist error
+  after run 2 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=2 | reason=error, will retry: mock playlist error
+  after run 3 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=3 | reason=error, will retry: mock playlist error
+  after run 4 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=4 | reason=error, will retry: mock playlist error
+  after run 5 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=UPLOADED | youtubeId=VIDEO_ID | attempts=5 | reason=error, will retry: mock playlist error
+  after run 6 | name=D_FellowB.mp4 | fellow=Fellow B | sizeMB=7 | result=PLAYLIST_FAILED | youtubeId=VIDEO_ID | attempts=6 | reason=uploaded as video id VIDEO_ID but could not be added to the playlist after 5 attempts; add it manually
+  upload calls: 1, playlist calls: 5
+
+== 6. deadline already passed ==
+  after run 1 | name=E_FellowA.mp4 | fellow=Fellow A | sizeMB= | result=PENDING | youtubeId= | attempts=0 | reason=
+  Logger: Time budget used; the rest wait for the next run.
+  RUN_BUDGET_MS=270000 (4.5 min), MAX_ATTEMPTS=5
