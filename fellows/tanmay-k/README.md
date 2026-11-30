@@ -113,6 +113,8 @@ the standing choice, and `af_bella` is the one carried as history.
 | 2026-11-15 | [`2026-11-15-what-draft-is-waiting-for-mycroft`](./2026-11-15-what-draft-is-waiting-for-mycroft/) | What Draft Is Waiting For — a status word is a claim: the five-rung ladder, the records behind a rung, and the record that aged while the status stayed put |
 | 2026-11-22 | [`2026-11-22-the-cell-dies-rich-stem-video`](./2026-11-22-the-cell-dies-rich-stem-video/) | The Cell Dies Rich — a coin cell can be most of the way full and still finished for the device it powers: a model with a resistance that climbs as the cell is used, and the charge stranded when a burst meets the reset line |
 | 2026-11-22 | [`2026-11-22-step-two-was-the-last-one-i-built-mycroft`](./2026-11-22-step-two-was-the-last-one-i-built-mycroft/) | Step Two Was the Last One I Built — two recipe sentences that stood in for unbuilt steps, one deliberately wrong file, and the two questions the stand-in never asked |
+| 2026-11-29 | [`2026-11-29-the-input-grew-by-one-digit-stem-video`](./2026-11-29-the-input-grew-by-one-digit-stem-video/) | The Input Grew by One Digit — a knapsack program's work follows the value of its capacity, not the digits that write it down: ten times the cells for every zero added, counted by a program of my own, and where the idea stops |
+| 2026-11-29 | [`2026-11-29-predict-the-ripple-mycroft`](./2026-11-29-predict-the-ripple-mycroft/) | Predict the Ripple — write down which checks should react before you break one: a whole-run audit for the Portfolio Price Fetcher recipe, 18 deliberate changes to it, and my first list right 7 times |
 
 ## Two lanes
 
