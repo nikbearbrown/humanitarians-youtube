@@ -3,7 +3,7 @@
 | Week | Hours | Work | Frictional log | Time record |
 |---|---:|---|---|---|
 | 2026-11-16–2026-11-22 | 0 | Agreement started 2026-11-18; no project work logged this week. | — | — |
-| 2026-11-23–2026-11-29 | 1.0 | Onboarding | — | [Hours](2026-11-23-weekly-hours.md) |
+| 2026-11-23–2026-11-29 | 4.98 | Onboarding; fellows folder setup | — | [Hours](2026-11-23-weekly-hours.md) |
 
 ## Folder Contents
 
