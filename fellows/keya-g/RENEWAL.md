@@ -3,7 +3,7 @@
 - **Project:** Brutalist Videos ("film as code"), Humanitarians AI
 - **Role:** SWE · GitHub [@keyagoswami017](https://github.com/keyagoswami017)
 - **Current agreement:** 13 Oct 2026 — 30 Nov 2026
-- **Reporting period:** 13 Oct 2026 — 22 Nov 2026 (Weeks 1–6); Week 7 (23–30 Nov) in progress
+- **Reporting period:** 13 Oct 2026 — 22 Nov 2026 (Weeks 1–6), plus Week 7 (23–30 Nov), added after the request was sent
 - **Requested renewal:** 01 Dec 2026 — 28 Feb 2027
 - **Project Manager:** Sanjana Rao
 
@@ -47,7 +47,7 @@ Hours are recorded week by week in HOURS.md, not as daily timestamped entries.
 | Week 4 · 2–6 Nov | 20 | [How Your Phone Types Japanese (16:9)](https://drive.google.com/file/d/1kSMnype8KNIbuQ0KvjX2vBn1XGncokpl/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1KiAWKSzygeT90Yi1ZBgu1B-4M-PnCxoi/view?usp=drive_link) | [Week 4 Progress (16:9)](https://drive.google.com/file/d/1avByf7aWJtJQf5maysJP4mpg6Mlv0Gdv/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1Czdo6cNNBn9Y-3QhqfwZZzuUmwfwdqNr/view?usp=drive_link) | [Explainer log](2026-11-02-how-your-phone-types-japanese/FRICTIONAL.md) · [Progress log](2026-11-02-week-4-progress/FRICTIONAL.md) · [commit 3c60f591](https://github.com/keyagoswami017/humanitarians-youtube/commit/3c60f591520a4e18dfc4d9fb6016014794631cfa) |
 | Week 5 · 9–13 Nov | 21 | [How Duolingo Decides What You Practice Next (16:9)](https://drive.google.com/file/d/1MEv0HYcgRhY3lB-KX5PnNp7fYmzCF5nd/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1BihWWLNagvOA3PH8b9FVMLnWEDQLzMuh/view?usp=drive_link) | [Week 5 Progress (16:9)](https://drive.google.com/file/d/1g9P1lx7ilKC7fYcdKlBwDdsKh3o9TQ_M/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1X9GGLWdLk5oFKoY0xOy-2IQjTQrkhgF1/view?usp=drive_link) | [Explainer log](2026-11-09-how-duolingo-decides-what-you-practice/FRICTIONAL.md) · [Progress log](2026-11-09-week-5-progress/FRICTIONAL.md) · [commit 6b9c09f6](https://github.com/keyagoswami017/humanitarians-youtube/commit/6b9c09f6928fec566c67b7085ff541a274d0935f) |
 | Week 6 · 16–20 Nov | 20 | [How Do Websites Know I'm Not a Robot? (16:9)](https://drive.google.com/file/d/1PpE-skVRqC7sFqDuWk-9vd6OwWpqiKIq/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1kfwZXngWe6TT0LfzJyQRag8MxAZ-DbUi/view?usp=drive_link) | [Week 6 Progress (16:9)](https://drive.google.com/file/d/15GW02RIL2TZMSlEBfztVoxEX5ET4VAex/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1m7iNwrlPUsq7Db62Om9SThFZSIQvwmN_/view?usp=drive_link) | [Explainer log](2026-11-16-how-websites-know-im-not-a-robot/FRICTIONAL.md) · [Progress log](2026-11-16-week-6-progress/FRICTIONAL.md) · [commit 69474824](https://github.com/keyagoswami017/humanitarians-youtube/commit/694748249e3d268a4054244251888e082b52aedc) |
-| Week 7 · 23–30 Nov | in progress | Why a "like" count looks different on two phones (in progress) | Week 7 Progress (in progress) | — |
+| Week 7 · 23–30 Nov | 22 | [Why a "Like" Count Looks Different on Two Phones (16:9)](https://drive.google.com/file/d/1hwp1jJfZWSXG4jx2HQW5WsPJkZ-iit0T/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1__NRt1yQdFMMNVAAdGSJmUpEGHgH9i37/view?usp=drive_link) | [Week 7 Progress (16:9)](https://drive.google.com/file/d/1D5WLmu4YH-Z5t39oGsGEIvKZicCjFqTP/view?usp=drive_link) · [9:16](https://drive.google.com/file/d/1WR21QHefRIR0us0hlsOZA8-rDAX3ZF84/view?usp=drive_link) | [Explainer log](2026-11-23-why-a-like-count-looks-different/FRICTIONAL.md) · [Progress log](2026-11-23-week-7-progress/FRICTIONAL.md) |
 
 Weeks 1–6 are merged upstream: Weeks 1–5 in [pull request #327](https://github.com/nikbearbrown/humanitarians-youtube/pull/327), and Week 6 in a later pull request. All my pull requests: [list](https://github.com/nikbearbrown/humanitarians-youtube/pulls?q=is%3Apr+author%3Akeyagoswami017).
 
@@ -62,7 +62,7 @@ On OPT. Current Fellowship Dates were from 13th Oct,2026 through 30th Nov,2026. 
 
 ## Next period: plan and target dates
 
-1. **Week 7 explainer (due 30 Nov):** why a "like" count looks different on two phones (replication and eventual consistency), plus the Week 7 progress video.
+1. **Week 7 explainer (due 30 Nov):** why a "like" count looks different on two phones (replication and eventual consistency), plus the Week 7 progress video. Done: see Week 7 in the evidence index.
 2. **Week 8 explainer (by 4 Dec):** how concert ticket sites hold millions of fans in a virtual waiting room, plus the Week 8 progress video.
 3. **Weeks 9–20 (7 Dec 2026 – 28 Feb 2027):** one STEM/AI explainer and one progress video each week, in 16:9 and 9:16, due by each week's Friday, with topics chosen the same way as before (personal interest plus a STEM/AI mechanism, checked against other fellows' topics).
 4. **End-of-period review (by 28 Feb 2027):** an updated report with the hours and evidence index for every week of the renewal period.
