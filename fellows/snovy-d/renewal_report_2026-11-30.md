@@ -108,9 +108,6 @@ I am a Master's in Analytics student. This work applies core analytics practice:
 
 Supervised by Jash Shah (Project Manager), with project direction from Evin (project lead). Evin's feedback on the review workbooks arrived the week before Thanksgiving and was applied on 11/29/2026.
 
-## Authorization
-
-Post-completion OPT (category C03B). EAD 10/09/2026 – 06/06/2027. Current agreement 10/23/2026 – 11/30/2026. Identity and EAD documents were sent privately to HR, not included here.
 
 ## Next period: proposed plan (to confirm with the project lead)
 
