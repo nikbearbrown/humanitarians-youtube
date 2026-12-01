@@ -13,6 +13,12 @@ Each Brutalist video has its own work folder containing the supporting project f
 including beat sheets, prompts, fact-checking notes, scene definitions, shot lists,
 and portrait-specific configuration where applicable.
 
+## Week of 2026-11-25
+
+- Reviewed 14 videos from the Claude_bear folder and published them to the Humanitarians AI YouTube channel.
+- Created [How Bloom Filters Prevent Expensive Disk Reads](./2026-11-25_bloom_filters_prevent_expensive_disk_reads/) as a Brutalist technical explainer.
+- created weekly update videos in 16:9 and 9:16 aspect ratios and 4K resolution.
+
 ## Week of 2026-11-18
 
 - Reviewed 10 videos from the Claude_bear folder and published them to the Humanitarians AI
