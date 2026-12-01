@@ -4,7 +4,7 @@
 **Role:** AI Engineer\
 **Project:** RL Environments \
 **Current Agreement:** 10/13/2026 – 11/30/2026  \
-**Requested Renewal:** 12/1/2026 – 02/25/2027(~ 3 months)  \
+**Requested Renewal:** 12/1/2026 – 02/28/2027(~ 3 months)  \
 **Fellows Folder:** [Hiranmai-d](https://github.com/Hiranmai28/humanitarians-youtube/tree/main/fellows/Hiranmai-d)
 
 ---
