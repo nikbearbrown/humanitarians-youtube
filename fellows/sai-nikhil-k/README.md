@@ -6,7 +6,7 @@
 
 ## What's in this folder
 
-26 work folders, one per report or video:
+30 work folders, one per report or video:
 
 - `2026-08-21-every-image-earns-its-place/` — every image earns its place (2026-08-21)
 - `2026-08-21-model-to-the-bill/` — model to the bill (2026-08-21)
@@ -34,6 +34,10 @@
 - `2026-11-06-ten-words-apart/` — ten words apart: a creativity test as a reward (2026-11-06)
 - `2026-11-13-same-app-new-look/` — same app, new look: Gavia's proposed redesign, measured (2026-11-13)
 - `2026-11-13-same-idea-different-words/` — same idea, different words: testing "jagged AGI" in Mollick's Portals code (2026-11-13)
+- `2026-11-20-seven-versions-one-loon/` — seven versions, one loon: every Gavia release from 0.1.0 to 0.6.0, on screen (2026-11-20)
+- `2026-11-20-ask-then-check/` — ask, then check: how Netflix turns plain questions into checked search filters (2026-11-20)
+- `2026-11-27-more-than-a-dmg/` — more than a DMG: what publishing a Mac app like Gavia takes (2026-11-27)
+- `2026-11-27-checking-was-the-hard-part/` — checking was the hard part: Anthropic's Messages API migration to Rust (2026-11-27)
 
 ## Frictional log
 
