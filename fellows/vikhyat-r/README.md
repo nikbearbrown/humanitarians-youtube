@@ -6,9 +6,32 @@
 
 ## What's in this folder
 
-No work in this folder yet. Each piece of work gets its own dated,
-lowercase-kebab subfolder — `YYYY-MM-DD-short-slug/` — holding its
-`beat_sheet.json`, README, sources and build assets.
+Each piece of work has its own dated subfolder holding its beat sheet, fact-check,
+Frictional log and Manim scenes (16:9 and 9:16). Finished 4K videos are on the Google Drive.
+
+- `2026-09-04-automating-the-review-pipeline/` — automating the 4K review pipeline
+- `2026-09-17-4k-five-packages/` — five packages for the 4K problem
+- `2026-09-17-4k-three-workflows/` — three workflows: prevent, detect, sort
+- `2026-09-27-ai-weather/` — AI in weather forecasting
+- `2026-09-27-verification-asymmetry/` — verification asymmetry
+- `2026-10-04-voice-assistant/` — "Two Hundred Milliseconds": voice assistants
+- `2026-10-04-word-clock/` — the word clock
+- `2026-10-14-lost-middle/` — "The Middle Gets Lost": long prompts
+- `2026-10-14-strawberry-tokens/` — "Strawberry Has Three R's": tokens
+- `2026-10-20-computer-agent/` — computer-use agents
+- `2026-10-20-why-ai-guesses/` — why AI guesses
+- `2026-10-21-ask-twice/` — asking twice
+- `2026-10-21-small-beats-big/` — small models beating big ones
+- `2026-10-30-look-it-up/` — "Look It Up First": retrieval-augmented generation
+- `2026-10-30-step-by-step/` — "Think Step by Step": chain of thought
+- `2026-11-05-where-it-looks/` — "Where It Looks": attention
+- `2026-11-05-prompt-injection/` — "Ignore Your Instructions": prompt injection
+- `2026-11-12-copies-of-copies/` — "Copies of Copies": model collapse
+- `2026-11-12-data-center-power/` — "How Much Power, Really?": data-center electricity
+- `2026-11-17-shortcut-learner/` — "The Shortcut Learner": right for the wrong reason
+- `2026-11-17-fewer-bits/` — "Fewer Bits, Smaller Models": quantization
+- `2026-11-24-winning-subnetwork/` — "The Winning Subnetwork": the lottery ticket hypothesis
+- `2026-11-24-learning-without-forgetting/` — "Learning Something New, Forgetting Something Old": catastrophic forgetting
 
 ## Frictional log
 
