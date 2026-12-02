@@ -136,6 +136,13 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
   explainer on AI in software testing: the hard part is not generating inputs
   but deciding what counts as a failure, which is the oracle problem.
   11 beats · ~4:31.
+- [2026-12-01 — One Defect, Ninety-Five Times](./2026-12-01-mycroft-weekly-one-defect-ninety-five-times/) —
+  weekly work report on `mycroft` @ `3afab8c`, **episode 15** and a sequel to 13
+  and 14: detecting by shape what episode 14 found by reading, and the difference
+  between many defects and one repeated. 12 beats · ~4:15.
+- [2026-12-01 — Compared To What?](./2026-12-01-compared-to-what/) —
+  explainer on AI wildfire prediction: a score means nothing without naming which
+  prediction, against which baseline, at what cost. 11 beats · ~4:37.
 
 The two 2026-08-27 folders carry a `short/` subfolder: a derivative 1080×1920 cut
 for YouTube Shorts, reusing the parent's audio with only the funnel outro
@@ -153,7 +160,7 @@ closes on "gate 2 cannot clear"; ep 2 resolves two rows of that list; ep 3's
 falsifiability beat lands back on ep 1's frozen corpus; ep 4 closes the ledger
 at six of six steps and finds the same ep-1 defect one level up (a gate with
 nothing to fail). Watch them in order:
-`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2`.
+`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c`.
 
 **Dual-use note:** *The Gap You Can Actually Close* is a security topic handled
 defensively. It explains what the term names, reports published statistics, and
