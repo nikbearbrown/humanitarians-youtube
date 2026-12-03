@@ -61,6 +61,27 @@ uses my own name, "Ameya Deshmukh," in place of the earlier "Liam, in for Ameya"
 persona. Weekly progress reports and decks are under dated
 `YYYY-MM-DD-weekly-presentation/` folders (see `2026-12-03-weekly-presentation/`).
 
+The underlying system is an in-house, fully-measured rebuild of Charity Navigator's
+donor search. Source for each episode (beat sheet, scene code, FACTCHECK, QC sheet,
+and the 9:16 Short under `vertical/`) is committed here; video masters are not.
+
+| Date | Folder | Stage | Deliverable |
+|---|---|---|---|
+| 2026-10-30 | `2026-10-30-one-source-of-truth/` | Ingestion | `OneSourceOfTruth_AmeyaDeshmukh_2026-10-30.mp4` |
+| 2026-11-06 | `2026-11-06-the-url-rule/` | Cleaning | `TheRuleThatDropped84Percent_AmeyaDeshmukh_2026-11-06.mp4` |
+| 2026-11-13 | `2026-11-13-512-vs-1024/` | Embedding | `512vs1024_AmeyaDeshmukh_2026-11-13.mp4` |
+| 2026-11-20 | `2026-11-20-it-flipped/` | Parsing + rewrite | `ItFlipped_AmeyaDeshmukh_2026-11-20.mp4` |
+| 2026-11-27 | `2026-11-27-why-not-the-vector-index/` | Retrieval | `WhyNotTheVectorIndex_AmeyaDeshmukh_2026-11-27.mp4` |
+| 2026-12-04 | `2026-12-04-plus-point-046/` | Reranking | `PlusPoint046ForPlus2s_AmeyaDeshmukh_2026-12-04.mp4` |
+| 2026-12-11 | `2026-12-11-cheaper-and-safer/` | Generation | `CheaperAndSafer_AmeyaDeshmukh_2026-12-11.mp4` |
+| 2026-12-18 | `2026-12-18-the-number-lock/` | Guardrails | `TheNumberLock_AmeyaDeshmukh_2026-12-18.mp4` |
+| 2026-12-25 | `2026-12-25-no-human-labels/` | Eval methodology | `NoHumanLabels_AmeyaDeshmukh_2026-12-25.mp4` |
+| 2027-01-01 | `2027-01-01-the-gate/` | Eval gate / CI | `TheGateThatCaughtMyBug_AmeyaDeshmukh_2027-01-01.mp4` |
+| 2027-01-08 | `2027-01-08-zero-at-rest/` | Deployment | `ZeroAtRest_AmeyaDeshmukh_2027-01-08.mp4` |
+| 2027-01-15 | `2027-01-15-when-the-judge-hallucinated/` | Observability | `WhenTheJudgeHallucinated_AmeyaDeshmukh_2027-01-15.mp4` |
+
+Dates are the staggered weekly release schedule; all 12 are rendered and QC-clean now.
+
 ## Frictional log
 
 Every work subfolder here carries its own `FRICTIONAL.md`, a dated record of the process
