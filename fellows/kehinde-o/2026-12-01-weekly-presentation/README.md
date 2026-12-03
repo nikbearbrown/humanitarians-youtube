@@ -45,6 +45,6 @@ stand-up actually allows.
 
 The pull request is open, not merged, so none of these corrections are on the dev site
 yet. One finding in Chapter 29 is deliberately left at Pending: fixing the Pivotal Trials
-heading would renumber two sections, and that is Prof. Evin's decision rather than mine.
+heading would renumber two sections, which is a decision for the project manager, not mine.
 The "tumour" spelling appears in both Chapter 29 and Chapter 4 but 118 times across 18
 chapters, so it needs one book-wide sweep rather than two isolated fixes here.
