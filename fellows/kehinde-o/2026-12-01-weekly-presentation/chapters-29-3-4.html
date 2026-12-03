@@ -4,269 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chapters 29, 3 and 4</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one calm sheet. Header, three chapter columns, a single workflow strip. */
+/* Layout: a plain document. Title, one sentence, then three chapters of before-and-after. */
 :root{
-  --paper:#EEF1F5; --card:#FFFFFF; --ink:#141D28; --ink2:#55637B; --ink3:#8B97AB;
-  --rule:#DCE2EA; --accent:#2B4A7E; --strike:#A32C3C; --fix:#0F6B5C; --tick:#C6CEDA;
-  --serif:"Spectral",Georgia,"Times New Roman",serif;
-  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --page:#FFFFFF; --ink:#1A1A1A; --ink2:#5A5A5A; --ink3:#8A8A8A;
+  --rule:#E0E0E0; --rule2:#CFCFCF; --wrong:#B3261E; --right:#1A1A1A;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0C1116; --card:#151D26; --ink:#E7ECF3; --ink2:#9FACBE; --ink3:#6E7C91;
-  --rule:#253140; --accent:#86ABE6; --strike:#E58295; --fix:#4CC3A7; --tick:#33404F;
+  --page:#15161A; --ink:#ECECEE; --ink2:#A8A8AE; --ink3:#7C7C84;
+  --rule:#2C2D33; --rule2:#3C3D45; --wrong:#F08A82; --right:#ECECEE;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#0C1116; --card:#151D26; --ink:#E7ECF3; --ink2:#9FACBE; --ink3:#6E7C91;
-  --rule:#253140; --accent:#86ABE6; --strike:#E58295; --fix:#4CC3A7; --tick:#33404F;
+  --page:#15161A; --ink:#ECECEE; --ink2:#A8A8AE; --ink3:#7C7C84;
+  --rule:#2C2D33; --rule2:#3C3D45; --wrong:#F08A82; --right:#ECECEE;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);margin:0;line-height:1.5}
-.sheet{max-width:1180px;margin:0 auto;
+body{background:var(--page);color:var(--ink);font-family:var(--sans);margin:0;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.doc{max-width:900px;margin:0 auto;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:40px 46px;display:flex;flex-direction:column;gap:32px}
+  padding-block:48px 56px}
 
-/* header */
-.masthead{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;
-  justify-content:space-between}
-.eyebrow{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
-h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.02;
-  margin:0;letter-spacing:-.015em}
-.byline{font-size:14px;color:var(--ink2);margin-top:10px}
-.byline b{color:var(--ink);font-weight:600}
-.figures{display:flex;gap:36px;flex-wrap:wrap}
-.fig .n{font-family:var(--mono);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1;
-  color:var(--ink);font-variant-numeric:tabular-nums}
-.fig .l{font-size:11.5px;color:var(--ink2);margin-top:7px}
+.date{font-size:13px;color:var(--ink3);margin-bottom:8px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.1;
+  margin:0 0 6px;letter-spacing:-.015em}
+.who{font-size:14px;color:var(--ink2);margin-bottom:22px}
+.top{border-bottom:2px solid var(--ink);padding-bottom:26px}
+.lede{font-size:16px;line-height:1.6;color:var(--ink);max-width:62ch;margin:0}
+.lede b{font-weight:600}
 
-/* chapter columns */
-.proofs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:980px){.proofs{grid-template-columns:1fr}}
-.proof{background:var(--card);border:1px solid var(--rule);border-radius:4px;
-  padding:24px 22px;display:flex;flex-direction:column;gap:20px;min-width:0}
-.chap .num{font-family:var(--mono);font-weight:600;font-size:11px;color:var(--accent);
-  letter-spacing:.12em;display:block;margin-bottom:8px}
-.chap h2{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.22;margin:0;
-  letter-spacing:-.005em;min-height:2.44em}
+/* one chapter */
+.chapter{padding-block:28px;border-bottom:1px solid var(--rule2)}
+.chapter:last-of-type{border-bottom:0}
+.chead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}
+.chead h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0;line-height:1.2;
+  letter-spacing:-.01em}
+.count{font-size:13.5px;color:var(--ink2);margin-bottom:20px}
+.count b{color:var(--wrong);font-weight:600}
 
-.meter{display:flex;flex-direction:column;gap:10px}
-.ticks{display:block;line-height:0}
-.ticks svg{display:block;width:100%;height:28px}
-.scope{font-family:var(--mono);font-size:11.5px;color:var(--ink2);
-  font-variant-numeric:tabular-nums;display:flex;gap:16px;flex-wrap:wrap}
-.scope em{font-style:normal;color:var(--strike);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink3);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+@media (max-width:720px){.cols{display:none}}
 
-.finds{display:flex;flex-direction:column;gap:19px;margin:0;padding:0;list-style:none}
-.finds li{display:flex;flex-direction:column;gap:7px;min-width:0}
-.was{font-family:var(--serif);font-size:14px;line-height:1.42;color:var(--strike);
-  text-decoration:line-through;text-decoration-thickness:1px;
-  text-decoration-color:color-mix(in srgb,var(--strike) 55%,transparent)}
-.now{font-size:13px;line-height:1.52;color:var(--ink2);display:flex;gap:8px;
-  align-items:flex-start}
-.now::before{content:"\2192";color:var(--fix);font-weight:600;flex:none;font-family:var(--mono)}
-.plain .was{text-decoration:none;color:var(--ink3);font-style:italic;font-size:13px}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px;
+  padding-block:14px;border-bottom:1px solid var(--rule)}
+.fix:last-child{border-bottom:0}
+@media (max-width:720px){.fix{grid-template-columns:1fr;gap:6px;padding-block:16px}}
+.said{color:var(--wrong);font-size:14.5px;line-height:1.5;min-width:0}
+.said s{text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in srgb,var(--wrong) 50%,transparent)}
+.meant{color:var(--right);font-size:14.5px;line-height:1.5;min-width:0}
+@media (max-width:720px){
+  .said::before{content:"It said: ";font-weight:600;color:var(--ink3);
+    text-decoration:none;display:inline}
+  .meant::before{content:"Correct: ";font-weight:600;color:var(--ink3)}
+}
+.also{font-size:13.5px;color:var(--ink2);margin-top:16px}
 
-/* workflow strip */
-.flowbar{display:flex;flex-direction:column;gap:14px}
-.flowbar h3{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--ink3);margin:0}
-.flow{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0;padding:0;list-style:none;
-  counter-reset:s}
-.flow li{counter-increment:s;font-size:13px;color:var(--ink2);display:flex;gap:9px;
-  align-items:baseline;min-width:0}
-.flow li::before{content:counter(s);font-family:var(--mono);font-size:10px;font-weight:600;
-  color:var(--accent);flex:none}
+.footer{margin-top:34px;padding-top:20px;border-top:2px solid var(--ink);
+  font-size:13.5px;color:var(--ink2)}
+.footer b{color:var(--ink);font-weight:600}
 
-.legend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:12px;
-  color:var(--ink3)}
-.key{display:flex;align-items:center;gap:8px}
-.swatch{width:3px;height:13px;border-radius:1px;flex:none}
-
-/* one landscape sheet when printed */
-@page{size:letter landscape;margin:11mm}
+@page{size:letter portrait;margin:14mm}
 @media print{
-  :root{--paper:#FFFFFF;--card:#FFFFFF;--rule:#CFD7E1}
+  :root{--page:#fff}
   body{background:#fff}
-  .sheet{display:block;max-width:none;padding:0}
-  .sheet > * + *{margin-top:13px}
-  .proofs{grid-template-columns:repeat(3,1fr);gap:14px}
-  h1{font-size:31px}
-  .fig .n{font-size:23px}
-  .proof{padding:15px 14px;gap:12px}
-  .chap h2{font-size:17px}
-  .finds{gap:12px}
-  .was{font-size:12.5px}
-  .now{font-size:11.5px}
-  .ticks svg{height:22px}
-  .flow li{font-size:11px}
-  .flow{gap:8px 17px}
+  .doc{max-width:none;padding:0}
+  h1{font-size:22px;margin-bottom:3px}
+  .date{font-size:10px;margin-bottom:4px}
+  .who{font-size:10.5px;margin-bottom:9px}
+  .top{padding-bottom:11px}
+  .lede{font-size:11.5px;line-height:1.45}
+  .chapter{padding-block:10px;break-inside:avoid}
+  .chead h2{font-size:14px}
+  .count{font-size:10px;margin-bottom:7px}
+  .cols{font-size:8.5px;padding-bottom:4px}
+  .said,.meant{font-size:10px;line-height:1.35}
+  .fix{padding-block:5px;gap:3px 26px}
+  .also{font-size:10px;margin-top:6px}
+  .footer{margin-top:11px;padding-top:8px;font-size:10px}
 }
 </style>
 </head>
 <body>
-<div class="sheet">
+<div class="doc">
 
-  <header class="masthead">
-    <div>
-      <div class="eyebrow">Week of 1 December 2026</div>
-      <h1>Chapters 29, 3 and 4</h1>
-      <div class="byline"><b>Kehinde Obidele</b> · Medhavy cancer textbook fact-check</div>
-    </div>
-    <div class="figures">
-      <div class="fig"><div class="n">144</div><div class="l">flagged rows verified</div></div>
-      <div class="fig"><div class="n">77</div><div class="l">corrections made</div></div>
-      <div class="fig"><div class="n">15</div><div class="l">files changed</div></div>
-    </div>
+  <header class="top">
+    <div class="date">Weekly update · 1 December 2026</div>
+    <h1>Chapters 29, 3 and 4</h1>
+    <div class="who">Kehinde Obidele · Medhavy cancer textbook</div>
+
+    <p class="lede">I checked three chapters of the textbook this week. Of the
+      <b>144 sentences</b> flagged for review, <b>77 were wrong</b> and have been corrected.
+      Here is what they said, and what they should say.</p>
   </header>
 
-  <div class="legend">
-    <span class="key"><span class="swatch" style="background:var(--tick)"></span>
-      verified, correct as written</span>
-    <span class="key"><span class="swatch" style="background:var(--strike);height:19px"></span>
-      corrected</span>
-    <span>One mark per sentence reviewed.</span>
-  </div>
+  <section class="chapter">
+    <div class="chead"><h2>Chapter 29. Clinical Trials and Regulatory Pathways</h2></div>
+    <div class="count"><b>16 of 107</b> sentences corrected</div>
 
-  <section class="proofs">
+    <div class="cols"><span>What it said</span><span>What it should say</span></div>
 
-    <article class="proof">
-      <div class="chap"><span class="num">CHAPTER 29</span>
-        <h2>Clinical Trials and Regulatory Pathways</h2></div>
-      <div class="meter">
-        <div class="ticks" data-total="107" data-bad="16"></div>
-        <div class="scope"><span>107 rows</span><span><em>16 corrected</em></span></div>
-      </div>
-      <ul class="finds">
-        <li>
-          <span class="was">"The Food, Drug, and Cosmetic Act (FDCA) of 1906 was the first
-            federal law to establish the FDA"</span>
-          <span class="now">Two different statutes. 1906 is the Pure Food and Drugs Act, the
-            agency was not called the FDA until 1930, and the FDCA is 1938.</span>
-        </li>
-        <li>
-          <span class="was">"the two divisions of oncology products"</span>
-          <span class="now">Three, since the 2019 reorganization into the Office of Oncologic
-            Diseases.</span>
-        </li>
-        <li class="plain">
-          <span class="was">Four passages on FDA and EMA policy</span>
-          <span class="now">175 words copied from a 2011 Institute of Medicine summit with the
-            speakers' names removed. Attribution restored.</span>
-        </li>
-        <li class="plain">
-          <span class="was">Encoding</span>
-          <span class="now">15 broken characters repaired, across three of the chapter's five
-            files.</span>
-        </li>
-      </ul>
-    </article>
+    <div class="fix">
+      <div class="said"><s>The Food, Drug, and Cosmetic Act of 1906 was the first federal law
+        to establish the FDA.</s></div>
+      <div class="meant">These are two different laws. The 1906 Act is the Pure Food and Drugs
+        Act. The agency was not called the FDA until 1930, and the FDCA is 1938.</div>
+    </div>
 
-    <article class="proof">
-      <div class="chap"><span class="num">CHAPTER 3</span>
-        <h2>Cancer Epidemiology and Risk Factors</h2></div>
-      <div class="meter">
-        <div class="ticks" data-total="86" data-bad="69"></div>
-        <div class="scope"><span>86 rows</span><span><em>69 corrected</em></span></div>
-      </div>
-      <ul class="finds">
-        <li>
-          <span class="was">"According to the latest GLOBOCAN 2022 estimates"</span>
-          <span class="now">The section was spliced from four editions, one of them built on 2002
-            data. Now on GLOBOCAN 2024 throughout.</span>
-        </li>
-        <li>
-          <span class="was">"Since our 2005 review ... based on our MEDLINE search"</span>
-          <span class="now">The textbook ran no such search. Six papers' first-person voice had
-            survived into the text.</span>
-        </li>
-        <li>
-          <span class="was">"varies about 25-fold ... to Africa and Asia"</span>
-          <span class="now">A 2002 figure. Replaced with the current regional spread from
-            IARC.</span>
-        </li>
-        <li class="plain">
-          <span class="was">Copied text across the chapter</span>
-          <span class="now">655 words from six sources, none of them cited.</span>
-        </li>
-      </ul>
-    </article>
+    <div class="fix">
+      <div class="said"><s>The FDA has two divisions of oncology products.</s></div>
+      <div class="meant">It has three, since the 2019 reorganization into the Office of
+        Oncologic Diseases.</div>
+    </div>
 
-    <article class="proof">
-      <div class="chap"><span class="num">CHAPTER 4</span>
-        <h2>Genetics and Genomic Instability in Cancer</h2></div>
-      <div class="meter">
-        <div class="ticks" data-total="88" data-bad="40"></div>
-        <div class="scope"><span>88 rows</span><span><em>40 corrected</em></span></div>
-      </div>
-      <ul class="finds">
-        <li>
-          <span class="was">"The 2015 Nobel Prize in Chemistry was awarded to Tomas Lindahl and
-            Aziz Sancar"</span>
-          <span class="now">It was shared by three. Paul Modrich was missing, and his mismatch
-            repair work credited to the other two.</span>
-        </li>
-        <li>
-          <span class="was">"proofreading ... reduce the error frequency to about one mismatched
-            base per 10⁹"</span>
-          <span class="now">Proofreading reaches about 10⁷. Mismatch repair supplies the final
-            thousandfold.</span>
-        </li>
-        <li>
-          <span class="was">"loops, which can vary from 25 to 200 base pairs long"</span>
-          <span class="now">Kilobases. Off by a factor of 1,000.</span>
-        </li>
-        <li class="plain">
-          <span class="was">Seven rows flagged by the automated pass</span>
-          <span class="now">Approved unchanged. The flags came from its source list, not from
-            anything wrong in the text.</span>
-        </li>
-      </ul>
-    </article>
+    <div class="fix">
+      <div class="said"><s>Four passages on FDA and EMA policy, written as the book's own.</s></div>
+      <div class="meant">They are 175 words copied word for word from a 2011 Institute of
+        Medicine meeting, with the speakers' names removed. I put the names back.</div>
+    </div>
 
+    <p class="also">Also fixed: 15 broken characters, across three of the chapter's five files.</p>
   </section>
 
-  <section class="flowbar">
-    <h3>How each chapter is reviewed</h3>
-    <ul class="flow">
-      <li>Read every flagged row</li>
-      <li>Verify against a primary source</li>
-      <li>Record the decision and sources</li>
-      <li>Write the evidence document</li>
-      <li>Apply the text edits</li>
-      <li>Open the pull request</li>
-    </ul>
+  <section class="chapter">
+    <div class="chead"><h2>Chapter 3. Cancer Epidemiology and Risk Factors</h2></div>
+    <div class="count"><b>69 of 86</b> sentences corrected</div>
+
+    <div class="cols"><span>What it said</span><span>What it should say</span></div>
+
+    <div class="fix">
+      <div class="said"><s>According to the latest GLOBOCAN 2022 estimates...</s></div>
+      <div class="meant">The section was built from four different editions, one of them using
+        data from 2002. It now uses GLOBOCAN 2024 throughout.</div>
+    </div>
+
+    <div class="fix">
+      <div class="said"><s>Since our 2005 review... based on our MEDLINE search.</s></div>
+      <div class="meant">The textbook never did a MEDLINE search. This is the voice of the
+        papers the text was copied from, and it survived in six places.</div>
+    </div>
+
+    <div class="fix">
+      <div class="said"><s>Colon cancer varies about 25-fold between regions.</s></div>
+      <div class="meant">That is a 2002 figure. Replaced with the current regional range
+        from IARC.</div>
+    </div>
+
+    <p class="also">Also found: 655 words copied from six sources, none of them credited.</p>
   </section>
+
+  <section class="chapter">
+    <div class="chead"><h2>Chapter 4. Genetics and Genomic Instability in Cancer</h2></div>
+    <div class="count"><b>40 of 88</b> sentences corrected</div>
+
+    <div class="cols"><span>What it said</span><span>What it should say</span></div>
+
+    <div class="fix">
+      <div class="said"><s>The 2015 Nobel Prize in Chemistry was awarded to Tomas Lindahl and
+        Aziz Sancar.</s></div>
+      <div class="meant">Three people shared it. Paul Modrich was left out, and his work was
+        credited to the other two.</div>
+    </div>
+
+    <div class="fix">
+      <div class="said"><s>Proofreading alone brings DNA copying errors down to one in a
+        billion.</s></div>
+      <div class="meant">Proofreading gets to about one in ten million. A second system,
+        mismatch repair, does the rest.</div>
+    </div>
+
+    <div class="fix">
+      <div class="said"><s>DNA loops are 25 to 200 base pairs long.</s></div>
+      <div class="meant">They are measured in kilobases. The figure is off by a factor of
+        a thousand.</div>
+    </div>
+
+    <p class="also">Also checked: seven flagged sentences turned out to be correct and were
+      left alone.</p>
+  </section>
+
+  <p class="footer">Every correction is now in <b>one pull request</b>, waiting for review.
+    <b>Next:</b> the following chapters in the review order.</p>
+
 </div>
-
-<script>
-const NS = 'http://www.w3.org/2000/svg';
-for (const el of document.querySelectorAll('.ticks')) {
-  const total = +el.dataset.total, bad = +el.dataset.bad;
-  const step = 2, H = 28;
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${total * step} ${H}`);
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${total} rows reviewed, ${bad} corrected`);
-  for (let i = 0; i < total; i++) {
-    const isBad = i >= total - bad;
-    const r = document.createElementNS(NS, 'rect');
-    r.setAttribute('x', i * step);
-    r.setAttribute('width', 1);
-    r.setAttribute('height', isBad ? 24 : 13);
-    r.setAttribute('y', H - (isBad ? 24 : 13));
-    r.setAttribute('fill', isBad ? 'var(--strike)' : 'var(--tick)');
-    svg.appendChild(r);
-  }
-  el.appendChild(svg);
-}
-</script>
 
 </body>
 </html>
