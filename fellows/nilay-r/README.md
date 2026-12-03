@@ -4,7 +4,6 @@
 **Project:** Source-grounded hallucination verification for LLM/RAG systems (research paper)
 **Group:** Brutalist (one-month trial)
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
-**Agreement:** 2026-11-18 to 2027-01-31
 **Kokoro voice:** am_onyx (pending approval)
 **Last updated:** 2026-12-03
 
