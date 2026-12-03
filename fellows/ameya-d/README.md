@@ -1,7 +1,8 @@
 # Ameya D.
 
 **Role:** Quantitative Research Contributor  
-**Project:** _to be filled in_  
+**Project:** Brutalist, Humanitarians AI explainer films (RAG / Mycroft / Donor-Assistant series)  
+**Project Manager:** Sanjana Rao  
 **GitHub:** [@Ameya-Deshmukh26](https://github.com/Ameya-Deshmukh26)
 
 Weekly video reports and STEM explainers. Built with the
@@ -37,17 +38,32 @@ Embeddings & Batching. Plus finance/STEM and weekly Mycroft work videos.
 | 2026-10-02 | `2026-10-02-rag-chunking/` | STEM (RAG) | `RAGChunking_AmeyaDeshmukh_2026-10-02.mp4` |
 | 2026-10-09 | `2026-10-09-rag-tokenization/` | STEM (RAG) | `RAGTokenization_AmeyaDeshmukh_2026-10-09.mp4` |
 | 2026-10-16 | `2026-10-16-rag-embeddings/` | STEM (RAG) | `RAGEmbeddings_AmeyaDeshmukh_2026-10-16.mp4` |
+| 2026-10-23 | `2026-10-23-rag-eval-production/` | STEM (RAG) | `RAGEvalProduction_AmeyaDeshmukh_2026-10-23.mp4` |
 
 Each folder holds the **beat sheet + source + a QC snapshot** (`qc-sheet.png`),
 and every reel also has a **9:16 Short** under `vertical/`. Audio/video files are
-not committed here — they render locally from the beat sheet, and the masters go
+not committed here, they render locally from the beat sheet, and the masters go
 to the Humanitarians AI Drive / YouTube. Full source (with the real project code
 shown on screen) lives at `Ameya-Deshmukh26/fin-disclosure-rag` and
 `Ameya-Deshmukh26/MCP-Stocks_indication` under `youtube/`.
 
+## Donor-Assistant: Measured RAG season (new)
+
+A 12-episode season, one episode per stage of a production RAG system (ingestion →
+observability), each delivered as a 4K 16:9 explainer plus a 9:16 Short (24 videos).
+Every on-screen figure is grounded in the `donor-assistant` project's decision log
+(`DECISIONS.md`, `reports/`, `PANEL_NOTES.md`), served/final numbers only, no
+trained-model claims; each episode carries its own FACTCHECK. Source lives at
+`Ameya-Deshmukh26/donor-assistant` under `youtube/<slug>/`; plan at
+`donor-assistant/youtube/SEASON_PLAN.md`; masters on the Humanitarians AI Drive
+(`new series/new_series_long` + `new_series_short`). From this series on, narration
+uses my own name, "Ameya Deshmukh," in place of the earlier "Liam, in for Ameya"
+persona. Weekly progress reports and decks are under dated
+`YYYY-MM-DD-weekly-presentation/` folders (see `2026-12-03-weekly-presentation/`).
+
 ## Frictional log
 
-Every work subfolder here carries its own `FRICTIONAL.md` — a dated record of the process
+Every work subfolder here carries its own `FRICTIONAL.md`, a dated record of the process
 behind that specific piece of work, kept beside the evidence it describes: what was tried
 and expected, where it resisted and what was done next, what Claude or another person
 contributed and what was accepted, changed or rejected, and what is now understood or
