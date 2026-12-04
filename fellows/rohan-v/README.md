@@ -20,7 +20,7 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 - [Renewal request](./RENEWAL.md) (sent 2026-09-28, approved) · [renewal index](./renewal-requests/README.md)
 - [Weekly hours](./weekly-hours/README.md): one file per week · [summary table](./HOURS.md)
 - [Research and project plan](./research-plan.md), with status
-- Latest week: [2026-11-20](#week-of-2026-11-20)
+- Latest week: [2026-12-04](#week-of-2026-12-04) · late: [2026-11-27](#week-of-2026-11-27-late)
 
 ## How this folder is built
 
@@ -31,6 +31,32 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Renders (narration, beat clips and the 4K masters) go to Google Drive, one dated folder per week, and each work folder's README links its own. Anything used to *build* a video (captures, pantry stills, sfx, evidence data) is committed beside it, per the [fellows README](../README.md).
 
 Every master is 4K: `./art final <reel>` (3840×2160) and `./art final <reel>/vertical --height 3840` (2160×3840).
+
+## Week of 2026-12-04
+
+Two explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840), each built on a program I wrote and measured.
+Both are built in HyperFrames with three.js scenes. Built Thu 3 Dec, for the week ending Fri 4 Dec.
+Masters in Drive, [`2026-12-04/`](https://drive.google.com/drive/folders/1AgI2mRi8VK3yK2OJepaM4dQMm7FO40wa) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-11-30-weekly-hours.md).
+Weekly presentation: [2026-12-04-weekly-presentation/](./2026-12-04-weekly-presentation/). Also this week: the We Will Be
+song in Kannada and Tamil, the We Will Be prototype assets for Homes of Hope (both stated by me; no files in a repository),
+and more work on [motion-lyrics](https://github.com/rohanvijaykumar/motion-lyrics).
+
+- [How Passwords Are Stored](./2026-12-04-how-passwords-are-stored/): hashing, why the same password makes the same fingerprint, salt, slow hashes, and what an attacker's list can crack, measured on a pretend site of 1,000 accounts stored two ways and attacked three (`Passwords_RohanV.mp4`)
+- [How Vinyl Records Store Sound](./2026-12-04-how-vinyl-records-store-sound/): one spiral groove, stereo as two directions of wiggle, the RIAA curve that turns bass down and treble up, and why the inner tracks lose detail, measured on a simulated record cut and played back, with clips to hear (`Vinyl_RohanV.mp4`)
+
+## Week of 2026-11-27 (late)
+
+Late submission: I missed this week's deadline, and these two were built on Thu 3 Dec, after the week ended. The
+folders carry their real build date (2026-12-03), not the week's. Both 16:9 (3840×2160) and native 9:16 (2160×3840),
+in HyperFrames with three.js scenes, each built on a program I wrote and measured.
+Masters in Drive, [`2026-12-03/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-11-23-weekly-hours.md).
+Weekly presentation: [2026-12-03-weekly-presentation/](./2026-12-03-weekly-presentation/). Also this week: built
+[motion-lyrics](https://github.com/rohanvijaykumar/motion-lyrics) (13 commits, 25–27 Nov), and the We Will Be prototype assets for Homes of Hope (stated by me; no files in a repository).
+
+- [How QR Codes Work](./2026-12-03-how-qr-codes-work/): modules and corner squares, how the data snakes through the grid, masks, Reed-Solomon repair, and why a logo fits, measured with a QR encoder I wrote and read back by an independent decoder (`QRCodes_RohanV.mp4`)
+- [How MIDI Works](./2026-12-03-how-midi-works/): three-byte messages, a MIDI file as a list of timed instructions, the original cable's speed, editing tempo and notes, and one file played by two instruments, measured on a file I wrote by hand (`MIDI_RohanV.mp4`)
 
 ## Week of 2026-11-20
 
