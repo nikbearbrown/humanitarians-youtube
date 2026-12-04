@@ -3,23 +3,21 @@
 ## 2026-11-09
 
 **What I tried and expected.** To arrive at the Optimus program with a project already in mind. I
-expected the choice of direction to be the easy part and the engineering to be the hard part.
+thought picking the direction would be the easy part and the engineering would be the hard part.
 
-**Where it resisted.** The opposite. The twelve research verticals in the `team-work` repository are
-deliberately open — they are territories, not briefs — and a week of reading left me with several
-things that were interesting and none that were clearly *mine* to do. Arkenos made the standard
-visible: the board records what was attempted, what failed and what evidence exists, not what was
-planned. That raised the bar on what counted as a direction worth proposing.
+**Where it resisted.** It was the other way round. The twelve research verticals in the `team-work`
+repo are deliberately open. They are territories, not briefs. A week of reading left me with
+several things that were interesting and nothing that was clearly mine to do. Arkenos made the
+standard clear: the board records what was tried, what failed and what the evidence is, not what
+was planned. That raised the bar on what counted as a direction worth proposing.
 
-**What I did next.** Stopped looking for a project and started looking for a measurement nobody
-could currently make. That reframing is what produced the known-unknowns proposal the following
-week.
+**What I did next.** Stopped looking for a project and started looking for a measurement nobody can
+currently make. That change in framing is what produced the known-unknowns proposal the week after.
 
-**What is now understood, and what is still open.** Understood: in this program a direction is only
-real once it names something checkable. Open at the time of writing: whether the thing I wanted to
-measure could be computed at all, which became Part 1 of the project.
+**What I understand now, and what is still open.** Understood: in this program a direction is only
+real once it names something you can check. Open at the time: whether the thing I wanted to measure
+could be computed at all. That became Part 1.
 
-**Reporting failure to record alongside it.** I did not file a weekly report for this week when it
-happened. This entry is written on 4 Dec, after the reporting requirement was restated, and is
-reconstructed rather than contemporaneous. It is marked as such because the log's value depends on
-that distinction.
+**One more thing worth recording.** I did not file a weekly report for this week when it happened.
+I wrote this entry on 4 Dec from memory and from the dated record, so it is reconstructed rather
+than written as the work went. The log is only worth anything if that distinction is kept.

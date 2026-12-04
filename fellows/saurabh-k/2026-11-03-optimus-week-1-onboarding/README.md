@@ -9,36 +9,35 @@
 
 ## Summary
 
-A thin week, recorded as such rather than left blank. No new artifacts were committed.
+A light week, and I would rather say so than pad it. I committed nothing new.
 
-Time went to two things. First, closing out the Brutalist trial month: reviewing the six finished
-cuts from weeks 1–3 and preparing them for upload and the professor's approval. That work produced
-no new files because the videos were already built and documented — the six work folders and their
-evidence trails are in [`week-1/`](../week-1/README.md), [`week-2/`](../week-2/README.md) and
+The time went two ways. First, finishing off the Brutalist trial month: reviewing the six cuts from
+weeks 1 to 3 and getting them ready for upload and the professor's approval. That produced no new
+files because the videos were already built and documented. The six work folders and their evidence
+are in [`week-1/`](../week-1/README.md), [`week-2/`](../week-2/README.md) and
 [`week-3/`](../week-3/README.md), submitted in PR #352 on 2 Nov.
 
-Second, onboarding onto the Iacon Optimus Program: reading into **Arkenos**, the lab-board and
-agent-run system the Optimus work is coordinated through, and working out where a project of mine
-would sit inside it. The [`2026-11-01-optimus-onboarding/`](../2026-11-01-optimus-onboarding/README.md)
-folder was opened for the period with its scope deliberately left open pending the PM conversation.
+Second, getting onto the Iacon Optimus Program. I read into Arkenos, the lab board and agent-run
+system the Optimus work is coordinated through, to understand how work gets proposed, assigned and
+evidenced there, and where a project of mine would sit. I opened
+[`2026-11-01-optimus-onboarding/`](../2026-11-01-optimus-onboarding/README.md) for the period and
+left its scope open until I had agreed it with the PM.
 
-## What I completed
+## What I finished
 
-- Review pass over the six Brutalist masters; Drive upload prepared.
-- Read the Arkenos board structure and run records to understand how work is proposed, assigned and
-  evidenced in the Optimus program.
-- Surveyed the open research verticals in the Nenyax `team-work` repository to choose a direction.
+- A review pass over the six Brutalist masters, ready for Drive upload.
+- Read the Arkenos board structure and run records.
+- Went through the open research verticals in the Nenyax `team-work` repo to pick a direction.
 
 ## What I did not do
 
-No code, no videos, no written deliverable. The research direction was not yet chosen, so there was
-nothing to build. It was proposed the following week and approved on 13 Nov.
+No code, no videos, nothing written. I had not chosen the research direction yet, so there was
+nothing to build. I proposed it the following week and it was approved on 13 Nov.
 
 ## Evidence
 
 - [PR #352 — Brutalist trial month, renewal request, Optimus period opening](https://github.com/nikbearbrown/humanitarians-youtube/pull/352) (merged 2 Nov)
-- [`2026-11-01-optimus-onboarding/`](../2026-11-01-optimus-onboarding/README.md) — period opened
+- [`2026-11-01-optimus-onboarding/`](../2026-11-01-optimus-onboarding/README.md)
 
-**Honest note on this week's evidence.** There is no artifact that evidences the reading and review
-described above, because none was produced. It is recorded here because the reporting requirement
-asks for every week, and because stating a light week is the instruction rather than the exception.
+Nothing evidences the reading and review above, because it produced nothing. I am recording it
+because the reporting asks for every week, and a light week is worth saying out loud.
