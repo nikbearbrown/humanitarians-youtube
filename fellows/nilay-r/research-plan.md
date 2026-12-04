@@ -2,7 +2,7 @@
 
 **Question:** Which kinds of hallucination does each check actually catch, and where does each one fail? The study compares source-grounded, claim-level verification against a paraphrase-consistency check on the same response-labeled data.
 
-**Group:** Brutalist (one-month trial). **Role:** AI Research Engineer (volunteer).
+**Group:** Brutalist. **Role:** AI Research Engineer.
 
 ## Approach
 
@@ -20,7 +20,7 @@
 | TBD | Week 3: Run both checks on the same data; failure analysis | Both checks' outputs on the same responses; documented failure cases |
 | TBD | Week 4: Results table, write-up, and an integration plan if a target project is confirmed | Table filled from committed outputs; write-up draft |
 
-Weeks 5 to end of agreement (2027-01-31): research paper draft. Format and scope to be confirmed with my PM.
+Weeks 5 to end of January 2027: research paper draft. Format and scope to be confirmed with my PM.
 
 Every week: a repo update and a progress video.
 

@@ -2,8 +2,8 @@
 
 **Role:** AI Research Engineer (volunteer)
 **Project:** Source-grounded hallucination verification for LLM/RAG systems (research paper)
-**Group:** Brutalist
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
+**Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
 **Last updated:** 2026-12-03
 
