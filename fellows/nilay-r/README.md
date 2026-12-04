@@ -19,6 +19,7 @@
 | [weekly-hours/](weekly-hours/README.md) | Weekly hours records and index |
 | [2026-11-17-research-proposal/](2026-11-17-research-proposal/README.md) | Research proposal video: when LLM hallucination checks actually work |
 | [2026-12-02-ragtruth-inspection/](2026-12-02-ragtruth-inspection/README.md) | RAGTruth inspection: how the hallucination labels attach to text (code in the research repo) |
+| [2026-12-03-weekly-presentation/](2026-12-03-weekly-presentation/README.md) | Weekly presentation slides for the week of 2026-11-30 (prepared for 12/03 office hours; not yet presented) |
 
 ## Frictional Logs
 

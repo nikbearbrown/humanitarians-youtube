@@ -4,7 +4,7 @@
 |---|---:|---|---|---|
 | 2026-11-16–2026-11-22 | 0 | No project work logged this week. | — | — |
 | 2026-11-23–2026-11-29 | 4.98 | Onboarding; fellows folder setup | — | [Hours](2026-11-23-weekly-hours.md) |
-| 2026-11-30–2026-12-06 | 4.57 | History cleanup of research repo; RAGTruth inspection | [Frictional](../2026-12-02-ragtruth-inspection/FRICTIONAL.md) | [Hours](2026-11-30-weekly-hours.md) |
+| 2026-11-30–2026-12-06 | 6.06 | History cleanup of research repo; RAGTruth inspection; weekly slides and office hours | [Frictional](../2026-12-02-ragtruth-inspection/FRICTIONAL.md), [Frictional](../2026-12-03-weekly-presentation/FRICTIONAL.md) | [Hours](2026-11-30-weekly-hours.md) |
 
 ## Folder Contents
 
