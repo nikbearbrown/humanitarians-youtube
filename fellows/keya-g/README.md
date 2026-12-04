@@ -2,7 +2,9 @@
 
 **Role:** SWE
 
-**Project:** to be filled in
+**Project:** Humanitarians AI / Brutalist Videos
+
+**Project manager:** Sanjana R.
 
 **GitHub:** [@keyagoswami017](https://github.com/keyagoswami017)
 
@@ -24,6 +26,8 @@ Work folders, one per report or video:
 - [2026-11-16-week-6-progress](2026-11-16-week-6-progress/README.md): Week 6 progress video
 - [2026-11-23-why-a-like-count-looks-different](2026-11-23-why-a-like-count-looks-different/README.md): Week 7 explainer, Why a "Like" Count Looks Different on Two Phones
 - [2026-11-23-week-7-progress](2026-11-23-week-7-progress/README.md): Week 7 progress video
+- [2026-11-30-how-ticket-sites-hold-millions-in-a-waiting-room](2026-11-30-how-ticket-sites-hold-millions-in-a-waiting-room/README.md): Week 8 explainer, How Concert Ticket Sites Hold a Million Fans in a Waiting Room
+- [2026-11-30-week-8-progress](2026-11-30-week-8-progress/README.md): Week 8 progress video
 - [HOURS.md](HOURS.md): weekly hours
 - [RENEWAL.md](RENEWAL.md): renewal request and weekly evidence index
 
