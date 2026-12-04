@@ -3,7 +3,7 @@
 
 **Request:** Please renew my fellowship from **October 1, 2026** through **October 31, 2026**. My current agreement ends **September 30, 2026**. This summary covers the reporting period **August 22, 2026 to October 30, 2026**.
 
-For the latest documented work, see the [Week 13 frictional log](../2026-11-27-RamanEffect/FRICTIONAL.md).
+For the latest documented work, see the [Week 14 frictional log](../2026-12-04%20-%20RamanEffect/FRICTIONAL.md).
 
 ## Completed
 
@@ -19,10 +19,11 @@ For the latest documented work, see the [Week 13 frictional log](../2026-11-27-R
 - **Explained latent world models with JEPA.** Compared I-JEPA and V-JEPA with pixel-reconstruction and vision-language models, covering latent prediction, EMA target encoders, stop-gradient training, masking, and results on ImageNet, CLEVR, and video benchmarks. Evidence: [Week 11 frictional log](../2026-11-13%20-%20RamanEffect/FRICTIONAL.md) and the linked videos.
 - **Summarized Raman spectroscopy in life sciences.** Reviewed how inelastic laser scattering enables label-free, non-destructive biomedical analysis across molecular diagnostics, protein folding, and in vivo oncology. Evidence: [Week 12 frictional log](../2026-11-20-RamanEffect/FRICTIONAL.md) and the linked 16:9 and 9:16 videos.
 - **Ablated residual shortcuts and downsampling in bacterial Raman classifiers.** Compared the 6-layer Plain CNN and 17-layer 1D ResNet with four single-factor controls, isolating residual shortcuts and downsampling through 18 canonical runs. The study found that residual shortcuts improve deep ResNets but hurt the shallow CNN, while downsampling choice is statistically secondary. Evidence: [Week 13 frictional log](../2026-11-27-RamanEffect/FRICTIONAL.md), [Week 13 commit](https://github.com/hspgit/RAMAN-Effect/commit/2278251cf9ef8973edc6db9fe34e777353f75c28), and the linked 16:9 and 9:16 videos.
+- **Revised the Raman classification manuscript and expanded the architectural ablation.** Completed a 7-model, 21-run single-factor ablation, finding that plain CNN variants outperformed the tested ResNet variants and that shortcut effects differed by architecture, while downsampling choice had little measured effect. Reworked the literature framing, analyzed underfitting, and upgraded MRSA ROC and noise-robustness figures to aggregate three seeds. Evidence: [Week 14 frictional log](../2026-12-04%20-%20RamanEffect/FRICTIONAL.md), [Week 14 commit](https://github.com/hspgit/RAMAN-Effect/commit/70ce024069e2a6f9d067325b82f4b5214b7aca27), and the linked videos.
 
 ## Hours Status
 
-20 hours recorded for each documented week, for a total of **260 hours across thirteen documented weeks**.
+20 hours recorded for each of Weeks 1–13, for a total of **260 recorded hours**. Week 14 hours are not stated in the source log.
 
 ## Degree Relevance and Supervision
 
@@ -57,3 +58,4 @@ Proposed deliverable: document a reproducible comparison of the CNN, ResNet, Tra
 | Week 11: November 13, 2026 | 20 | [16:9](https://drive.google.com/file/d/1KHqXXd_NWYdyKv5M6wlIne93B7nCBzjb/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1BP96FAxCyYqGO2cVel5huAODRSPpo4IM/view?usp=sharing) | [Dated log](../2026-11-13%20-%20RamanEffect/FRICTIONAL.md) |
 | Week 12: November 20, 2026 | 20 | [16:9](https://drive.google.com/file/d/1AmiL71d6H3SQVy98p6bFxSdtdNXjrRmT/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1dONPbcAdXwca5uA8HwA8kdWbl3foViuG/view?usp=sharing) | [Dated log](../2026-11-20-RamanEffect/FRICTIONAL.md) |
 | Week 13: November 27, 2026 | 20 | [16:9](https://drive.google.com/file/d/1uNN2vWuHy8nNSy7S_QxzXGjLJ7RA698H/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1bSmvaRyTY73gheAMUxgqcVh3bgr2LTeo/view?usp=sharing) | [Dated log](../2026-11-27-RamanEffect/FRICTIONAL.md) · [Week 13 commit](https://github.com/hspgit/RAMAN-Effect/commit/2278251cf9ef8973edc6db9fe34e777353f75c28) |
+| Week 14: December 4, 2026 | Not stated | [16:9](https://drive.google.com/file/d/1Nd-8rb7IhmYJkrtEr3wJuSNv7L2zt_Et/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1NBOawB-CbG3yA2a0DSL_91HxqpPHsq5J/view?usp=sharing) | [Dated log](../2026-12-04%20-%20RamanEffect/FRICTIONAL.md) · [Week 14 commit](https://github.com/hspgit/RAMAN-Effect/commit/70ce024069e2a6f9d067325b82f4b5214b7aca27) |
