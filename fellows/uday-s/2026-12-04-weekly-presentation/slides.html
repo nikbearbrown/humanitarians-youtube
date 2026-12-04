@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly presentation · 2026-12-04 · Uday S. · Mycroft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --soft:#555; --accent:#C8102E; --panel:#F5F5F2; --line:#DDDDD6; --bg:#E4E4DF; --paper:#fff; --ok:#1F6F43; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); font-family:Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); overflow:hidden; }
+  code, .mono { font-family:"JetBrains Mono", Consolas, monospace; font-size:0.9em; white-space:nowrap; }
+  .slide { position:absolute; inset:0; margin:auto; width:min(100vw, 177.78vh); height:min(56.25vw, 100vh); overflow:hidden;
+           background:var(--paper); padding:4.5% 6% 5.5%; display:none; flex-direction:column; font-size:min(1.6vw, 2.85vh);
+           border-top:0.45em solid var(--ink); }
+  .slide.active { display:flex; }
+  .kick { font-size:0.72em; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:2.7em; font-weight:800; line-height:1.05; margin-top:0.45em; letter-spacing:-0.02em; }
+  h2 { font-size:1.8em; font-weight:800; line-height:1.15; margin-top:0.3em; letter-spacing:-0.01em; }
+  .sub { font-size:1.05em; color:var(--soft); margin-top:0.6em; line-height:1.45; max-width:48em; }
+  .rule { height:4px; width:3.5em; background:var(--accent); margin-top:1em; }
+  .meta { margin-top:auto; display:grid; grid-template-columns:auto 1fr; gap:0.4em 1.4em; font-size:0.95em; }
+  .meta b { font-weight:600; color:var(--soft); }
+  ul.list { list-style:none; margin-top:1em; }
+  ul.list li { padding:0.55em 0; border-bottom:1px solid var(--line); line-height:1.4; display:grid; grid-template-columns:11em 1fr; gap:1em; font-size:0.95em; }
+  ul.list li > span:first-child { font-weight:700; }
+  ul.bul { margin-top:0.9em; padding-left:1.1em; }
+  ul.bul li { line-height:1.45; margin-top:0.45em; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2em; margin-top:1.1em; flex:1; min-height:0; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:0.3em solid var(--ink); padding:0.8em 1em; }
+  .card.bad { border-left-color:var(--accent); }
+  .card.good { border-left-color:var(--ok); }
+  .card h3 { font-size:0.95em; font-weight:700; margin-bottom:0.35em; }
+  .card p { font-size:0.88em; line-height:1.45; color:var(--ink); }
+  .card + .card { margin-top:0.7em; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8em; margin-top:1.1em; }
+  .stat { background:var(--panel); border:1px solid var(--line); padding:0.7em 0.85em; }
+  .stat .n { white-space:nowrap; font-size:1.9em; font-weight:800; color:var(--accent); line-height:1.05; }
+  .stat .l { font-size:0.74em; color:var(--soft); margin-top:0.4em; line-height:1.35; }
+  .big { margin-top:1.2em; font-size:1.25em; font-weight:700; line-height:1.35; max-width:40em; }
+  .big em { font-style:normal; color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:0.9em; margin-top:0.6em; }
+  th, td { text-align:left; padding:0.45em 0.6em; border-bottom:1px solid var(--line); }
+  th { font-size:0.78em; letter-spacing:0.08em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; }
+  tr.win td { color:var(--accent); }
+  .bar { height:0.7em; background:var(--ink); display:inline-block; vertical-align:middle; }
+  tr.win .bar { background:var(--accent); }
+  .note { margin-top:auto; font-size:0.72em; color:var(--soft); line-height:1.4; }
+  a { color:var(--accent); }
+  .foot { position:absolute; left:6%; right:6%; bottom:2.2%; display:flex; justify-content:space-between; font-size:0.62em; color:var(--soft); letter-spacing:0.04em; }
+  .hint { position:fixed; right:1em; bottom:0.8em; font-size:12px; color:#666; font-family:Inter, sans-serif; }
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html, body { overflow:visible; height:auto; background:#fff; }
+    .slide { display:flex !important; position:relative; width:1600px; height:900px; font-size:25.6px; page-break-after:always; break-after:page; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="kick">Weekly presentation · 30 Nov – 4 Dec 2026</div>
+  <h1>One defect,<br>ninety-five times</h1>
+  <div class="sub">This week I taught <code>snickerdoodle check</code> to find gate tests that cannot fail. It reported 494 defects, and most of them turned out to be one defect copied from the shared template.</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <b>Project</b><span>Mycroft</span>
+    <b>Project Manager</b><span>Durga Sai Tanmay Sangam</span>
+    <b>Fellow</b><span>Uday S. (@Udaydsmls)</span>
+    <b>Date</b><span>4 December 2026</span>
+  </div>
+</section>
+
+<!-- 2. Week at a glance -->
+<section class="slide">
+  <div class="kick">The week at a glance</div>
+  <h2>Three pieces of work</h2>
+  <ul class="list">
+    <li><span>Mycroft code</span><span>New rule in <code>snickerdoodle check</code>: report gate tests that cannot fail or cannot pass. Commit <code>3afab8c</code> on <code>feat/check-gate-tests-that-cannot-fail</code>. 15/15 detector cases pass and <code>verify</code> passes.</span></li>
+    <li><span>Progress video</span><span><em>One Defect, Ninety-Five Times</em>: Mycroft weekly, episode 15. 12 beats, ~4:15.</span></li>
+    <li><span>STEM / AI video</span><span><em>Compared To What?</em> How well AI predicts wildfires, read from two primary sources. 11 beats, ~4:37.</span></li>
+    <li><span>Frictional log</span><span><code>frictional-logs/2026-12-01-gate-tests-that-cannot-fail.md</code></span></li>
+  </ul>
+  <div class="note">Videos: Google Drive folder for this week · Repository: nikbearbrown/humanitarians-youtube PR #478</div>
+</section>
+
+<!-- 3. Continuity -->
+<section class="slide">
+  <div class="kick">Where last week left off</div>
+  <h2>From reading one recipe to checking all 97</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Episode 13–14</h3><p>I signed off a promotion and listed three gate tests that could not fail. Then I found a fourth by reading it closely: a test that searched its own recipe for a string that was in the test itself.</p></div>
+      <div class="card bad"><h3>The problem</h3><p>Finding these by hand does not scale, and it isn't a method anyone else can repeat.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>This week's ask</h3><p>Turn the defects into <b>shapes a program can recognise</b>, detect them <b>without running any gate</b>, and check every recipe in the repository.</p></div>
+      <div class="card"><h3>Three questions</h3><p>1. Can the check fail at all?<br>2. Is this N defects, or one defect N times?<br>3. What does a new check do to decisions already signed?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Four shapes -->
+<section class="slide">
+  <div class="kick">Question 1 · Can the check fail?</div>
+  <h2>Four shapes: three can't fail, one can't pass</h2>
+  <div class="cols">
+    <div>
+      <div class="card bad"><h3>Can't fail: trailing <code>|| true</code></h3><p>The exit code is always 0, whatever the command before it did.</p></div>
+      <div class="card bad"><h3>Can't fail: <code>find … -exec … \;</code></h3><p><code>find</code> reports success even when the command it runs fails.</p></div>
+      <div class="card bad"><h3>Can't fail: self-search fallback</h3><p>The test searches its own recipe for a fixed string that is written in the test, so it always finds it.</p></div>
+    </div>
+    <div>
+      <div class="card"><h3>Can't pass: literal <code>[DATE]</code> in a path</h3><p>Unquoted, the shell reads <code>[DATE]</code> as a character class: one character, D, A, T or E. The gate never tests for a dated report.</p></div>
+      <div class="note" style="margin-top:1.2em">"Cannot fail" turned out to be two problems. Grouping <code>[DATE]</code> with the other three would have described gate 6 backwards, so the checker reports two finding kinds.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Reproductions -->
+<section class="slide">
+  <div class="kick">Proof · reproduced outside the repository</div>
+  <h2>One character between a check that works and one that doesn't</h2>
+  <div class="cols">
+    <div class="card bad">
+      <h3><code>find -exec</code>: <code>\;</code> versus <code>+</code></h3>
+      <p>I gave it a deliberately broken JSON file. The parser exits 1.<br><br>
+      With <code>-exec … \;</code>, <code>find</code> reports <b>0</b>.<br>
+      With <code>-exec … {} +</code>, <code>find</code> reports <b>1</b>.<br><br>
+      Same files, same parser.</p>
+    </div>
+    <div class="card bad">
+      <h3>The <code>[DATE]</code> placeholder</h3>
+      <p>I created a file named <code>agent-D.json</code>.<br><br>
+      The gate <b>passed</b>.<br><br>
+      It was testing for a file with a one-letter name, not for a dated report.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Counting -->
+<section class="slide">
+  <div class="kick">Question 2 · N defects, or one defect N times?</div>
+  <h2>494 findings, and most of them are one fix</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">494</div><div class="l">defects reported across 97 recipes</div></div>
+    <div class="stat"><div class="n">473</div><div class="l">new gate findings</div></div>
+    <div class="stat"><div class="n">378 / 95</div><div class="l">cannot fail / cannot pass</div></div>
+    <div class="stat"><div class="n">95 of 97</div><div class="l">recipes contain them</div></div>
+  </div>
+  <div class="big">A finding in nearly every recipe is <em>one defect in the shared template</em>. You fix it once in the template, not with 494 tickets.</div>
+  <div class="note">The tool prints this reading beside the count, so the number can't be taken as 494 separate problems.</div>
+</section>
+
+<!-- 7. Promoted recipes -->
+<section class="slide">
+  <div class="kick">Question 3 · Decisions already signed</div>
+  <h2>It flagged both promoted recipes, including mine</h2>
+  <div class="cols">
+    <div>
+      <div class="card bad"><h3>market-sentiment</h3><p>Flagged at gates 1, 3 and 6. In October I only rewrote gates 4 and 5, so these three were never fixed.</p></div>
+      <div class="card bad"><h3>The recipe I signed off last episode</h3><p>Flagged at gates 1, 3, 4, 5 and 6.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>Revoke the promotions? No.</h3><p>Both sign-offs checked each gate's substance by hand and recorded that the tests were weak. The evidence was <b>a person looking</b>, not a test passing. A new check does not invalidate a decision that never relied on it.</p></div>
+      <div class="card good"><h3>Evidence the detector is precise</h3><p>It left the two gates I rewrote alone. Those are real tests, and it didn't flag them.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Recount -->
+<section class="slide">
+  <div class="kick">Falsifiability · independent recount</div>
+  <h2>A second detector, written from scratch</h2>
+  <div class="sub">I wrote it from the commit's description, in a different language, and ran it over the same 97 recipes.</div>
+  <table>
+    <tr><th>Finding</th><th>Checker</th><th>Independent recount</th></tr>
+    <tr><td>Trailing <code>|| true</code></td><td class="num">95</td><td class="num">95</td></tr>
+    <tr><td><code>find -exec … \;</code></td><td class="num">95</td><td class="num">95</td></tr>
+    <tr><td>Self-search fallback</td><td class="num">188</td><td class="num">188</td></tr>
+    <tr><td>Total new gate findings</td><td class="num">473</td><td class="num">473</td></tr>
+  </table>
+  <div class="cols" style="margin-top:0.9em">
+    <div class="card bad"><h3>Mismatch 1: the commit message</h3><p>It says defects went from 15 to 494. But 494 − 473 = <b>21</b>, not 15. The other finding kinds changed for reasons this commit didn't cause.</p></div>
+    <div class="card bad"><h3>Mismatch 2: rule too broad</h3><p>The placeholder rule searches the whole test, not only the path. A bare <code>[TODO]</code> search pattern would be wrongly flagged. No recipe has one today.</p></div>
+  </div>
+</section>
+
+<!-- 9. Caveats -->
+<section class="slide">
+  <div class="kick">Caveats and what I learned</div>
+  <h2>Why 494 red findings landed safely</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Not wired in</h3><p><code>check</code> isn't run by CI, a hook or <code>npm run verify</code>. Adding the rule couldn't break a build.</p></div>
+      <div class="card bad"><h3>Found while checking that</h3><p>The repository's own <code>package.json</code> has a script that ends in <code>|| true</code>, the exact shape the checker reports. It is out of scope, because the checker reads recipes only.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>My own test expectation was wrong</h3><p>I expected a fallback self-search for <code>approved_for_live_action</code> to be fine. The detector was right: any fixed string a gate searches its own recipe for matches the test's own line. Only an anchored regex (<code>^</code>) avoids this.</p></div>
+      <div class="card good"><h3>Lesson</h3><p>Test the negative cases harder than the positive ones. Catching four shapes was easy. The rule is trustworthy because it leaves the correct tests alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Explainer -->
+<section class="slide">
+  <div class="kick">STEM / AI video · Compared To What?</div>
+  <h2>A wildfire AI score means nothing without its baseline</h2>
+  <div class="cols">
+    <div>
+      <h3 style="font-size:0.95em">Next Day Wildfire Spread (Huot et al., Table II)</h3>
+      <table>
+        <tr><th>Model</th><th>PR-AUC</th><th></th></tr>
+        <tr class="win"><td>Neural network</td><td class="num">28.4</td><td><span class="bar" style="width:8.5em"></span></td></tr>
+        <tr><td>Random forest</td><td class="num">22.5</td><td><span class="bar" style="width:6.7em"></span></td></tr>
+        <tr><td>Logistic regression</td><td class="num">19.8</td><td><span class="bar" style="width:5.9em"></span></td></tr>
+        <tr><td>Persistence</td><td class="num">11.5</td><td><span class="bar" style="width:3.4em"></span></td></tr>
+      </table>
+      <p class="note" style="margin-top:0.6em">It's the best of four weak predictors on a hard problem. On precision alone, logistic regression scores 32.5 against the network's 33.6.</p>
+    </div>
+    <div>
+      <h3 style="font-size:0.95em">W.I.S.E. (Bennett et al.): 2,210 fires, 19,848 burn days</h3>
+      <table>
+        <tr><th>Scenario</th><th>Mean F1</th></tr>
+        <tr><td>Default parameters</td><td class="num">0.259</td></tr>
+        <tr><td>+ actual burn duration</td><td class="num">0.498</td></tr>
+        <tr class="win"><td>+ actual wind direction</td><td class="num">0.539</td></tr>
+      </table>
+      <p class="note" style="margin-top:0.6em">The paper calls scenario 3 an upper bound that uses future information. 0.539 is what the system could have done if it had known what happened the next day, not a forecast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Open items -->
+<section class="slide">
+  <div class="kick">Open items for discussion</div>
+  <h2>What's still open</h2>
+  <ul class="list">
+    <li><span>Wiring</span><span><code>snickerdoodle check</code> isn't part of CI, any hook or <code>npm run verify</code>.</span></li>
+    <li><span>Where the fix goes</span><span>The shared recipe template, once, rather than 95 separate recipes.</span></li>
+    <li><span>Rule scope</span><span>The <code>[DATE]</code> placeholder rule should be limited to paths so it can't flag a bare <code>[TODO]</code> pattern.</span></li>
+    <li><span>Tooling</span><span>The repository's <code>package.json</code> script that ends in <code>|| true</code>.</span></li>
+    <li><span>Branch</span><span>The work is on <code>feat/check-gate-tests-that-cannot-fail</code> @ <code>3afab8c</code>. It could be rebased or squashed upstream.</span></li>
+  </ul>
+  <div class="note">Report and links: fellows/uday-s/2026-12-04-weekly-presentation/README.md</div>
+</section>
+
+<div class="hint">← → / space / click · P to print</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  slides.forEach((s, n) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = '<span>Mycroft · Uday S. · PM: Durga Sai Tanmay Sangam</span><span>' + (n + 1) + ' / ' + slides.length + '</span>';
+    s.appendChild(f);
+  });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P') window.print();
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+</script>
+</body>
+</html>
