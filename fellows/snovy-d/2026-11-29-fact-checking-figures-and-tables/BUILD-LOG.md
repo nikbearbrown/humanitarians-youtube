@@ -1,0 +1,1 @@
+MISSING: logos/humanitarians/ has no mp3s — the logo skill needs at least one .svg and one .mp3 in /Users/snovybbritto/Documents/GitHub/brutalist.art/logos/humanitarians. Drop a brand jingle/sonic-logo mp3 (its length becomes the outro length) and rerun.
