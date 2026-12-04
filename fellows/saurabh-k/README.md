@@ -84,9 +84,12 @@ boundary between them is the fellow's to set rather than inferred here.
 
 ## Renders
 
-Per the collection rule, rendered media is not committed here. Every cut exists as a 4K
-landscape and 4K vertical master pending upload to the shared Drive. Each video README
-carries the viewing-link slot, marked NOT PROVIDED until the Drive URL is in place.
+Per the collection rule, rendered media is not committed here. All twelve masters — a 4K
+landscape and a 4K vertical for each of the six videos — are on the shared Drive:
+<https://drive.google.com/drive/folders/1LEVPhkELBUQBtHTcdykCaaczGpYg38-q>
+
+Each video README still carries a per-video viewing-link slot marked NOT PROVIDED; those are
+pending the PM's pre-approval of the individual links.
 
 ## Frictional log
 

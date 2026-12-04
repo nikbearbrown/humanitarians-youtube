@@ -14,13 +14,16 @@ evidences it. Attach supervisor verification where available.
 - **[TODO] 2026-10-21-weekly-hours.md** — not yet written. Covers weeks 2 and 3:
   Agents On Their Own, Brutalist Week Two, Calling Voice AI and Repo Sensei Week Three.
 
-- **[TODO] 2026-11-03-weekly-hours.md** — not yet written. Optimus week 1: Brutalist close-out and
-  Arkenos onboarding.
-- **[TODO] 2026-11-10-weekly-hours.md** — not yet written. Optimus week 2: project proposed and
-  approved; Part 1.
-- **[TODO] 2026-11-17-weekly-hours.md** — not yet written. Optimus week 3: Part 2.
-- **[TODO] 2026-11-24-weekly-hours.md** — not yet written. Optimus week 4: Part 3.
-- **[TODO] 2026-12-01-weekly-hours.md** — not yet written. Optimus week 5: Part 4.
+- [2026-11-03-weekly-hours.md](2026-11-03-weekly-hours.md) — Optimus week 1: Brutalist close-out
+  and Arkenos onboarding. **20.0 h.**
+- [2026-11-10-weekly-hours.md](2026-11-10-weekly-hours.md) — Optimus week 2: project proposed and
+  approved; Part 1. **20.0 h.**
+- [2026-11-17-weekly-hours.md](2026-11-17-weekly-hours.md) — Optimus week 3: Part 2. **20.0 h.**
+- [2026-11-24-weekly-hours.md](2026-11-24-weekly-hours.md) — Optimus week 4: Part 3. **20.0 h.**
+- [2026-12-01-weekly-hours.md](2026-12-01-weekly-hours.md) — Optimus week 5: Part 4. **20.0 h.**
+
+The two October records above remain outstanding. Supervisor verification is not yet attached to
+any week.
 
 ## Format
 
