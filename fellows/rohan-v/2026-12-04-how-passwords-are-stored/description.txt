@@ -1,0 +1,58 @@
+How Passwords Are Stored — Humanitarians AI
+
+How does a website check your password without keeping it? I built a pretend site with a thousand made-up accounts
+to see how. Explained from nothing: no security, maths or programming background needed.
+
+0:00 How do websites store passwords?
+0:10 A fingerprint, not the password
+0:28 Same password, same fingerprint
+0:42 A pinch of salt
+0:54 Slow on purpose
+1:16 The guessing game
+1:39 Lessons learned
+1:57 How to protect yourself
+
+A FINGERPRINT, NOT THE PASSWORD
+A good site doesn't save your password. It saves a fingerprint of it, called a hash, that can't be run backwards.
+To log you in, it hashes what you type and compares the two. Change one character, maple2019 to maple2018, and the
+whole fingerprint looks different: 127 of its 256 bits flip.
+
+SAME PASSWORD, SAME FINGERPRINT, AND SALT
+The same password always makes the same fingerprint. On my pretend site, people picked common patterns, and 61% of
+the accounts shared a fingerprint with someone; the biggest group was 82 accounts. Crack one, and you've cracked
+every account that shares it. The fix is salt: a random value mixed into each password before hashing, different
+for every account and stored right beside it. With salt, my 1,000 accounts had 1,000 different fingerprints.
+
+SLOW ON PURPOSE
+Salt isn't enough on its own. A fast hash like SHA-256 is built for speed: my laptop tried over 870,000 guesses a
+second. So password hashes are slow on purpose. Repeated 600,000 times, as the security group OWASP recommends for
+one of them (PBKDF2), my laptop managed about two guesses a second.
+
+THE GUESSING GAME
+An attacker with a list of about 1,300 patterns, the same ones my pretend users chose from: with no salt, every
+pattern account fell in two thousandths of a second; with salt, under a second; with salt and a slow hash, the same
+guesses would take about three and a half days on my laptop. The random 16-character passwords weren't on the list,
+so none of them fell.
+
+LESSONS LEARNED
+Real sites learned this the hard way: in 2012, LinkedIn's stolen passwords turned out to be fast hashes with no
+salt. Today, US government guidance says length beats complexity: at least 15 characters when a password is all you
+use, and no forced resets.
+
+TO PROTECT YOURSELF
+Use a long passphrase or a password manager, never reuse a password, and turn on two-step login wherever you can.
+
+Every account and password in the video is invented by my own small program; no real passwords, password lists or
+breach data were used. All timings were measured on one laptop, on one core, with Python's hashlib; an attacker's
+hardware is far faster. The three and a half days is a projection from the measured time per guess, not a run.
+The attacker's list is, on purpose, the same list the pretend users chose from, so the 61% and "every pattern
+account fell" describe the pretend site, not real users.
+
+Narration is an AI voice (Kokoro af_bella, Rohan V.'s persistent choice for the series); script and decisions by Rohan V.
+
+Sources: OWASP Password Storage Cheat Sheet; NIST SP 800-63B-4 (2025); RFC 9106 and RFC 8018; TechCrunch (2016) on
+the 2012 LinkedIn breach; CISA, Secure Our World.
+
+Made with Brutalist, HyperFrames and three.js for Humanitarians AI · Lyrical Literacy.
+
+#Passwords #CyberSecurity #Hashing #HowItWorks #HumanitariansAI

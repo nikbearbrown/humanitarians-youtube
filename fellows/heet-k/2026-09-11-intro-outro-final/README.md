@@ -1,7 +1,8 @@
 # Intro and outro — both professor-confirmed final
 
 - **Week:** 7–13 Sep 2026 (Week 15)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Clafacio L.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Clafacio L.](../../clafacio-l/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Drive (renders):** https://drive.google.com/drive/folders/1yKVBYPyQgFm5b8YU5RWBivLH2E-KP4Hy
   (`medhavy Outros/`, 11 Sep)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)

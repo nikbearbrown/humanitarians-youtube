@@ -1,7 +1,8 @@
 # Intro and outro — the Brutalist-skill pass, held then confirmed
 
 - **Weeks:** 28 Sep – 4 Oct (Week 18) → 5–11 Oct 2026 (Week 19)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Status:** **professor-confirmed final (11 Oct).** Held and unsent through
   Week 18; modified to final, submitted, and confirmed in Week 19.
 - **Skill used:** [`logo-motion`](https://github.com/nikbearbrown/brutalist.art/tree/main/skills/make/logo-motion) — an **existing** brutalist.art skill, not one I wrote. See the attribution note below.

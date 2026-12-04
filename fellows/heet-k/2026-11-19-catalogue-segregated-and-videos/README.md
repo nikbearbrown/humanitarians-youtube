@@ -1,7 +1,8 @@
 # Catalogue segregated, five videos confirmed, automation skill planned
 
 - **Week:** 16–22 Nov 2026 (Week 25)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** [Jash S.](../../jash-s/)
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Status:** segregation and the five videos **professor-confirmed**. The
   automation skill is **planned, not built**.

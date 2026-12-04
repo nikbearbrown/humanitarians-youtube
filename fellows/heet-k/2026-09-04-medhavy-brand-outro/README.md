@@ -1,7 +1,8 @@
 # Medhavy brand outro — first set, and the intros confirmed
 
 - **Week:** 31 Aug – 6 Sep 2026 (Week 14)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Clafacio L.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Clafacio L.](../../clafacio-l/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Drive (renders):** https://drive.google.com/drive/folders/15BtMVhwD9_A7J0Pt2pc2DHLcuF9RWxl7
   (`medhavy Outros/`, 4 Sep · `Medhavy Intros and Outros/`, 8 Sep)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
