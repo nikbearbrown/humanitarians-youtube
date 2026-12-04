@@ -2,7 +2,7 @@
 
 - **Week:** 10–16 Nov 2026
 - **Project:** Known Unknowns — Iacon Optimus Program
-- **Project manager:** Shilpa
+- **Project manager:** Shilpa V.
 - **Approved by:** Dhruv (@dhruv0206), 13 Nov 2026
 - **Vertical:** Cognitive Architectures, with overlap into Intelligence Measurement
 - **Code:** [Nenyax-AI/team-work → cognitive-architectures/known-unknowns](https://github.com/Nenyax-AI/team-work/blob/main/projects/cognitive-architectures/known-unknowns/README.md)

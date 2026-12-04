@@ -2,7 +2,7 @@
 
 - **Week:** 3–9 Nov 2026
 - **Project:** Iacon Optimus Program
-- **Project manager:** Shilpa
+- **Project manager:** Shilpa V.
 - **Group:** Iacon Optimus
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Slides:** none presented to the PM this week

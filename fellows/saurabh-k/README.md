@@ -6,7 +6,7 @@
 **GitHub:** [@K-sau07](https://github.com/K-sau07)  
 **Organization:** [Humanitarians AI](https://www.humanitarians.ai) (Iacon Optimus Program — Prof. Nik Bear Brown & Dev Shah)  
 **Group:** Brutalist team (through 2026-10)  
-**Reports to:** Shilpa (Iacon Optimus, from 2026-11)  
+**Reports to:** Shilpa V. (Iacon Optimus, from 2026-11)  
 **Kokoro voice:** `am_onyx` — chosen for this series and kept across every episode  
 **Last updated:** 2026-12-04
 

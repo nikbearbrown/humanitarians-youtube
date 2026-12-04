@@ -2,7 +2,7 @@
 
 - **Week:** 1–7 Dec 2026
 - **Project:** Known Unknowns — Iacon Optimus Program
-- **Project manager:** Shilpa
+- **Project manager:** Shilpa V.
 - **Code:** [Nenyax-AI/team-work → cognitive-architectures/known-unknowns](https://github.com/Nenyax-AI/team-work/blob/main/projects/cognitive-architectures/known-unknowns/README.md)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Slides:** [slides.html](slides.html)
