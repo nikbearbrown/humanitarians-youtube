@@ -17,8 +17,21 @@ shared across volunteers. 20 hours every week, no exceptions, no week fell short
 | 2026-09-29 | 20 | The Keyword That Cried Wolf; Tokenization |
 | 2026-10-06 | 20 | The Classifier That Learned When Not to Guess; Lost in the Middle |
 | 2026-10-15 | 20 | The Alert That Waited for a Second Item; Chain-of-Thought |
+| 2026-10-20 | 20 | The Filter That Didn't Know Its Own Labels (SourceFeed enum fix); Calibration — Why Confidence Isn't Accuracy |
+| 2026-10-27 | 20 | The Correction That Never Reached The Email (C3 fix); In-Context Learning — What the Prompt Can (and Can't) Teach |
+| 2026-11-03 | 20 | The Dashboard That Disagreed With Its Own Alerts (D1 fix); Goodhart's Law — When the Proxy Stops Being the Target |
+| 2026-11-12 | 20 | The Button That Broke Every Next Question (E1 fix); Context Window Limits — The Budget That Doesn't Grow |
+| 2026-11-19 | 20 | The Dashboard That Forgot What Day It Was (F1 fix); Embedding Model Staleness — The Index That Quietly Split in Two |
+| 2026-11-24 | 20 | The Chat That Remembered What You Forgot (G1 fix); Shared Mutable State in Singletons — Reused Isn't Reset |
+| 2026-12-02 | 20 | The Alert That Trusted The Wrong Score (H1 fix); Multi-Head Models — When the Score and the Label Disagree |
 
-**Total documented: 240 hours** across these 12 weeks (26 Jul – 20 Oct 2026). The first four of
+**Total documented: 380 hours** across these 19 weeks (26 Jul – 2 Dec 2026). The first four of
 these (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16 rebuild of the
 first three videos, not a new weekly engineering fix — the steady "one fix, two videos" cadence
-began 30 Aug and continued for the remaining 9 weeks.
+began 30 Aug and has continued every week since.
+
+**Note on the 7 rows from 2026-10-20 through 2026-12-02:** backfilled from this folder's own
+dated work product (each week's folder/videos/commit exist as evidence), not from a
+contemporaneous hours log entered week-by-week. The fellow has confirmed directly (2026-12-04)
+that she worked the full 20 hours every one of these weeks — the figure above is a confirmed
+record, not a placeholder.
