@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "slug": "context-compaction",
+    "title": "What Happens to Old Messages When a Conversation Gets Too Long",
+    "topic": "When a conversation outgrows a model's context window, products typically don't delete older messages — they compress or summarize them into a shorter form the model sees instead. That compression happens invisibly by default: a specific detail from earlier in the conversation can get smoothed away in the summary, and the user has no way of telling what survived versus what quietly got lost. The product-design question is whether that loss should stay invisible.",
+    "purpose": "ai-explainer — 50s cut (5 beats), native 9:16 portrait. Technical topic (context compaction / conversation summarization as a real, distinct mechanism from deletion) — kept accurate but accessible for a general AI-curious audience. See FACTCHECK.md. Per explicit user request, prioritizes visual polish and Gate V density: 2 of 5 beats are new, richly-detailed Manim916 diagrams, widened/enhanced rather than left sparse.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — context compaction explained accurately as a real, distinct mechanism from deletion, but accessibly, no deep infra jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable concept (summarizing or compressing older conversation turns once a context window fills up, rather than deleting them outright, is a standard, well-documented practice across long-running AI chat products). No specific product, vendor, or real compaction transcript is cited — the 'allergic to peanuts' / 'discussed food preferences' example is a generic, illustrative placeholder, never a real product's actual summarization output. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "portrait",
+    "aspect_ratio": "9:16",
+    "render": {
+      "width": 1080,
+      "height": 1920,
+      "note": "native 9:16 portrait, matching rate-limiting-ux/guardrails-wrong-block/non-determinism-trust's convention — this reel's own Manim scenes set self.camera.frame_width/frame_height explicitly from the start, verified with a direct manual render + ffmpeg frame-extraction spot check before wiring into beat_sheet.json."
+    },
+    "total_estimated_duration_seconds": 49.0,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 49.0s against the ~50s ask — real Kokoro durations will set the final pacing.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk916 cold open: the framing question",
+      "SETUP — older messages converge into a summarize gate, emitting a shorter summary",
+      "THE POINT — what you actually said vs. the vague summary the model sees instead",
+      "TAKEAWAY — 'if something important got dropped, the user should be able to tell, silence isn't the same as memory'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 3,
+      "remotion_new": 0,
+      "manim_new": 2,
+      "body_total": 5,
+      "note": "Gate L run before drafting (2026-11-22): searched 'context compaction old messages summarized diagram', 'conversation history compression invisible to user', 'what got kept vs what got lost memory', 'context window overflow summarize messages' — all hits were reel-local bespoke components for unrelated prior content. Also checked 'context-windows-design' and 'ai-memory-and-delete-button' directly (both named by the user) — both are pure FormACard916 text reels (zero diagrams, zero custom components, same pattern as other text-only reels), nothing reusable for this mechanism-heavy topic. Genuine miss, not reuse. Built 2 new Manim916 scenes (B01_CompactionPipeline, B02_WhatGotLostVsKept). B01 reuses the 'many inputs converge on one gate' visual grammar proven dense and safe-area-clean on rate-limiting-ux/guardrails-wrong-block's B01 scenes; B02 reuses the stacked two-state contrast shape proven on rate-limiting-ux's B02 and non-determinism-trust's B02. Applied the portrait-Manim camera-frame lesson from the very start: both scenes set self.camera.frame_width=4.5 / frame_height=8.0 explicitly as the first lines of construct(), and both were verified against the real portrait geometry audit (manim_layout_audit.py --portrait --curve-strict) AND a direct manual render + ffmpeg frame-extraction spot check — with particular attention to chip-to-chip spacing this time, per the overlap bug the user caught and I fixed on non-determinism-trust's B02 — before ever being wired into beat_sheet.json. Only B03 (takeaway) uses FormACard916 text. B00 is ClaudeComposerAsk916 (cold open), B04 is ClaudeTitleOutro916 (close)."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 2 new Manim scenes live in scenes.py (B01_CompactionPipeline, B02_WhatGotLostVsKept) — both pass Gate A static pre-flight, the real portrait-aware Gate B geometry audit (--curve-strict), AND a direct manual render+frame-extraction spot check, all clean, before beat_sheet.json was even written. All example content ('allergic to peanuts', 'discussed food preferences') is generic, illustrative phrasing, never a real product's actual compaction output. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run --height 1920.",
+    "build": {
+      "at": "2026-11-22T22:02:52",
+      "cut": "master",
+      "filled": 5,
+      "of": 5,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'ClaudeComposerAsk916' — COLD OPEN LAW wants ClaudeComposerAsk",
+        "B04: palette=claude but the outro is 'ClaudeTitleOutro916' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 10,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: what actually happens to old messages when a conversation gets too long for the model to hold onto?",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — teasing the invisible-compression framing"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "What actually happens to old messages when a conversation gets too long for the model to hold onto?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Context Compaction",
+            "runningText": "checking what happens to the old part…",
+            "output": [
+              "They don't just vanish —",
+              "many products quietly summarize",
+              "or compress them into something shorter,",
+              "before the model ever sees",
+              "that part of the conversation again."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-23T05:48:52.859367+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.86,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 10.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk916",
+        "at": "2026-11-22T22:02:52"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "SETUP",
+      "estimated_duration_s": 13,
+      "narration_text": "Once a conversation outgrows the context window, older messages don't just vanish. Many products quietly summarize or compress them into a much shorter version, before the model ever sees that part of the conversation again.",
+      "new_visual_element": "A stack of OLDER MESSAGES converges into a SUMMARIZE gate, which outputs a single SUMMARY (shorter version) chip that the model actually sees",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "'OLDER MESSAGES' label + 5 small message chips fade in"
+          },
+          {
+            "at": 0.2,
+            "event": "arrow down into a solid 'SUMMARIZE' gate chip"
+          },
+          {
+            "at": 0.45,
+            "event": "arrow down to a 'SUMMARY (shorter version)' chip"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'the model only sees the summary'"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict: 'not deleted — compressed'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_CompactionPipeline",
+        "production_viz": {
+          "label": "old messages get compressed",
+          "mechanic": "stack of message chips converges on a summarize gate, gate emits one shorter summary chip, portrait-native",
+          "note": "Gate L confirmed no reusable component (searched 'context compaction old messages summarized diagram', 'conversation history compression invisible to user', 'what got kept vs what got lost memory', 'context window overflow summarize messages' — all reel-local bespoke hits for unrelated content). Also checked 'context-windows-design' and 'ai-memory-and-delete-button' directly (named by the user) — both are pure FormACard916 text reels (zero diagrams, zero custom components), nothing reusable for this mechanism-heavy topic. Genuine miss, not reuse. Built new, portrait-native, reusing the 'many inputs converge on one gate' visual grammar proven dense and safe-area-clean on rate-limiting-ux/guardrails-wrong-block's B01 scenes. Verified via static_scene_check.py, manim_layout_audit.py --portrait --curve-strict, and a direct manual render + ffmpeg frame-extraction spot check (with particular attention to chip-to-chip spacing, per the overlap bug found and fixed on non-determinism-trust) before wiring in."
+        }
+      },
+      "actual_duration_s": 13.91,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 13.916666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-22T22:02:52"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "THE POINT",
+      "estimated_duration_s": 16,
+      "narration_text": "That compression is invisible by default. A detail from early in the conversation can get smoothed away in the summary, and the user has no real way of knowing what got kept versus what quietly got lost.",
+      "new_visual_element": "WHAT YOU SAID: a specific real detail (\"...I'm allergic to peanuts.\") vs. WHAT THE MODEL SEES: a dashed, vague summary (\"...discussed food preferences.\") with the detail smoothed away",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "'WHAT YOU SAID' label + a solid detail chip fade in, tagged 'a specific, real detail'"
+          },
+          {
+            "at": 0.35,
+            "event": "a divider line draws"
+          },
+          {
+            "at": 0.5,
+            "event": "'WHAT THE MODEL SEES' label + a dashed, vague summary chip fade in, tagged 'smoothed away, quietly'"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict: 'invisible by default'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_WhatGotLostVsKept",
+        "production_viz": {
+          "label": "what you said, what survives",
+          "mechanic": "stacked two-state contrast: a specific real detail vs. a vague compressed summary that smooths it away, portrait-native",
+          "note": "Gate L confirmed no reusable component (same searches as B01). Built new, portrait-native. Verified via static_scene_check.py, manim_layout_audit.py --portrait --curve-strict, and a direct manual render + ffmpeg frame-extraction spot check before wiring in."
+        }
+      },
+      "actual_duration_s": 12.84,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 12.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-22T22:02:52"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 7,
+      "narration_text": "If something important got dropped, the user should be able to tell. Silence isn't the same thing as memory.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'If something important'"
+          },
+          {
+            "at": 0.3,
+            "event": "line 2 types in: 'got dropped,'"
+          },
+          {
+            "at": 0.55,
+            "event": "line 3 types in: 'the user should be able to tell.'"
+          },
+          {
+            "at": 0.8,
+            "event": "line 4 types in: \"Silence isn't the same thing as memory.\""
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard916",
+          "props": {
+            "lines": [
+              "If something important",
+              "got dropped,",
+              "the user should be able to tell.",
+              "Silence isn't the same thing as memory."
+            ]
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-11-23T05:51:43.537461+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 6.4,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 6.416666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:FormACard916",
+        "at": "2026-11-22T22:02:52"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "CLOSE",
+      "estimated_duration_s": 6,
+      "narration_text": "What Happens to Old Messages When a Conversation Gets Too Long. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "What Happens to Old Messages When a Conversation Gets Too Long",
+            "slug": "context-compaction"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-11-23T05:52:14.336838+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 5.27,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 5.291666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro916",
+        "at": "2026-11-22T22:02:52"
+      }
+    }
+  ]
+}
