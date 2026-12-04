@@ -40,7 +40,7 @@ This week's deck is in its own folder: [2026-12-03-weekly-presentation/](../2026
 
 ## Hours
 
-**Week total so far: 6.06 hrs** (recorded 2026-12-03; the week runs to 2026-12-06): 0.83 history cleanup of the research repo, 1.05 RAGTruth release/license check and inspection script, 0.51 locating the RAGTruth paper and data release, 1.40 reading and running the inspection script, 0.78 walkthrough, notes, public push and this folder, 0.36 attending Prof. Brown's office hours (no host joined), 1.13 restructuring the weekly report and slides. See [weekly-hours/2026-11-30-weekly-hours.md](../weekly-hours/2026-11-30-weekly-hours.md).
+**Week total so far: 7.21 hrs** (recorded 2026-12-04; the week runs to 2026-12-06): 0.83 history cleanup of the research repo, 1.05 RAGTruth release/license check and inspection script, 0.51 locating the RAGTruth paper and data release, 1.40 reading and running the inspection script, 0.78 walkthrough, notes, public push and this folder, 0.36 attending Prof. Brown's office hours (no host joined), 1.13 restructuring the weekly report and slides, 1.15 PR #485 fixes, research repo PR #1 and HANDOFF update. See [weekly-hours/2026-11-30-weekly-hours.md](../weekly-hours/2026-11-30-weekly-hours.md).
 
 ## Folder Contents
 
