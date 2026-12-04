@@ -1,0 +1,56 @@
+How QR Codes Work — Humanitarians AI
+
+How does a square of dots hold a link, and why does a scratched QR code still scan? I built my own QR encoder to see
+how. Explained from nothing: no maths or computing background needed.
+
+0:00 How does a QR code work?
+0:11 Squares with jobs
+0:27 Where the link goes
+0:39 Eight masks, one winner
+0:54 Built to be scratched
+1:16 Room for a logo
+1:28 From car parts to menus
+1:46 How to make a good one
+
+SQUARES WITH JOBS
+A QR code is a grid of squares called modules; mine is 29 by 29. Three big corner squares tell the camera where the
+code is and which way up. Their stripes, 1 : 1 : 3 : 1 : 1, were picked because that pattern is rare in print.
+
+WHERE THE LINK GOES
+Almost everything else is data. The link becomes bytes, which snake through the grid two columns at a time, from
+the bottom right corner. My link is 28 bytes, plus a short header.
+
+EIGHT MASKS, ONE WINNER
+Data can form patterns that confuse a camera, like a fake corner square. So the encoder tries eight masks that flip
+the data, scores each, and keeps the cleanest. Mine scored 509; with no mask at all, 867.
+
+BUILT TO BE SCRATCHED
+Spare bytes let a scanner repair damage, using a method called Reed-Solomon. At the highest of four levels, about
+two thirds of the bytes are spares, and they can repair up to about 30% of the bytes, if the damage is spread out.
+When I destroyed random bytes, the decoder failed exactly where the maths said it would, in over 99% of trials.
+
+ROOM FOR A LOGO
+That's how a logo fits in the middle: the scanner treats it as damage. On my highest-level code, a blank square 13
+modules wide still scanned. At the lowest level, only 4.
+
+FROM CAR PARTS TO MENUS
+QR codes came from Denso Wave, a Toyota group parts maker, in 1994, to track car parts. It patented the design but
+chose not to enforce the patent, so anyone can make them. And since a QR code is just a link in disguise, check
+where it goes before you tap.
+
+TO MAKE A GOOD QR CODE
+Leave a blank border around it, pick a higher level if it will get dirty or carry a logo, and keep the link short
+so the code stays small.
+
+The numbers come from my own small encoder (byte mode, versions 1 to 6) encoding one link, the channel's URL, read
+by an independent decoder (OpenCV) on clean synthetic images: no camera, print or blur. They describe these codes,
+not every QR code. Every grid on screen is the encoder's own output.
+
+Narration is an AI voice (Kokoro af_bella, Rohan V.'s persistent choice for the series); script and decisions by Rohan V.
+
+Sources: Denso Wave (qrcode.com): history, versions, error correction, standards and FAQ; Keyence and Thonky on QR
+structure and masking; Google Patents, US 5,726,435; FTC consumer alert on QR code scams (2023).
+
+Made with Brutalist, HyperFrames and three.js for Humanitarians AI · Lyrical Literacy.
+
+#QRCode #ReedSolomon #ErrorCorrection #HowItWorks #HumanitariansAI
