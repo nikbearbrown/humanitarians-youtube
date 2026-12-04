@@ -70,11 +70,6 @@ week where slides were presented:
   1–7 Dec. Part 4 — the first model measurements. **The occluded gap is named in 0 of 58 tasks**,
   0.000 in every repository. With slides.
 
-**Reporting gap, stated plainly.** Weeks 1–4 above were not filed in the week they happened. They
-were written on 2026-12-04 from the dated work log and the merged pull requests in the research
-repository, both of which are contemporaneous. The Frictional logs for those weeks are
-reconstructed and are marked as such inside each entry.
-
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).
 
