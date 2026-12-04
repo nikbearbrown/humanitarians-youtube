@@ -1,7 +1,8 @@
 # Uday S.
 
 **Role:** Developer  
-**Project:** _to be filled in_  
+**Project:** Mycroft  
+**Project Manager:** Durga Sai Tanmay Sangam  
 **GitHub:** [@Udaydsmls](https://github.com/Udaydsmls)
 
 Weekly work reports and AI explainers for the `@HumanitariansAI` channel, built
@@ -143,6 +144,9 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
 - [2026-12-01 — Compared To What?](./2026-12-01-compared-to-what/) —
   explainer on AI wildfire prediction: a score means nothing without naming which
   prediction, against which baseline, at what cost. 11 beats · ~4:37.
+- [2026-12-04 — Weekly presentation](./2026-12-04-weekly-presentation/) —
+  report for 30 Nov – 4 Dec with the [slides](./2026-12-04-weekly-presentation/slides.html)
+  presented to the project manager and team.
 
 The two 2026-08-27 folders carry a `short/` subfolder: a derivative 1080×1920 cut
 for YouTube Shorts, reusing the parent's audio with only the funnel outro
