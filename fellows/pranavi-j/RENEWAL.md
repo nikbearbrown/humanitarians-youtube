@@ -7,24 +7,30 @@
 
 ## What the current period produced
 
-Eighteen reports over twelve weeks (see [HOURS.md](HOURS.md) for the full week-by-week breakdown).
+Thirty-two reports over nineteen weeks as of 2 Dec 2026 (see [HOURS.md](HOURS.md) for the full
+week-by-week breakdown — 20 hours every week, confirmed, no week fell short).
 The first four weeks (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16
-rebuild of the first three videos; the remaining nine weeks settled into a steady cadence — each
+rebuild of the first three videos; every week since has held a steady cadence — each
 week produced one real engineering fix in Project 29's regulatory intelligence pipeline (`mycroft`)
 and two videos, a weekly-work video documenting that fix and a separate weekly-STEM video on a
 general AI/STEM topic. Every report ships both a
 4K 16:9 master and a 4K 9:16 vertical companion (native portrait relayout, not a crop), with
-`FACTCHECK.md`/`SOURCES.md` for every claim and a `BUILD-LOG.md` for every build. All 18 folders'
-code and paperwork are merged into `main` on GitHub right now — not sitting in unmerged branches.
-Rendered masters are in the shared Google Drive (mapped below); code never carries large media,
-per the repo's own media policy.
+`FACTCHECK.md`/`SOURCES.md` for every claim and a `BUILD-LOG.md` for every build. The first 18
+folders' code and paperwork were, as of this request's original 20 Oct send date, merged into
+`main` on GitHub — not sitting in unmerged branches. **The 14 most recent reports (20 Oct – 2 Dec)
+have not had their GitHub upload status re-confirmed as part of this update** — treat them as
+pending browser-upload per [FELLOWS-SUBMISSION.md](../../brutalist/docs/FELLOWS-SUBMISSION.md)
+until confirmed otherwise. Rendered masters are in the shared Google Drive for the original 18;
+the 14 most recent reports' masters are built and verified locally but **not yet uploaded to
+Drive** (see the evidence table below — every new row says so explicitly). Code never carries
+large media, per the repo's own media policy.
 
 ### Weekly evidence
 
 Every "Work" row is a real `mycroft` engineering fix, independently committed and pushed to
 `github.com/SaiPranaviJeedigunta/mycroft` (branch `feature/regulatory-intelligence-hardening`) —
 not just a video claiming one. The commit column links the actual change; the video documents and
-explains it.
+explains it. (H1, `ea887d4`, was pushed 2026-12-04 — the fork's remote HEAD now matches local.)
 
 | Week | Hours | Type | Video | Mycroft commit | Drive | Source |
 |---|---|---|---|---|---|---|
@@ -46,6 +52,20 @@ explains it.
 |  |  | STEM | Lost in the Middle: Why More Context Doesn't Guarantee a Better Answer | — | [landscape](https://drive.google.com/file/d/18cB8TcGsQTm9Wkzt2IuYxh-6_Ho5pfng/view?usp=drive_link) · [vertical](https://drive.google.com/file/d/1bvoD72Naa7TWv25JUBeMcSAIWY37b7db/view?usp=drive_link) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-06-lost-in-the-middle-why-more-context-isnt-better) |
 | 15 Oct | 20 | Work | The Alert That Waited for a Second Item | [`f9eed1e`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/f9eed1e) — B6: alert email dropped on exactly 1 item | [landscape](https://drive.google.com/file/d/1dXeiApRjBgc3zHD1BHbVqMq8HQ-UYzdX/view?usp=drive_link) · [vertical](https://drive.google.com/file/d/17led5cghWWtu89-LfQkfi41YkHkkScWd/view?usp=drive_link) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-15-the-alert-that-waited-for-a-second-item) |
 |  |  | STEM | Chain-of-Thought: Why the Reasoning Isn't Always the Reason | — | [landscape](https://drive.google.com/file/d/1MWRi3i_exXq-cXXxbIQbIs0_eGYBx6Vk/view?usp=drive_link) · [vertical](https://drive.google.com/file/d/12MgdSbn13WiZ4zOWcpWCrMPbjVof9ijD/view?usp=drive_link) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-15-chain-of-thought-why-the-reasoning-isnt-always-the-reason) |
+| 20 Oct | 20 | Work | The Filter That Didn't Know Its Own Labels | [`565e84e`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/565e84e) — `SourceFeed` enum rejecting dynamic classifier labels | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-20-the-filter-that-didnt-know-its-own-labels) |
+|  |  | STEM | Calibration: Why Confidence Isn't Accuracy | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-21-calibration-why-confidence-isnt-accuracy) |
+| 27 Oct | 20 | Work | The Correction That Never Reached The Email | [`79b883b`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/79b883b) — C3: use Layer 2 LLM's corrected severity in Generate Email bucketing | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-27-the-correction-that-never-reached-the-email) |
+|  |  | STEM | In-Context Learning: What the Prompt Can (and Can't) Teach | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-10-28-in-context-learning-limits) |
+| 3 Nov | 20 | Work | The Dashboard That Disagreed With Its Own Alerts | [`0bcb217`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/0bcb217) — D1: dashboard stats bucket by `impact_level`, not stale `urgency_score` cutoffs | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-03-the-dashboard-that-disagreed-with-its-own-alerts) |
+|  |  | STEM | Goodhart's Law: When the Proxy Stops Being the Target | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-04-goodharts-law-proxy-metrics) |
+| 12 Nov | 20 | Work | The Button That Broke Every Next Question | [`ee9b089`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ee9b089) — E1: cap feed selection at the chat endpoint's limit, surface real errors | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-12-the-button-that-broke-every-next-question) |
+|  |  | STEM | Context Window Limits: The Budget That Doesn't Grow | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-13-context-window-limits) |
+| 19 Nov | 20 | Work | The Dashboard That Forgot What Day It Was | [`a7e1628`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/a7e1628) — F1: drop stale 7-day window zeroing out dashboard severity stats | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-19-the-dashboard-that-forgot-what-day-it-was) |
+|  |  | STEM | Embedding Model Staleness: The Index That Quietly Split in Two | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-19-embedding-model-staleness) |
+| 24 Nov | 20 | Work | The Chat That Remembered What You Forgot | [`ae470ff`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ae470ff) — G1: delete stale Chroma collection before each vectorstore rebuild | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-24-the-chat-that-remembered-what-you-forgot) |
+|  |  | STEM | Shared Mutable State in Singletons: Reused Isn't Reset | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-24-shared-state-in-singletons) |
+| 2 Dec | 20 | Work | The Alert That Trusted The Wrong Score | [`ea887d4`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ea887d4) — H1: gate alert emails on `impact_level`, not `urgency_score` | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-the-alert-that-trusted-the-wrong-score) |
+|  |  | STEM | Multi-Head Models: When the Score and the Label Disagree | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-multi-head-models-score-vs-label) |
 
 Weekly hours: [HOURS.md](HOURS.md) — 20 hours every week, no week fell short. Tracked on the
 org-wide "Humanitarians AI" [sprint tracker](https://docs.google.com/spreadsheets/d/1G36Cfm9-qoAeuKdmpuyrv4pqIeGP099wg4ffhGmP1fs/edit?gid=314844973#gid=314844973)

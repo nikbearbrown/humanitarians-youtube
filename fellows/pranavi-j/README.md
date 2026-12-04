@@ -64,6 +64,20 @@ for the full report series.
 | 2026-10-06 | [Lost in the Middle: Why More Context Doesn't Guarantee a Better Answer](2026-10-06-lost-in-the-middle-why-more-context-isnt-better/) | Weekly STEM | General AI/STEM topic explainer |
 | 2026-10-15 | [The Alert That Waited for a Second Item](2026-10-15-the-alert-that-waited-for-a-second-item/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
 | 2026-10-15 | [Chain-of-Thought: Why the Reasoning Isn't Always the Reason](2026-10-15-chain-of-thought-why-the-reasoning-isnt-always-the-reason/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-10-20 | [The Filter That Didn't Know Its Own Labels](2026-10-20-the-filter-that-didnt-know-its-own-labels/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-10-21 | [Calibration: Why Confidence Isn't Accuracy](2026-10-21-calibration-why-confidence-isnt-accuracy/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-10-27 | [The Correction That Never Reached The Email](2026-10-27-the-correction-that-never-reached-the-email/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-10-28 | [In-Context Learning: What the Prompt Can (and Can't) Teach](2026-10-28-in-context-learning-limits/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-11-03 | [The Dashboard That Disagreed With Its Own Alerts](2026-11-03-the-dashboard-that-disagreed-with-its-own-alerts/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-11-04 | [Goodhart's Law: When the Proxy Stops Being the Target](2026-11-04-goodharts-law-proxy-metrics/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-11-12 | [The Button That Broke Every Next Question](2026-11-12-the-button-that-broke-every-next-question/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-11-13 | [Context Window Limits: The Budget That Doesn't Grow](2026-11-13-context-window-limits/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-11-19 | [The Dashboard That Forgot What Day It Was](2026-11-19-the-dashboard-that-forgot-what-day-it-was/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-11-19 | [Embedding Model Staleness: The Index That Quietly Split in Two](2026-11-19-embedding-model-staleness/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-11-24 | [The Chat That Remembered What You Forgot](2026-11-24-the-chat-that-remembered-what-you-forgot/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-11-24 | [Shared Mutable State in Singletons: Reused Isn't Reset](2026-11-24-shared-state-in-singletons/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-12-02 | [The Alert That Trusted The Wrong Score](2026-12-02-the-alert-that-trusted-the-wrong-score/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-12-02 | [Multi-Head Models: When the Score and the Label Disagree](2026-12-02-multi-head-models-score-vs-label/) | Weekly STEM | General AI/STEM topic explainer |
 
 The first three were rebuilt 2026-08-26/28 for program-wide submission requirements: 4K (3840x2160), a title card + executive-summary opening beat, a 9:16 vertical companion (real Manim portrait relayout, not a crop), and self-assessment against each project's `PROOF.md`. Final deliverables are named per the fellowship convention (`Mycroft_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-work video, `<TopicName>_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-STEM videos) and live inside each project folder alongside the paperwork; code/paperwork for each is pushed to `github.com/nikbearbrown/humanitarians-youtube` on its own branch (see each project's `README.md` for the exact branch/commit).
 
