@@ -1,0 +1,33 @@
+MEASUREMENTS — How Vinyl Records Store Sound
+Every figure shown or spoken comes from this run. Re-run: python vinyl.py
+(recorded on Windows-11-10.0.26300-SP0, python 3.12.10)
+
+evidence/run.log (verbatim):
+  Vinyl run, 2026-12-04 · a simulation: synthetic pop track, simulated groove, RIAA EQ from its three time constants
+  RIAA turnover frequencies from 3180 / 318 / 75 us: [50.05, 500.49, 2122.07] Hz
+  cutting curve vs 1 kHz (exact): {20: -19.27, 50: -16.95, 100: -13.09, 500: -2.65, 1000: -0.0, 2122: 2.87, 10000: 13.73, 20000: 19.62}
+  playback curve vs 1 kHz (exact): {20: 19.27, 50: 16.95, 100: 13.09, 500: 2.65, 1000: 0.0, 2122: -2.87, 10000: -13.73, 20000: -19.62}
+  digital filters used below (96 kHz): cut [-19.27, -16.95, -13.09, -2.65, 0.0, 2.87, 13.86, 20.13] · play [19.28, 16.95, 13.09, 2.65, 0.0, -2.87, -14.04, -20.99] · round trip within 0.86 dB
+  groove swing (sideways, 99.9th percentile) for the track cut flat vs cut with the RIAA curve, same level at 1 kHz: 7.1 times wider without the bass cut
+  surface noise on the groove, then played back: with the RIAA round trip the hiss above 2 kHz is 11.0 dB quieter; signal-to-noise 32.8 dB vs 26.2 dB with no EQ (+6.6 dB)
+  stereo: the track's up-down motion (L-R) is 6% of its sideways motion (L+R) by level; move the bass to the left speaker and the up-down swing grows 24 times (to 59% of the sideways swing)
+  spiral: a 20-minute side at 33 1/3 rpm from r = 146 mm to 60.3 mm: 667 turns, 129 um between grooves on average, groove length 432 m
+     speed past the needle: 0.51 m/s outside, 0.21 m/s inside (2.4x slower near the label); one wiggle of 1 kHz: 0.51 mm outside, 0.21 mm inside; of 10 kHz: 51 um vs 21 um
+  the groove noise is set far louder than a real record's (3% of the music's level) so the difference can be heard
+  listening clips: evidence/riaa.wav (cut with RIAA, groove noise, played back with RIAA) and evidence/flat.wav (the same groove noise, no EQ)
+
+files (SHA-256):
+  vinyl.py  8ee90eb132e535bbfcff8c263bfa83c50832ae93bd5174a486230caa6802228f
+  evidence/flat.wav  84b425cead48919d54fab2fe7c645ef10e595d355c8e25459835416ec0d2e51e
+  evidence/results.json  d6805c737afec89502cbde5f8f29fec69326cf8107fa1e74e930dd0a9e0edca4
+  evidence/riaa.wav  b3466ff18f096959610b2c569de06a5a9f04b45a17f894eb7195089e4d0b853a
+  evidence/run.log  61aa52582aeff5082c720c7f5bca013829dc8850ac055a149cfc18c607316aee
+  evidence/scene.json  1c10627bf2304633893367da9670af2d217ca888d777090c53055478b398f37d
+
+note on B02 (FACTCHECK row 14):
+  the spoken "two percent" (1.9% on screen) is evidence/results.json stereo.vertical_vs_lateral_swing_centre = 0.019:
+  the up-down swing over the sideways swing, both after the cutting curve (99.9th percentile), bass in the middle.
+  The log's "6% ... by level" above is stereo.vertical_over_lateral_rms = 0.055, the RMS of (L-R) over (L+R) before
+  the cutting curve, a different measure, and is not used in the video. "Twenty-four times" is
+  stereo.vertical_swing_bass_left_x = 24.2 and "more than half the sideways" is
+  stereo.vertical_vs_lateral_swing_bass_left = 0.59, both on the swing measure.
