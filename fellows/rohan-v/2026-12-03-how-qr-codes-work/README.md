@@ -72,7 +72,7 @@ Landscape — [`landscape/QRCodes_RohanV.mp4`](https://drive.google.com/drive/fo
 
 Vertical — [`vertical/QRCodes_RohanV.mp4`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5) — 2160×3840 — 2:03 (123.21 s) — SHA-256 `69b087bdfcd985df60b49d70eccd5b59bc6b7983cdc09e347312335518c629ee`
 
-Week folder on Drive: [`2026-12-03/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
+Week folder on Drive: [`2026-11-27/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
 
 PM review status: pending · YouTube 4K processing check: pending upload · Publication decision: pending
 
