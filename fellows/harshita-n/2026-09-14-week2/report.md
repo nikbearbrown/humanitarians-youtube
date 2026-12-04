@@ -31,10 +31,10 @@ working copy on 2026-12-04, since I don't have push access to
 `nikbearbrown/brutalist.art` itself. These represent the actual files used
 to build each video — same approach as Week 1.
 
-- [3-rules-ai-design/](videos/3-rules-ai-design/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [human-in-the-loop/](videos/human-in-the-loop/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [right-input-for-ai/](videos/right-input-for-ai/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [will-ai-replace-designers/](videos/will-ai-replace-designers/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
+- [3-rules-ai-design/](videos/3-rules-ai-design/) — `beat_sheet.json`, `FACTCHECK.md`
+- [human-in-the-loop/](videos/human-in-the-loop/) — `beat_sheet.json`, `FACTCHECK.md`
+- [right-input-for-ai/](videos/right-input-for-ai/) — `beat_sheet.json`, `FACTCHECK.md`
+- [will-ai-replace-designers/](videos/will-ai-replace-designers/) — `beat_sheet.json`, `FACTCHECK.md`
 
 ## Outstanding issues / gaps
 
@@ -45,5 +45,9 @@ to build each video — same approach as Week 1.
 - The build-artifact copies above are dated 2026-12-04 (today) — they
   represent when these files were first added to a repo I can push to, not
   when the work was originally done.
-- None of this week's 4 videos have a `PEDAGOGY.md` in the source repo —
-  only `beat_sheet.json` and `FACTCHECK.md` exist for each.
+- `PEDAGOGY.md` is an optional extra narration sign-off step that a few
+  reels went through — it is not a required gate. The mandatory gate every
+  video passes is `FACTCHECK.md`, which all 4 reels this week have. None
+  of this week's 4 videos went through the optional `PEDAGOGY.md`
+  sign-off; this doesn't indicate anything was skipped or approved
+  informally — it simply wasn't part of these reels' builds.

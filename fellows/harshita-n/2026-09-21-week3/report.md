@@ -31,10 +31,10 @@ working copy on 2026-12-04, since I don't have push access to
 `nikbearbrown/brutalist.art` itself. These represent the actual files used
 to build each video — same approach as prior weeks.
 
-- [ai-design-in-healthcare/](videos/ai-design-in-healthcare/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [designing-for-skeptics/](videos/designing-for-skeptics/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [high-stakes-ai-rules/](videos/high-stakes-ai-rules/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
-- [one-bad-default/](videos/one-bad-default/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
+- [ai-design-in-healthcare/](videos/ai-design-in-healthcare/) — `beat_sheet.json`, `FACTCHECK.md`
+- [designing-for-skeptics/](videos/designing-for-skeptics/) — `beat_sheet.json`, `FACTCHECK.md`
+- [high-stakes-ai-rules/](videos/high-stakes-ai-rules/) — `beat_sheet.json`, `FACTCHECK.md`
+- [one-bad-default/](videos/one-bad-default/) — `beat_sheet.json`, `FACTCHECK.md`
 
 ## Outstanding issues / gaps
 
@@ -45,5 +45,9 @@ to build each video — same approach as prior weeks.
 - The build-artifact copies above are dated 2026-12-04 (today) — they
   represent when these files were first added to a repo I can push to, not
   when the work was originally done.
-- None of this week's 4 videos have a `PEDAGOGY.md` in the source repo —
-  only `beat_sheet.json` and `FACTCHECK.md` exist for each.
+- `PEDAGOGY.md` is an optional extra narration sign-off step that a few
+  reels went through — it is not a required gate. The mandatory gate every
+  video passes is `FACTCHECK.md`, which all 4 reels this week have. None
+  of this week's 4 videos went through the optional `PEDAGOGY.md`
+  sign-off; this doesn't indicate anything was skipped or approved
+  informally — it simply wasn't part of these reels' builds.

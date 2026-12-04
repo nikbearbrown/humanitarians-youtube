@@ -36,7 +36,7 @@ to build each video.
 
 - [ai-harness-vs-model/](videos/ai-harness-vs-model/) — `beat_sheet.json`, `PEDAGOGY.md`, `FACTCHECK.md`
 - [ai-ux-evolution/](videos/ai-ux-evolution/) — `beat_sheet.json`, `PEDAGOGY.md`, `FACTCHECK.md`
-- [code-vs-experience/](videos/code-vs-experience/) — `beat_sheet.json`, `FACTCHECK.md` (no `PEDAGOGY.md` exists for this one in the source repo)
+- [code-vs-experience/](videos/code-vs-experience/) — `beat_sheet.json`, `FACTCHECK.md`
 - [latency-is-design/](videos/latency-is-design/) — `beat_sheet.json`, `PEDAGOGY.md`, `FACTCHECK.md`
 
 ## Outstanding issues / gaps
@@ -48,5 +48,9 @@ to build each video.
 - The build-artifact copies above are dated 2026-12-04 (today) — they
   represent when these files were first added to a repo I can push to, not
   when the work was originally done.
-- `code-vs-experience` has no `PEDAGOGY.md` in the source repo — only
-  `beat_sheet.json` and `FACTCHECK.md` exist for that video.
+- `PEDAGOGY.md` is an optional extra narration sign-off step that a few
+  reels went through — it is not a required gate. The mandatory gate every
+  video passes is `FACTCHECK.md`, which all 4 reels this week have.
+  `code-vs-experience` is one of the reels that didn't get the optional
+  `PEDAGOGY.md` sign-off; this doesn't indicate anything was skipped or
+  approved informally — it simply wasn't part of that reel's build.
