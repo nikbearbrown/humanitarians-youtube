@@ -1,7 +1,8 @@
 # Medhavy channel reorganization — Phase 1
 
 - **Week:** 21–27 Sep 2026 (Week 17)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Addams journal:** [addams-week-17.html](addams-week-17.html) — the week's reflective entry, "Deciding What the Channel Is For"

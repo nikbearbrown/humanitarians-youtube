@@ -1,7 +1,8 @@
 # Video plan — created with Varun N.
 
 - **Week:** 12–18 Oct 2026 (Week 20)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Collaborator:** [Varun N.](../../varun-n/)
 - **Status:** **shared with the team and the professor for input — not confirmed.**
 - **Evidence:** the [channel](https://www.youtube.com/@MedhavyAI) itself — the plan was enacted, not written.

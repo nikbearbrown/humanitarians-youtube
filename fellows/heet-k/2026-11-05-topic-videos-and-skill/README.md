@@ -1,7 +1,8 @@
 # First QC&I videos, and a skill to make more
 
 - **Week:** 2–8 Nov 2026 (Week 23)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** [Jash S.](../../jash-s/)
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Status:** videos created, skill built — both **self-reviewed and held**, not
   shared, not confirmed.
