@@ -70,7 +70,7 @@ Landscape — [`landscape/MIDI_RohanV.mp4`](https://drive.google.com/drive/folde
 
 Vertical — [`vertical/MIDI_RohanV.mp4`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5) — 2160×3840 — 2:15 (134.62 s) — SHA-256 `a0c36f20036b058e7a6a69736622890efe1316961fa820f1e53db4bf7991d78f`
 
-Week folder on Drive: [`2026-12-03/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
+Week folder on Drive: [`2026-11-27/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
 
 PM review status: pending · YouTube 4K processing check: pending upload · Publication decision: pending
 

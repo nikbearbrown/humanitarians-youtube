@@ -50,7 +50,7 @@ and more work on [motion-lyrics](https://github.com/rohanvijaykumar/motion-lyric
 Late submission: I missed this week's deadline, and these two were built on Thu 3 Dec, after the week ended. The
 folders carry their real build date (2026-12-03), not the week's. Both 16:9 (3840×2160) and native 9:16 (2160×3840),
 in HyperFrames with three.js scenes, each built on a program I wrote and measured.
-Masters in Drive, [`2026-12-03/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Masters in Drive, [`2026-11-27/`](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
 Hours: [20](./weekly-hours/2026-11-23-weekly-hours.md).
 Weekly presentation: [2026-12-03-weekly-presentation/](./2026-12-03-weekly-presentation/). Also this week: built
 [motion-lyrics](https://github.com/rohanvijaykumar/motion-lyrics) (13 commits, 25–27 Nov), and the We Will Be prototype assets for Homes of Hope (stated by me; no files in a repository).

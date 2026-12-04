@@ -21,4 +21,4 @@
 
 ## Video masters
 
-- [2026-12-03/ (QR, MIDI)](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
+- [2026-11-27/ (QR, MIDI)](https://drive.google.com/drive/folders/1ecrqxxTIutZsY4EgHq0a9uPgF8OaTRs5)
