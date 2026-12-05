@@ -1,0 +1,360 @@
+{
+ "metadata": {
+  "title": "Encoder-Decoder: The Shape of Seq2Seq",
+  "slug": "encoder-decoder-explainer",
+  "topic": "ENCODER-DECODER",
+  "aspect_ratio": "16:9",
+  "register": "Teardown",
+  "audience": "Claude",
+  "brand": "claude-anjana",
+  "engine": "kokoro",
+  "voice_kokoro": "af_bella",
+  "palette": "claude",
+  "style_preset": "claude",
+  "ground": "#FAF9F5",
+  "color_semantics": "",
+  "gate_p": "PASS",
+  "total_estimated_duration_seconds": 267
+ },
+ "beats": [
+  {
+   "beat_id": "B00",
+   "act": "COLD OPEN",
+   "narration_text": "Translation and summarization look nothing alike. Underneath they are the same machine — and for years that machine had one bad part, right in the middle. I'm Anjana.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "type-on",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "ClaudeComposerAsk: greeting 'Hello, Anjana'; ask types itself"
+     },
+     {
+      "at": 0.55,
+      "event": "runningText 'looking at the …'"
+     },
+     {
+      "at": 0.75,
+      "event": "output lines resolve, already answered"
+     }
+    ],
+    "remotion": {
+     "pattern": "ClaudeComposerAsk",
+     "props": {
+      "greeting": "Hello, Anjana",
+      "topic": "ENCODER-DECODER",
+      "segment": "The Shape of Seq2Seq",
+      "command": "I keep meeting the same diagram behind translation, summarization and speech recognition — something goes in, it gets squeezed in the middle, something different comes out. What is actually happening at the narrow part, why did it become a problem for long inputs, and what replaced it?",
+      "runningText": "looking at the …",
+      "folderLabel": "",
+      "output": [
+       "one fixed vector, however long the input",
+      ]
+     },
+     "rendered": {
+      "out": "media/B00.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 13,
+   "audio_file": "mp3/beat-B00.mp3",
+   "actual_duration_s": 10.51
+  },
+  {
+   "beat_id": "B01",
+   "act": "TWO PROBLEMS, ONE SHAPE",
+   "narration_text": "Translation takes a sentence in one language and produces a sentence in another. Summarization takes a long document and produces a short one. They look like completely different tasks, but structurally they're the same problem: read a sequence in, understand it, and produce a different sequence out. The input length and output length don't match. The words don't align one to one. And yet both tasks fit the same architecture.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "build",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "EdShape builds in"
+     },
+     {
+      "at": 0.9,
+      "event": "resting state holds"
+     }
+    ],
+    "remotion": {
+     "pattern": "EdShape",
+     "props": {
+      "sparkLine": ""
+     },
+     "rendered": {
+      "out": "media/B01.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 36,
+   "audio_file": "mp3/beat-B01.mp3",
+   "actual_duration_s": 32.14
+  },
+  {
+   "beat_id": "B02",
+   "act": "THE ENCODER",
+   "narration_text": "The encoder reads the input. It takes the sequence token by token and processes each one through a stack of layers — recurrent cells, transformer blocks, whatever the architecture uses. At each layer, the representation gets richer. By the final layer, the encoder has produced a hidden state for every input token. These hidden states aren't the original words anymore. They're learned representations that encode meaning, context, and position. The encoder's job is compression — take the raw input and distill it into something the decoder can work with.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "build",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "EdEncoder builds in"
+     },
+     {
+      "at": 0.9,
+      "event": "resting state holds"
+     }
+    ],
+    "remotion": {
+     "pattern": "EdEncoder",
+     "props": {
+      "sparkLine": "One hidden state per token."
+     },
+     "rendered": {
+      "out": "media/B02.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 35,
+   "audio_file": "mp3/beat-B02.mp3",
+   "actual_duration_s": 31.75
+  },
+  {
+   "beat_id": "B03",
+   "act": "THE BOTTLENECK",
+   "narration_text": "In early seq2seq models, the encoder's entire output was compressed into a single fixed-length vector — the context vector. No matter how long the input was, five tokens or five hundred, everything had to fit into one vector of the same size. For short inputs, this worked fine. For longer inputs, information from the beginning of the sequence faded by the time the encoder finished reading. The model forgot the start of the sentence by the time it reached the end. One vector, no matter how long the input — something had to give.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "build",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "EdBottleneck builds in"
+     },
+     {
+      "at": 0.9,
+      "event": "resting state holds"
+     }
+    ],
+    "remotion": {
+     "pattern": "EdBottleneck",
+     "props": {
+      "sparkLine": "One vector, however long the input."
+     },
+     "rendered": {
+      "out": "media/B03.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 37,
+   "audio_file": "mp3/beat-B03.mp3",
+   "actual_duration_s": 30.17
+  },
+  {
+   "beat_id": "B04",
+   "act": "THE DECODER",
+   "narration_text": "The decoder generates the output one token at a time. It starts with the context vector and produces the first output token. That token feeds back in as input, and the decoder produces the second token. Then the second feeds back for the third. This autoregressive loop continues until the decoder produces a stop signal. Each step is conditioned on two things: the compressed representation from the encoder and every token the decoder has generated so far. The decoder doesn't produce the entire output at once. It builds it word by word, each choice shaping the next.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "build",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "EdDecoder builds in"
+     },
+     {
+      "at": 0.9,
+      "event": "resting state holds"
+     }
+    ],
+    "remotion": {
+     "pattern": "EdDecoder",
+     "props": {
+      "sparkLine": "Each choice shaping the next."
+     },
+     "rendered": {
+      "out": "media/B04.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 38,
+   "audio_file": "mp3/beat-B04.mp3",
+   "actual_duration_s": 34.78
+  },
+  {
+   "beat_id": "B05",
+   "act": "ATTENTION BREAKS THE BOTTLENECK",
+   "narration_text": "Attention solved the bottleneck. Instead of forcing the entire input through one vector, attention lets the decoder look back at every encoder hidden state directly. At each decoding step, the model computes a weight for every position in the input — how relevant is this encoder state to the token I'm generating right now? When generating a word about the subject, the decoder attends to the subject in the encoder. When generating a verb, it shifts focus. The bottleneck disappears because the decoder isn't reading a summary of the input. It's reading the input itself, one focused glance at a time.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "build",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "EdAttention builds in"
+     },
+     {
+      "at": 0.9,
+      "event": "resting state holds"
+     }
+    ],
+    "remotion": {
+     "pattern": "EdAttention",
+     "props": {
+      "sparkLine": "It reads the input, not a summary."
+     },
+     "rendered": {
+      "out": "media/B05.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 40,
+   "audio_file": "mp3/beat-B05.mp3",
+   "actual_duration_s": 36.34
+  },
+  {
+   "beat_id": "B06",
+   "act": "VERDICT",
+   "narration_text": "Let's recap with Claude. The encoder-decoder is one shape doing several jobs: read a sequence, compress it, write a different sequence. The encoder's half is the straightforward one — a hidden state for every input token, and a hidden state is a vector rather than a word. The decoder's half is a loop, where each step sees the compression plus everything it has already written. Early models squeezed the whole input into a single fixed-size vector, so a five-token input and a five-hundred-token input got exactly the same amount of room, which is fine right up until it isn't. Attention deleted that constraint by letting the decoder look at every encoder state directly.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "stagger",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "0.5s lead pause, then ClaudeVerdictArtifact card builds in"
+     },
+     {
+      "at": 0.14,
+      "event": "line 1: the shared shape"
+     },
+     {
+      "at": 0.32,
+      "event": "line 2: the encoder"
+     },
+     {
+      "at": 0.5,
+      "event": "line 3: the bottleneck"
+     },
+     {
+      "at": 0.68,
+      "event": "line 4: the decoder"
+     },
+     {
+      "at": 0.86,
+      "event": "line 5: attention"
+     }
+    ],
+    "remotion": {
+     "pattern": "ClaudeVerdictArtifact",
+     "props": {
+      "sparkLine": "",
+      "artifactTitle": "encoder-decoder",
+      "lines": [
+       "the encoder makes a hidden state per input token",
+       "the decoder builds its output one token at a time",
+       "and attention let it read the input, not a summary"
+      ]
+     },
+     "rendered": {
+      "out": "media/B06.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 42,
+   "audio_file": "mp3/beat-B06.mp3",
+   "actual_duration_s": 44.5
+  },
+  {
+   "beat_id": "B07",
+   "act": "YOUR TURN",
+   "narration_text": "",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "type-on",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "ClaudeComposerAsk: greeting 'Your turn.'; prompt types itself"
+     },
+     {
+      "at": 0.6,
+      "event": "runningText 'measuring the …'"
+     }
+    ],
+    "remotion": {
+     "pattern": "ClaudeComposerAsk",
+     "props": {
+      "greeting": "Your turn.",
+      "topic": "ENCODER-DECODER",
+      "segment": "The Shape of Seq2Seq",
+      "command": " ",
+      "runningText": "measuring the …",
+      "folderLabel": "",
+      "output": []
+     },
+     "rendered": {
+      "out": "media/B07.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 23,
+   "audio_file": "mp3/beat-B07.mp3",
+   "actual_duration_s": 14.9
+  },
+  {
+   "beat_id": "B08",
+   "act": "OUTRO",
+   "narration_text": "Anjana here, thanks for watching.",
+   "shot": {
+    "type": "GRAPHIC",
+    "source": "remotion",
+    "motion": "fade",
+    "show": [
+     {
+      "at": 0.0,
+      "event": "ClaudeTitleOutro: title in serif, terracotta period"
+     },
+     {
+      "at": 0.8,
+      "event": "subline fades in"
+     }
+    ],
+    "remotion": {
+     "pattern": "ClaudeTitleOutro",
+     "props": {
+      "title": "Encoder-Decoder",
+      "handle": "",
+      "subline": "the shape of seq2seq"
+     },
+     "rendered": {
+      "out": "media/B08.mp4",
+      "at": ""
+     }
+    }
+   },
+   "estimated_duration_s": 3,
+   "audio_file": "mp3/beat-B08.mp3",
+   "actual_duration_s": 2.16
+  }
+ ]
+}
