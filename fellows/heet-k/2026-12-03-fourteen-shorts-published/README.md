@@ -1,14 +1,21 @@
 # Seven more videos through the automation, and the batch of fourteen live
 
-- **Week:** 30 Nov – 6 Dec 2026 (Week 27)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+**Report by Heet K. · dated 5 December 2026 · for Week 27, 30 Nov – 6 Dec 2026**
+
+- **Project:** Medhavy
+- **Project Manager:** [Jash S.](../../jash-s/)
+- **Role:** AI Software Engineer · **GitHub:** [@heetkanani](https://github.com/heetkanani)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
-- **Shorts (where all published video lands):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
+- **Shorts — all videos are uploaded here:** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
+- **Pull request for this work:** [humanitarians-youtube #484](https://github.com/nikbearbrown/humanitarians-youtube/pull/484) · [the diff](https://github.com/nikbearbrown/humanitarians-youtube/pull/484/files)
+- **Presentation:** **I did not present this week.** The work is not
+  presentable as slides — everything is video, and all of it is uploaded to the
+  channel's Shorts at the link above, which is where it should be reviewed.
 - **Status:** the ~7 videos are **professor-confirmed**; the Shorts are
   **published and live** on the channel.
 - **Previous week:** [the automation skill, built and confirmed](../2026-11-26-automation-skill-built/)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
-- **Dating:** recorded 3 Dec from the Week 27 report; the week runs to 6 Dec.
+- **Dating:** written 5 Dec 2026 from the Week 27 report; the week runs to 6 Dec.
 
 ## Summary of the week
 
@@ -22,6 +29,25 @@
    where they are live now.
 
 Plus 1 hr self-review and 2 hrs full-team meeting. **Week total 22.0 hrs.**
+
+## Links to the work
+
+Every item below points at something that can be opened and checked, rather than
+only described.
+
+| What | Where to see it |
+|---|---|
+| The ~7 videos made this week, and the full 14-video batch | [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts) — live on the channel |
+| This week's reporting change, as a diff | [PR #484 — files changed](https://github.com/nikbearbrown/humanitarians-youtube/pull/484/files) |
+| The pull request itself | [humanitarians-youtube #484](https://github.com/nikbearbrown/humanitarians-youtube/pull/484) |
+| The automation skill these videos were produced with | [Week 26 folder](../2026-11-26-automation-skill-built/) |
+| The topic these videos cover, and why it was chosen | [Week 22 corpus analysis](../2026-10-29-video-repo-analysis/) |
+| Hours for this week and every week | [HOURS.md](../HOURS.md) |
+| The week's frictional log | [FRICTIONAL.md](FRICTIONAL.md) |
+
+**Slides: none.** I did not present this week. The deliverable is video, not a
+deck; the videos are public at the Shorts link and the written record is this
+folder plus PR #484.
 
 ## The first production run of the new capability
 
