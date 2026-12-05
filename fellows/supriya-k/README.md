@@ -6,7 +6,7 @@
 
 ## What's in this folder
 
-13 dated work folders, one per weekly report or video (weeks 1-13):
+14 dated work folders, one per weekly report or video (weeks 1-14):
 
 - `2026-08-03-data-analyst-book/`
 - `data-analyst-interview-prep-week2-3-4/2026-08-10-data-analyst-interview-prep-end-to-end-part1/`
@@ -21,6 +21,7 @@
 - `2026-10-12-ab-testing-can-lie-to-you/`
 - `2026-10-19-what-is-rag-eli5/`
 - `2026-10-26-why-rag-came-into-picture/`
+- `2026-11-02-from-rules-to-rag/`
 
 Earlier versions, kept as uploaded:
 
@@ -57,4 +58,5 @@ performance review. See <https://www.humanitarians.ai/fellows> for what an entry
 | Week 11 (Oct 12-18) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-12-ab-testing-can-lie-to-you.mp4` / `-vertical.mp4` |
 | Week 12 (Oct 19-25) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-19-what-is-rag-eli5.mp4` / `-vertical.mp4` |
 | Week 13 (Oct 26-Nov 1) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-26-why-rag-came-into-picture.mp4` / `-vertical.mp4` |
+| Week 14 (Nov 2-8) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-02-from-rules-to-rag.mp4` / `-vertical.mp4` |
 
