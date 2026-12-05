@@ -28,14 +28,24 @@ The series is built with the brutalist.art toolkit (Manim body + Claude-skin Rem
 | 11 | Deployment | A Production RAG That Costs $0 at Rest | ZeroAtRest | 2027-01-08 |
 | 12 | Observability | When the Judge Hallucinated | WhenTheJudgeHallucinated | 2027-01-15 |
 
-## Evidence and links
+## Evidence and links (verifiable work)
 
+- **This PR (the submission itself):** nikbearbrown/humanitarians-youtube #483 adds this report, the deck, and the 12 Donor-Assistant episode source folders. See the Files Changed diff.
 - **This week's deck:** [slides.html](slides.html)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
-- **Season plan + grounding rules:** `donor-assistant/youtube/SEASON_PLAN.md` (source repo)
-- **Per-episode source** (beat sheets, scene code, FACTCHECK, QC sheets): `Ameya-Deshmukh26/donor-assistant` under `youtube/<slug>/`
-- **Grounding project** (the system the series explains): `donor-assistant`, `DECISIONS.md` (D0-D47), `reports/`, `PANEL_NOTES.md`
-- **Masters (4K 16:9 + 9:16 Shorts):** staged to the Humanitarians AI Drive, `new series/new_series_long/` and `new series/new_series_short/`
+- **Committed episode source (sample to open):** `fellows/ameya-d/2026-10-30-one-source-of-truth/` (`beat_sheet.json`, `scenes.py`, `FACTCHECK.md`, `qc-sheet.png`, `vertical/`). The same file set exists for all 12 episodes listed in the fellow `README.md`.
+- **Fellow index:** `fellows/ameya-d/README.md` (this PR centers the Charity Navigator Donor Assistant project and indexes all 12 episodes).
+- **Season plan + grounding rules:** `donor-assistant/youtube/SEASON_PLAN.md` (source repo).
+- **Grounding project** (the system the series explains): `Ameya-Deshmukh26/donor-assistant`, `DECISIONS.md` (D0-D47), `reports/`, `PANEL_NOTES.md`.
+- **Masters (4K 16:9 + 9:16 Shorts):** staged to the Humanitarians AI Drive, `new series/new_series_long/` and `new series/new_series_short/`.
+
+> **Backfill note (per the Frictional PM rules).** The 12 episode source folders committed in
+> this PR are a backfill: they cover the Charity Navigator Donor Assistant work produced across
+> the period **2026-10-30 to 2027-01-15** (the staggered release schedule), submitted together
+> now. This report itself is the weekly update for **2026-11-27 to 2026-12-03**.
+
+> **Presentation.** Deck prepared as `slides.html`. **[Ameya: mark whether this was presented
+> to the team this week; if not presented, say so here per the Frictional PM rule.]**
 
 > **Viewable video links, TO ADD.** The 24 masters are rendered and staged but not yet uploaded to a public/anyone-with-link URL. Per the Fellows rules each weekly video must open from a direct link anyone can view. Ameya to upload and paste the two required links here:
 > - STEM/AI video this week: **[add direct viewable link]**
@@ -48,5 +58,5 @@ The series is built with the brutalist.art toolkit (Manim body + Claude-skin Rem
 
 ## Notes for the PM
 
-- The `Project` field on my fellow `README.md` was previously "to be filled in"; I have set it to the Brutalist explainer-films project. Please correct the label if the official project name differs.
+- The `Project` field on my fellow `README.md` was previously "to be filled in"; I have set the flagship project to the **Charity Navigator Donor Assistant (Measured RAG)**, with the explainer-film series as the teaching output. Please correct the label if the official project name differs.
 - The Donor-Assistant season is dated weekly (2026-10-30 → 2027-01-15) so uploads pace out; the work itself is complete and QC-clean (all 24 videos passed the visual QC gate with zero blockers).
