@@ -8,6 +8,7 @@
 - **Group:** Medhavy. PM [Jash S.](../jash-s/) from Week 16; [Clafacio L.](../clafacio-l/) Weeks 4–15.
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
+- **Weeks 26–27 batch:** [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) — the 14 QC&I videos
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1f7r-1Iq3WEzqcWCu6B8TVNQvqt6fBLGo)
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared in every `claude-sri` beat sheet as `voice_kokoro`.
   See [voice note](#voice) below.
@@ -44,8 +45,8 @@ live in Drive and are linked per week below, per the repo's
 | [2–8 Nov](./2026-11-05-topic-videos-and-skill/) | First QC&I videos, and a skill to generate more | Output and capability in one week, 10 hrs each. **Both held — not shared, not confirmed.** | [folder](./2026-11-05-topic-videos-and-skill/) | [log](./2026-11-05-topic-videos-and-skill/FRICTIONAL.md) |
 | [9–15 Nov](./2026-11-12-qci-videos-refined/) | 5 QC&I videos refined; skill continued | **Still in refinement and still held.** Refinement cost more than creation did — 11 hrs against 10. | [folder](./2026-11-12-qci-videos-refined/) | [log](./2026-11-12-qci-videos-refined/FRICTIONAL.md) |
 | [16–22 Nov](./2026-11-19-catalogue-segregated-and-videos/) | Catalogue segregated into sections; 5 new videos; automation skill planned | **Segregation and videos professor-confirmed.** The prompt-to-video skill is planned, not built. | [folder](./2026-11-19-catalogue-segregated-and-videos/) | [log](./2026-11-19-catalogue-segregated-and-videos/FRICTIONAL.md) |
-| [23–29 Nov](./2026-11-26-automation-skill-built/) | **Physics-topic automation skill built** — input the topic, get a video — plus ~7 QC&I videos | **Skill and videos both professor-confirmed.** The Week 25 plan built and validated in one week. | [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts) · [folder](./2026-11-26-automation-skill-built/) | [log](./2026-11-26-automation-skill-built/FRICTIONAL.md) |
-| [30 Nov – 6 Dec](./2026-12-03-fourteen-shorts-published/) | ~7 more videos made **through** the skill; the 14-video batch uploaded | **Professor-confirmed and published.** First production run of the new capability. | [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts) · [folder](./2026-12-03-fourteen-shorts-published/) | [log](./2026-12-03-fourteen-shorts-published/FRICTIONAL.md) |
+| [23–29 Nov](./2026-11-26-automation-skill-built/) | **Physics-topic automation skill built** — input the topic, get a video — plus ~7 QC&I videos | Skill and videos confirmed by the professor, verbally in the team sync. The Week 25 plan built in one week. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-11-26-automation-skill-built/) | [log](./2026-11-26-automation-skill-built/FRICTIONAL.md) |
+| [30 Nov – 6 Dec](./2026-12-03-fourteen-shorts-published/) | ~7 more videos made using the skill; the 14-video batch uploaded | **Published.** Confirmed by the professor, verbally in the team sync. First production run of the new capability. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-12-03-fourteen-shorts-published/) | [log](./2026-12-03-fourteen-shorts-published/FRICTIONAL.md) |
 
 ## `sri-explainer` — chapter-to-video skill
 

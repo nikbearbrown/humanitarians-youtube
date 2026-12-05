@@ -40,7 +40,8 @@ only described.
 
 | What | Where to see it |
 |---|---|
-| The ~7 videos made this week, and the full 14-video batch | [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts) — live on the channel |
+| The ~7 videos made this week, and the full 14-video batch | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) — the exact 14, in one place |
+| The channel's whole Shorts feed | [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts) |
 | This week's reporting change, as a diff | [PR #484 — files changed](https://github.com/nikbearbrown/humanitarians-youtube/pull/484/files) |
 | The pull request itself | [humanitarians-youtube #484](https://github.com/nikbearbrown/humanitarians-youtube/pull/484) |
 | The automation skill these videos were produced with | [Week 26 folder](../2026-11-26-automation-skill-built/) |
@@ -59,8 +60,8 @@ it, so the strength of each one is visible rather than assumed.
 
 | Claim | What backs it | How to check it | Evidence class |
 |---|---|---|---|
-| ~7 videos made this week, completing a 14-video batch across Weeks 26–27 | The videos themselves, on the channel · [FRICTIONAL.md](FRICTIONAL.md) | Open the [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts) and look at the uploads for this window | **Published and publicly checkable** |
-| The Shorts are live on the channel | The channel | Open the [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts) | **Published and publicly checkable** |
+| ~7 videos made this week, completing a 14-video batch across Weeks 26–27 | The [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [FRICTIONAL.md](FRICTIONAL.md) | Open the playlist — it holds exactly those 14; upload dates show which fell in which week | **Published and publicly checkable** |
+| The Shorts are live on the channel | The channel | Open the [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) or the [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts) | **Published and publicly checkable** |
 | The automation skill was used in producing them | [Week 26 folder](../2026-11-26-automation-skill-built/) · [FRICTIONAL.md](FRICTIONAL.md) | Compare the skill against the published set | **Reported by me** |
 | The professor confirmed the videos | Verbal confirmation in the team sync this reporting week | Ask the professor; it is his own confirmation | **Reported by me — verbal, recorded here, no written receipt** |
 
