@@ -3,8 +3,11 @@
 - **Week:** 23–29 Nov 2026 (Week 26)
 - **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
+- **The 14 videos, as a playlist:** [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) (this week's ~7 plus Week 27's)
 - **Shorts (where all published video lands):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
-- **Status:** the skill **and** the videos are **professor-confirmed**.
+- **Status:** the skill **and** the videos were **confirmed by the professor**,
+  given verbally in the team sync that week and recorded here by me. The videos
+  are public and can be checked directly.
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Continued in:** [Week 27 — the first production run](../2026-12-03-fourteen-shorts-published/)
 
@@ -63,8 +66,20 @@ the person driving it is me.
   report. Recorded as unresolved rather than assumed.
 - The video count is given as "about 7" in the week's report, and as 14 across
   the two weeks. The approximate figure is kept as approximate here.
-- Individual video URLs are not recorded per week; all published video is in the
-  [Shorts feed](https://www.youtube.com/@MedhavyAI/shorts).
+- This week's ~7 videos are in the [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) together with
+  Week 27's; each video's upload date shows which week it belongs to.
+
+## Evidence for each claim
+
+| Claim | What backs it | How to check it | Evidence class |
+|---|---|---|---|
+| ~7 videos created this week, part of a 14-video batch | The [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [FRICTIONAL.md](FRICTIONAL.md) | Open the playlist; upload dates show this week's | **Published and publicly checkable** |
+| The physics-topic automation skill was built | [FRICTIONAL.md](FRICTIONAL.md) — the build account | The skill itself is described here rather than committed as a file, unlike [`sri-explainer`](../2026-08-24-sri-explainer-skill/SKILL.md) | **Reported by me** |
+| The professor confirmed the skill and the videos | Verbal confirmation in the team sync that week | Ask the professor; it is his own confirmation | **Reported by me — verbal, recorded here, no written receipt** |
+
+**On the confirmation.** It was given in conversation, not in writing. What
+stands behind it is my dated account of that meeting, and it is recorded at
+that strength deliberately. The videos themselves are public either way.
 
 ## Hours
 
