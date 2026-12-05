@@ -1,0 +1,12 @@
+Ask a model for JSON and your code crashes on a missing brace or a chatty first sentence. This explainer covers constrained decoding, the trick that makes invalid output impossible.
+
+What's covered:
+- At each step a model scores every token and samples one, and nothing in that process knows about JSON
+- The fix: turn the schema into a grammar, then a finite-state machine, and give every token that would break it a probability of zero
+- Willard and Louf (2023, the Outlines library) precompute each state's legal tokens, so each step is a lookup
+- OpenAI reported 100% schema compliance with Structured Outputs, and llama.cpp does the same locally
+- The catch: valid isn't correct, and a study found strict formats can hurt reasoning
+
+Sources: Willard & Louf (2023), OpenAI's Structured Outputs announcement (2024), the llama.cpp grammars docs and Tam et al. (2024), with .txt's response. The 27% vs 100% comparison comes from a labelled toy model.
+
+Narration is an AI voice. Made with Brutalist (brutalist.art).
