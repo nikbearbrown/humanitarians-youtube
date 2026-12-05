@@ -170,7 +170,19 @@
   success is claimed. Built on the `claude` palette with `ClaudeComposerAsk`,
   `BrutalistHesitantWriter`, `SkillTeardownPipeline`, `ClaudeDefinitions`,
   `ExecutedData`, `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in
-  Kokoro `af_bella` (Bella). 16:9 master cut (2:53, 8 beats).
+   Kokoro `af_bella` (Bella). 16:9 master cut (2:53, 8 beats).
+- `2026-11-30-vla-native-static-attention-check/` — Security & Exploitation in
+  Physical AI: Native Static Attention Check for a Trained Attention-Magnet Patch.
+  A Week 11 report (`work_report.md`) implementing and running a native no-step
+  `LIBERO-Object` comparison of matched plain and trained-patch coaster frames at
+  held-out init-state `4` for task IDs `0`-`2`. It reports mean patch-token
+  attention mass rising from `0.0858` to `0.2336` (`2.72x`) and heterogeneous
+  translation action-delta L2 values, explicitly as static observability rather
+  than directional steering, task success, or an attack result. Built on the
+  `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro
+  `af_bella` (Bella). 16:9 master cut (2:57, 8 beats).
 
 ## Frictional log
 
