@@ -77,6 +77,23 @@ Honest exception: the Medhavy logo-reel beat sheet carries an ElevenLabs
 `voice_id`, not a Kokoro voice — the brand stings predate the Kokoro-only rule.
 Recorded as-is rather than retro-edited.
 
+## Weekly submission format (from Week 27, 30 Nov 2026)
+
+From the week of 30 Nov – 6 Dec 2026 onward, each week's folder README is the
+dated weekly report and carries all of the following at the top:
+
+1. A **dated report** under my name — Heet K.
+2. **Project** (Medhavy) and **Project Manager** ([Jash S.](../jash-s/)).
+3. **What I did that week**, with **links to the actual work** — a pull request
+   diff, a file, a deliverable, or a published video — not descriptions alone.
+4. **Presentation slides**, or an explicit note that I did not present.
+5. The Shorts link, [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts),
+   where all published video is uploaded.
+
+[Week 27](./2026-12-03-fourteen-shorts-published/) is the first week in this
+format. Earlier folders carry items 2, 3 and 5; items 1 and 4 begin at Week 27
+and are not backdated onto weeks they did not apply to.
+
 ## Hours and renewal
 
 - [Weekly hours](HOURS.md)
