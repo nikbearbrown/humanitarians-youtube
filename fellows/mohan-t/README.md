@@ -24,6 +24,7 @@
 | 1 Nov | Timesheet redesign: access and the starting point | [2026-11-01-timesheets-access-and-draft](2026-11-01-timesheets-access-and-draft/) |
 | 8 Nov | Timesheet redesign: My hours, daily limit, [PR #16](https://github.com/nikbearbrown/humanitarians_html/pull/16) | [2026-11-08-my-hours-and-daily-limit](2026-11-08-my-hours-and-daily-limit/) |
 | 15 Nov | Timesheet redesign: security fixes and the release checklist | [2026-11-15-security-fixes-and-release-checklist](2026-11-15-security-fixes-and-release-checklist/) |
+| 22 Nov | Timesheet redesign: up to date with main, and the staging kit | [2026-11-22-up-to-date-and-staging-kit](2026-11-22-up-to-date-and-staging-kit/) |
 
 **Videos (16:9 and 9:16):** [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/` and `vertical/`, one file per week.
 
