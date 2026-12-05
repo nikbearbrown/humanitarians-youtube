@@ -62,3 +62,17 @@ What I still do not know: whether the next batch is cheaper, whether anyone
 other than me can run the skill, and what happens to the unfinished
 [QC&I skill](../2026-11-05-topic-videos-and-skill/) now that a more general one
 is confirmed and in use.
+
+## 2026-12-05 — what the confirmation rests on
+
+> Appended two days after the entry above. It does not replace it.
+
+I wrote "professor-confirmed" in bold without saying how anyone else could check
+it. The confirmation was verbal, given in the team sync this week — no email, no
+comment, no recording. It is still an approval; it is just one only I can attest
+to, and the [README evidence table](README.md#evidence-for-each-claim) now says
+so at that strength.
+
+What changes going forward is not the wording but the sending: in writing, so
+confirmation comes back dated and linkable. Week 25 taught me that sending beats
+holding — this is the same lesson one turn on.
