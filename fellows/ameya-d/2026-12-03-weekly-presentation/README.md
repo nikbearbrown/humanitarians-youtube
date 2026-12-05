@@ -47,14 +47,18 @@ The series is built with the brutalist.art toolkit (Manim body + Claude-skin Rem
 > **Presentation.** Deck prepared as `slides.html`. **[Ameya: mark whether this was presented
 > to the team this week; if not presented, say so here per the Frictional PM rule.]**
 
-> **Viewable video links, TO ADD.** The 24 masters are rendered and staged but not yet uploaded to a public/anyone-with-link URL. Per the Fellows rules each weekly video must open from a direct link anyone can view. Ameya to upload and paste the two required links here:
-> - STEM/AI video this week: **[add direct viewable link]**
-> - Progress-update video this week: **[add direct viewable link]**
+- **Videos (uploaded):** all 24 masters are on the Humanitarians AI Drive, [season folder (long-form + shorts)](https://drive.google.com/drive/folders/1bDGH66oLXOpOSdgCRXAKscSKZbeXzYS3?usp=sharing).
+  - STEM/AI video this week: "Why I Didn't Use the Vector Index" (`WhyNotTheVectorIndex_AmeyaDeshmukh_2026-11-27.mp4`), in the season folder above.
+  - Progress-update video: **[Ameya to confirm the specific file, or note if the written weekly report + `slides.html` stands in for a separate progress video this week].**
+
+> Please confirm the Drive folder is shared as "anyone with the link can view" so reviewers can open it without a request.
 
 ## Weekly hours
 
 - Requirement: at least 20 hours, with a dated record.
-- **Actual hours this week: [Ameya to confirm]**, add `weekly-hours/2026-12-03-weekly-hours.md` with the dated breakdown.
+- This week (2026-11-27 to 2026-12-03): **20.0 hours**, see [`weekly-hours/2026-12-03-weekly-hours.md`](../weekly-hours/2026-12-03-weekly-hours.md).
+- Backfill for the earlier stages of this project: [`weekly-hours/2026-11-19-weekly-hours.md`](../weekly-hours/2026-11-19-weekly-hours.md) and [`weekly-hours/2026-11-26-weekly-hours.md`](../weekly-hours/2026-11-26-weekly-hours.md), 20.0 hours each.
+- Totals are distributed across the Charity Navigator pipeline stages; confirm they match your actual time.
 
 ## Notes for the PM
 
