@@ -1,107 +1,70 @@
-# Causal Couture — Week 19 Technical Progress Report
+# Causal Couture — Week 19
 
-**Organization:** Humanitarians.ai
-**Project:** Causal Couture
-**Phase:** 5 — Causal Intelligence and Interactive Analytics
+**Reporting Period:** December 1–6, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Role:** Data Analyst / Project Manager
 
-## Objective
+## Weekly Summary
 
-Address the data-sufficiency limitations affecting the causal
-intelligence layer and develop an integrated analytical dashboard
-connected to the existing Phase 5 API.
+This week I investigated the data-sufficiency issue affecting Causal Couture's Phase 5 causal-intelligence workflow and extended the project with a reproducible synthetic retail dataset, additional data-readiness diagnostics, and an integrated Causal Intelligence Studio connected to the existing Phase 5 API.
 
-## Root Cause Analysis
+The original inspected unified dataset contained only three observations across three SKUs and no consecutive daily observations, preventing construction of valid temporal candidate rows.
 
-The original unified dataset contained three observations across
-three unique SKUs, with no consecutive daily observations.
+To support controlled development and estimator evaluation, I created a reproducible synthetic retail fixture containing 50 SKUs across 180 consecutive days, producing 9,000 unified daily-SKU observations and 8,900 temporal candidate observations before model exclusions.
 
-The data-quality gate returned a blocked status, with zero
-next-day pairs and zero valid temporal candidate observations.
+I also integrated additional analytical functionality into the existing frontend, including dataset selection, Phase 5 API execution, effect and interval visualization, observation-funnel reporting, diagnostic status monitoring, reliability review, structured JSON export, and clearer failure states.
 
-The absence of causal estimates was therefore attributable to
-insufficient longitudinal data in the inspected dataset.
+## Evidence
 
-## Synthetic Retail Data Development
+**Primary Week 19 implementation commit:**  
+https://github.com/ushasvirachelp/Causal-Couture-S/commit/269a995ef2aa6a0de584060d508410b19794f181
 
-Developed a reproducible synthetic retail dataset incorporating:
+**Technical report:**  
+https://github.com/ushasvirachelp/Causal-Couture-S/blob/main/docs/WEEK19_TECHNICAL_REPORT.md
 
-- 50 unique SKUs.
-- 180 consecutive daily observations per SKU.
-- 9,000 sales records.
-- 9,000 inventory records.
-- 9,000 social engagement records.
-- 9,000 web traffic records.
-- 9,000 unified daily SKU observations.
-- 8,900 temporal candidate observations before model exclusions.
+**Synthetic-data generator:**  
+https://github.com/ushasvirachelp/Causal-Couture-S/blob/main/data/synthetic/week19/generate_synthetic.py
 
-The simulation incorporates product-level variation, marketing
-campaigns, seasonal demand, inventory constraints, stockouts,
-customer engagement and web traffic.
+**Synthetic fixture documentation:**  
+https://github.com/ushasvirachelp/Causal-Couture-S/blob/main/data/synthetic/week19/README.txt
 
-A known simulated relationship between prior-day engagement
-and subsequent latent demand was introduced for controlled
-estimator evaluation.
+## Verified Results
 
-## Integrated Causal Intelligence Studio
+- Original inspected dataset: 3 observations across 3 unique SKUs.
+- No consecutive daily observations were available in the original inspected dataset.
+- Data-quality gate returned a blocked status.
+- Synthetic fixture contains 50 SKUs across 180 consecutive days.
+- 9,000 unified daily-SKU observations were generated.
+- 8,900 temporal candidate observations were available before model exclusions.
+- Synthetic generation uses a fixed random seed and structural validation assertions.
 
-Enhanced the existing Causal Couture frontend by integrating
-the intelligence dashboard directly into the main application.
+## Validation Boundary
 
-Dashboard capabilities include:
+The Week 19 retail fixture is entirely synthetic.
 
-- Unified dataset selection.
-- Live Phase 5 API integration.
-- Estimated engagement effects.
-- Business-scale effect interpretation.
-- Confidence interval visualization.
-- Temporal observation funnel.
-- Data sufficiency and estimator status.
-- Diagnostic health monitoring.
-- Analytical reliability review.
-- Structured JSON evidence export.
-- Improved error reporting.
+Synthetic observations and development checks must not be interpreted as empirical retailer evidence, experimental proof of causation, or demonstrated business impact.
 
-The existing application navigation, branding and analytical
-sections are preserved.
+Full local estimator results, regression testing, and live dashboard integration remain subject to separate verification.
 
-## Data Pipeline Diagnostics
+## Presentation
 
-Developed a read-only preflight utility to evaluate dataset
-readiness before executing the causal estimator.
+Weekly presentation: [`slides.html`](slides.html)
 
-The utility reports temporal coverage, invalid observations,
-duplicate keys, SKU-level observation counts and estimator
-status without modifying the source dataset.
+## Videos
 
-## Reproducibility
+### Causal Couture Progress Video
 
-The synthetic dataset is accompanied by a Python generation
-script, fixed random seed and documentation describing the
-simulation assumptions and data-generating mechanism.
+**Causal Couture Week 19 — From Data Sufficiency to Interactive Causal Intelligence**
 
-The generated source files conform to the existing ingestion
-schemas for sales, inventory, social engagement and web traffic.
+Video link: pending render/upload.
 
-## Validation and Limitations
+### STEM / AI Explainer
 
-The original dataset insufficiency was confirmed through
-local preflight execution.
+**Why Longitudinal Data Matters for Temporal Analysis**
 
-The synthetic dataset was structurally validated during
-development. Full local estimator results, regression testing
-and live dashboard integration remain subject to verification.
+Video link: pending render/upload.
 
-All generated retail observations are explicitly synthetic.
-They must not be interpreted as empirical retailer evidence
-or experimental proof of causation.
+## Prior Reporting Note
 
-## Summary
-
-Week 19 extends Causal Couture from analytical governance
-and evidence verification toward an integrated interactive
-causal intelligence platform.
-
-The implementation addresses the identified data-sufficiency
-problem through longitudinal synthetic data development,
-reproducible simulation, enhanced diagnostic tooling and
-API-connected analytical visualization.
+Prior weekly submissions through November 29 remain available in open PR #258 on the `ushasvi-video-updates` branch pending merge.
