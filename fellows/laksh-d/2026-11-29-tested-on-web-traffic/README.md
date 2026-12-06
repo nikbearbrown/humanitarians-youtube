@@ -2,6 +2,8 @@
 
 - **Week:** 23–29 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
+- **Slides:** [slides.html](../2026-11-26-weekly-presentation/slides.html)
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [9ce5367](https://github.com/lakshdhamija/rl-autoscaler/commit/9ce5367)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's explainer:** [When Test Data Looks Different](../2026-11-29-when-test-data-looks-different/README.md)
@@ -35,7 +37,7 @@ Next: calibrate the simulated servers from Huawei's real instance and CPU data; 
 
 - **Toolkit:** brutalist.art commit `3a6d3979` (Fellow Tier `ai-explainer` with the `hai` persona).
 - **Source:** `lakshdhamija/rl-autoscaler` at `9ce5367`. Data: NASA and ClarkNet WWW logs, Internet Traffic Archive (ita.ee.lbl.gov), freely redistributable.
-- **Numbers on screen:** `evidence/make_evidence.py` computes every number from the repository (`results/new-domains.json`, `data/*.json`) and writes `evidence/evidence.json`.
+- **Numbers on screen:** `evidence/make_evidence.py` computes every number from the repository (`results/new-domains.json`, `data/*.json`) and writes `evidence/evidence.json`. Recorded run: [`evidence/pytest_stdout.txt`](evidence/pytest_stdout.txt).
 - **Checks:** [FACTCHECK.md](FACTCHECK.md), [SOURCES.md](SOURCES.md).
 
 ## Watch and review

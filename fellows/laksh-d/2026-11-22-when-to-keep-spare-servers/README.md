@@ -2,6 +2,7 @@
 
 - **Week:** 16–22 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [a886c1b](https://github.com/lakshdhamija/rl-autoscaler/commit/a886c1b)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's explainer:** [When History Misleads](../2026-11-22-when-history-misleads/README.md)
@@ -39,7 +40,7 @@ Next: more varied traffic beyond serverless, balanced training, a validation gro
 
 - **Toolkit:** brutalist.art commit `3a6d3979`, checked 2026-11-22 (Fellow Tier `ai-explainer` with the `hai` persona).
 - **Source:** `lakshdhamija/rl-autoscaler` at `a886c1b`. Data: Azure Functions Trace 2019, CC-BY 4.0, Shahrad et al., USENIX ATC 2020; Huawei Cloud traces 2023, CC BY 4.0, Joosen et al., ACM SoCC 2023.
-- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository (`results/stress-hpa.json`, `results/ppo-hpa/*.json`) and writes `evidence/evidence.json`. Recorded run: `evidence/pytest_stdout.txt`.
+- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository (`results/stress-hpa.json`, `results/ppo-hpa/*.json`) and writes `evidence/evidence.json`. Recorded run: [`evidence/pytest_stdout.txt`](evidence/pytest_stdout.txt).
 - **Build:** copy this folder into a reel folder, then `./art run <reel>` for a review cut and `./art final <reel>` for the master. The vertical version uses `vertical/beat_sheet.json` with the same `scenes.py`.
 - **Checks:** [FACTCHECK.md](FACTCHECK.md), [SOURCES.md](SOURCES.md).
 

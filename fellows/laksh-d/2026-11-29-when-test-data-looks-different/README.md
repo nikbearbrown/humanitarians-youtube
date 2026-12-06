@@ -2,6 +2,7 @@
 
 - **Week:** 23–29 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [9ce5367](https://github.com/lakshdhamija/rl-autoscaler/commit/9ce5367)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's project update:** [Tested on Web Traffic](../2026-11-29-tested-on-web-traffic/README.md)
