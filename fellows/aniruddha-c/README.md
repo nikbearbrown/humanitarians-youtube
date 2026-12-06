@@ -1,0 +1,22 @@
+# Aniruddha C.
+**Role:** AI Software Engineer
+**Project:** Intervene to Debug (RL Environments)
+**GitHub:** [@Aniruddhachitte26](https://github.com/Aniruddhachitte26)
+
+**Project Manager:** Shilpa V. · **Supervisor:** Dev S.
+
+## Work folders
+
+- [`2026-11-04-progress-week-01-onboarding/`](2026-11-04-progress-week-01-onboarding/): Week 1 progress update (11/04/2026–11/11/2026, 21 hours): beat sheet, sources and Frictional log. Brutalist progress video: to be rendered.
+- [`2026-11-12-progress-week-02-proposals/`](2026-11-12-progress-week-02-proposals/): Week 2 progress update (11/12/2026 – 11/18/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: to be rendered.
+- [`2026-11-19-progress-week-03-simulator-v1/`](2026-11-19-progress-week-03-simulator-v1/): Week 3 progress update (11/19/2026 – 11/25/2026, 26 hours): beat sheet, sources and Frictional log. Brutalist progress video: to be rendered.
+- [`2026-11-26-progress-week-04-noisy-interventions/`](2026-11-26-progress-week-04-noisy-interventions/): Week 4 progress update (11/26/2026 – 12/02/2026, 20 hours): beat sheet, sources and Frictional log. Brutalist progress video: to be rendered.
+- [`2026-12-03-progress-week-05-time-budget/`](2026-12-03-progress-week-05-time-budget/): Week 5 progress update (12/03/2026 – 12/09/2026, 23 hours, in progress): beat sheet, sources and Frictional log. Brutalist progress video: to be rendered.
+
+Other records: [HOURS.md](HOURS.md) (weekly hours and evidence) · [renewal-requests/](renewal-requests/) (renewal report, 2026-11-25).
+
+**Voice:** Kokoro am_onyx (approved by PM)
+
+## Frictional note
+
+Each dated work folder carries its own `FRICTIONAL.md`, which logs the process behind that piece of work: what I tried and expected, where it resisted, what Claude or another person contributed and whether I accepted, changed or rejected it, and what is still open. Entries are dated and appended, never rewritten. Week 1 had no log made at the time, so its entry is a retrospective written on 12/05/2026 and is marked that way. See the [Fellows README](../README.md#frictional-logs).
