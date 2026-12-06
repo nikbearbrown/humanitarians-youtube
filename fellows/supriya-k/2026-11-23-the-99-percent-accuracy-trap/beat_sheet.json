@@ -1,0 +1,510 @@
+{
+  "metadata": {
+    "skill": "cli-explainer",
+    "tool": "claude",
+    "persona": "none",
+    "narrator_identity": "Supriya",
+    "channel": null,
+    "channel_title": "",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "typography": {
+      "serif": "EB Garamond",
+      "sans": "Montserrat",
+      "mono": "PT Mono"
+    },
+    "aspect_ratio": "16:9",
+    "resolution": "3840x2160",
+    "resolution_note": "4K target. compile.py --height 2160 (16:9) / --height 3840 (9:16), opt-in --vbitrate on both final encodes. ffprobe each master; if bitrate undershoots on flat frames, STOP and flag to Supriya — no padding without approval.",
+    "no_paid_services": true,
+    "shorts_length_flag": "NO shortened 9:16. ./art shorts must report 'under the cap → full reformat, no beats cut'. If measured audio exceeds ~170s, STOP and re-tighten — never drop a beat.",
+    "code_layout_note": "On-screen py/ excerpts ≤35-char lines, ≤17 lines (ClaudeCodeBeat fit floor), double blank lines collapsed.",
+    "composer_scale_note": "16:9 composer beats use ClaudeComposerAsk scale 1.5. ClaudeComposerAsk916 ignores it.",
+    "title": "The 99% Accuracy Trap",
+    "slug": "the-99-percent-accuracy-trap",
+    "topic": "CARD FRAUD · SCIKIT-LEARN · 148 FRAUDS",
+    "register": "plain language, no unexplained jargon; why accuracy hides rare misses, and what recall and precision measure, stated precisely",
+    "source": [
+      "py/data.py (ULB/Worldline credit-card fraud, OpenML 1597, MD5-checked), py/baseline.py (DummyClassifier most_frequent), py/model.py (logistic regression, cutoffs 0.9/0.5/0.1/0.01), py/score.py — scikit-learn 1.6.0; outputs in py/*.out, byte-identical on re-run.",
+      "Sources: Google ML Crash Course; ULB Fraud Detection Handbook ch. 4.2; Saito & Rehmsmeier, PLOS ONE 2015; scikit-learn docs; Dal Pozzolo et al. 2015 (dataset) — see FACTCHECK.md."
+    ],
+    "description": "Why a model can be 99% accurate and still catch nothing: on real card-fraud data, a model that never says fraud scores 99.83% while catching 0 of 148 frauds. Recall, precision, and the real trade-off.",
+    "date": "2026-12-05",
+    "gate_p": "PASS",
+    "gate_p_note": "Signed by Supriya Kushwaha 2026-12-05 (PEDAGOGY.md, given in session chat). Plan flags A–F approved as suggested; G, H: no change.",
+    "note": "CLI-explainer, 15-beat spine (two build cycles + explain/output beats). Branding (PM): exact intro; visible 'Supriya' on every beat. Counts only, no money (decision 2). Every demo number is parsed from py/*.out; quotes per FACTCHECK.md.",
+    "final_filenames": {
+      "16:9": "2026-11-23-the-99-percent-accuracy-trap.mp4",
+      "9:16": "2026-11-23-the-99-percent-accuracy-trap-vertical.mp4"
+    },
+    "total_estimated_duration_seconds": 169.7,
+    "build": {
+      "at": "2026-12-05T21:53:13",
+      "cut": "master",
+      "filled": 15,
+      "of": 15,
+      "slates": [],
+      "skin_warnings": [
+        "B14: palette=claude but the outro is 'ClaudeTitleOutroFilled' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW — exact required intro (PM).",
+      "narration_text": "Hi, I am Supriya and this video is about why a model can be 99% accurate and still catch nothing, and what to measure instead.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"can a model be 99% accurate and still useless?\"",
+            "topic": "CARD FRAUD · SCIKIT-LEARN · 148 FRAUDS",
+            "segment": "The 99% Accuracy Trap",
+            "greeting": "Hi, I am Supriya",
+            "runningText": "looking at the data…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5,
+            "output": [
+              "yes, when the thing you want is rare",
+              "ask what it caught"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "estimated_duration_s": 10.4,
+      "actual_duration_s": 8.49,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "PROBLEM",
+      "role_note": "Manim — 284,807 transactions, 492 fraud; never-says-fraud 99.83%, caught 0 of 148",
+      "narration_text": "Here's real card data: nearly two hundred eighty-five thousand transactions, four hundred ninety-two of them fraud. A model that never says fraud scores ninety-nine point eight three percent accuracy. It catches none of it.",
+      "visual_intent": "\"284,807 transactions · 492 fraud\" (`data.out`), a strip with the fraud share as a sliver (about 0.17%, Flag B). Then \"never says fraud\" → **99.83% accurate** → stamp \"caught 0 of 148\" (`baseline.out`). Chip \"ULB / Worldline · real transactions, Sept 2013\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B01_NeverSaysFraud",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "estimated_duration_s": 13.9,
+      "actual_duration_s": 14.44,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_NeverSaysFraud",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "CLI",
+      "role_note": "Cycle 1 ask — the do-nothing model",
+      "narration_text": "The ask. Score a model that never flags fraud, on the real data.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"score a model that never flags fraud on the real card-fraud data\"",
+            "topic": "CARD FRAUD · SCIKIT-LEARN · 148 FRAUDS",
+            "segment": "The Do-Nothing Model",
+            "greeting": "The ask,",
+            "runningText": "loading 284,807 transactions…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "estimated_duration_s": 5.8,
+      "actual_duration_s": 4.18,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 1, the actual code: py/baseline.py lines 9–14 verbatim.",
+      "narration_text": "This model ignores every input and always gives the most common answer: legitimate. We test it on thirty percent of the data we held back, with a hundred forty-eight frauds among them.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "baseline.py",
+            "code": "Xtr, Xte, ytr, yte = split()\ndumb = DummyClassifier(\n    strategy=\"most_frequent\")\ndumb.fit(Xtr, ytr)\npred = dumb.predict(Xte)\ns = score(yte, pred)",
+            "sparkLine": "Never says fraud.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "estimated_duration_s": 13.1,
+      "actual_duration_s": 11.48,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "OUTPUT",
+      "role_note": "Manim — the four boxes: 85,295 · 0 · 0 · 148 missed",
+      "narration_text": "Sort its answers into four boxes. Over eighty-five thousand legitimate transactions, correctly passed. Zero false alarms. Zero frauds caught. And a hundred forty-eight frauds, every one let through.",
+      "visual_intent": "the confusion matrix as four boxes (`baseline.out`): legit passed **85,295** · false alarms **0** · caught **0** · missed **148**, the last box in terracotta. Label \"confusion matrix\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B04_FourBoxes",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "estimated_duration_s": 11.6,
+      "actual_duration_s": 13.29,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_FourBoxes",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "EXPLAIN",
+      "role_note": "Manim — accuracy = right ÷ all; the 148 are 0.17% of the score",
+      "narration_text": "Accuracy is right answers divided by all answers. Ninety-nine point eight percent of transactions are legitimate, so getting those right is almost the entire score. Accuracy never asks about the fraud.",
+      "visual_intent": "accuracy = (85,295 + 0) ÷ 85,443 = 99.83%, the big box filling the numerator. \"the 148 missed: 0.17% of the score\". Quote chip, Google ML Crash Course: \"would score 99% on accuracy, despite being useless\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B05_WhyItHides",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "estimated_duration_s": 12.7,
+      "actual_duration_s": 13.27,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim:B05_WhyItHides",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "EXPLAIN",
+      "role_note": "Manim — recall 0 of 148; precision undefined",
+      "narration_text": "Two questions do. Recall: of the real frauds, how many did it catch? Zero of a hundred forty-eight. Precision: of its alarms, how many were real fraud? It raised none, so there's nothing to measure.",
+      "visual_intent": "recall = caught ÷ all real fraud = 0 ÷ 148 = **0%**; precision = real fraud among alarms ÷ alarms = 0 ÷ 0 = **undefined** (Flag D). Each question points at its boxes. Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B06_TwoQuestions",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "estimated_duration_s": 14.3,
+      "actual_duration_s": 12.84,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim:B06_TwoQuestions",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLI",
+      "role_note": "Cycle 2 — the change (revision)",
+      "narration_text": "The change. Train a real model that gives each transaction a fraud probability, then move the cutoff where it says fraud.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"train a real model, then move its fraud cutoff and score each setting\"",
+            "topic": "CARD FRAUD · SCIKIT-LEARN · 148 FRAUDS",
+            "segment": "Move The Cutoff",
+            "greeting": "The change,",
+            "runningText": "updating…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "estimated_duration_s": 8.9,
+      "actual_duration_s": 7.62,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 2, the actual code: py/model.py lines 17–30 verbatim.",
+      "narration_text": "It's a simple, standard model. Above the cutoff means fraud. We try four cutoffs, from ninety percent down to one percent, and score each one.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "model.py",
+            "code": "Xtr, Xte, ytr, yte = split()\nlr = make_pipeline(\n    StandardScaler(),\n    LogisticRegression(\n        max_iter=1000))\nlr.fit(Xtr, ytr)\n# fraud probability, each one\np = lr.predict_proba(Xte)[:, 1]\n\nif __name__ == \"__main__\":\n    for cut in (.9, .5, .1, .01):\n        flag = (p >= cut) * 1\n        s = score(yte, flag)\n        show(f\"cutoff {cut}\", s)",
+            "sparkLine": "Move the cutoff.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "estimated_duration_s": 10.4,
+      "actual_duration_s": 9.05,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "OUTPUT",
+      "role_note": "Manim — four cutoffs: accuracy frozen, caught 70→124, false alarms 7→178",
+      "narration_text": "Accuracy barely moves: ninety-nine point seven six to ninety-nine point nine three. But frauds caught climb from seventy to a hundred twenty-four, and false alarms from seven to a hundred seventy-eight.",
+      "visual_intent": "four rows from `model.out` (cutoff · accuracy · caught of 148 · false alarms). The accuracy column nearly frozen; the caught and false-alarm columns as growing bars. Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B09_FourCutoffs",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "estimated_duration_s": 12.7,
+      "actual_duration_s": 12.95,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B09.mp4",
+        "filled_by": "manim:B09_FourCutoffs",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "OUTPUT",
+      "role_note": "Manim — the twist: 124 caught at 99.76% < 0 caught at 99.83%",
+      "narration_text": "Now the twist. The setting that catches the most fraud, a hundred twenty-four of a hundred forty-eight, scores lower accuracy than the model that catches none. By accuracy, the useless model wins.",
+      "visual_intent": "two cards side by side: \"never says fraud · 99.83% · caught 0\" vs \"cutoff 1% · 99.76% · caught 124\". Stamp on the first: \"ranked higher by accuracy\". Quote chip, ULB handbook: \"an artifact of the class imbalance\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B10_TheTwist",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "estimated_duration_s": 13.1,
+      "actual_duration_s": 12.71,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B10.mp4",
+        "filled_by": "manim:B10_TheTwist",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "EXPLAIN",
+      "role_note": "Manim — the trade-off: recall up, precision down; costs decide",
+      "narration_text": "That's the real trade-off. Catching more fraud means more false alarms, and precision falls from ninety-one percent to forty-one. Which cutoff is right depends on what a missed fraud costs, compared with blocking an honest customer.",
+      "visual_intent": "recall rising (47% → 84%) against precision falling (91% → 41%) across the four cutoffs (`model.out`). Then the two costs: \"missed fraud\" ⇄ \"blocked honest customer\". Chip \"precision and recall often show an inverse relationship · Google ML Crash Course\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B11_TradeOff",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B11.mp3",
+      "estimated_duration_s": 14.6,
+      "actual_duration_s": 14.51,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B11.mp4",
+        "filled_by": "manim:B11_TradeOff",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SUMMARY",
+      "role_note": "Manim — the two questions",
+      "narration_text": "So for rare events, ask two questions: how many of the real cases did it catch, and how many of its alarms were real? Accuracy answers neither.",
+      "visual_intent": "the two questions as chips (\"recall: caught ÷ real cases\", \"precision: real ÷ alarms\"), then \"accuracy: right ÷ all — blind to rare misses\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B12_TwoQuestionsAgain",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B12.mp3",
+      "estimated_duration_s": 11.2,
+      "actual_duration_s": 9.6,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B12.mp4",
+        "filled_by": "manim:B12_TwoQuestionsAgain",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "NEXT STEPS",
+      "role_note": "HANDOFF LAW — 'Your turn.' prompt, read aloud and discussed",
+      "narration_text": "Your turn. Paste this into Claude: for my model, show the four outcome counts, precision and recall, and how they change as I move the cutoff. Look for the box accuracy hides.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"for my model, show the four outcome counts, precision and recall, and how they change as I move the cutoff\"",
+            "topic": "CARD FRAUD · SCIKIT-LEARN · 148 FRAUDS",
+            "segment": "Your Own Four Boxes",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B13.mp3",
+      "estimated_duration_s": 13.1,
+      "actual_duration_s": 11.48,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "OUTRO",
+      "role_note": "title-restate outro — LAST beat. Full-size visible handle 'Supriya'.",
+      "narration_text": "The ninety-nine percent accuracy trap. I am Supriya.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutroFilled",
+          "props": {
+            "title": "The 99% Accuracy Trap",
+            "handle": "Supriya",
+            "subline": "Built with Claude.",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B14.mp3",
+      "estimated_duration_s": 3.9,
+      "actual_duration_s": 3.18,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T21:53:13"
+      }
+    }
+  ]
+}
