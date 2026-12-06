@@ -9,7 +9,7 @@ Fact-checking the Medhavi cancer textbook for Humanitarians AI: first the chapte
 
 ## Work
 
-(Work folders are added below as they are posted.)
+* `2026-10-19-figure-factcheck/` — Pilot figure fact-check on Chapter 1 (7 figures): inventory, caption-blind image descriptions, caption comparison, and checks against approved sources.
 
 ## Frictional log
 
