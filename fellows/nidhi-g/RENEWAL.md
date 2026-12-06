@@ -30,8 +30,8 @@ Full version with more detail: [README: Completed Results](README.md#completed-r
 | 3 · 10-07 – 10-13 | 20.2 | [Progress](https://www.youtube.com/watch?v=t2tT4li77jM) · [STEM (late)](https://www.youtube.com/watch?v=bgagiyyImeI) | [Hours](HOURS.md#week-3-2026-10-07-to-2026-10-13) · [Progress log](2026-10-12-brutalist-installed/FRICTIONAL.md) · [STEM log](2026-10-22-stuff-or-search/FRICTIONAL.md) |
 | 4 · 10-14 – 10-20 | 20 | [Progress](https://www.youtube.com/watch?v=q5kbQpRghHs) · [STEM (late)](https://www.youtube.com/watch?v=rZhI6hPbIOs) | [Hours](HOURS.md#week-4-2026-10-14-to-2026-10-20) · [Progress log](2026-10-20-search-dont-read/FRICTIONAL.md) · [STEM log](2026-10-22-multi-hop-search/FRICTIONAL.md) |
 | 5 · 10-21 – 10-25 | 16 | [Progress](https://www.youtube.com/watch?v=uJVnuI_coE8) | [Hours](HOURS.md#week-5-2026-10-21-to-2026-10-27-in-progress) · [Progress log](2026-10-24-myelin-habits/FRICTIONAL.md) |
-| 6 · 10-28 – 11-03 | | | |
-| 7 · 11-04 – 11-10 | | | |
+| 6 · 10-28 – 11-03 | | — (very limited access to Claude; could not generate Brutalist videos) | |
+| 7 · 11-04 – 11-10 | | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 8 · 11-11 – 11-17 | | | |
 | 9 · 11-18 – 11-24 | | | |
 | 10 · 11-25 – 12-01 | | | |

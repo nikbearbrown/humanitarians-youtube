@@ -23,8 +23,8 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 3 | 2026-10-07 – 10-13 | 20.2 | 10.2 | 10 | |
 | 4 | 2026-10-14 – 10-20 | 20 | 10 | 10 | |
 | 5 | 2026-10-21 – 10-27 | 16 (so far) | 10 | 6 | In progress (as of 2026-10-25) |
-| 6 | 2026-10-28 – 11-03 | | | | |
-| 7 | 2026-11-04 – 11-10 | | | | |
+| 6 | 2026-10-28 – 11-03 | | | | Very limited access to Claude; could not generate Brutalist videos. |
+| 7 | 2026-11-04 – 11-10 | | | | Very limited access to Claude; could not generate Brutalist videos. |
 | 8 | 2026-11-11 – 11-17 | | | | |
 | 9 | 2026-11-18 – 11-24 | | | | |
 | 10 | 2026-11-25 – 12-01 | | | | |
