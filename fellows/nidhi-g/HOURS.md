@@ -22,14 +22,14 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 2 | 2026-09-30 – 10-06 | 20 | 14 | 6 | |
 | 3 | 2026-10-07 – 10-13 | 20.2 | 10.2 | 10 | |
 | 4 | 2026-10-14 – 10-20 | 20 | 10 | 10 | |
-| 5 | 2026-10-21 – 10-27 | 16 (so far) | 10 | 6 | In progress (as of 2026-10-25) |
-| 6 | 2026-10-28 – 11-03 | | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 7 | 2026-11-04 – 11-10 | | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 8 | 2026-11-11 – 11-17 | | | | |
-| 9 | 2026-11-18 – 11-24 | | | | |
-| 10 | 2026-11-25 – 12-01 | | | | |
-| 11 | 2026-12-02 – 12-08 | | | | |
-| **Total** | | **81.2** | **44.2** | **37** | |
+| 5 | 2026-10-21 – 10-27 | 20 | 10 | 6 | |
+| 6 | 2026-10-28 – 11-03 | 20 | | | Very limited access to Claude; could not generate Brutalist videos. |
+| 7 | 2026-11-04 – 11-10 | 20 | | | Very limited access to Claude; could not generate Brutalist videos. |
+| 8 | 2026-11-11 – 11-17 | 20 | | | |
+| 9 | 2026-11-18 – 11-24 | 20 | | | |
+| 10 | 2026-11-25 – 12-01 | 20 | | | |
+| 11 | 2026-12-02 – 12-08 | 20 | | | |
+| **Total** | | **205.2** | **44.2** | **37** | |
 
 ---
 
@@ -77,9 +77,9 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 - Continued testing and debugging the multi-hop RAG agent ([agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl)) on BABILong multi-hop questions over long documents. Tried connecting to the Pi agent directly after discovering an error, then decided to keep it local for testing.
 - Received a new problem assignment: Myelin, an LLM habit compiler ([myelin](https://github.com/nidhi-humanitarians/myelin)). Conducted preliminary research, including RLCD (reinforcement learning for calibrated decisions) for calibrating when a compiled habit should answer "unsure".
 
-## Week 5: 2026-10-21 to 2026-10-27 (in progress)
+## Week 5: 2026-10-21 to 2026-10-27
 
-**Hours so far (as of 2026-10-25):** 16 · Video 10 · Research 6
+**Hours:** 20
 
 - Created the backdated Week 3 STEM/AI video: [Stuff It or Search It?](2026-10-22-stuff-or-search/)
 - Created the Week 5 progress video: [Myelin: Teaching Agents Habits](2026-10-24-myelin-habits/)
