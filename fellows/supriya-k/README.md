@@ -6,7 +6,7 @@
 
 ## What's in this folder
 
-15 dated work folders, one per weekly report or video (weeks 1-15):
+16 dated work folders, one per weekly report or video (weeks 1-16):
 
 - `2026-08-03-data-analyst-book/`
 - `data-analyst-interview-prep-week2-3-4/2026-08-10-data-analyst-interview-prep-end-to-end-part1/`
@@ -23,6 +23,7 @@
 - `2026-10-26-why-rag-came-into-picture/`
 - `2026-11-02-from-rules-to-rag/`
 - `2026-11-09-why-ai-cant-count-letters/`
+- `2026-11-16-why-ai-confidently-lies/`
 
 Earlier versions, kept as uploaded:
 
@@ -61,4 +62,5 @@ performance review. See <https://www.humanitarians.ai/fellows> for what an entry
 | Week 13 (Oct 26-Nov 1) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-26-why-rag-came-into-picture.mp4` / `-vertical.mp4` |
 | Week 14 (Nov 2-8) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-02-from-rules-to-rag.mp4` / `-vertical.mp4` |
 | Week 15 (Nov 9-15) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-09-why-ai-cant-count-letters.mp4` / `-vertical.mp4` |
+| Week 16 (Nov 16-22) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-16-why-ai-confidently-lies.mp4` / `-vertical.mp4` |
 
