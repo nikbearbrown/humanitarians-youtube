@@ -11,6 +11,8 @@ Fact-checking the Medhavi cancer textbook for Humanitarians AI: first the chapte
 
 * `2026-10-19-figure-factcheck/` — Pilot figure fact-check on Chapter 1 (7 figures): inventory, caption-blind image descriptions, caption comparison, and checks against approved sources.
 
+* `2026-11-02-figure-factcheck/` — Figure fact-check for Chapters 2, 4, 5, 6, 7 and 8, with urgency levels for every issue.
+
 ## Frictional log
 
 Every work folder here has its own `FRICTIONAL.md`: a dated record of what was tried and expected, where the work resisted and what was done next, what Claude or another person contributed and what was accepted, changed or rejected, and what is understood or still open. Entries are appended, never rewritten. Entries written after the week they describe are labeled as such. See https://www.humanitarians.ai/fellows.
