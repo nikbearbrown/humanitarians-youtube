@@ -5,7 +5,7 @@
 - **Project Manager:** Shilpa V.
 - **Supervisor:** Dev S.
 - **Hours:** 20
-- **Brutalist progress video:** to be rendered
+- **Brutalist progress video:** [Watch on Drive](https://drive.google.com/file/d/1VyhBxG_DMherrOESQTsumDEIsAxlJAZr/view?usp=sharing)
 
 ## What I worked on
 
@@ -30,4 +30,4 @@
 
 ## Status
 
-Beat sheet ready to render with Brutalist. No audio or video has been generated yet.
+Rendered with Brutalist (Kokoro am_onyx); video linked above.

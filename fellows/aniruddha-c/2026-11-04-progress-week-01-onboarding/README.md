@@ -5,7 +5,7 @@
 - **Project Manager:** Shilpa V.
 - **Supervisor:** Dev S.
 - **Hours:** 21
-- **Brutalist progress video:** to be rendered
+- **Brutalist progress video:** [Watch on Drive](https://drive.google.com/file/d/1LZQGlXJaqsohBwCm5DYDbwSPn_Av3_HH/view?usp=sharing)
 
 ## What I worked on
 
@@ -27,7 +27,7 @@ Intervene to Debug did not exist yet in Week 1. It was proposed on Nov 19 and ap
 
 ## Videos for Week 1
 
-- **Brutalist progress video (this folder):** to be rendered. This is the Week 1 progress video.
+- **Brutalist progress video (this folder):** [Watch on Drive](https://drive.google.com/file/d/1LZQGlXJaqsohBwCm5DYDbwSPn_Av3_HH/view?usp=sharing). This is the Week 1 progress video.
 - The "[Week 1 explainer video](https://drive.google.com/file/d/1tgy-UkSkHna_axOX_RmjclLPoX6nmNaE/view?usp=sharing)" linked in the renewal report was made with Python/ffmpeg, not Brutalist.
 
 ## Files
@@ -38,4 +38,4 @@ Intervene to Debug did not exist yet in Week 1. It was proposed on Nov 19 and ap
 
 ## Status
 
-Beat sheet ready to render with Brutalist. No audio or video has been generated yet.
+Rendered with Brutalist (Kokoro am_onyx); video linked above.

@@ -1,6 +1,6 @@
 # Frictional log: Week 5 progress update (time budget)
 
-## 12/05/2026, retrospective entry, written 12/05/2026 about Week 5 (12/03/2026–12/09/2026, in progress, covering work through 12/05/2026)
+## 12/05/2026, retrospective entry, written 12/05/2026 about Week 5 (12/03/2026–12/09/2026)
 
 > Retrospective entry: written on 12/05/2026, not during the week. Cross-checked against HOURS.md, the renewal report and the team-work records.
 
