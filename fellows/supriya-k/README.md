@@ -26,6 +26,7 @@
 - `2026-11-16-why-ai-confidently-lies/`
 - `2026-11-23-the-99-percent-accuracy-trap/`
 - `2026-11-30-why-more-data-doesnt-always-mean-a-better-model/`
+- `2026-12-07-what-a-vector-database-actually-does-differently/`
 
 Earlier versions, kept as uploaded:
 
@@ -67,4 +68,5 @@ performance review. See <https://www.humanitarians.ai/fellows> for what an entry
 | Week 16 (Nov 16-22) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-16-why-ai-confidently-lies.mp4` / `-vertical.mp4` |
 | Week 17 (Nov 23-29) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-23-the-99-percent-accuracy-trap.mp4` / `-vertical.mp4` |
 | Week 18 (Nov 30-Dec 6) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-30-why-more-data-doesnt-always-mean-a-better-model.mp4` / `-vertical.mp4` |
+| Week 19 (Dec 7-13) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-07-what-a-vector-database-actually-does-differently.mp4` / `-vertical.mp4` |
 
