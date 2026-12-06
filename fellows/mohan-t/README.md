@@ -2,15 +2,16 @@
 
 **Role:** Full Stack Developer  
 **Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign  
-**PM:** Nina Harris  
+**PM:** Nina Harris (to 14 Nov 2026) · Durga Sai Tanmay Sangam (from 15 Nov 2026)  
 **GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)
 
 ## What's in this folder
 
 - [RENEWAL.md](RENEWAL.md) — renewal request for 1 Nov — 30 Nov 2026.
 - [HOURS.md](HOURS.md) — weekly hours.
-- One dated folder per week of work. Each holds the video's beat sheets, a fact-check of every
-  on-screen claim, its sources and a `FRICTIONAL.md` log. Rendered videos (16:9 and 9:16) are on Drive.
+- One dated folder per week of work. Each names the project and project manager, and holds weekly
+  summary slides (`slides.pdf`), the video's beat sheets, a fact-check of every on-screen claim, its
+  sources and a `FRICTIONAL.md` log. Rendered videos (16:9 and 9:16) are on Drive.
 
 | Week | Work | Folder |
 |---|---|---|

@@ -10,6 +10,9 @@ A backup only counts once it has been restored and checked.
 | **Beats** | 9 · `ai-explainer` spine |
 | **Brand** | `claude-hai` · `@HumanitariansAI` |
 | **Presenter** | Mohan T. |
+| **Project** | Project Ledger — timesheet redesign |
+| **Project manager** | Durga Sai Tanmay Sangam |
+| **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
 | **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignStaging2_MohanT.mp4`, `vertical/TimesheetRedesignStaging2_MohanT.mp4` |
 

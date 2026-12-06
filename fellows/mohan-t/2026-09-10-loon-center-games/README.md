@@ -10,6 +10,9 @@ Four separate games became one link a museum partner can use.
 | **Beats** | 9 · `ai-explainer` spine |
 | **Brand** | `claude-hai` · `@HumanitariansAI` |
 | **Presenter** | Mohan T. |
+| **Project** | National Loon Center — educational games |
+| **Project manager** | Nina Harris |
+| **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
 | **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/LoonCenterGames_MohanT.mp4`, `vertical/LoonCenterGames_MohanT.mp4` |
 

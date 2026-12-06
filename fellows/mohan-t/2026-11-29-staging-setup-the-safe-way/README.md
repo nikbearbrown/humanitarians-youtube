@@ -10,6 +10,9 @@ When a secret shows up somewhere it shouldn't, change it — don't just hide it.
 | **Beats** | 9 · `ai-explainer` spine |
 | **Brand** | `claude-hai` · `@HumanitariansAI` |
 | **Presenter** | Mohan T. |
+| **Project** | Project Ledger — timesheet redesign |
+| **Project manager** | Durga Sai Tanmay Sangam |
+| **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
 | **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignStaging1_MohanT.mp4`, `vertical/TimesheetRedesignStaging1_MohanT.mp4` |
 
