@@ -1,0 +1,109 @@
+# Hours and Weekly Progress
+
+- **Project:** Intervene to Debug (RL Environments)
+- **Research vertical:** Causal Science (Nenyax-AI team-work)
+- **Repository:** [Nenyax-AI/team-work](https://github.com/Nenyax-AI/team-work) · [Project folder: intervene-to-debug](https://github.com/Nenyax-AI/team-work/tree/main/projects/causal-science/intervene-to-debug)
+- **Project Manager:** Shilpa V.
+- **Supervisor:** Dev S.
+- **Current agreement dates:** 11/04/2026 to 11/30/2026 (November 4, 2026 – November 30, 2026)
+
+## Summary
+
+| Week | Dates | Actual hours | Focus | Evidence |
+|---|---|---|---|---|
+| Week 1 | Nov 4 – Nov 11, 2026 | 21 | Onboarding, program guidelines and background research | [Week 1 details](#week-1--nov-4--nov-11-2026)|
+| Week 2 | Nov 12 – Nov 18, 2026 | 23 | Research exploration and first two proposals | [Work log](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md) |
+| Week 3 | Nov 19 – Nov 25, 2026 | 26 | Project approval, setup, simulator and first hypothesis test | [PR #29](https://github.com/Nenyax-AI/team-work/pull/29) · [PR #30](https://github.com/Nenyax-AI/team-work/pull/30) · [PR #33](https://github.com/Nenyax-AI/team-work/pull/33) |
+| Week 4 | Nov 26 – Dec 2, 2026 | 20 | Noisy interventions | [Week 4 details](#week-4--nov-26--dec-2-2026) · [PR #40](https://github.com/Nenyax-AI/team-work/pull/40) |
+| Week 5 | Dec 3 – Dec 9, 2026 (in progress) | 23 | Time budget and accuracy-vs-budget study | [Week 5 details](#week-5--dec-3--dec-9-2026-in-progress) · [PR #41](https://github.com/Nenyax-AI/team-work/pull/41) |
+| **Total** | | **113** | | |
+
+Related work: [AIOpsLab](https://arxiv.org/abs/2501.06706) · [Cloud-OpsBench](https://arxiv.org/abs/2603.00468). These benchmarks evaluate agents on root cause analysis; this project isolates whether intervening beats observing.
+
+---
+
+## Week 1 · Nov 4 – Nov 11, 2026
+
+**Actual hours:** 21
+
+**Work done:**
+- Signed the fellowship agreement and completed onboarding.
+- Learned the Fellows program guidelines: weekly work logs, required videos, hours documentation and renewal requirements.
+- Studied the Nenyax-AI Research Frontiers program: the 12 research verticals, how projects are proposed, approved and organized, and the project folder rules.
+- Researched background literature and found articles across candidate research areas to identify open problems for a project proposal.
+
+**Evidence:** Background reading and program onboarding; no dated log was kept for this week.
+
+## Week 2 · Nov 12 – Nov 18, 2026
+
+**Actual hours:** 23
+
+**Work done:**
+- Explored all 12 Research Frontiers verticals and every existing project to avoid overlap.
+- Proposed a RAG-based knowledge retrieval idea (Nov 17); dropped after PM feedback because existing document-processing tools already cover it.
+- Proposed a prompt-cache reuse idea for agent workloads (Nov 18); dropped after PM feedback because existing tools already cover it.
+
+**Evidence:**
+- [Work log: 2026-11-14 to 2026-11-20](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md)
+
+---
+
+## Week 3 · Nov 19 – Nov 25, 2026
+
+**Actual hours:** 26
+
+**Work done:**
+- **Nov 19:** Proposed Intervene to Debug, a simulated environment that tests whether AI agents find the root cause of system failures faster by running experiments than by reading logs.
+- **Nov 21:** Project approved by Dhruv.
+- **Nov 22:** Set up the ArkenOS workspace and the project folder with README (problem statement, hypothesis, approach, end goal, plan) and a dated work log.
+- **Nov 23:** Built simulator v1: 5 services in a dependency graph, one hidden root cause per seeded episode, noisy metrics, a misleading CPU decoy, a Gymnasium interface and 12 tests. Finding: the root cause could be identified from latency alone (100%), so the environment needed redesign.
+- **Nov 25:** Made observations ambiguous and added restart interventions, held-out test seeds and an experimenter baseline (21 tests). On 100 held-out episodes: log-readers 54% and 59%, experimenter 100% at about twice the time cost (upper bound, because interventions are currently noise-free).
+
+**Evidence:**
+- [Work log: approval](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md)
+- [PR #29: project setup, README and work log](https://github.com/Nenyax-AI/team-work/pull/29)
+- [PR #30: simulator v1, 12 tests, two baselines](https://github.com/Nenyax-AI/team-work/pull/30)
+- [PR #33: interventions, ambiguous observations, held-out seeds, 21 tests](https://github.com/Nenyax-AI/team-work/pull/33)
+
+
+---
+
+## Week 4 · Nov 26 – Dec 2, 2026
+
+**Actual hours:** 20
+
+**Work done:**
+- **Dec 2 (work log date):** Made restart interventions noisy: restarting the true root cause works only with probability p (default 0.8), recovery can be partial, and restarting a non-root service causes a brief false improvement with probability q (default 0.1). With p=1, q=0 the old noise-free episodes are reproduced exactly (checked against golden traces).
+- Experimenter: an unclear recovery gets a second read before declaring. `run_demo.py` runs all baselines noise-free and noisy. Updated the project plan.
+- Tests: 30 passing (the 21 earlier tests unchanged).
+- On 100 held-out episodes (noisy, p=0.8, q=0.1): log-readers 54% and 59% (unchanged), experimenter 88% at 11.9 average time units (down from 100% at 11.0 noise-free). 10 of the 12 misses were a failed root restart; 2 were accepted false improvements.
+
+**Evidence:**
+- [Work log: 2026-12-02 entry](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md)
+- [PR #40: updated plan and noisy interventions, 30 tests](https://github.com/Nenyax-AI/team-work/pull/40) (commit [0c5149a](https://github.com/Nenyax-AI/team-work/commit/0c5149a5cd85882ba638cf18483693e0e981909b); committed and merged 12/05/2026)
+
+---
+
+## Week 5 · Dec 3 – Dec 9, 2026 (in progress)
+
+**Actual hours:** 23 (week in progress; ends 12/09/2026)
+
+**Work done so far:**
+- **Dec 5:** Added a time budget: an agent that runs out of time before declaring fails the episode.
+- Added Experimenter v2: retries a failed restart once, confirms any improvement with a second read, and declares its best remaining suspect when it cannot afford another test. Tuned its cut-offs on training seeds only (the accuracy surface was nearly flat, 73.2–73.6%).
+- Ran an accuracy-vs-budget sweep (budgets 6–20 and no limit, noisy setting, 100 held-out episodes): v2 matches the best log-reader (59%) below budget 10, edges ahead at 10–12 (62%, within noise), reaches 90% at 15 and 100% with no limit (14.9 average time units). v1, which ignores the budget, scores below the log-readers at every budget under 15.
+- Tests: 46 passing (all 30 earlier tests unchanged).
+
+**Evidence:**
+- [Work log: 2026-12-05 entry](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md)
+- [PR #41: time budget, experimenter v2, accuracy-vs-budget sweep, 46 tests](https://github.com/Nenyax-AI/team-work/pull/41) (commit [e0f1a46](https://github.com/Nenyax-AI/team-work/commit/e0f1a462c582d502178080bf20753f95eabb3d78))
+- [results/budget_sweep.csv](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/budget_sweep.csv) · [results/accuracy_vs_budget.png](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/accuracy_vs_budget.png) · [results/tune_cutoffs.csv](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/tune_cutoffs.csv)
+
+---
+
+## Related work
+
+These benchmarks evaluate AI agents on root cause analysis in cloud systems. Intervene to Debug differs by isolating one question neither answers directly: whether running interventions beats passive observation, and at what time cost.
+
+- [AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds (Microsoft Research, 2025)](https://arxiv.org/abs/2501.06706): deploys microservice environments, injects faults and evaluates LLM agents on operations tasks.
+- [Cloud-OpsBench: A Reproducible Benchmark for Agentic Root Cause Analysis in Cloud Systems (2026)](https://arxiv.org/abs/2603.00468): a reproducible benchmark that evaluates active reasoning in agentic root cause analysis across many Kubernetes fault types.

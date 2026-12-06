@@ -6,9 +6,11 @@ Claude-branded explainers and weekly research / build reports.
 
 Weekly-report series: **`af_bella` (Bella)**.
 
-These Claude-branded explainer cuts use **`am_onyx` (Liam, in for Komal)**,
+These Claude-branded explainer cuts use **`am_onyx` (Max, in for Komal)**,
 recorded in each episode `beat_sheet.json`. That is a documented creator-cut
-choice, not a silent per-episode default.
+choice, not a silent per-episode default. Standing narrator is **Max**.
+Do not use Liam — this voice cannot say it as Lee-um. Never splice two clips.
+See `LIAM-VOICE.md`.
 
 Channel chip on these cuts: `Komal`. House channel: `@HumanitariansAI`.
 
@@ -21,6 +23,38 @@ Channel chip on these cuts: `Komal`. House channel: `@HumanitariansAI`.
 - [2026-08-21 Madison Weekly — Scope Locked.](./2026-08-21-madison-weekly-scope-cvat/)
 - [2026-08-28 Archetype Engine.](./2026-08-28-jungian-archetypes/)
 - [2026-08-28 Madison Weekly — Aug 28.](./2026-08-28-madison-weekly-aug-28/)
+- [2026-09-04 The Loop.](./2026-09-04-luxury-the-loop/)
+- [2026-09-04 Madison Weekly — Sep 4.](./2026-09-04-madison-weekly-sep-4/)
+- [2026-09-11 The Owned Face.](./2026-09-11-owned-face/)
+- [2026-09-11 Madison Weekly — Sep 11.](./2026-09-11-madison-weekly/)
+- [2026-09-17 The Ruler.](./2026-09-17-the-ruler/)
+- [2026-09-18 Madison Weekly — Sep 18.](./2026-09-18-madison-weekly/)
+- [2026-09-25 The Persona File.](./2026-09-25-brand-personas/)
+- [2026-09-25 Madison Weekly — Sep 25.](./2026-09-25-madison-weekly/)
+- [2026-10-03 The Agent's Cart.](./2026-10-03-agentic-commerce/)
+- [2026-10-03 Madison Weekly — Oct 3.](./2026-10-03-madison-weekly/)
+- [2026-10-09 The Query That Looks.](./2026-10-09-image-search/)
+- [2026-10-09 Madison Weekly — Oct 9.](./2026-10-09-madison-weekly/)
+- [2026-10-16 The Open File.](./2026-10-16-open-file/)
+- [2026-10-16 Madison Weekly — Oct 16.](./2026-10-16-madison-weekly/)
+- [2026-10-23 The Empty Frame.](./2026-10-23-empty-frame/)
+- [2026-11-06 The Bought Room.](./2026-11-06-bought-room/)
+- [2026-11-06 Madison Weekly — Nov 6.](./2026-11-06-madison-weekly/)
+- [2026-11-13 The Same Question.](./2026-11-13-same-question/)
+- [2026-11-20 Madison Weekly — Nov 20.](./2026-11-20-madison-weekly/)
+- [2026-11-27 The Loud Quiet.](./2026-11-27-loud-quiet/)
+- [2026-11-27 Madison Weekly — Nov 27.](./2026-11-27-madison-weekly/)
+- [2026-12-03 The House Voice.](./2026-12-03-house-voice/)
+- [2026-12-04 Madison Weekly — Dec 4.](./2026-12-04-madison-weekly/)
+
+## Frictional log
+
+Every work subfolder here carries its own `FRICTIONAL.md` — a dated record of the process
+behind that specific piece of work, kept beside the evidence it describes: what was tried
+and expected, where it resisted and what was done next, what Claude or another person
+contributed and what was accepted, changed or rejected, and what is now understood or
+still open. Append as you go; never rewrite an earlier entry. It is not graded and not a
+performance review. See <https://www.humanitarians.ai/fellows> for what an entry contains.
 
 <!-- BEGIN BRUTALIST REBUILD GUIDE -->
 
