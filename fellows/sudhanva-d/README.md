@@ -27,6 +27,9 @@ Renewal requests: [renewal-requests/](renewal-requests/).
 - [Week 6: November 29](2026-11-29-rl-environments/): requiring two pullers in the RL Environments free world (every learner loses 1.0–2.3 points; IQL stays level with VDN at 1M steps), sampled scores logged during training, and a PPO screen whose winner trailed the defaults on fresh seeds, plus a winner's-curse explainer. [Frictional log](2026-11-29-rl-environments/FRICTIONAL.md)
   - [ant-head-rl-research/](2026-11-29-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
   - [winners-curse/](2026-11-29-rl-environments/winners-curse/): explainer beat sheets, 16:9 and 9:16
+- [Week 7: December 6](2026-12-06-rl-environments/): tuned VDN and QMIX trained to 3M steps in the RL Environments project (grid 10.67 and 11.14; behind PPO in the free world at the same budget), a probe showing value-based holders split on near-tied action values at little cost, and the two-puller free world at 3M steps, where PPO pulls ahead, plus a discount-factor explainer. [Report and Frictional log](2026-12-06-rl-environments/FRICTIONAL.md) · [Slides](2026-12-06-rl-environments/slides.html)
+  - [ant-head-rl-research/](2026-12-06-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
+  - [discount-factor/](2026-12-06-rl-environments/discount-factor/): explainer beat sheets, 16:9 and 9:16
 
 ## Voice
 

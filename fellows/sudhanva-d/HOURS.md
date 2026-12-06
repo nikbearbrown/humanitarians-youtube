@@ -8,7 +8,7 @@
 
 ---
 
-## Summary of Weekly Hours (Weeks 1–6)
+## Summary of Weekly Hours (Weeks 1–7)
 
 | Week & Dates | Folder | Research, Engineering & Video Hrs | Documentation Hrs | Meetings Hrs | Total Hours | Evidence Links |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -18,7 +18,8 @@
 | **Week 4** · Nov 9 – Nov 15, 2026 | [`2026-11-15-rl-environments/`](2026-11-15-rl-environments/) | 21.0 | 1.0 | 1.0 | **23.0** | [Hours](2026-11-15-rl-environments/HOURS.md) · [Report & Friction](2026-11-15-rl-environments/FRICTIONAL.md) · Update [16:9](https://drive.google.com/file/d/1J9dj7HdDP6suvWiFXkZs_uL8dK1Nd6GV/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1vC2mkYfr6dm9lsm8iUy52Ev045bQgo9k/view?usp=sharing) · Explainer [16:9](https://drive.google.com/file/d/1g1ZRvAbBfr3G_dTaR5guYI8z3eTj6qCt/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1curbwG4Zqr1iNL5UhczN2F2p6XzZzjqX/view?usp=sharing) |
 | **Week 5** · Nov 16 – Nov 22, 2026 | [`2026-11-22-rl-environments/`](2026-11-22-rl-environments/) | 23.0 | 2.0 | 0.5 | **25.5** | [Hours](2026-11-22-rl-environments/HOURS.md) · [Report & Friction](2026-11-22-rl-environments/FRICTIONAL.md) · Update [16:9](https://drive.google.com/file/d/1WKsM7oCrWpoegIH3LdKKdMeDZOLAUqDJ/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1dBu1S78Uozv7ub8eK0RsoymXgjoWtI20/view?usp=sharing) · Explainer [16:9](https://drive.google.com/file/d/1tswge_MZtiulv8O_554tqwXmMlLE5OH8/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1ePoxFQde7ZXdspUD4OLm4s9Xm_Sp7WXE/view?usp=sharing) |
 | **Week 6** · Nov 23 – Nov 29, 2026 | [`2026-11-29-rl-environments/`](2026-11-29-rl-environments/) | 20.0 | 1.0 | — | **21.0** | [Hours](2026-11-29-rl-environments/HOURS.md) · [Report & Friction](2026-11-29-rl-environments/FRICTIONAL.md) · Update [16:9](https://drive.google.com/file/d/1i2n42UB53XT-1BZx1dsB70_iJ5YppuT9/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1yaDc1LIZ-rXsI7sYiWQyQDlXnQ9h0s8Z/view?usp=sharing) · Explainer [16:9](https://drive.google.com/file/d/1846zbumIUD_UQ5yejqiogl6RE1aUgJj4/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1Dwpctaund72nzt8Rfgs2wWM1x31Xd5FV/view?usp=sharing) |
-| **Total (Weeks 1–6)** | | **122.0** | **7.5** | **3.0** | **132.5** | |
+| **Week 7** · Nov 30 – Dec 6, 2026 | [`2026-12-06-rl-environments/`](2026-12-06-rl-environments/) | 22.0 | 1.0 | — | **23.0** | [Hours](2026-12-06-rl-environments/HOURS.md) · [Report & Friction](2026-12-06-rl-environments/FRICTIONAL.md) · [Slides](2026-12-06-rl-environments/slides.html) · Update [16:9](https://drive.google.com/file/d/11cM5XQ6L87xFKEiLLWlhNKZsarg3x0so/view?usp=sharing) · [9:16](https://drive.google.com/file/d/12MB_rAN9J84spiav2-vxZo-Bhjqj95Ql/view?usp=sharing) · Explainer [16:9](https://drive.google.com/file/d/1lTLfCSzixjr1qvw5O1eGH5CBNN--waKO/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1KgzgXPRWLzNBCKoBL-QZ-lZJuW2nSn7u/view?usp=sharing) |
+| **Total (Weeks 1–7)** | | **144.0** | **8.5** | **3.0** | **155.5** | |
 
 **Weeks below 20 hours:** none.  
 **Meetings:** I did not attend the weekly meeting in Week 1.
