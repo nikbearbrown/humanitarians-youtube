@@ -28,8 +28,8 @@ tracker reads that starting ledger itself, from the company's last report, and t
 - **Does it know when it is wrong?** The self-checks flagged 17 of the 50 quarters that ended
   wrong. Investigators settled 21 of 67 open questions but changed no graded bond.
 - **Checked again on unread reports.** The answer key agreed on 4 of 5 fresh reports.
-- **The week's gate is recorded as delegated, not cleared.** The work was handed to Claude end
-  to end and has not yet been reviewed by a person.
+- **The week's gate is cleared.** I reviewed the week's outputs manually and cleared the gate
+  (recorded 2026-12-05).
 
 ## Files
 

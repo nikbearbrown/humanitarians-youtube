@@ -21,5 +21,6 @@
 | 2026-11-09 - 2026-11-15 | [2026-11-13-Running-full-episodes-from-filings-to-ledger](../2026-11-13-Running-full-episodes-from-filings-to-ledger/) | [scheduling-the-night](../../../claude-for-astronomy/scheduling-the-night/) | 21.0 | [FRICTIONAL.md](../2026-11-13-Running-full-episodes-from-filings-to-ledger/FRICTIONAL.md) | [2026-11-13-weekly-hours.md](./2026-11-13-weekly-hours.md) |
 | 2026-11-16 - 2026-11-22 | [2026-11-20-Reading-the-opening-ledger-instead-of-borrowing-it](../2026-11-20-Reading-the-opening-ledger-instead-of-borrowing-it/) | — | 21.0 | [FRICTIONAL.md](../2026-11-20-Reading-the-opening-ledger-instead-of-borrowing-it/FRICTIONAL.md) | [2026-11-20-weekly-hours.md](./2026-11-20-weekly-hours.md) |
 | 2026-11-23 - 2026-11-29 | [2026-11-27-Freezing-v1-and-running-the-dev-window-unattended](../2026-11-27-Freezing-v1-and-running-the-dev-window-unattended/) | — | 21.0 | [FRICTIONAL.md](../2026-11-27-Freezing-v1-and-running-the-dev-window-unattended/FRICTIONAL.md) | [2026-11-27-weekly-hours.md](./2026-11-27-weekly-hours.md) |
+| 2026-11-30 - 2026-12-06 | [2026-12-04-Testing-an-AI-agent-on-data-it-has-never-seen](../2026-12-04-Testing-an-AI-agent-on-data-it-has-never-seen/) | — | 21.0 | [FRICTIONAL.md](../2026-12-04-Testing-an-AI-agent-on-data-it-has-never-seen/FRICTIONAL.md) | [2026-12-04-weekly-hours.md](./2026-12-04-weekly-hours.md) |
 
-**Total: 399.0 hours across 19 weeks** - 338.0 on project work and 61.0 on the STEM videos.
+**Total: 420.0 hours across 20 weeks** - 356.0 on project work and 64.0 on the STEM videos.

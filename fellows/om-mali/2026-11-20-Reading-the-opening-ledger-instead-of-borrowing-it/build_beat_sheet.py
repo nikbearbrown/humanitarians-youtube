@@ -37,8 +37,8 @@ counts, or B04 has nothing to show.
 THREE CLAIMS ARE NOT MEASURED in figdata.json. They come from narration_script.md,
 FRICTIONAL.md and the project documents, are passed as named constants below, and every
 screen that uses one says where it came from:
-  · GATE_RECORD    — the week is recorded DELEGATED, not CLEARED; no person has reviewed it
-  · JUDGMENTS      — which rows are instruments is qwen3:4b's judgment, not a person's
+  · GATE_RECORD    — the week is CLEARED by Om Mali after manual review (recorded 2026-12-05)
+  · JUDGMENTS      — which rows are instruments is qwen3:4b's judgment, reviewed by Om
   · ORACLE_WAS     — the borrowed start was a deliberate ablation (A4), not an oversight
 
 Usage:  python build_beat_sheet.py            (writes beat_sheet.json)
@@ -160,12 +160,12 @@ def sentence_case(text: str) -> str:
     """
     return text[:1].upper() + text[1:]
 GATE_RECORD = {
-    "state": "DELEGATED",
-    "not": "CLEARED",
-    "where": "manifests/week6_gate.json",
-    "note": "Handed to Claude end to end before the week started. The one decision taken "
-            "during it was to resume the runs after the laptop ran low on memory. No "
-            "person has reviewed the transcriptions or the results — for weeks 3 to 6.",
+    "state": "CLEARED",
+    "by": "Om Mali after manual review (recorded 2026-12-05)",
+    "where": "logs/RUN_LOG.md, 2026-12-05",
+    "note": "Claude Code wrote the code and ran the jobs to my plan. I resumed the runs "
+            "after the laptop ran low on memory, reviewed the transcriptions and the "
+            "results manually, and cleared the gate (recorded 2026-12-05).",
 }
 JUDGMENTS = {
     "model": OP["model"],
@@ -496,8 +496,7 @@ beats.append(beat(
     "The limits. All of this is development quarters; the test split is still untouched. "
     "The opening reader was graded against the same answer key that supplies the borrowed "
     "start. Total debt lands within two percent on twenty-six of seventy-nine quarters — "
-    "the weakest number here. And the gate says delegated, not cleared: nobody has reviewed "
-    "any of it.",
+    "the weakest number here. And I reviewed the week's work and cleared the gate.",
     23,
     remotion("W6Limits", LOCAL, {
         "sparkLine": "What the week does not show.",
@@ -531,7 +530,10 @@ beats.append(beat(
              "hot": False},
         ],
         "gateLabel": "the week's gate record",
-        "gateState": f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}",
+        # The state slot holds ONE token, set large in the mono display face. A whole
+        # sentence there wraps past the box and swamps its label — who cleared the gate
+        # and when belong in the note below it.
+        "gateState": GATE_RECORD["state"],
         "gateNote": f"{GATE_RECORD['note']} ({NOT_IN_FIGDATA} — recorded in "
                     f"{GATE_RECORD['where']}.)",
         "nextLabel": "next",
@@ -540,9 +542,9 @@ beats.append(beat(
                   "· docs/opening_reader.md · figdata.json",
     }, "stagger", [
         {"at": "per limit", "event": "Each claim lands with the limit that narrows it."},
-        {"at": "on 'delegated, not cleared'", "event": "The gate record lands as the largest object on the frame."},
+        {"at": "on 'cleared the gate'", "event": "The gate record lands as the largest object on the frame."},
         {"at": "on 'next week'", "event": "Three next steps land at the foot."},
-    ], intent="Every episode in this series ends on its own limits. Total debt is accented because it is the number the week made WORSE and the one no other frame shows; the gate record is still drawn largest, because 'nobody has checked any of this' outranks all of them."),
+    ], intent="Every episode in this series ends on its own limits. Total debt is accented because it is the number the week made WORSE and the one no other frame shows; the gate record is still drawn largest, because the review and the cleared gate outrank all of them."),
 ))
 
 # ── B09 · VERDICT ─────────────────────────────────────────────────────────────
@@ -552,8 +554,8 @@ beats.append(beat(
     "builds the opening ledger out of the company's last report — ninety percent of the "
     "bonds, ninety-nine percent of those right. Standing on its own reading, the tracker "
     "loses about eight points of recall and is level with doing nothing. It gains on "
-    "precision. The checks notice a third of its mistakes, and nobody has reviewed any of "
-    "it.",
+    "precision. The checks notice a third of its mistakes, and I reviewed the week's work "
+    "before clearing the gate.",
     30,
     remotion("ClaudeVerdictArtifact", "proven-core/ClaudeVerdictArtifact", {
         "artifactTitle": SEGMENT,
@@ -590,7 +592,7 @@ beats.append(beat(
             f"right. Investigators settled {Q['settled']} of {Q['of']} questions and "
             f"changed no graded bond. Total debt is within 2% on {TD['agent']} of "
             f"{TD['of']} quarters, down from {TD['oracle']}. The gate records the week "
-            f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}.",
+            f"{GATE_RECORD['state']} by {GATE_RECORD['by']}.",
         ],
     }, "stagger", [
         {"at": "per clause", "event": "Five findings stagger in, one per spoken clause."},
@@ -678,7 +680,7 @@ META = {
         "last week's recall advantage — agent start is LEVEL with B0, not ahead; precision "
         "moves the OTHER way and both halves belong on the frame; 93.3% against B0's 92.8% "
         "is LEVEL, never 'better'; the reader's 89.7%/98.8% are graded on 43 reports, not "
-        "the 94 it read; and the week's gate records DELEGATED, not cleared."
+        "the 94 it read; and I reviewed the week's work and cleared the gate."
     ),
 }
 

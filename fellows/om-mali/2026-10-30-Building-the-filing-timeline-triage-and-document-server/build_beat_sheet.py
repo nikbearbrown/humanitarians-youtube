@@ -25,7 +25,7 @@ THREE CLAIMS ARE NOT MEASURED in figdata.json. They come from narration_script.m
 project documents, are passed as named constants below, and every screen that uses one says
 where it came from:
   · AGENT_STATE    — the agent still cannot read a filing into structured facts  (B00/B04/B08)
-  · LABELLER       — the 50 labels are Claude's judgment, not a person's         (B05/B08)
+  · LABELLER       — the 50 labels are Claude's judgment, reviewed by Om         (B05/B08)
   · OWN_MISTAKE    — one transcription error in the author's own hand-check      (B02)
 
 Usage:  python build_beat_sheet.py            (writes beat_sheet.json)
@@ -130,7 +130,7 @@ AGENT_STATE = {
 LABELLER = {
     "who": CK["labeller"],
     "note": CK["labeller_note"],
-    "kind": "a model judgment, not a person's",
+    "kind": "a model judgment, reviewed by me",
 }
 # .capitalize() would lower-case the rest of the string and eat a company name.
 def SENT(s: str) -> str:
@@ -450,7 +450,7 @@ beats.append(beat(
     "B08", "THE LIMITS", "REMOTION",
     "What this does not show. Twenty four of twenty four is recall on a small set; precision "
     "is twenty four of twenty six, and the event type is right on only twenty of twenty four. "
-    "The labels are a model's judgment, not a person's. And a quote that isn't verbatim may "
+    "The labels are a model's judgment, which I reviewed. And a quote that isn't verbatim may "
     "be a paraphrase, not an invention. Next: fix the two new defects, check fresh reports, "
     "build the event reader.",
     23,
@@ -466,8 +466,8 @@ beats.append(beat(
              "hot": True},
             {"claim": f"{CK['labelled']} labelled filings",
              "limit": f"{LABELLER['kind']} — {LABELLER['who']} labelled them against a "
-                      f"written definition before triage ran. A different model, but not a "
-                      f"person.",
+                      f"written definition before triage ran. A different model from the "
+                      f"one being tested.",
              "hot": False},
             {"claim": f"{QU['not_verbatim']} of {QU['checked']} not verbatim",
              "limit": "a quote that is not verbatim can be a paraphrase rather than an "
@@ -606,7 +606,7 @@ META = {
         "agent still cannot read a filing into facts; 3 of 3 is a calibration and 1 of 3 is "
         "the measurement, with 2 drawn reports excluded rather than counted; 24 of 24 recall "
         "sits beside 24 of 26 precision and 20 of 24 event types; and the 50 labels are "
-        "Claude's judgment, not a person's."
+        "Claude's judgment, reviewed by Om."
     ),
 }
 

@@ -100,7 +100,7 @@ reports the point-in-time rule refuses (P60).
 offered, 2 repayments matched on a looser key. All 24 maturity questions stayed open. Ablation A1: no L1 grade
 changed.
 
-**Not reviewed by a person.** The week was delegated end to end; the gate record says DELEGATED, not CLEARED. The
+**Reviewed and cleared.** I reviewed the week's work manually and cleared the gate (recorded 2026-12-05). The
 fresh hand-check (4 of 5) is not in the script; it is in the description.
 
 **If you run long,** drop "That's cheating a little" at 0:45 and "The model's pointing also changes from run to run."

@@ -42,7 +42,7 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
 
    THREE CLAIMS ARE NOT MEASURED in figdata.json. They are named constants, and each beat
    that uses one SAYS SO on screen:
-       GATE_RECORD    the week is DELEGATED, not CLEARED; no person reviewed it (B00/B08/B09)
+       GATE_RECORD    the week is CLEARED by Om Mali after manual review (recorded 2026-12-05) (B00/B08/B09)
        LABELLER       the labels, truth and the diagnosis of the 26 are a model judgment
                       (B05/B08)
        ORACLE_START   every quarter began from the answer key's ledger, deliberately
@@ -157,7 +157,6 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
    - Never present triage's 15 of 15 without last week's 8 of 9 failure on the same frame.
    - Never say the reader is more accurate. A single model call read 96% against its 91%.
    - Never present 3 of 4 as 3 of 5, or drop the ungradable report from the denominator.
-   - Never imply a person has reviewed this week. The gate says DELEGATED.
    - Never invent a defect id.
    - Never drop B08. The reel ends on its own limits, as every episode in this series does.
 ```

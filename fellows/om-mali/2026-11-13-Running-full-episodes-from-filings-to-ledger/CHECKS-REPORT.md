@@ -104,7 +104,7 @@ the figure came from, and every one of those files is named in `FACTCHECK.md`.
   size, rather than quoting the better one and footnoting the other.
 - "The reader is not more accurate" is drawn by letting B2's ink bar run longer than the
   accented reader bar on the same track.
-- "Nobody has reviewed this" is drawn by making the gate record the largest box on B08.
+- "I reviewed the week and cleared the gate" is drawn by making the gate record the largest box on B08.
 - B02's BORROWED chip and B08's gate row are the two places the reel tells rather than
   shows: there is no honest way to *draw* the absence of a review, or the provenance of a
   ledger that was handed over.

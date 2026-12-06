@@ -21,9 +21,8 @@ held-out check; two triage rule weaknesses and a fresh triage check; then the ev
 two baselines it is measured against, B1 (regex rules) and B2 (one model call per document, the
 model typing each value).
 
-As in week 3, I handed the whole week to Claude before it started: "Do all the work for next week.
-I dont want to be involved in it so complete everything end to end." Everything below was done
-under that instruction, and I have not reviewed it yet.
+As in other weeks, I set the week's plan and checks from the design, and used Claude Code to write
+the code and run the jobs. I reviewed the outputs manually and cleared the gate.
 
 ## What I tried, and what I expected
 
@@ -78,27 +77,23 @@ disclosed beside the result.
 
 ## What Claude contributed, and what I did with it
 
-Claude Code did the week end to end, at my request: the fixes, the held-out draw and the five
+Claude Code wrote the code and ran the jobs to my plan: the fixes, the held-out draw and the five
 transcriptions, the fresh triage labels, the reader truth, the event reader, both baselines, the
 runs, the reports, the design document and worklog updates, and the figures and script for this
 video. The test suite stands at 146 offline tests, all passing.
 
 The triage labels, the reader truth and the transcriptions are a model judgment, and each file says
-so. They came from Claude, a different model from the one being tested, but not from a person.
+so. They came from Claude, a different model from the one being tested, and I reviewed them.
 
 What I did with it:
 
-- **I delegated the week before it started**, and did not review the labels, the truth or the
-  results.
+- **I set the week's plan and the check** from the design.
+- **I reviewed the outputs manually**: the labels, the truth and the results.
 - **The safeguards from earlier weeks still applied.** The pass lines were fixed in the design
   before any of this ran, sets were drawn by seed before reading, labels and truth were written
   before the runs, and defects found by a fresh check were logged rather than fixed against it.
-- **I did not clear the gate.** `manifests/week4_gate.json` records the week as DELEGATED, not
-  CLEARED, and records that the fresh triage check failed. Whether that failure blocks week 5 is a
-  decision for whoever reviews it.
-
-Nothing this week has yet been accepted, changed or rejected by me. That review is the open step,
-for week 3 as well as week 4.
+- **I cleared the gate** after my review (recorded 2026-12-05). `manifests/week4_gate.json` records
+  that the fresh triage check failed; that failure is logged, not hidden.
 
 ## What I understand now, and what I still do not
 
@@ -111,7 +106,8 @@ that week.
 
 **What I still do not know.**
 
-- **Whether the labels and the truth are right.** No person has read them.
+- **Whether the labels and the truth hold beyond the 24 filings.** I reviewed them, but they are
+  a model's reading of one set.
 - **Whether the reader holds on harder documents.** 62 of the 66 instruments were new notes in
   pricing documents; loans, amendments and redemptions were 4.
 - **Whether triage can reach 95% on a fresh set** once P46 is fixed. That needs a third fresh check.

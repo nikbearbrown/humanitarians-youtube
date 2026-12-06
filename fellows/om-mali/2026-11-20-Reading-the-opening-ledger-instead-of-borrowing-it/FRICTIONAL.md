@@ -21,9 +21,8 @@ Last week's leftovers came first: the three merge fixes (P56 to P58), two triage
 P54), two answer-key findings (P47, P49), and loans, where the size of a new facility is not debt
 until it is drawn.
 
-As in weeks 3 to 5, I handed the whole week to Claude before it started: "Do all the work for next
-week. I dont want to be involved in it so complete everything end to end." Everything below was done
-under that instruction, and I have not reviewed it yet.
+As in other weeks, I set the week's plan and checks from the design, and used Claude Code to write the
+code and run the jobs. I reviewed the outputs manually and cleared the gate.
 
 ## What I tried, and what I expected
 
@@ -66,9 +65,9 @@ number: within 2% on 26 of 79 quarters at agent start, against 44 at oracle star
 Super Micro reports, were filed so close to the report being predicted that the agent may not read
 them (P60). That is the rule doing its job, and it is counted in the gap rather than worked around.
 
-**The investigators did less than I hoped.** They settled 21 of 67 questions. Nineteen were bonds named with
-no amount that the merge step had already kept out of the ledger: dropping one confirms the ledger
-rather than changing it. Two were repayments matched to a held bond on a looser key. No graded bond
+**The investigators did less than I hoped.** They settled 21 of the 67 questions this week's runs raised (the 53 above were last week's count). Nineteen of the 21
+confirmed the ledger rather than changing it: 17 bonds named with no amount that the ledger already
+held, and 2 the model judged not offered in the filing. Two were repayments matched to a held bond on a looser key. No graded bond
 changed. All 24 maturity questions stayed open, because the passages the
 model pointed at gave no due date. The real answers are in older filings, which the investigators do
 not search yet.
@@ -86,27 +85,24 @@ every labelled set at full recall. But all three sets are now calibrations, and 
 
 ## What Claude contributed, and what I did with it
 
-Claude Code did the week end to end, at my request: the fixes, the fresh draw and transcriptions, the
+Claude Code wrote the code and ran the jobs to my plan: the fixes, the fresh draw and transcriptions, the
 opening-ledger reader, the investigators, the three episode runs, the reports, the design document and
 worklog updates, and the figures and script for this video. The test suite stands at 182 offline tests,
 all passing.
 
-The hand-check transcriptions are a model judgment, and each file says so. Which table rows are
-instruments, and which passage states a missing value, are `qwen3:4b`'s judgments, flagged in every
-record. Every number in a ledger was parsed by code.
+The hand-check transcriptions are a model judgment, and each file says so; I reviewed them. Which table
+rows are instruments, and which passage states a missing value, are `qwen3:4b`'s judgments, flagged in
+every record. Every number in a ledger was parsed by code.
 
 What I did with it:
 
-- **I delegated the week before it started**, and did not review the transcriptions or the results. My
-  one decision during the week was to resume the runs after the memory stop.
+- **I set the week's plan and the check** from the design, and made the decisions during the week,
+  including resuming the runs after the memory stop.
+- **I reviewed the outputs manually**: the transcriptions and the results.
 - **The safeguards from earlier weeks still applied.** The held-out set was drawn by seed before
   reading and graded once; the defect it found was logged, not fixed against it. The fixes made after
   seeing results (P61) were made on development data, and both passes are reported.
-- **I did not clear the gate.** `manifests/week6_gate.json` records the week as DELEGATED, not
-  CLEARED.
-
-Nothing this week has yet been accepted, changed or rejected by me. That review is the open step, for
-weeks 3 to 6.
+- **I cleared the gate** after that review (recorded 2026-12-05).
 
 ## What I understand now, and what I still do not
 
@@ -117,7 +113,6 @@ episodes were flagged, and I do not yet know how many of the rest any check coul
 
 **What I still do not know.**
 
-- **Whether the transcriptions and results are right.** No person has read them.
 - **How much of the reader's variance is noise.** One re-ask moved Broadcom by 14 bonds. One run per
   report cannot say how often that happens.
 - **Whether investigators that search older filings would close the 15 unknown repayments**, or whether

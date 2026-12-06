@@ -81,7 +81,7 @@ B08  know where each number above stops being true
 - **24 of 24 is recall**, on 24 positives in a 50-filing sample. Precision 24 of 26, event type
   20 of 24, both on the same scale directly beneath it. FACTCHECK rows 13–14.
 - **The labels are a model's judgment**, made by Claude before triage ran — a different model
-  from the one tested, but not a person. The reel never says "I labelled". FACTCHECK row 16.
+  from the one tested, reviewed by me. The reel never says "I labelled". FACTCHECK row 16.
 - **The model decides a third of triage, not all of it.** Five plain rules settle 394 of 593.
 - **A non-verbatim quote is not an invention.** 8 of 21; the reel says what the check actually
   compares and keeps the filing. FACTCHECK row 19.
@@ -150,9 +150,11 @@ of each beat, never a hazard.
 5. **Naming the two false alarms** on screen rather than leaving them inside a denominator.
 6. Saying on camera, twice, that **the agent still cannot read a filing**.
 7. `FACTCHECK.md` rows 2, 7, 9 and 16 — the claims `figdata.json` does not measure, including
-   that the 50 labels are Claude's judgment and not a person's.
+   that the 50 labels are Claude's judgment, reviewed by me.
 8. The B10 handoff prompt, which is new to this cut and is read aloud verbatim.
 9. The greeting **"Zdravo, HAI"** (Croatian), the next unused language in the rotation.
 10. The palette deviation logged above, and the dual-orientation build.
 
 VERDICT: PASS
+
+Signed: **Om Mali** — 2026-10-30

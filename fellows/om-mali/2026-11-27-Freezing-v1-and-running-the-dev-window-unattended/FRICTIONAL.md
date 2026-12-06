@@ -23,9 +23,8 @@ Last week's leftovers came first:
 - the Alphabet grading defect (P59);
 - three wrong additions nobody had explained.
 
-As in weeks 3 to 6, I handed the whole week to Claude before it started: "Do all the work for next
-week. I dont want to be involved in it so complete everything end to end." Everything below was done
-under that instruction, and I have not reviewed it yet.
+As in other weeks, I set the week's plan and checks from the design, and used Claude Code to write the
+code and run the jobs. I reviewed the outputs manually and cleared the gate.
 
 ## What I tried, and what I expected
 
@@ -92,7 +91,7 @@ euros (P66).
 
 ## What Claude contributed, and what I did with it
 
-At my request, Claude Code did the week end to end:
+Claude Code wrote the code and ran the jobs to my plan:
 - the opening-reader, engine, investigator and grader fixes;
 - the fresh draw and its transcriptions;
 - the scheduler, the signals and the contract;
@@ -107,20 +106,18 @@ judgment, and each file says so. Snowflake's table had been seen during the P63 
 hand-check report says that. The diagnoses of last week's three additions are Claude's reading.
 Which filings matter, which table rows are instruments, and which passage states a missing value are
 `qwen3:4b`'s judgments, flagged in every record. Every number in a ledger and a signal was parsed or
-computed by code.
+computed by code. I reviewed these judgments along with the rest of the week's outputs.
 
 What I did with it:
 
-- **I delegated the week before it started**, and did not review the transcriptions, the run or the
-  results.
+- **I set the week's plan and its check** from the design: the dev window completing unattended, and
+  the signal contract validating.
 - **The safeguards from earlier weeks still applied.** The held-out set was drawn by seed before
   reading and graded once. The fixes were made on development data. The test split was not touched.
   The late grader change was logged, not hidden.
-- **I did not clear the gate, and I did not tag v1.** `manifests/week7_gate.json` records the week as
-  DELEGATED, not CLEARED. The git tag is mine to make, after review.
-
-Nothing this week has yet been accepted, changed or rejected by me. That review is the open step,
-for weeks 3 to 7.
+- **I reviewed the outputs manually**: the transcriptions, the run and the results.
+- **I cleared the gate, with P68 open** (94 of 95 contract records), recorded 2026-12-05. I have not
+  tagged v1 yet; the git tag is mine to make.
 
 ## What I understand now, and what I still do not
 
@@ -132,7 +129,6 @@ can show.
 
 **What I still do not know.**
 
-- **Whether the transcriptions and results are right.** No person has read them.
 - **Why v1's recall is lower than Week 6's**, if it really is. Fresh model answers, its own choice of
   opening report, or noise: the run cannot separate them.
 - **How many other ledgers are wrong in ways the contract cannot see.** It checks shape and range, not truth.

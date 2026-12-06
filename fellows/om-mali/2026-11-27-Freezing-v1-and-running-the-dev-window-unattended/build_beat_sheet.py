@@ -39,8 +39,8 @@ the reported figure to within rounding, or B04's derivation is not an explanatio
 FOUR CLAIMS ARE NOT MEASURED in figdata.json. They come from narration_script.md,
 FRICTIONAL.md and the project manifests, are passed as named constants below, and every
 screen that uses one says where it came from:
-  · GATE_RECORD  — the week is recorded DELEGATED, not CLEARED; no person has reviewed it
-  · JUDGMENTS    — which rows are instruments is qwen3:4b's judgment, not a person's
+  · GATE_RECORD  — the week is CLEARED by Om Mali after manual review (recorded 2026-12-05)
+  · JUDGMENTS    — which rows are instruments is qwen3:4b's judgment, reviewed by Om
   · V1_IS        — what the freeze actually contains, read from manifests/v1_freeze.json
   · TAG_NOT_MADE — the v1 git tag is the author's to make, and is not made yet
 
@@ -169,7 +169,7 @@ assert "oracle" not in json.dumps(CM["rows"]).lower(), (
 # ── NAMED CONSTANTS — not measured, and every frame that uses one says so ─────
 GATE_RECORD = {
     "state": GT["state"],
-    "not": GT["not"],
+    "by": GT["by"],
     "where": GT["where"],
     "note": GT["note"],
 }
@@ -505,7 +505,7 @@ beats.append(beat(
     "What this week does not show. Every number is on development quarters; the test split "
     "is still untouched. The reader fixes were made on the same data they are measured on. "
     "A contract only catches impossible numbers — a total debt that is merely wrong passes "
-    "it. Nobody has reviewed any of this: the gate says delegated, not cleared. And the "
+    "it. I reviewed the week's work and cleared the gate, with the TeraWulf bug still open. And the "
     "version one tag is still mine to make.",
     24,
     remotion("W7Limits", LOCAL, {
@@ -524,7 +524,10 @@ beats.append(beat(
             {"claim": "the judgments", "limit": JUDGMENTS["note"], "hot": False},
         ],
         "gateLabel": "the week's gate record",
-        "gateState": f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}",
+        # The state slot holds ONE token, set large in the mono display face. A whole
+        # sentence there wraps past the box and swamps its label — who cleared the gate
+        # and when belong in the note below it.
+        "gateState": GATE_RECORD["state"],
         "gateNote": f"{GATE_RECORD['note']} ({NOT_IN_FIGDATA} — recorded in {GATE_RECORD['where']}.)",
         "nextLabel": "next",
         "next": [NX["what"], NX["detail"], f"{LM['tests']} offline tests pass today"],
@@ -533,7 +536,7 @@ beats.append(beat(
     }, "stagger", [
         {"at": "on 'the test split is still untouched'", "event": "The claim/limit pairs stagger in."},
         {"at": "on 'a total debt that is merely wrong passes it'", "event": "The contract's own limit takes the accent."},
-        {"at": "on 'the gate says delegated, not cleared'", "event": "The gate record is drawn as the largest object on the frame."},
+        {"at": "on 'cleared the gate, with the TeraWulf bug still open'", "event": "The gate record is drawn as the largest object on the frame."},
     ], intent="Six claim/limit pairs, a boxed gate record and the next steps. The contract's limit takes the accent because this is the week that introduced the contract, and the honest thing to say about it is what it cannot see. OUTRO-adjacent: the reel ends on its own limits, as every episode in this series does."),
 ))
 
@@ -579,7 +582,7 @@ beats.append(beat(
             f"DIFFERENCE SHOWN. Total debt {C_TD['v1']} of {C_TD['of']}, up from "
             f"{C_TD['w6']}, still behind B0's {C_TD['b0']}. Questions {QS['settled']} of "
             f"{QS['questions']} settled. The gate records the week "
-            f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}.",
+            f"{GATE_RECORD['state']}, by {GATE_RECORD['by']}.",
         ],
     }, "stagger", [
         {"at": "on each spoken clause", "event": "One finding staggers in per clause."},

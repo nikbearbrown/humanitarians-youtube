@@ -85,7 +85,7 @@ HANDOFF ✓        B10 — run the dumb baseline before you build the clever thi
 - "A refused value is missing, not wrong" is drawn by counting the refusals as cells rather
   than scoring them as errors.
 - "Below my line" is drawn by a bar stopping short of a mark that was already on the frame.
-- "Nobody has reviewed this" is drawn by making the gate record the largest box on B08.
+- "I reviewed the week and cleared the gate" is drawn by making the gate record the largest box on B08.
 - B04's left-hand card and B08's gate row are the two places the reel tells rather than
   shows: there is no honest way to *draw* the absence of a provenance record, or the absence
   of a review.

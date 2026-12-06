@@ -49,9 +49,9 @@ zero.** B06 draws that. The reel never says "worse"; `narration_script.md` says 
 32 of 79 against week 6's 26, and against B0's 40. Both halves, always on the same frame.
 FACTCHECK row 13.
 
-### 6. Nobody has reviewed any of it
+### 6. The gate is cleared, the tag is not made
 
-Gate DELEGATED, not CLEARED. The v1 tag is not made. FACTCHECK rows 8, 31.
+Gate CLEARED by Om Mali after manual review, with P68 open (recorded 2026-12-05). The v1 tag is not made. FACTCHECK rows 8, 31.
 
 ---
 
@@ -70,7 +70,7 @@ Gate DELEGATED, not CLEARED. The v1 tag is not made. FACTCHECK rows 8, 31.
 | 9 | The two "total debt within 2%" measures are relabelled and their denominators differ | ✓ asserted |
 | 10 | Question arithmetic closes: 43 + 31 = 74, and 5 + 13 = 18 | ✓ asserted |
 | 11 | Week 6's oracle start appears on no frame, per `narration_script.md` | ✓ asserted |
-| 12 | The gate is drawn DELEGATED, not CLEARED, and the v1 tag is shown unmade | ✓ checked |
+| 12 | The gate is drawn CLEARED by Om Mali after manual review (recorded 2026-12-05), and the v1 tag is shown unmade | ✓ checked |
 | 13 | Four unmeasured claims are named constants and every frame using one says so | ✓ checked |
 
 ## What is deliberately NOT on any frame

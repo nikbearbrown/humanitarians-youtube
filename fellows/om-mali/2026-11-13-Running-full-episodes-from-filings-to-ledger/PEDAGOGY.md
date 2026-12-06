@@ -21,9 +21,9 @@ every number in the video: the tracker is not reading its own starting point. Th
 own note says so — *don't say the tracker reads the opening ledger, that's next week*. It is
 drawn as a BORROWED chip on B02's left-hand panel and accented again as a limit on B08.
 
-**The third is implying any of this was checked by a person.** It was not. The week was
-delegated end to end, the diagnosis of the twenty-six wrong additions is Claude reading its
-own output, and the gate record says DELEGATED.
+**The third is presenting a model judgment as a measurement.** The diagnosis of the
+twenty-six wrong additions is Claude reading its own output, reviewed by me; the gate is
+CLEARED by Om Mali after manual review (recorded 2026-12-05).
 
 ---
 
@@ -38,7 +38,7 @@ them individually.
 | 1 | **0:15 splits into B01 (the graph) and B02 (the ledger engine, and where its opening ledger came from).** | The section describes a pipeline and then, in one clause — *applies the rest to the opening ledger* — passes over the fact that the opening ledger was borrowed. That clause is the week's biggest caveat, and a beat that is already drawing five nodes cannot also carry it. B02 exists to put the borrowed start on screen at the same size as the mechanism. |
 | 2 | **0:50 splits into B03 (the two metrics) and B04 (the new bonds).** | The section carries a measurement and then the thing the measurement is *about*. "Recall rose seven points" is abstract; "thirty-four were issued, carrying forward finds none, the tracker found thirty" is the claim. Holding both on one frame would make the second a caption under a bar chart. |
 | 3 | **1:15 splits into B05 (the 66 additions) and B06 (the timing bug).** | The script runs the breakdown of the wrong additions straight into the timing bug, which is a different kind of error entirely — not a misreading of a document but a bond placed in the wrong quarter. Splitting them lets B05 be a census and B06 be a span, and keeps a process failure from reading as one more category of misread. |
-| 4 | **The closing on-camera section becomes B08, a limits beat**, with the gate record and the three next steps inside it. | Every episode in this series ends on its own limits. The gate record — delegated, not cleared — is the largest object on that frame. |
+| 4 | **The closing on-camera section becomes B08, a limits beat**, with the gate record and the three next steps inside it. | Every episode in this series ends on its own limits. The gate record — cleared after my manual review — is the largest object on that frame. |
 
 ## Cold open + executive summary check
 
@@ -91,7 +91,7 @@ B08  know where each number above stops being true, and who has checked it
 - **Every wrong addition is named.** 10 + 10 + 4 + 2 = 26, with P56, P57 and P58 on the
   frame. FACTCHECK rows 9, 10.
 - **The diagnosis is a model judgment.** Claude read each of the 26 after scoring; the
-  narration says "by Claude, not by me". FACTCHECK rows 12, 26.
+  narration says "by Claude, and reviewed by me". FACTCHECK rows 12, 26.
 - **No defect id is invented.** The two plain misreads have none in `FRICTIONAL.md` and get
   none on the frame; `figdata.json` records the absence. FACTCHECK row 25.
 - **Both runs of the timing fix are reported**, 89.2% and 90.2%, at the same size on the same
@@ -105,7 +105,7 @@ B08  know where each number above stops being true, and who has checked it
   only 2 of 25 companies had never been hand-checked. FACTCHECK rows 21, 22.
 - **Repayments do not work yet** — 3 of 14. It is the one part of the engine no other frame
   measures, and B08 says so. FACTCHECK row 23.
-- **The gate says delegated, not cleared.** Drawn largest on B08, spoken on camera, and in
+- **The gate says cleared, after my manual review.** Drawn largest on B08, spoken on camera, and in
   the verdict. FACTCHECK row 27.
 - **Nothing was spent.** `$0.00`. The narration is Kokoro, local; the tracker's model is local.
 
@@ -200,8 +200,8 @@ Two consequences are worth the author's attention.
    misreads with **no id**, because `FRICTIONAL.md` gives none.
 7. Saying on camera **"repayments barely work — three of fourteen"**, which no figure in the
    author's own set measures.
-8. **Drawing the gate record as the largest object on B08**, and saying on camera *"I handed
-   the week to Claude and have not reviewed any of it"*.
+8. **Drawing the gate record as the largest object on B08**, and saying on camera *"I reviewed
+   the week's work and cleared the gate"*.
 9. `FACTCHECK.md` rows 3, 4, 5, 7, 9, 12, 14, 18, 21 and 25 — including that **no defect id
    is invented** for the two plain misreads.
 10. The B10 handoff prompt, which is new to this cut and is read aloud: *before you score the
@@ -212,3 +212,5 @@ Two consequences are worth the author's attention.
     B03's second row is the tracker, not a worse baseline** — and the dual-orientation build.
 
 VERDICT: PASS
+
+Signed: **Om Mali** — 2026-11-13

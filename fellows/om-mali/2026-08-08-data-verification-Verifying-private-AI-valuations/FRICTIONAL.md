@@ -56,13 +56,13 @@ the restricted flag to supporting signals. That is written up as `docs/feasibili
 had to be settled before any ingestion could start.
 
 **Then the replacement filter failed in the opposite direction.** Once I downloaded the bulk
-quarter — 440.7 MB, 5,347,869 holding rows — the corrected filter kept **693,951 rows, 11.3%
-of the quarter**, where the plan predicted "a few thousand". `CUSIP='N/A'` is the generic
+quarter — 440.7 MB, 5,347,869 holding rows — the plan's filter kept **606,028 rows (11.3% of the quarter)** and the corrected filter
+693,951 (13.0%), where the plan predicted "a few thousand". `CUSIP='N/A'` is the generic
 no-CUSIP placeholder used by bonds, derivatives and cash equivalents. It is not a
 private-company marker at all.
 
 So I **inverted the pipeline**: match the universe by issuer name *first*, then confirm with
-the fair-value level. The plan's filter-then-resolve order would have fed 600,000 rows into
+the fair-value level. The plan's filter-then-resolve order would have fed about 600,000 rows into
 entity resolution; name-first reduces it to roughly 1,000 per quarter. Anthropic is 149 rows.
 
 **Two name-matching traps, caught before they became a data set.** `%COHERE%` matches
@@ -74,7 +74,8 @@ only 7 rows are actually Level 3 equity.
 **One error was mine.** Three positions were recorded under accession `0000035402-26-003312`
 when the bulk data showed they belonged to `0000035402-26-003406`. A transcription slip on my
 side, not a discrepancy in the data. I fixed the fixture and re-ran; the comparison then came
-out **15/15, 0 mismatches**.
+out **15/15, 0 mismatches** (15 of the 19 hand-verified positions have period ends inside the
+2026Q2 bulk file, which runs to 2026-04-30; the other four are from May 2026).
 
 ## What Claude contributed, and what I did with it
 

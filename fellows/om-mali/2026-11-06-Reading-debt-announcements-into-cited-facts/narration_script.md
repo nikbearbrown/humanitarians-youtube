@@ -107,7 +107,7 @@ changed after a run.
 **"Chosen before reading"**: one slip — the key's totals for those five reports were printed once before the
 transcriptions were written. Disclosed in `docs/handcheck.md`. It doesn't change the result.
 
-**Not reviewed by a person.** The week was delegated end to end; the gate record says DELEGATED, not CLEARED.
+**Reviewed and cleared.** I reviewed the week's outputs manually and cleared the gate (recorded 2026-12-05).
 
 **If you run long,** drop "On clean pricing documents, a small model reads numbers well" at 0:45.
 

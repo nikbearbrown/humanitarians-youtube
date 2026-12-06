@@ -74,7 +74,7 @@ ends. What I report instead is the Level 3 run-up — $21.46 → $100.26 across 
 +367% — and the report **explicitly declines** to compare against the plan's $236.99, because
 that number is in a plan document and not in any filing this project has ingested.
 
-**Then I built the whole harness anyway, and the scan changed what I thought I knew twice.**
+**Then I had the whole harness built anyway (Claude wrote it; see below), and the scan changed what I thought I knew twice.**
 
 I had concluded "no Level 1 rows exist" from probing Cerebras in two quarters. Scanning **all
 fourteen** at every level returned **10,566 non-Level-3 rows**, which looked like a flat

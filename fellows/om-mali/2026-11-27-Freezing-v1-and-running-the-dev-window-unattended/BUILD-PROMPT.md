@@ -44,7 +44,7 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
 
    FOUR CLAIMS ARE NOT MEASURED in figdata.json. They are named constants, and each beat
    that uses one SAYS SO on screen:
-       GATE_RECORD   the week is DELEGATED, not CLEARED; no person reviewed it (B00/B08/B09)
+       GATE_RECORD   the week is CLEARED by Om Mali after manual review (recorded 2026-12-05) (B00/B08/B09)
        JUDGMENTS     which filings matter and which rows are instruments is qwen3:4b's
                      judgment; the hand-check transcriptions are a model's reading (B08)
        V1_IS         what the freeze contains, read from manifests/v1_freeze.json (B02)
@@ -69,9 +69,8 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
    - FACTCHECK.md: 35 rows. Read rows 2, 5, 8, 9, 10, 12, 16, 19 and 23 first. Row 9 is the
      denominator trap; row 10 is the claim the reel refuses to make.
    - PEDAGOGY.md must carry a signed verdict line. If it says PENDING, STOP and tell the
-     human what they are being asked to sign. Do not sign it yourself unless the author has
-     explicitly delegated it in this session, and if they have, RECORD THAT IT WAS
-     DELEGATED rather than presenting it as a review. Do not pass --no-gate.
+     human what they are being asked to sign. Do not sign it yourself. Record a gate as
+     cleared only when Om has cleared it. Do not pass --no-gate.
      NEVER write the signed-verdict phrase anywhere else in that file.
    - CHECKS-REPORT.md must exist before the first compile.
    - Do NOT touch README.md, FRICTIONAL.md or narration_script.md. All three are the

@@ -28,7 +28,7 @@ So rather than assume, I checked each one against the last commit with `git show
 `system_architecture.md` and `data_architecture.md` had never been written. **The audit found
 them; the plan did not predict them.**
 
-I wrote all three from the project's own measured figures and the decisions already recorded in
+I had all three written from the project's own measured figures and the decisions already recorded in
 the worklog, rather than from the plan's prose — 126, 155 and 163 lines. The architecture
 document is the one I would keep if I could keep one: it states where the graph framework earns
 its place and where it is ceremony (most of this project is batch ETL, and batch ETL should not

@@ -29,8 +29,8 @@ from the filings in the window to a ledger of the company's bonds, and checks it
 - **Last week's pieces, checked again on unread filings.** Triage found 15 of 15 debt filings
   (it failed last week, 8 of 9); the reader beat pattern matching again, 91% to 74%; the answer
   key agreed on 3 of 4 reports.
-- **The week's gate is recorded as delegated, not cleared.** The work was handed to Claude end
-  to end and has not yet been reviewed by a person.
+- **The week's gate is cleared.** I reviewed the week's outputs manually and cleared the gate
+  (recorded 2026-12-05).
 
 ## Files
 

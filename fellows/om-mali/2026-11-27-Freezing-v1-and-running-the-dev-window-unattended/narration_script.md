@@ -100,7 +100,7 @@ twice (two quarters). Separately, the engine no longer asks about denominations 
 
 **"Forty-three of seventy-four"**: 32 of them are bonds named with no amount. 31 questions stay open.
 
-**Not reviewed by a person.** The week was delegated end to end. The gate record says DELEGATED, not CLEARED. The
+**Reviewed and cleared.** I reviewed the week's outputs manually and cleared the gate, with P68 open (recorded 2026-12-05). The
 fresh hand-check (5 of 5) is on the last figure and in the description.
 
 **If you run long,** drop "like total debt and the maturity wall" at 0:45 and the denomination sentence at 1:50.

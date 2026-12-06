@@ -43,8 +43,8 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
 
    THREE CLAIMS ARE NOT MEASURED in figdata.json. They are named constants, and each beat
    that uses one SAYS SO on screen:
-       GATE_RECORD   the week is DELEGATED, not CLEARED; no person reviewed it  (B00/B08/B09)
-       LABELLER      the labels and the truth are a model judgment, not a person's (B04/B08)
+       GATE_RECORD   the week is CLEARED by Om Mali after manual review (recorded 2026-12-05)  (B00/B08/B09)
+       LABELLER      the labels and the truth are a model judgment, reviewed by Om (B04/B08)
        CHECK_ORIGIN  the check and the 95% line were fixed in week 1, before any run (B03/B08)
 
    NO DEFECT ID IS INVENTED. FRICTIONAL.md gives ids for P41-P46 and gives none for the
@@ -142,7 +142,6 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
    - Never present the fresh triage check as a pass. It failed.
    - Never present 3 of 3, on either the triage set or the answer key, as a measurement.
    - Never say "I labelled". Claude labelled, before any method ran.
-   - Never imply a person has reviewed this week. The gate says DELEGATED.
    - Never invent a defect id.
    - Never drop B08. The reel ends on its own limits, as every episode in this series does.
 ```

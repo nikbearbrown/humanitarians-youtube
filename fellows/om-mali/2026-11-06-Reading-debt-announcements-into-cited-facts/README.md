@@ -28,8 +28,8 @@ its amount, interest rate and due year, every value pointing back to the sentenc
   about debt, below the 95% line. The miss is logged, not tuned away.
 - **A fresh check of the answer key agreed on 1 of 5 reports** and found four new tagging
   defects, each in a different company's data. Last week's two defects are fixed.
-- **The week's gate is recorded as delegated, not cleared.** The work was handed to Claude end
-  to end and has not yet been reviewed by a person.
+- **The week's gate is cleared.** I reviewed the week's outputs manually and cleared the gate
+  (recorded 2026-12-05).
 
 ## Files
 

@@ -41,8 +41,8 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
 
    THREE CLAIMS ARE NOT MEASURED in figdata.json. They are named constants, and each beat
    that uses one SAYS SO on screen:
-       GATE_RECORD   the week is DELEGATED, not CLEARED; no person reviewed it (B00/B08/B09)
-       JUDGMENTS     which rows are instruments is qwen3:4b's judgment, not a person's
+       GATE_RECORD   the week is CLEARED by Om Mali after manual review (recorded 2026-12-05) (B00/B08/B09)
+       JUDGMENTS     which rows are instruments is qwen3:4b's judgment, reviewed by Om
                      (B08); the hand-check transcriptions are a model's reading
        ORACLE_WAS    the borrowed start was a deliberate ablation (A4), not an oversight
                      (B02)
@@ -161,7 +161,6 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
    - Never drop the run-to-run variance. 36 bonds then 22, same report.
    - Never present Core Scientific's refusal as a miss. The point-in-time rule withheld it.
    - Never say the investigators fixed something. They changed no graded bond.
-   - Never imply a person has reviewed this week. The gate says DELEGATED.
    - Never invent a defect id, and never guess the split of the 21 settled questions.
    - Never drop B08. The reel ends on its own limits, as every episode in this series does.
 ```

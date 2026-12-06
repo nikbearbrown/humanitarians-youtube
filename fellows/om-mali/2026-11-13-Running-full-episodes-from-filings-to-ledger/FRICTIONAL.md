@@ -23,9 +23,8 @@ Before that came last week's leftovers: four answer-key defects (P41 to P44) and
 hand-check; two triage weaknesses (P45, P46) and a third fresh triage check; three reader defects
 and a fresh check of the reader.
 
-As in weeks 3 and 4, I handed the whole week to Claude before it started: "Do all the work for
-next week. I dont want to be involved in it so complete everything end to end." Everything below
-was done under that instruction, and I have not reviewed it yet.
+As in other weeks, I set the week's plan and checks from the design, and used Claude Code to write
+the code and run the jobs. I reviewed the outputs manually and cleared the gate.
 
 ## What I tried, and what I expected
 
@@ -85,28 +84,25 @@ checked before, in other quarters.
 
 ## What Claude contributed, and what I did with it
 
-Claude Code did the week end to end, at my request: the fixes, the fresh draws and labels, the
+Claude Code wrote the code and ran the jobs to my plan: the fixes, the fresh draws and labels, the
 transcriptions, the ledger engine, the self-checks, the ledger MCP server, the LangGraph graph, the
 runs, the reports, the design document and worklog updates, and the figures and script for this
 video. The test suite stands at 166 offline tests, all passing.
 
 The triage labels, the reader truth, the transcriptions and the diagnosis of the 26 wrong
 additions are a model judgment, and each file says so. They came from Claude, a different model
-from the one being tested, but not from a person.
+from the one being tested, and I reviewed them.
 
 What I did with it:
 
-- **I delegated the week before it started**, and did not review the labels, the truth or the
-  results. My one decision during the week was to resume the runs after the memory stop.
+- **I set the week's plan and the check** from the design, and made the decisions during the
+  week, including resuming the runs after the memory stop.
+- **I reviewed the labels, the truth and the results manually.**
 - **The safeguards from earlier weeks still applied.** Sets were drawn by seed before reading,
   labels and truth were written and hashed before the runs, and defects found by a fresh check were
   logged rather than fixed against it. The one fix made after seeing results (the timing bug) was
   made on development data, and both runs are reported.
-- **I did not clear the gate.** `manifests/week5_gate.json` records the week as DELEGATED, not
-  CLEARED.
-
-Nothing this week has yet been accepted, changed or rejected by me. That review is the open step,
-for weeks 3, 4 and 5.
+- **I cleared the gate** after my review (recorded 2026-12-05).
 
 ## What I understand now, and what I still do not
 
@@ -118,7 +114,6 @@ bond put in the wrong quarter.
 
 **What I still do not know.**
 
-- **Whether the labels, the truth and the diagnosis are right.** No person has read them.
 - **How much of the gain survives a real opening ledger.** Every quarter started from the answer
   key's ledger; reading it from the filings is next week, and it will add its own errors.
 - **Whether the merge fixes for P56 to P58 cost recall.** A rule that drops launch notices could

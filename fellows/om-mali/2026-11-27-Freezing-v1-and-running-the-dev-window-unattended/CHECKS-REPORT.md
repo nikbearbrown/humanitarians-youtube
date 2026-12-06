@@ -96,7 +96,7 @@ the figure came from, and every one of those files is named in `FACTCHECK.md`.
 - "43 of what we had" is drawn by dividing ONE track rather than filling a bar to 58%.
 - "Most wrong episodes are not caught" is drawn by printing 15 of 47 beside the note that
   32 got through.
-- "Nobody has reviewed this" is drawn by making the gate record the largest box on B08.
+- "I reviewed the week's work and cleared the gate" is drawn by making the gate record the largest box on B08.
 - B02's "deliberate amendment" and B08's gate row are the two places the reel tells rather
   than shows: there is no honest way to *draw* an intention, or the absence of a review.
 

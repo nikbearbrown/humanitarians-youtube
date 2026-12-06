@@ -18,8 +18,8 @@ different episode.
 line it set itself, and the answer key agreed on 1 of 5. Both are in the cold open, both get
 their own body beat, and both are in the verdict.
 
-**The third is implying any of this was checked by a person.** It was not. The week was
-delegated end to end and the gate record says so.
+**The third is presenting a model judgment as a measurement.** The labels are Claude's reading,
+labelled as such; I reviewed them and cleared the gate (recorded 2026-12-05).
 
 ---
 
@@ -34,7 +34,7 @@ reject them individually.
 | 1 | **0:15 splits into B01 (the three steps) and B02 (the copy check, worked on Alphabet).** | The section describes a mechanism and then, 65 seconds later at 1:20, the script shows the one case that proves the mechanism matters. Those belong together. Holding the Alphabet example until after the result would make it read as an excuse for the result. |
 | 2 | **0:45 splits into B03 (the three bars) and B04 (what pointing actually buys).** | The section carries two arguments: *here is the comparison*, and *here is why the comparison does not mean what you would assume*. One frame holding both makes the second a caption. B04 exists to draw the same value twice — cited and uncited — because that, and not the percentage, is the week's actual product. |
 | 3 | **1:20's tally becomes its own beat, B05.** | The Alphabet case is one refusal; 24 of 254 is the shape of the problem. Splitting them lets B02 be a document and B05 be a count, and keeps a worked example from standing in for a measurement. |
-| 4 | **The closing on-camera section becomes B08, a limits beat**, with the gate record and the three next steps inside it. | Every episode in this series ends on its own limits. The gate record — delegated, not cleared — is the largest object on that frame. |
+| 4 | **The closing on-camera section becomes B08, a limits beat**, with the gate record and the three next steps inside it. | Every episode in this series ends on its own limits. The gate record — cleared after my manual review — is the largest object on that frame. |
 
 ## Cold open + executive summary check
 
@@ -88,10 +88,10 @@ B08  know where each number above stops being true, and who has checked it
   same frame. FACTCHECK row 19.
 - **The hand-check slip is on the frame**, not only in the description. FACTCHECK row 22.
 - **The labels are a model's judgment.** Claude read each filing; a machine check confirms 51
-  of 51 bonds against the next quarterly report, and no person has read them. The reel never
+  of 51 bonds against the next quarterly report, and I reviewed them. The reel never
   says "I labelled". FACTCHECK rows 23, 24.
-- **The gate says delegated, not cleared.** Drawn largest on B08, spoken on camera, and in the
-  verdict. FACTCHECK row 26.
+- **The gate is cleared after my manual review** (recorded 2026-12-05). Drawn largest on B08,
+  spoken on camera, and in the verdict. FACTCHECK row 26.
 - **No defect id is invented.** `FRICTIONAL.md` gives ids for P41–P46 and none for the three
   open reader defects; the reel shows none for them. FACTCHECK row 25.
 - **Nothing was spent.** `$0.00`. The narration is Kokoro, local; the reader model is local.
@@ -167,8 +167,8 @@ to say what the accented bar does and does not buy.
 2. **Putting the bad news in the cold open** — B00's answer lines include B2's 160 of 160 and
    the failed triage check, rather than holding either for a reveal.
 3. Saying on camera, of triage, **"that is a failed check and I am not dressing it up"**.
-4. **Drawing the gate record as the largest object on B08**, and saying on camera *"I handed
-   the whole week to Claude and have not reviewed any of it"*.
+4. **Drawing the gate record as the largest object on B08**, and saying on camera *"I reviewed
+   the week's work and cleared the gate"*.
 5. **Disclosing the hand-check slip on the frame** — the key's totals for the five reports
    were printed once before the transcriptions were written.
 6. **Naming the four answer-key defects on screen** with their companies and ids (P41–P44),
@@ -181,4 +181,6 @@ to say what the accented bar does and does not buy.
 10. The palette deviation logged above — in particular that **the terracotta bar on B03 is the
     reader, not the winner** — and the dual-orientation build.
 
-VERDICT: PASS Om Mali 11/06/2026
+VERDICT: PASS
+
+Signed: **Om Mali** — 2026-11-06

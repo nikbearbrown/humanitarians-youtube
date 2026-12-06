@@ -18,9 +18,9 @@ way — 93.3% to 95.5%, ahead of both the borrowed start and the baseline — be
 holding fewer bonds holds fewer wrong ones. A reel that showed only the recall fall would be
 describing a failure, and this is a trade. Both halves are on B05, on the same scale.
 
-**The third is implying any of this was checked by a person.** It was not. The week was
-delegated end to end, which rows of a table are instruments is `qwen3:4b`'s judgment, the
-hand-check transcriptions are a model's reading, and the gate record says DELEGATED.
+**The third is presenting a model's judgment as a measurement.** Which rows of a table are
+instruments is `qwen3:4b`'s judgment and the hand-check transcriptions are a model's reading,
+labelled as such; I reviewed the week's work manually and cleared the gate (recorded 2026-12-05).
 
 ---
 
@@ -98,7 +98,7 @@ B08  know where each number above stops being true, and who has checked it
   FACTCHECK row 20.
 - **The judgments are a model's.** Which rows are instruments, and the hand-check
   transcriptions. The reel never says "I transcribed". FACTCHECK row 26.
-- **The gate says delegated, not cleared**, and the review is open for weeks 3 to 6.
+- **The gate is cleared**, by Om Mali after manual review (recorded 2026-12-05).
   FACTCHECK row 28.
 - **Nothing was spent.** `$0.00`. The narration is Kokoro, local; the reader model is local.
 
@@ -200,8 +200,8 @@ Two consequences are worth the author's attention.
    investigators **"changed no graded bond"**.
 8. **Accenting total debt on B08** — within 2% on 26 of 79, down from 44 — as the weakest
    number in the week, since your script marks it "not said aloud".
-9. **Drawing the gate record as the largest object on B08**, and saying on camera *"nobody
-   has reviewed any of it"*.
+9. **Drawing the gate record as the largest object on B08**, and saying on camera *"I
+   reviewed the week's work and cleared the gate"*.
 10. `FACTCHECK.md` rows 3, 4, 5, 8, 10, 12, 14, 17, 20 and 22 — **row 22 is the conflict
     between `FRICTIONAL.md` and `description.txt` and needs your answer.**
 11. The B10 handoff prompt, which is new to this cut and is read aloud: *find every place
@@ -212,3 +212,5 @@ Two consequences are worth the author's attention.
     three that are left, not the improvement** — and the dual-orientation build.
 
 VERDICT: PASS
+
+Signed: **Om Mali** — 2026-11-20

@@ -42,7 +42,7 @@ Use the .venv interpreter and put .venv/Scripts on PATH so run.sh resolves pytho
    THREE CLAIMS ARE NOT MEASURED in figdata.json. They are named constants, and each beat
    that uses one SAYS SO on screen:
        AGENT_STATE   the agent still cannot read a filing into facts   (B00/B04/B08)
-       LABELLER      the 50 labels are Claude's judgment, not a person's (B05/B08)
+       LABELLER      the 50 labels are Claude's judgment, reviewed by Om (B05/B08)
        OWN_MISTAKE   one transcription error in the author's hand-check (B02)
 
    python3 build_beat_sheet.py --check     # assertions only, writes nothing

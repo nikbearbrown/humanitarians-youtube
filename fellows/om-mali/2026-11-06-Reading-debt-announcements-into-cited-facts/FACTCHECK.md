@@ -38,10 +38,10 @@ Verdict types, as in every earlier episode:
 | 20 | Four new defects, each in a different company's tagging: Constellation P41, Marvell P42, Intel P43, Applied Digital P44 | B07/B09 | REPRODUCIBLE | `docs/handcheck.md`; DESIGN.md P41–P44. The build asserts the four companies are distinct, because "each in a different company's tagging" is a sentence that can go stale. |
 | 21 | Amazon's five totals agree exactly | B07 | EXTERNALLY VERIFIABLE | The printed debt table in Amazon's report, against `answer_key/`. |
 | 22 | **One slip: the key's totals for the five reports were printed once before the transcriptions were written** | B07 | AUTHOR-ASSERTED — **read this one** | Disclosed in `docs/handcheck.md`. It weakens "chosen before reading" slightly and the reel discloses it on the frame rather than in the description only. |
-| 23 | The labels, the reader truth and the transcriptions are Claude's reading — a model judgment, not a person's | B04/B08/B09 | AUTHOR-ASSERTED | FRICTIONAL.md; each file says so. The reel never says "I labelled". |
-| 24 | Machine check on the labels: all 51 labelled new bonds with a coupon and a year appear in the next quarterly report's XBRL with the same coupon and year; the labelled principal agrees on 19 of 19 | B08 | REPRODUCIBLE | `docs/reader_truth.md`. This is a real check and it is not a person reading them; B08 says both halves. |
+| 23 | The labels, the reader truth and the transcriptions are Claude's reading — a model judgment, reviewed by the author | B04/B08/B09 | AUTHOR-ASSERTED | FRICTIONAL.md; each file says so. The reel never says "I labelled". |
+| 24 | Machine check on the labels: all 51 labelled new bonds with a coupon and a year appear in the next quarterly report's XBRL with the same coupon and year; the labelled principal agrees on 19 of 19 | B08 | REPRODUCIBLE | `docs/reader_truth.md`. This is a real machine check; B08 says so. |
 | 25 | Three reader defects are open and unfixed on purpose | B08 | AUTHOR-ASSERTED | FRICTIONAL.md names three (the currency sign; a "$500 million term loan facility" sentence scoring below the passage threshold; a blank preliminary prospectus read as new notes) and gives **no defect ids** for them, unlike P41–P46. None is invented here and no frame shows an id for them. |
-| 26 | The week's gate is recorded DELEGATED, not CLEARED, and no person has reviewed the labels, the truth or the results | B00/B08/B09 | AUTHOR-ASSERTED | `manifests/week4_gate.json`; FRICTIONAL.md. Drawn as the largest object on B08. |
+| 26 | The week's gate is CLEARED by Om Mali after manual review of the labels, the truth and the results (recorded 2026-12-05) | B00/B08/B09 | AUTHOR-ASSERTED | `logs/RUN_LOG.md` (2026-12-05 entry); FRICTIONAL.md. Drawn as the largest object on B08. |
 | 27 | Nothing was spent | all | REPRODUCIBLE | Kokoro TTS local, Remotion, ffmpeg. `$0.00`, no API key. |
 
 ## What is NOT claimed
@@ -51,5 +51,5 @@ Verdict types, as in every earlier episode:
 - **The reader is not claimed to be production-ready.** Three of its defects are open.
 - **Triage is not claimed to pass.** It failed its fresh check.
 - **The answer key is not claimed to be fixed.** 1 of 5, with P41–P44 open.
-- **Nothing here is claimed to have been reviewed by a person.** That is the open step, for
-  week 3 as well as week 4.
+- **The model judgments are not claimed to be measurements.** They are labelled as judgments;
+  the author reviewed them and cleared the gate (recorded 2026-12-05).

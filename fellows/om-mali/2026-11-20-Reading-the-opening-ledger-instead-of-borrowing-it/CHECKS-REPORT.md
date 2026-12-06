@@ -92,7 +92,7 @@ the figure came from, and every one of those files is named in `FACTCHECK.md`.
   on the recall rows, with no annotation needed.
 - "Most of it is a few companies" is drawn by naming the four and the table each one hid.
 - "It notices a third of the time" is drawn as 33 empty cells beside 17 filled ones.
-- "Nobody has reviewed this" is drawn by making the gate record the largest box on B08.
+- "I reviewed it and cleared the gate" is drawn by making the gate record the largest box on B08.
 - B02's "deliberately" and B08's gate row are the two places the reel tells rather than
   shows: there is no honest way to *draw* an intention, or the absence of a review.
 

@@ -30,7 +30,7 @@ Perplexity at exactly 10.0000.
 **The split rule missed the plan's own verification case, and it looked correct while doing
 it.**
 
-Perplexity's ARK holding went 695 → 58 shares. That is a ratio of **11.93**, and a ±0.02 window
+Perplexity's ARK holding went from $695.04 to $58.26 per share. That is a ratio of **11.93**, and a ±0.02 window
 misses it by a factor of three hundred. The rule looked right only because the *other*
 Perplexity step lands on exactly 10.000 — so the detector caught Perplexity, reported
 Perplexity, and I believed it was working.
@@ -42,7 +42,7 @@ the two can never disagree. It still excludes X.AI's 2.064x repricing (44 occurr
 still excludes the 348x `$1.00` placeholder artifact — by the cap, which was always the part
 that mattered.
 
-**And the 11.93 case is a composite, which is the better finding.** ARK's Perplexity common
+**And the 11.93 case is a composite, which is the better finding.** ARK Venture Fund's Perplexity common
 went 6,081 → 60,810 shares (×10) while the value fell $4,226,522.43 → $3,542,758.43. So
 **11.93 = a 10:1 split AND a 16% markdown in one period.** Week 7 divides by 10. Adjusting by
 11.93 would erase a real price move — which is the mirror image of the mistake the detector
@@ -56,7 +56,8 @@ measured.
 
 - **Perplexity — a real 10:1 split.** Five T. Rowe Price funds show the share count multiplied
   by exactly ten with the dollar value **unchanged to the cent**: 19,395 → 193,950 at
-  $13,488,132.50; 40,949 → 409,490 at $28,477,728.17; 10,496 → 104,960; 6,081 → 60,810;
+  $13,488,132.50; 40,949 → 409,490 at $28,477,728.17; 10,496 → 104,960; 6,081 → 60,810 (the Science & Technology Fund's D-1
+  preferred, a different holding from ARK's that happens to have the same count);
   1,346 → 13,460; 98 → 980.
 - **Anthropic — not a split.** ARK holds **89,078 shares in every one of thirteen periods**;
   only the value moves. The 4.02 rise to $48.94 **reverses to $30.00** the next quarter, and a

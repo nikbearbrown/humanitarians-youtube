@@ -28,8 +28,8 @@ must be exactly the 24 refused, and the three copy outcomes must sum to every co
 THREE CLAIMS ARE NOT MEASURED in figdata.json. They come from narration_script.md,
 FRICTIONAL.md and the project documents, are passed as named constants below, and every
 screen that uses one says where it came from:
-  · GATE_RECORD    — the week is recorded DELEGATED, not CLEARED; no person has reviewed it
-  · LABELLER       — the labels and the truth are a model judgment, not a person's
+  · GATE_RECORD    — the week is CLEARED by Om Mali after manual review (recorded 2026-12-05)
+  · LABELLER       — the labels and the truth are a model judgment, reviewed by Om
   · CHECK_ORIGIN   — the check and the pass line were fixed in week 1, before any run
 
 Usage:  python build_beat_sheet.py            (writes beat_sheet.json)
@@ -150,16 +150,14 @@ assert len(RO["items"]) == 3 and len(FIG["next"]) == 3
 # ── the values figdata.json does not measure ──────────────────────────────────
 NOT_IN_FIGDATA = "not in figdata.json — from narration_script.md, FRICTIONAL.md and the project documents"
 GATE_RECORD = {
-    "state": "DELEGATED",
-    "not": "CLEARED",
-    "where": "manifests/week4_gate.json",
-    "note": "Handed to Claude end to end before it started. No person has reviewed the "
-            "labels, the truth or the results, and the record also notes that the fresh "
-            "triage check failed.",
+    "state": "CLEARED",
+    "where": "logs/RUN_LOG.md, 2026-12-05",
+    "note": "Cleared by Om Mali after manual review of the labels, the truth and the results "
+            "(recorded 2026-12-05). The record also notes that the fresh triage check failed.",
 }
 LABELLER = {
     "who": TC["labeller"],
-    "kind": "a model judgment, not a person's",
+    "kind": "a model judgment, reviewed by Om",
     "note": TC["labeller_note"],
 }
 CHECK_ORIGIN = {
@@ -506,9 +504,8 @@ beats.append(beat(
     "B08", "THE LIMITS", "REMOTION",
     "The limits. Ninety-four percent is on twenty-four filings that are mostly clean "
     "pricing documents — sixty-two of the sixty-six instruments were new notes. The labels "
-    "are Claude's reading, machine-checked but not read by a person. And the week's gate "
-    "says delegated, not cleared: I handed the whole week to Claude and have not reviewed "
-    "any of it. Next week connects the reader to a ledger.",
+    "are Claude's reading, machine-checked and reviewed by me. And the week's gate "
+    "is cleared: I reviewed the week's work and cleared the gate. Next week connects the reader to a ledger.",
     22,
     remotion("W4Limits", LOCAL, {
         "sparkLine": "What the week does not show.",
@@ -534,7 +531,7 @@ beats.append(beat(
              "limit": f"{LABELLER['kind']} — {LABELLER['who']} read each filing. "
                       f"Machine-checked: all {TC['bonds']['got']} of "
                       f"{TC['bonds']['of']} labelled new bonds appear in the next quarterly "
-                      f"report with the same coupon and year. No person has read them.",
+                      f"report with the same coupon and year.",
              "hot": False},
             {"claim": f"{T_FRESH['got']} of {T_FRESH['of']} on fresh triage",
              "limit": f"a failed check on {T_FRESH['of']} positives — too few to tell a "
@@ -548,7 +545,7 @@ beats.append(beat(
              "hot": False},
         ],
         "gateLabel": "the week's gate record",
-        "gateState": f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}",
+        "gateState": f"{GATE_RECORD['state']}",
         "gateNote": f"{GATE_RECORD['note']} ({NOT_IN_FIGDATA}; {GATE_RECORD['where']})",
         "nextLabel": "next",
         "next": FIG["next"],
@@ -556,9 +553,9 @@ beats.append(beat(
                   "DESIGN.md §17 · figdata.json",
     }, "stagger", [
         {"at": "per limit", "event": "Each claim lands with the limit that narrows it."},
-        {"at": "on 'delegated, not cleared'", "event": "The gate record lands as the largest object on the frame."},
+        {"at": "on 'the week's gate is cleared'", "event": "The gate record lands as the largest object on the frame."},
         {"at": "on 'next week'", "event": "Three next steps land at the foot."},
-    ], intent="Every episode in this series ends on its own limits. This week the gate record is one of them and it is drawn largest, because 'nobody has checked any of this' outranks every number above it."),
+    ], intent="Every episode in this series ends on its own limits. This week the gate record is one of them and it is drawn largest, because the review behind every number above it is part of the result."),
 ))
 
 # ── B09 · VERDICT ─────────────────────────────────────────────────────────────
@@ -568,7 +565,7 @@ beats.append(beat(
     "parses the numbers. Ninety-four percent of fields right against eighty-four for regex "
     "rules — it passes. One model call typing the values read all of them. Twenty-four "
     "copies refused, eight of them rewritten currency signs. Fresh triage failed at eight "
-    "of nine, the answer key agreed on one of five, and nobody has reviewed any of it.",
+    "of nine, the answer key agreed on one of five. I reviewed it all and cleared the gate.",
     28,
     remotion("ClaudeVerdictArtifact", "proven-core/ClaudeVerdictArtifact", {
         "artifactTitle": SEGMENT,
@@ -595,7 +592,7 @@ beats.append(beat(
             f"{pct0(TR['pass_line'])} line, logged as {TR['miss']['defect']} and not tuned "
             f"away. The answer key agreed on {K_FRESH['got']} of {K_FRESH['of']} fresh "
             f"reports with {len(DEFECTS)} new defects. The gate records the week "
-            f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}.",
+            f"{GATE_RECORD['state']}.",
         ],
     }, "stagger", [
         {"at": "per clause", "event": "Five findings stagger in, one per spoken clause."},
@@ -679,8 +676,8 @@ META = {
         "limits beat. FIVE THINGS NOT TO GET WRONG: the reader is NOT more accurate — B2 "
         "read every field right and the reel says so on four separate frames; the three "
         "bars do not share a denominator; the reader invents more instruments than either "
-        "baseline; the fresh triage check FAILED; and the week's gate records DELEGATED, "
-        "not cleared — no person has reviewed any of it."
+        "baseline; the fresh triage check FAILED; and the week's gate is CLEARED after "
+        "Om's manual review (recorded 2026-12-05)."
     ),
 }
 

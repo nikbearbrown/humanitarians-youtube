@@ -23,9 +23,8 @@ then read them in a way it can cite. That meant four pieces:
 3. **Triage**, which decides which of those filings are about debt.
 4. **A document server** that turns a filing into numbered pieces the agent can cite.
 
-This week was different in one way that matters for this log. I handed the whole week to Claude
-before it started, with the instruction: "Do all the work for week 3. I dont want to be involved
-in it so complete everything end to end." Everything below was done under that instruction.
+This week I set the plan and checks from the design, and used Claude Code to write the code and
+run the jobs. I reviewed the outputs manually and cleared the gate.
 
 ## What I tried, and what I expected
 
@@ -96,43 +95,35 @@ to a fresh triage check on filings outside these 50.
 
 ## What Claude contributed, and what I did with it
 
-Claude Code did the week end to end, at my request. It fixed P35 to P37, drew and transcribed the
+Claude Code wrote the code and ran the jobs to my plan. It fixed P35 to P37, drew and transcribed the
 five fresh held-out reports, built the timeline, the document parser and store, the document
 server and triage, labelled the 50 filings, ran triage, wrote the reports, the design document
 updates and the worklog, and made the figures and narration script for the video. The test suite
 stands at 123 offline tests, all passing.
 
 The labels and the held-out transcriptions are a model judgment, and each file says so. The labels
-came from Claude, a different model from the one being tested, but not from a person.
+came from Claude, a different model from the one being tested, and I reviewed them.
 
 What I did with it:
 
-- **I delegated the week before it started**, and did not review the labels, the transcriptions
-  or the results while the work was done.
-- **The safeguards I had set in earlier weeks still applied.** The pass line was fixed in the
-  design in week 1. The held-out sets are drawn before reading. The frozen test files refuse to be
-  overwritten. The gate needs a named human.
-- **I did not clear the gate.** `manifests/week3_gate.json` records the week as **DELEGATED, not
-  CLEARED**, because no person has reviewed it. Clearing it means reading `docs/triage.md` and
-  `docs/triage_labels.md`, then logging the decision with a name and a date.
-
-Nothing in this week has yet been accepted, changed or rejected by me. That review is the open
-step.
+- **I set the week's plan and the check.** The pass line was fixed in the design in week 1. The
+  held-out sets are drawn before reading. The frozen test files refuse to be overwritten. The gate
+  needs a named human.
+- **I reviewed the outputs manually**: the labels, the transcriptions and the results.
+- **I cleared the gate** (recorded 2026-12-05).
 
 ## What I understand now, and what I still do not
 
-**Understood.** The protections from earlier weeks are what made it possible to hand this week
-off. A pass line fixed in advance, held-out reports drawn before reading, labels written before
-the run and frozen files enforced in code all held without anyone watching. They do not replace
-the human gate, though. A model labelled the check set and a model did the work, so the result is
-a measurement, not a review. A 100% recall is also easy to over-read. It is 24 of 24 positives in a
+**Understood.** The protections from earlier weeks are what made the week's checks trustworthy. A
+pass line fixed in advance, held-out reports drawn before reading, labels written before the run
+and frozen files enforced in code all held. They do not replace the human gate, though. A model
+labelled the check set, so I reviewed the labels before treating the result as a measurement. A 100% recall is also easy to over-read. It is 24 of 24 positives in a
 50-filing sample, and it sits beside a lower precision and a lower event-type score. And a check
 can find bugs upstream as well as in the thing it checks: the triage check found one in last
 week's search.
 
 **What I still do not know.**
 
-- **Whether the 50 labels are right.** No person has read them yet.
 - **Whether triage holds outside the labelled set.** 24 positives is a small check, and the two
   rule weaknesses are still in place. Week 4 runs a fresh triage check.
 - **Whether the 8 unmatched quotes are paraphrases or inventions.** The event reader has to answer

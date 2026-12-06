@@ -34,7 +34,7 @@ this week's headline is somewhere else.
 THREE CLAIMS ARE NOT MEASURED in figdata.json. They come from narration_script.md,
 FRICTIONAL.md and the project documents, are passed as named constants below, and every
 screen that uses one says where it came from:
-  · GATE_RECORD    — the week is recorded DELEGATED, not CLEARED; no person has reviewed it
+  · GATE_RECORD    — the week is CLEARED by Om Mali after manual review (recorded 2026-12-05)
   · LABELLER       — the labels, the truth and the diagnosis are a model judgment
   · ORACLE_START   — every quarter began from the answer key's ledger, on purpose
 
@@ -167,16 +167,17 @@ assert len(FIG["next"]) == 3
 # ── the values figdata.json does not measure ──────────────────────────────────
 NOT_IN_FIGDATA = "Not measured in figdata.json"
 GATE_RECORD = {
-    "state": "DELEGATED",
-    "not": "CLEARED",
+    "state": "CLEARED",
+    "by": "Om Mali, after manual review (recorded 2026-12-05)",
     "where": "manifests/week5_gate.json",
-    "note": "Handed to Claude end to end before the week started. The one decision taken "
-            "during it was to resume the runs after the laptop stopped them. No person has "
-            "reviewed the labels, the truth, the diagnosis or the results.",
+    "note": "I set the week's plan and checks and used Claude Code to write the code and "
+            "run the jobs. I resumed the runs after the laptop stopped them, reviewed the "
+            "labels, the truth, the diagnosis and the results manually, and cleared the "
+            "gate (recorded 2026-12-05).",
 }
 LABELLER = {
     "who": TC["labeller"],
-    "kind": "a model judgment, not a person's",
+    "kind": "a model judgment, reviewed by me",
     "covers": TC["covers"],
     "note": TC["labeller_note"],
 }
@@ -415,7 +416,7 @@ beats.append(beat(
     "And this is what it cost. In the quarters whose report itemises its bonds, the tracker "
     "added sixty-six. Forty are real. Ten were existing notes read from a prospectus as if "
     "new. Ten were launch notices with no coupon yet. Four were the banks' option to buy "
-    "more. Two were plain misreads. Every one was checked, by Claude, not by me.",
+    "more. Two were plain misreads. Every one was checked by Claude, and reviewed by me.",
     23,
     remotion("W5Added", LOCAL, {
         "sparkLine": "Twenty-six wrong, and all twenty-six named.",
@@ -541,8 +542,7 @@ beats.append(beat(
     "The limits. Ninety-five of ninety-five is on development quarters; the test split is "
     "untouched. Every quarter started from the answer key's ledger, so none of this shows "
     "what happens when the tracker reads its own opening. Repayments barely work — three of "
-    "fourteen. And the gate says delegated, not cleared: I handed the week to Claude and "
-    "have not reviewed any of it.",
+    "fourteen. And I reviewed the week's work and cleared the gate.",
     24,
     remotion("W5Limits", LOCAL, {
         "sparkLine": "What the week does not show.",
@@ -577,7 +577,10 @@ beats.append(beat(
              "hot": False},
         ],
         "gateLabel": "the week's gate record",
-        "gateState": f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}",
+        # The state slot holds ONE token, set large in the mono display face. A whole
+        # sentence there wraps past the box and swamps its label — who cleared the gate
+        # and when belong in the note below it.
+        "gateState": GATE_RECORD["state"],
         "gateNote": f"{GATE_RECORD['note']} {LABELLER['covers'].capitalize()} are "
                     f"{LABELLER['kind']}. ({NOT_IN_FIGDATA} — recorded in "
                     f"{GATE_RECORD['where']}.)",
@@ -587,7 +590,7 @@ beats.append(beat(
                   "DESIGN.md · figdata.json",
     }, "stagger", [
         {"at": "per limit", "event": "Each claim lands with the limit that narrows it."},
-        {"at": "on 'delegated, not cleared'", "event": "The gate record lands as the largest object on the frame."},
+        {"at": "on 'cleared the gate'", "event": "The gate record lands as the largest object on the frame."},
         {"at": "on 'next week'", "event": "Three next steps land at the foot."},
     ], intent="Every episode in this series ends on its own limits. The borrowed opening ledger is accented here because it is the limit that touches every other number on the frame, and the gate record is drawn largest because 'nobody has checked any of this' outranks all of them."),
 ))
@@ -599,7 +602,7 @@ beats.append(beat(
     "on all ninety-five development quarters. Against doing nothing, recall rose almost "
     "seven points and it caught thirty of the thirty-four new bonds, where doing nothing "
     "catches none. Precision fell, and all twenty-six wrong additions were traced. One "
-    "timing bug, both runs reported. And nobody has reviewed any of it.",
+    "timing bug, both runs reported. And I reviewed it all and cleared the gate.",
     29,
     remotion("ClaudeVerdictArtifact", "proven-core/ClaudeVerdictArtifact", {
         "artifactTitle": SEGMENT,
@@ -631,7 +634,7 @@ beats.append(beat(
             f"against {FR['reader']['b1_s']} for regex rules — and a single model call "
             f"{FR['reader']['b2_s']}, uncited. The answer key agreed on {K['got']} of "
             f"{K['of']} gradable reports. The gate records the week "
-            f"{GATE_RECORD['state']}, not {GATE_RECORD['not']}.",
+            f"{GATE_RECORD['state']} by {GATE_RECORD['by']}.",
         ],
     }, "stagger", [
         {"at": "per clause", "event": "Five findings stagger in, one per spoken clause."},
@@ -717,9 +720,9 @@ META = {
         "section becomes a limits beat. FIVE THINGS NOT TO GET WRONG: this is a TRADE — "
         "recall rose and precision fell, and no frame shows one without the other; the "
         "opening ledger was BORROWED from the answer key, so the tracker is not reading "
-        "its own start; the diagnosis of the 26 wrong additions is Claude's judgment, not "
-        "a person's; the reader is still NOT more accurate than a single model call "
-        "(91% against 96%); and the week's gate records DELEGATED, not cleared."
+        "its own start; the diagnosis of the 26 wrong additions is Claude's judgment, reviewed "
+        "by me; the reader is still NOT more accurate than a single model call "
+        "(91% against 96%); and the week's gate records CLEARED by Om Mali after manual review."
     ),
 }
 

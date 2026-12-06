@@ -31,9 +31,8 @@ agent itself still cannot read a filing into structured facts.
 - **A document server makes filings quotable.** It splits a filing into numbered sentences and
   table cells, so the agent can cite "sentence 5" instead of retyping a number, and it refuses to
   open the report the agent will be graded on.
-- **The week's gate is recorded as delegated, not cleared.** The work was handed to Claude end
-  to end and has not yet been reviewed by a person. It clears once the triage report and its
-  labels are read.
+- **The week's gate is cleared.** I reviewed the week's outputs manually, including the triage
+  report and its labels, and cleared the gate (recorded 2026-12-05).
 
 ---
 
@@ -87,7 +86,7 @@ natively in Remotion (REBUILD LAW) and never slots a PNG as media.
    the event type is right on 20 of 24, both on the same scale directly beneath it. FACTCHECK
    rows 13–14.
 4. **The 50 labels are Claude's judgment**, made against a written definition before triage ran
-   — a different model from the one tested, but not a person. The reel never says "I labelled".
+   — a different model from the one tested, reviewed by me. The reel never says "I labelled".
    FACTCHECK row 16.
 
 ## Four drawings that are the argument

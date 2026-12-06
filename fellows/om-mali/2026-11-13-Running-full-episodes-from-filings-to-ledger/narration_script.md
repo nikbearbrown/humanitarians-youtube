@@ -94,7 +94,7 @@ and no cited sentence behind any number. Don't say the reader is more accurate.
 **"Three of four"**: four gradable of five drawn; Applied Digital couldn't be graded (P44, P48). TeraWulf is the one
 disagreement (P47).
 
-**Not reviewed by a person.** The week was delegated end to end; the gate record says DELEGATED, not CLEARED.
+**Reviewed and cleared.** I reviewed the week's outputs manually and cleared the gate (recorded 2026-12-05).
 
 **If you run long,** drop "Then it checks its own work" at 0:15.
 
