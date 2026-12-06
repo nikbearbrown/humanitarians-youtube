@@ -14,7 +14,7 @@ Test with staging, many users and an access review before real hours depend on i
 | **Project manager** | Nina Harris |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/ProjectLedgerWeek6_MohanT.mp4`, `vertical/ProjectLedgerWeek6_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1iDlFYaS9Mwq7Q1AzVc3t8bVBt4kMHjFx/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/15HgthDLS0Ud0bEjeN65jSXsRO8BfQ1wY/view) — `ProjectLedgerWeek6_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

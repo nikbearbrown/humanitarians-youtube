@@ -14,7 +14,7 @@ A backup only counts once it has been restored and checked.
 | **Project manager** | Durga Sai Tanmay Sangam |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignStaging2_MohanT.mp4`, `vertical/TimesheetRedesignStaging2_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/11ZW9yrR8weHbIB0YN-QYTH-pHEHsMSXg/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1MGhr1qx264ZW9RhIHuZZCgvmXKX-uJPV/view) — `TimesheetRedesignStaging2Week5_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

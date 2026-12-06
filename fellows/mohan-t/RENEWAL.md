@@ -5,7 +5,7 @@
 
 - **Projects:** National Loon Center educational games (first week); Project Ledger for humanitarians.ai (following six weeks)
 - **Role:** Full Stack Developer
-- **PM:** Nina Harris
+- **PM:** Nina Harris (to 14 Nov 2026); Durga Sai Tanmay Sangam from 15 Nov 2026
 - **Reporting folder:** [fellows/mohan-t](./README.md)
 - **Drive (renders):** [all videos](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing)
 - **GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)

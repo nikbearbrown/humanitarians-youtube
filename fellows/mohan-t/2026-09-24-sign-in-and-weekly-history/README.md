@@ -14,7 +14,7 @@ History is kept by saving each week under the person, not by starting a new list
 | **Project manager** | Nina Harris |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/ProjectLedgerWeek2_MohanT.mp4`, `vertical/ProjectLedgerWeek2_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1e8GpRPm-poTkrXHxCrJ32OQpSoR98qVg/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1nlByNnSQPsaMLjvlwHZsfaMzqrhBXMeC/view) — `ProjectLedgerWeek2_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

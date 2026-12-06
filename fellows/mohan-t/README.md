@@ -29,7 +29,23 @@
 | 29 Nov | Staging, part 1: setting up the safe way | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) |
 | 1 Dec | Staging, part 2: proving the backup restores | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) |
 
-**Videos (16:9 and 9:16):** [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/` and `vertical/`, one file per week.
+**Videos** — direct links, anyone with the link can view:
+
+| Week | Landscape | Vertical |
+|---|---|---|
+| [2026-09-10-loon-center-games](2026-09-10-loon-center-games/) | [16:9](https://drive.google.com/file/d/1ycWoxF15PnK7zBsezywLmTYhNmT1uNM_/view) | [9:16](https://drive.google.com/file/d/12OUNqZ07gIAWBqINdwXHsxoUJ1eL1SHl/view) |
+| [2026-09-17-project-ledger-first-version](2026-09-17-project-ledger-first-version/) | [16:9](https://drive.google.com/file/d/1vh9IblKzyWe37ux6qeXN3liEQbWjtkTH/view) | [9:16](https://drive.google.com/file/d/1qPOisKgPeFEQOvgjgI_Q5_8rQq7D9y6e/view) |
+| [2026-09-24-sign-in-and-weekly-history](2026-09-24-sign-in-and-weekly-history/) | [16:9](https://drive.google.com/file/d/1e8GpRPm-poTkrXHxCrJ32OQpSoR98qVg/view) | [9:16](https://drive.google.com/file/d/1nlByNnSQPsaMLjvlwHZsfaMzqrhBXMeC/view) |
+| [2026-10-01-database-for-the-live-site](2026-10-01-database-for-the-live-site/) | [16:9](https://drive.google.com/file/d/1aqCTUdvD1QESNEdcYY4oMtWMYViqI2yy/view) | [9:16](https://drive.google.com/file/d/1EO4xl18sUijB9J8NDfWNSLmJOiCtaeEs/view) |
+| [2026-10-08-reset-history-and-testing](2026-10-08-reset-history-and-testing/) | [16:9](https://drive.google.com/file/d/1DakNO8R2xfte0T2mrrrCOudYdJ4xcZzr/view) | [9:16](https://drive.google.com/file/d/1R5XqZDfapJjaU1M6LCJQeiU-gPiyBC3L/view) |
+| [2026-10-15-going-live](2026-10-15-going-live/) | [16:9](https://drive.google.com/file/d/12Lg2ACpVJOCE099Wu6PCKqNZ4f1mDDWz/view) | [9:16](https://drive.google.com/file/d/1NBA6pZ63fGiP_DQyjV1rs1sjmoNqO416/view) |
+| [2026-10-22-timesheet-redesign-review](2026-10-22-timesheet-redesign-review/) | [16:9](https://drive.google.com/file/d/1iDlFYaS9Mwq7Q1AzVc3t8bVBt4kMHjFx/view) | [9:16](https://drive.google.com/file/d/15HgthDLS0Ud0bEjeN65jSXsRO8BfQ1wY/view) |
+| [2026-11-01-timesheets-access-and-draft](2026-11-01-timesheets-access-and-draft/) | [16:9](https://drive.google.com/file/d/1kwqwlP46d-duQDEf4RUx7Jm-MQiaWB9w/view) | [9:16](https://drive.google.com/file/d/14btj2xCRZuax-6Ybvi3lgZYFck3tWXeg/view) |
+| [2026-11-08-my-hours-and-daily-limit](2026-11-08-my-hours-and-daily-limit/) | [16:9](https://drive.google.com/file/d/1XGb2iWipvH2BDnRQEsNCIKmgUr-9zd7l/view) | [9:16](https://drive.google.com/file/d/1OQyFayChkKZE4F0GZU3CCRHR5LdMViYD/view) |
+| [2026-11-15-security-fixes-and-release-checklist](2026-11-15-security-fixes-and-release-checklist/) | [16:9](https://drive.google.com/file/d/1l1k403a2cfSbIGBvQJUvzExyvj1wm3Xj/view) | [9:16](https://drive.google.com/file/d/1CY_HXcTceAOC55oRg1T_ypwhhZRtU2W7/view) |
+| [2026-11-22-up-to-date-and-staging-kit](2026-11-22-up-to-date-and-staging-kit/) | [16:9](https://drive.google.com/file/d/1BqFmB3RvVBVP8hu-z4hquybpZoxNerZb/view) | [9:16](https://drive.google.com/file/d/1hg5QYTbVhhzxZTvP5LEHTVCbcbU_AqxS/view) |
+| [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) | [16:9](https://drive.google.com/file/d/1xU5Bo7NF08BCPR8lOtPZnj8ruuBvMCAm/view) | [9:16](https://drive.google.com/file/d/1CHW1WwfFw3B1CtbZBR3ICJbcqmM2QyFX/view) |
+| [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) | [16:9](https://drive.google.com/file/d/11ZW9yrR8weHbIB0YN-QYTH-pHEHsMSXg/view) | [9:16](https://drive.google.com/file/d/1MGhr1qx264ZW9RhIHuZZCgvmXKX-uJPV/view) |
 
 ## Frictional log
 

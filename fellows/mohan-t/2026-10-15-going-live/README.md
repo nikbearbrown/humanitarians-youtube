@@ -14,7 +14,7 @@ Going live meant access rules, a test database and a reviewed pull request, not 
 | **Project manager** | Nina Harris |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/ProjectLedgerWeek5_MohanT.mp4`, `vertical/ProjectLedgerWeek5_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/12Lg2ACpVJOCE099Wu6PCKqNZ4f1mDDWz/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1NBA6pZ63fGiP_DQyjV1rs1sjmoNqO416/view) — `ProjectLedgerWeek5_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

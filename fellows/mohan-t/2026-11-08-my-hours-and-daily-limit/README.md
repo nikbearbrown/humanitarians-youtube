@@ -14,7 +14,7 @@ Put the rule in the database, so no screen can get around it.
 | **Project manager** | Nina Harris |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignWeek2_MohanT.mp4`, `vertical/TimesheetRedesignWeek2_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1XGb2iWipvH2BDnRQEsNCIKmgUr-9zd7l/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1OQyFayChkKZE4F0GZU3CCRHR5LdMViYD/view) — `TimesheetRedesignWeek2_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

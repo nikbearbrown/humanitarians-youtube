@@ -14,7 +14,7 @@ Make the safe way the only way the scripts will run.
 | **Project manager** | Durga Sai Tanmay Sangam |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignWeek4_MohanT.mp4`, `vertical/TimesheetRedesignWeek4_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1BqFmB3RvVBVP8hu-z4hquybpZoxNerZb/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1hg5QYTbVhhzxZTvP5LEHTVCbcbU_AqxS/view) — `TimesheetRedesignWeek4_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

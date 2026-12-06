@@ -14,7 +14,7 @@ The person who did the work records it; someone else checks it.
 | **Project manager** | Nina Harris |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignWeek1_MohanT.mp4`, `vertical/TimesheetRedesignWeek1_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1kwqwlP46d-duQDEf4RUx7Jm-MQiaWB9w/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/14btj2xCRZuax-6Ybvi3lgZYFck3tWXeg/view) — `TimesheetRedesignWeek1_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

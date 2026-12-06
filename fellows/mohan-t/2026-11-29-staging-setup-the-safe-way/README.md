@@ -14,7 +14,7 @@ When a secret shows up somewhere it shouldn't, change it — don't just hide it.
 | **Project manager** | Durga Sai Tanmay Sangam |
 | **Slides** | [slides.pdf](slides.pdf) — weekly summary slides prepared on 6 Dec 2026 from this report |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Renders** | [Google Drive](https://drive.google.com/drive/folders/1IDkPJ5rz7ClIZRHDSdUFdfAW-KsQm0BB?usp=sharing) — `landscape/TimesheetRedesignStaging1_MohanT.mp4`, `vertical/TimesheetRedesignStaging1_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1xU5Bo7NF08BCPR8lOtPZnj8ruuBvMCAm/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1CHW1WwfFw3B1CtbZBR3ICJbcqmM2QyFX/view) — `TimesheetRedesignStaging1Week5_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 
