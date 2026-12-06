@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  Weekly slides, week of 2026-11-30. Nilay R., Brutalist.
+  Self-contained: no external fonts, scripts or images.
+  Keys: Right / Space / PageDown = next, Left / PageUp = back, Home / End = first / last, f = fullscreen.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAGTruth Inspection: Weekly Slides</title>
+<style>
+  :root{
+    --cream:#F4EFE6; --ink:#2A2016; --red:#C0392B; --muted:#8A7E6E;
+    --border:#D8CFC0; --panel:#FBF8F2; --green:#3F7A46;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#14110D;font-family:var(--sans);overflow:hidden}
+  #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{
+    position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    background:var(--cream);color:var(--ink);padding:4.6% 6%;
+    display:none;flex-direction:column;gap:2vh;container-type:inline-size;
+  }
+  .slide.current{display:flex}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;
+           font-size:clamp(9px,1.15cqi,13px);color:var(--muted)}
+  .headline{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4.2cqi,48px);line-height:1.12}
+  .accent{color:var(--red)}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.2cqi;min-height:0}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);
+        text-transform:uppercase;letter-spacing:.1em;font-size:clamp(8px,1cqi,12px);
+        color:var(--muted);border-top:1px solid var(--border);padding-top:1.3cqi}
+  .lede{font-size:clamp(13px,2cqi,22px);line-height:1.5;max-width:90%}
+  .card{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:2cqi 2.6cqi}
+  ul.points,ol.points{padding-left:1.4em;font-size:clamp(12px,1.85cqi,20px);line-height:1.55}
+  ul.points li,ol.points li{margin:.35em 0}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono)}
+  .flow{display:flex;align-items:center;gap:1.2cqi;flex-wrap:wrap;font-family:var(--mono);
+        font-size:clamp(10px,1.5cqi,17px)}
+  .flow .card{padding:1.3cqi 1.6cqi}
+  .verdicts{display:flex;flex-direction:column;gap:.5cqi}
+  .v-sup{color:var(--green)} .v-con{color:var(--red)} .v-nis{color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqi}
+  .stat .num{font-family:var(--serif);font-size:clamp(20px,3.6cqi,40px)}
+  .stat .lbl{font-family:var(--mono);font-size:clamp(9px,1.2cqi,13px);color:var(--muted);margin-top:.4cqi}
+  table{border-collapse:collapse;font-size:clamp(10px,1.45cqi,16px)}
+  td{padding:.35cqi 1.4cqi .35cqi 0;border-bottom:1px solid var(--border)}
+  td.n{text-align:right;font-family:var(--mono)}
+  .two{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4cqi;align-items:start}
+  .evidence{font-family:var(--mono);font-size:clamp(9px,1.2cqi,13px);color:var(--muted);line-height:1.7}
+  #counter{position:fixed;right:12px;bottom:8px;font-family:var(--mono);font-size:12px;color:#8A7E6E}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide">
+  <div class="eyebrow">Research question</div>
+  <h1 class="headline">Which hallucinations does each check <span class="accent">actually</span> catch, and where does each one fail?</h1>
+  <div class="body">
+    <p class="lede">Compare two checks on the same response-labeled data:</p>
+    <ul class="points">
+      <li><b>Source-grounded, claim-level verification:</b> split the answer into claims and check each one against the passage it cites.</li>
+      <li><b>Paraphrase consistency:</b> ask the same question several ways and flag the answer when the versions disagree.</li>
+    </ul>
+    <p class="lede muted">Goal: not a new detector, but a table filled in with evidence: which check catches which kind of error.</p>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Nik Bear Brown · Week of 2026-11-30</span><span>01</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Prior finding · Aegis pilot</div>
+  <h1 class="headline">A consistency check can't see a model that is <span class="accent">consistently wrong</span>.</h1>
+  <div class="body">
+    <ul class="points">
+      <li>In my Aegis LLM gateway I tested a paraphrase-consistency check (close in spirit to SelfCheckGPT).</li>
+      <li>A small pilot suggested it catches prompts built on a <b>fabricated premise</b>: those answers drift between phrasings.</li>
+      <li>Early signs: it does <b>not</b> carry over to ordinary factual mistakes.</li>
+      <li>My own audit: the labels described the <b>prompt</b>, not whether the <b>response</b> hallucinated. Per-prompt results were never committed, so I don't quote numbers.</li>
+    </ul>
+    <p class="lede muted">So: response-level labels first. That is why the study starts on RAGTruth.</p>
+  </div>
+  <div class="foot"><span>Qualitative only, no figures</span><span>02</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Method</div>
+  <h1 class="headline">Check each claim against the passage it <span class="accent">cites</span>.</h1>
+  <div class="body">
+    <div class="flow">
+      <div class="card">Answer</div><span>→</span>
+      <div class="card">Claims</div><span>→</span>
+      <div class="card">Cited passage</div><span>→</span>
+      <div class="card verdicts">
+        <span class="v-sup">supported</span>
+        <span class="v-con">contradicted</span>
+        <span class="v-nis">not in source</span>
+      </div>
+    </div>
+    <ul class="points">
+      <li><b>Data:</b> RAGTruth (Wu et al., ACL 2024, MIT license). Its labels mark hallucinated spans inside each response, not the prompt.</li>
+      <li><b>Step zero (this week):</b> learn exactly how those labels attach to the text before mapping them to the three verdicts.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Source-grounded, claim-level verification</span><span>03</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Done this week · RAGTruth inspection</div>
+  <h1 class="headline">Every span offset lands inside its <span class="accent">response</span>.</h1>
+  <div class="body">
+    <div class="two">
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="num">17,790</div><div class="lbl">responses</div></div>
+          <div class="stat"><div class="num">14,289</div><div class="lbl">labeled spans</div></div>
+          <div class="stat"><div class="num accent">74%</div><div class="lbl">Subtle Baseless Info spans flagged implicit_true</div></div>
+        </div>
+        <p class="lede" style="margin-top:2cqi">All 14,289 span offsets index into the response text. Every count matches the dataset's README.</p>
+      </div>
+      <table>
+        <tr><td>Evident Baseless Info</td><td class="n">6,237</td></tr>
+        <tr><td>Evident Conflict</td><td class="n">5,324</td></tr>
+        <tr><td>Subtle Baseless Info</td><td class="n">2,527</td></tr>
+        <tr><td>Subtle Conflict</td><td class="n">201</td></tr>
+      </table>
+    </div>
+    <div class="evidence">
+      NilayRaut/humanitarians-fellowship · branch feat/ragtruth-inspect<br>
+      scripts/inspect_ragtruth.py (commit 83fdfa0) · research/ragtruth-notes.md (commit 6272185)
+    </div>
+  </div>
+  <div class="foot"><span>implicit_true = correct, but not in the source</span><span>04</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Next steps</div>
+  <h1 class="headline">From span labels to <span class="accent">claim verdicts</span>.</h1>
+  <div class="body">
+    <ol class="points">
+      <li>Map RAGTruth labels to <span class="v-sup">supported</span> / <span class="v-con">contradicted</span> / <span class="v-nis">not-in-source</span>. The open case is the <span class="mono">implicit_true</span> spans.</li>
+      <li>Then a baseline claim-level verifier, with per-response outputs committed.</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Week 1 of the research plan</span><span>05</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Questions for PM</div>
+  <h1 class="headline">Decisions I need from <span class="accent">you</span>.</h1>
+  <div class="body">
+    <ol class="points">
+      <li>Spans flagged <span class="mono">implicit_true</span> (correct, but not in the source): should they count as <i>not in source</i>, or be left out of the verdict set?</li>
+      <li>The research paper: what scope and timeline do you expect?</li>
+      <li>Is office hours the right weekly check-in for these updates?</li>
+      <li>Where should fellowship code live: the org GitHub or my personal repo?</li>
+      <li>The Aegis pilot re-run is on hold. Is it still wanted?</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist</span><span>06</span></div>
+</section>
+
+</div>
+<div id="counter"></div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  let i = 0;
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('current', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  show(0);
+</script>
+</body>
+</html>
