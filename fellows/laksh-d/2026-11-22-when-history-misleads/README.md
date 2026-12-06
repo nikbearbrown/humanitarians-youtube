@@ -2,6 +2,7 @@
 
 - **Week:** 16–22 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [a886c1b](https://github.com/lakshdhamija/rl-autoscaler/commit/a886c1b)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's project update:** [When to Keep Spare Servers](../2026-11-22-when-to-keep-spare-servers/README.md)

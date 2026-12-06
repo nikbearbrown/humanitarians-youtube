@@ -2,6 +2,7 @@
 
 - **Week:** 2–8 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [8b126bd](https://github.com/lakshdhamija/rl-autoscaler/commit/8b126bd)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's explainer:** [What real cloud traffic looks like](../2026-11-08-what-real-cloud-traffic-looks-like/README.md)
@@ -28,7 +29,7 @@ Next: train a PPO agent (Stable-Baselines3). Its bar is "same time yesterday" at
 
 - **Toolkit:** brutalist.art commit `3a6d3979`, checked 2026-11-08 (Fellow Tier `ai-explainer` with the `hai` persona).
 - **Source:** `lakshdhamija/rl-autoscaler` at `8b126bd`. Data: Azure Functions Trace 2019, CC-BY 4.0, Shahrad et al., USENIX ATC 2020.
-- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository and writes `evidence/evidence.json`. Recorded runs: `evidence/demo_stdout.txt`, `evidence/pytest_stdout.txt`, `evidence/env.txt`.
+- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository and writes `evidence/evidence.json`. Recorded runs: `evidence/demo_stdout.txt`, [`evidence/pytest_stdout.txt`](evidence/pytest_stdout.txt), `evidence/env.txt`.
 - **Build:** copy this folder into a reel folder, then `./art run <reel>` for a review cut and `./art final <reel>` for the master. The vertical version uses `vertical/beat_sheet.json` with the same `scenes.py`.
 - **Checks:** [FACTCHECK.md](FACTCHECK.md), [SOURCES.md](SOURCES.md).
 
