@@ -17,6 +17,13 @@ Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Ren
 - [weekly-hours/](weekly-hours/README.md) — weekly hours records
 - [renewal-requests/](renewal-requests/2026-09-28-renewal-request.md) — renewal request
 
+## Week of 2026-11-30
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [Constrained Decoding: Forcing Valid JSON](./2026-12-04-constrained-decoding-forcing-valid-json/) — how masking tokens with a grammar makes invalid JSON impossible, and why valid still isn't correct (`ConstrainedDecodingForcingValidJSON_LikhithR.mp4`)
+- [How Google Flow Makes Realistic Video](./2026-12-05-how-google-flow-makes-realistic-video/) — latent video diffusion, and why denoising the whole clip at once keeps motion steady (`HowGoogleFlowMakesRealisticVideo_LikhithR.mp4`)
+
 ## Week of 2026-11-23
 
 One STEM explainer and one project update, both 16:9 (3840×2160) and native 9:16 (2160×3840).
