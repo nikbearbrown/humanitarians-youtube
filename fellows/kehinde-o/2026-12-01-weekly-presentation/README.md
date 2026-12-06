@@ -3,6 +3,7 @@
 **Week:** 1 December 2026
 **Type:** Weekly presentation
 
+- **Video content brief:** [VIDEO-BRIEF.md](VIDEO-BRIEF.md), the verified source material for this week's videos
 - **Talking notes:** [talking-notes.pdf](talking-notes.pdf) · [talking-notes.html](talking-notes.html)
 - **One-page sheet:** [chapters-29-3-4.pdf](chapters-29-3-4.pdf) (landscape, one page) ·
   [chapters-29-3-4.png](chapters-29-3-4.png) · [chapters-29-3-4.html](chapters-29-3-4.html)
