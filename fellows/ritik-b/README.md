@@ -7,7 +7,7 @@
 - **PM:** [Sanjana R.](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/sanjana-r)
 - **Drive (videos):** [all weeks](https://drive.google.com/drive/folders/10mqQD0Wpyuyfb69Phjb688r3z6HRXQbM)
 - **Kokoro voice:** `am_onyx` — declared in every beat sheet as `voice_kokoro`
-- **Reporting period covered here:** 1 Sep – 25 Nov 2026
+- **Reporting period covered here:** 1 Sep – 6 Dec 2026
 
 ## What this folder is
 
@@ -32,6 +32,7 @@ videos live in Drive, linked per week below.
 | [11 · 9–15 Nov](./2026-11-09-inkling-encoder-free/) | *Inkling, Encoder-Free at Scale?* + progress update | [Inkling](https://drive.google.com/file/d/1bCWA92UmQoMY3BFcxz0qiN3Ieh85s-_x/view) · [progress](https://drive.google.com/file/d/1r903O2hmjfupwFAMyCCh6cjS9-o3_5xL/view) | [drive](https://drive.google.com/drive/folders/1c8hxVS0R-qhJEUFRM9zDUmq_cnREACwY) · [week11-progress](./2026-11-09-inkling-encoder-free/beat_sheet-week11-progress.json) · [beat sheet](./2026-11-09-inkling-encoder-free/beat_sheet.json) | [log](./2026-11-09-inkling-encoder-free/FRICTIONAL.md) |
 | [12 · 16–22 Nov](./2026-11-16-inkling2-small-diff/) | *Inkling 2 Small, What Changed?* + progress update | [Inkling 2 Small](https://drive.google.com/file/d/1iUqjp5Zr3d9qihruaI0kmUo9SeVotkpo/view) · [progress](https://drive.google.com/file/d/1sJs0p8JcvJc-YmXKfu1glUItC3KRPpUO/view) | [drive](https://drive.google.com/drive/folders/146iDKkhE1lglwBKHsAdWV1KXPqIA8YEs) · [week12-progress](./2026-11-16-inkling2-small-diff/beat_sheet-week12-progress.json) · [beat sheet](./2026-11-16-inkling2-small-diff/beat_sheet.json) | [log](./2026-11-16-inkling2-small-diff/FRICTIONAL.md) |
 | [13 · 23–25 Nov](./2026-11-23-inkling2-mini-looped/) | *Inkling 2 Mini, Looped Is Better?* + progress update | [Inkling 2 Mini](https://drive.google.com/file/d/1N6uIPn9NCNa_1ZSzIrA1yzXO36-L6Ra5/view) · [progress](https://drive.google.com/file/d/1KEdkx06w4Vo8wOw6EMS3jlhwGDCfw6fj/view) | [drive](https://drive.google.com/drive/folders/1S0WCSURLLkt3CQSEAgo6E0FK_PUwCUD2) · [week13-progress](./2026-11-23-inkling2-mini-looped/beat_sheet-week13-progress.json) · [beat sheet](./2026-11-23-inkling2-mini-looped/beat_sheet.json) | [log](./2026-11-23-inkling2-mini-looped/FRICTIONAL.md) |
+| [14 · 30 Nov – 6 Dec](./2026-11-30-sensenova-loop-9b/) | *SenseNova-Loop-9B, Is 9B Really 14.6B?* + progress update | [SenseNova-Loop-9B](https://drive.google.com/file/d/1psroU_ridWtjQQPQdkhEbraFqSX0jqEm/view) · [progress](https://drive.google.com/file/d/12cq74jbgtTS9_f1HFnaIk7_ZXdWRktnM/view) | [week14-progress](./2026-11-30-sensenova-loop-9b/beat_sheet-week14-progress.json) · [beat sheet](./2026-11-30-sensenova-loop-9b/beat_sheet.json) | [log](./2026-11-30-sensenova-loop-9b/FRICTIONAL.md) |
 
 Each week folder has its own Frictional log (`FRICTIONAL.md`): dated entries, appended, never rewritten — linked in
 the Log column. See <https://www.humanitarians.ai/fellows>.
