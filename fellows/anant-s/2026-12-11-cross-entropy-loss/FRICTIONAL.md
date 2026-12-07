@@ -2,7 +2,7 @@
 
 ## 2026-12-06 — from topic to a gated 4K master
 
-- **Drive:** to be added when the master is uploaded
+- **Drive:** https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1
 
 **What I was working on.** The first of this week's two STEM AI videos: cross-entropy loss, the number a classifier is trained to shrink. I picked the topic from Claude's suggestions and asked for the same ai-explainer format as the rest of the series, the greeting "Hello", and no footer or bottom strip. Claude Code built it with the brutalist.art toolkit; I approved the narration before any audio was recorded.
 
@@ -38,3 +38,7 @@
     - Whisper base heard "Hedging" as "heaging"; the larger model heard it correctly. No human listen is recorded.
     - The locked outro card wraps the long title onto two lines; accepted, as on earlier films.
     - The film is not published, and the Drive link is not added yet.
+
+## 2026-12-06 — update: Drive link added
+
+- The 4K master is now in the Drive folder linked at the top of this log, so the "Drive link is not added yet" note above is resolved. The film is still not published on YouTube.
