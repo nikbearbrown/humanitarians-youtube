@@ -11,6 +11,8 @@ later than the week it describes. Boopesh to read, correct and add his own notes
   - The cloud build machine had been wiped, so the toolkit was reinstalled before rendering (23 Nov).
   - Recording the narrator-voice approval needed Boopesh's own sign-off; an AI agent could not write it for him.
   - The pull request could only be opened once push access arrived on 24 Nov, after the earlier fork failure.
+- **Why the report is late (Boopesh's account):** he had an interview during this period and did not submit
+  his weekly report on time.
 - **What Claude contributed:** the rebuild, rendering, folder restoration, pull request and the renewal drafts.
   Boopesh gave the instructions, approved the voice, supplied his hours, the review records and the agreement
   dates, and checked the renewal report before sending it.

@@ -4,7 +4,8 @@
 **Project Manager:** Sanjana R.
 **Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))
 **Reporting period:** 22–28 Nov 2026
-**Backfill:** written on 2026-12-07, after the week it covers. Items with a link can be opened; items marked
+**Backfill:** written on 2026-12-07, after the week it covers. **Why it is late:** I had an interview during this
+period and did not submit my weekly report on time *(stated by me)*. Items with a link can be opened; items marked
 *(stated by me)* have no file in a repository.
 
 ## Work this week

@@ -10,6 +10,8 @@ describes. Boopesh to read, correct and add his own notes._
 - **What has evidence:** the reviews are in the Video Review Logs. The research has no dated file from this week:
   it shows up in the work produced on 7 Dec.
 - **What was not done:** no video was finished, and no slide deck was saved, although decks were required from 1 Dec.
+- **Why the report is late (Boopesh's account):** he had an interview during this period and did not submit
+  his weekly report on time.
 - **What Claude contributed:** this backfill text, from Boopesh's answers. Nothing in this folder was produced during
   29 Nov – 5 Dec.
 - **Still open:** from the week of 6 Dec, the report, slides and Frictional entry are written in the week itself.
