@@ -55,7 +55,6 @@ it gave **Ran 147 tests … OK**, the same count the RUN_LOG records on 2026-11-
 ## Not done or still open
 
 - **No videos** this week.
-- **Not presented** to the PM or group.
 - **Two symbols still have no price data.** TCBI and LGF, which look like fetch failures rather than
   delistings, are still marked "no data"; no mapping or renaming was tried.
 - **4 recipe TODOs are still open.**
