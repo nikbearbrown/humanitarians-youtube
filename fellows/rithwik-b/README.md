@@ -45,6 +45,10 @@ One folder per week — `README.md` (report and evidence), `SCRIPT.md` (progress
 - [2026-10-29-trust-then-verify](2026-10-29-trust-then-verify/) — film 4: which claims need a source, and who signs
 - [2026-10-30-show-what-broke](2026-10-30-show-what-broke/) — film 5: a failure log as evidence
 - [2026-10-30-the-workflow-is-the-lesson](2026-10-30-the-workflow-is-the-lesson/) — film 6: the machine runs the steps, you stand at the checks
+- [2026-12-04-bio-art-duplicate-audit](2026-12-04-bio-art-duplicate-audit/) — full-library duplicate detector and report: 184 of 234 figures repeat a drawing
+- [2026-12-04-why-generators-recycle](2026-12-04-why-generators-recycle/) — film 7: compare outputs with each other, not one at a time
+- [2026-12-04-prompt-vs-image](2026-12-04-prompt-vs-image/) — film 8: grade against the prompt; measure the grader
+- [2026-12-04-progress-report](2026-12-04-progress-report/) — renewal-period progress to 4 Dec, and the film 9 outline
 
 ## Voice choice
 
@@ -53,19 +57,18 @@ One folder per week — `README.md` (report and evidence), `SCRIPT.md` (progress
 
 Recorded as `metadata.voice_kokoro` in every beat sheet of the AI Fluency series.
 
-**The outlier:** the 2026-09-21 bio-art session replay is Onyx (`am_onyx`). It was built
-before the series voice was chosen and stays that way on disk. If it publishes alongside
-the series it gets re-voiced — audio is the clock, so that means new narration and a
-re-cut.
+**The former outlier:** the 2026-09-21 bio-art session replay was built in Onyx
+(`am_onyx`) before the series voice was chosen. It was re-voiced in `af_bella` and re-cut
+on 2026-12-04, with the `@HumanitariansAI` handle and corrected B01/B06/B07 claims.
 
 ## House style
 
 | Reel | Format | Brand | Spine |
 |---|---|---|---|
 | A Blank Page and 49 AI Figures | CLI explainer | `claude` palette | cold open → problem → ask → code → output → change → summary → next steps → outro |
-| AI Fluency films 1–6 | `ai-explainer` | `claude` · `@HumanitariansAI` | composer cold open → hesitant-writer BLUF → body → verdict → your turn → outro |
+| AI Fluency films 1–8 | `ai-explainer` | `claude` · `@HumanitariansAI` | composer cold open → hesitant-writer BLUF → body → verdict → your turn → outro |
 
-All six series films use stock toolkit compositions only (`ClaudeComposerAsk`,
+All eight series films use stock toolkit compositions only (`ClaudeComposerAsk`,
 `BrutalistHesitantWriter`, `ShowTellCard`, `ClaudeCodeBeat`); the toolkit stays read-only.
 One deliberate departure: the outro is a `ShowTellCard` layout, not `ClaudeTitleOutro`,
 because that composition hardcodes another channel's handle.
@@ -74,13 +77,15 @@ because that composition hardcodes another channel's handle.
 
 | Date | Title | Subject | Runtime | Status |
 |---|---|---|---|---|
+| 2026-12-04 | [Prompt vs Image](2026-12-04-prompt-vs-image/) | Grade an AI image against its own prompt; let a measurement check the grader | 2:36 | Built · QC'd · fact-check drafted · not published |
+| 2026-12-04 | [Why Generators Recycle](2026-12-04-why-generators-recycle/) | 184 of 234 figures repeat a drawing — compare outputs with each other | 2:44 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-30 | [The Workflow Is the Lesson](2026-10-30-the-workflow-is-the-lesson/) | The build loop — author, audio, render, check, sign — and where a person must stand | 2:55 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-30 | [Show What Broke](2026-10-30-show-what-broke/) | The series' own 11 failures as evidence; who caught them | 2:48 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-29 | [Trust, Then Verify](2026-10-29-trust-then-verify/) | GATE F — the final cut refuses to compile until a person signs | 2:47 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-29 | [Look at the Frames](2026-10-29-look-at-the-frames/) | Reading a QC report and contact sheet; blocker, major or fine | 2:48 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-29 | [The Beat Sheet Is the Prompt](2026-10-29-the-beat-sheet-is-the-prompt/) | Narration, show, scene — and why audio comes first | 2:50 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-29 | [Fluent Isn't Finished](2026-10-29-fluent-isnt-finished/) | Claude builds but can't watch; sorting steps into Claude-owned and human-owned | 2:52 | Built · QC'd · fact-check drafted · not published |
-| 2026-09-21 | [A Blank Page and 49 AI Figures](2026-09-21-a-blank-page-and-49-ai-figures/) | The viewer crash, its fix, and 31 of 49 figures on five templates | 3:05 | Built · fact-checked · one beat needs a re-cut · not published |
+| 2026-09-21 | [A Blank Page and 49 AI Figures](2026-09-21-a-blank-page-and-49-ai-figures/) | The viewer crash, its fix, and 49 figures drawn 16 ways | 3:37 | Re-cut 2026-12-04 in the series voice · re-cut fact-check rows drafted · not published |
 
 The through-line across both projects: **an automatic check passing is not the output
 being right.** The figure generator returned an image for every prompt while ignoring most
