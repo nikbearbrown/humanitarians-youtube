@@ -7,7 +7,7 @@
 
 ## What the current period produced
 
-Thirty-two reports over nineteen weeks as of 2 Dec 2026 (see [HOURS.md](HOURS.md) for the full
+Thirty-four reports over twenty weeks as of 7 Dec 2026 (see [HOURS.md](HOURS.md) for the full
 week-by-week breakdown — 20 hours every week, confirmed, no week fell short).
 The first four weeks (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16
 rebuild of the first three videos; every week since has held a steady cadence — each
@@ -66,6 +66,8 @@ explains it. (H1, `ea887d4`, was pushed 2026-12-04 — the fork's remote HEAD no
 |  |  | STEM | Shared Mutable State in Singletons: Reused Isn't Reset | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-24-shared-state-in-singletons) |
 | 2 Dec | 20 | Work | The Alert That Trusted The Wrong Score | [`ea887d4`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ea887d4) — H1: gate alert emails on `impact_level`, not `urgency_score` | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-the-alert-that-trusted-the-wrong-score) |
 |  |  | STEM | Multi-Head Models: When the Score and the Label Disagree | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-multi-head-models-score-vs-label) |
+| 7 Dec | 20 | Work | The Review That Never Got the Memo | [`57f260c`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/57f260c) — I1: match Layer 2 LLM re-score gate to H1's new alert gate | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-the-review-that-never-got-the-memo) |
+|  |  | STEM | Duplicated Gates: When the Same Rule Lives in Two Places | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-duplicated-gates-two-places-one-rule) |
 
 Weekly hours: [HOURS.md](HOURS.md) — 20 hours every week, no week fell short. Tracked on the
 org-wide "Humanitarians AI" [sprint tracker](https://docs.google.com/spreadsheets/d/1G36Cfm9-qoAeuKdmpuyrv4pqIeGP099wg4ffhGmP1fs/edit?gid=314844973#gid=314844973)
