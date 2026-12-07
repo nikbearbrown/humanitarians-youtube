@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  Weekly slides, week of 2026-11-30 (built from REPORT.md in this folder). Nilay R., Brutalist.
+  Self-contained: no external fonts, scripts or images.
+  Keys: Right / Space / PageDown = next, Left / PageUp = back, Home / End = first / last, f = fullscreen.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week of 2026-11-30: Weekly Slides</title>
+<style>
+  :root{
+    --cream:#F4EFE6; --ink:#2A2016; --red:#C0392B; --muted:#8A7E6E;
+    --border:#D8CFC0; --panel:#FBF8F2; --green:#3F7A46;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#14110D;font-family:var(--sans);overflow:hidden}
+  #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{
+    position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    background:var(--cream);color:var(--ink);padding:4.6% 6%;
+    display:none;flex-direction:column;gap:2vh;container-type:inline-size;
+  }
+  .slide.current{display:flex}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;
+           font-size:clamp(9px,1.15cqi,13px);color:var(--muted)}
+  .headline{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4.2cqi,48px);line-height:1.12}
+  .accent{color:var(--red)}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.2cqi;min-height:0}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);
+        text-transform:uppercase;letter-spacing:.1em;font-size:clamp(8px,1cqi,12px);
+        color:var(--muted);border-top:1px solid var(--border);padding-top:1.3cqi}
+  .lede{font-size:clamp(13px,2cqi,22px);line-height:1.5;max-width:90%}
+  .card{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:2cqi 2.6cqi}
+  ul.points,ol.points{padding-left:1.4em;font-size:clamp(12px,1.85cqi,20px);line-height:1.55}
+  ul.points li,ol.points li{margin:.35em 0}
+  .muted{color:var(--muted)}
+  .mono{font-family:var(--mono)}
+  .flow{display:flex;align-items:center;gap:1.2cqi;flex-wrap:wrap;font-family:var(--mono);
+        font-size:clamp(10px,1.5cqi,17px)}
+  .flow .card{padding:1.3cqi 1.6cqi}
+  .verdicts{display:flex;flex-direction:column;gap:.5cqi}
+  .v-sup{color:var(--green)} .v-con{color:var(--red)} .v-nis{color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqi}
+  .stat .num{font-family:var(--serif);font-size:clamp(20px,3.6cqi,40px)}
+  .stat .lbl{font-family:var(--mono);font-size:clamp(9px,1.2cqi,13px);color:var(--muted);margin-top:.4cqi}
+  table{border-collapse:collapse;font-size:clamp(10px,1.45cqi,16px)}
+  td{padding:.35cqi 1.4cqi .35cqi 0;border-bottom:1px solid var(--border)}
+  td.n{text-align:right;font-family:var(--mono)}
+  .two{display:grid;grid-template-columns:1.1fr 1fr;gap:2.4cqi;align-items:start}
+  .evidence{font-family:var(--mono);font-size:clamp(9px,1.2cqi,13px);color:var(--muted);line-height:1.7}
+  #counter{position:fixed;right:12px;bottom:8px;font-family:var(--mono);font-size:12px;color:#8A7E6E}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<section class="slide">
+  <div class="eyebrow">Weekly report · week of 2026-11-30</div>
+  <h1 class="headline">This week the research question got <span class="accent">narrower</span>.</h1>
+  <div class="body">
+    <p class="lede">From "which check catches which kind of error" to: are RAGTruth's <i>correct but not in the source</i> spans really correct, and do detectors punish them anyway?</p>
+    <ul class="points">
+      <li>Inspected RAGTruth and checked how its labels attach to the text.</li>
+      <li>Read two closely related papers and dropped the paraphrase-consistency plan.</li>
+      <li>Made two Brutalist videos: a progress update and "What is RAG?".</li>
+      <li>20.78 hours, every row in the weekly hours file.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam · Week of 2026-11-30</span><span>01</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Done · RAGTruth inspection</div>
+  <h1 class="headline">Every span offset lands inside its <span class="accent">response</span>.</h1>
+  <div class="body">
+    <div class="two">
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="num">17,790</div><div class="lbl">responses</div></div>
+          <div class="stat"><div class="num">14,289</div><div class="lbl">labeled spans</div></div>
+          <div class="stat"><div class="num">4</div><div class="lbl">label types</div></div>
+        </div>
+        <p class="lede" style="margin-top:2cqi">All 14,289 span offsets index into the response text. Every count matches the dataset's README.</p>
+      </div>
+      <table>
+        <tr><td>Evident Baseless Info</td><td class="n">6,237</td></tr>
+        <tr><td>Evident Conflict</td><td class="n">5,324</td></tr>
+        <tr><td>Subtle Baseless Info</td><td class="n">2,527</td></tr>
+        <tr><td>Subtle Conflict</td><td class="n">201</td></tr>
+      </table>
+    </div>
+    <div class="evidence">
+      RAGTruth: Niu et al., ACL 2024 (arXiv 2401.00396), MIT license<br>
+      NilayRaut/humanitarians-fellowship · scripts/inspect_ragtruth.py (commit 83fdfa0) · research/ragtruth-notes.md (commit 6272185)
+    </div>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>02</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Finding · the implicit_true flag</div>
+  <h1 class="headline">Most "subtle" unsupported spans were judged <span class="accent">correct</span>.</h1>
+  <div class="body">
+    <div class="stats">
+      <div class="stat"><div class="num accent">74%</div><div class="lbl">of Subtle Baseless Info spans flagged implicit_true</div></div>
+      <div class="stat"><div class="num">1,861</div><div class="lbl">of 2,527 spans</div></div>
+      <div class="stat"><div class="num">?</div><div class="lbl">applied consistently? (response 16556)</div></div>
+    </div>
+    <ul class="points">
+      <li><span class="mono">implicit_true</span>: the annotators judged the content correct, even though the source doesn't support it.</li>
+      <li>So how a checker treats correct-but-unsupported content decides how most subtle hallucinations in RAGTruth get scored.</li>
+    </ul>
+    <div class="evidence">research/ragtruth-notes.md (commit 6272185), open questions 1 and 3</div>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>03</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Direction change</div>
+  <h1 class="headline">Dropped the paraphrase plan; kept <span class="accent">claim-level</span> checking.</h1>
+  <div class="body">
+    <div class="two">
+      <div class="card">
+        <p class="lede"><b>Dropped:</b> paraphrase consistency vs. claim-level verification on RAGTruth.</p>
+        <ul class="points">
+          <li>RAGTruth has no fabricated-premise cases.</li>
+          <li>It would need fresh answers from the original generator models, some of which are retired.</li>
+          <li>Paraphrasing only applies to the QA task.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="lede"><b>Decision:</b> the <b>strict</b> grounding rule is the primary label mapping.</p>
+        <ul class="points">
+          <li>Content not in the source counts as unsupported, even when it's true.</li>
+          <li>The lenient rule is a planned follow-up.</li>
+          <li>Both mappings are written down before any auditing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>04</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Prior work · my first-pass reading, not yet checked against the papers</div>
+  <h1 class="headline">"Hallucinated but factual" isn't new. Auditing RAGTruth's flag <span class="accent">may be</span>.</h1>
+  <div class="body">
+    <div class="two">
+      <div class="card">
+        <p class="lede"><b>VeriGray</b> (arXiv 2510.21118) <span class="muted">· my first-pass reading</span></p>
+        <ul class="points">
+          <li>7 sentence classes for summaries, including Out-Dependent (needs outside knowledge).</li>
+          <li>Detectors mostly call Out-Dependent and Ambiguous sentences faithful.</li>
+          <li>Out-Dependent is close to RAGTruth's <span class="mono">implicit_true</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="lede"><b>Cao, Dong, Cheung</b> (ACL 2022) <span class="muted">· my first-pass reading</span></p>
+        <ul class="points">
+          <li>"Hallucinated but Factual!": some hallucinated entities in summaries are factual.</li>
+          <li>So my study can't claim that idea as new.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lede"><b>What this study may add:</b> an audit of <span class="mono">implicit_true</span> across QA, Summary and Data2txt, and a test of whether detectors trained on RAGTruth flag those spans.</p>
+  </div>
+  <div class="foot"><span>My reading of both papers is a first pass, not yet checked against the papers</span><span>05</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Videos and hours</div>
+  <h1 class="headline">Two Brutalist videos, <span class="accent">20.78</span> hours.</h1>
+  <div class="body">
+    <div class="two">
+      <div class="card">
+        <p class="lede"><b>Progress update</b>, week of 2026-11-30</p>
+        <p class="evidence">65.2 s · ProjectUpdate_NilayR.mp4 · folder 2026-12-06-progress-week-of-11-30/</p>
+      </div>
+      <div class="card">
+        <p class="lede"><b>What is RAG, and why does it still make things up?</b></p>
+        <p class="evidence">79.5 s · WhatIsRAG_NilayR.mp4 · folder 2026-12-06-what-is-rag/</p>
+      </div>
+    </div>
+    <ul class="points">
+      <li>Both 3840×2160, narrated with an AI voice (Kokoro am_onyx), disclosed on the title card. Masters on Drive, links in each folder's README.</li>
+      <li>The 9:16 vertical versions are missing this week; they follow next week.</li>
+      <li>Hours: every row, with times and evidence, in weekly-hours/2026-11-30-weekly-hours.md.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>06</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Next steps</div>
+  <h1 class="headline">Write the rules down <span class="accent">before</span> the audit.</h1>
+  <div class="body">
+    <ol class="points">
+      <li>Write the strict and lenient label-to-verdict mappings, an audit codebook (true / false / unverifiable / inferable from source) and my predictions.</li>
+      <li>Hand-audit the test-split <span class="mono">implicit_true</span> spans, with a self-agreement re-check on a subset several days later.</li>
+      <li>Check my reading of VeriGray and Cao et al. against the papers.</li>
+      <li>Build the vertical versions of both videos.</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>07</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">Questions for PM</div>
+  <h1 class="headline">Decisions I need from <span class="accent">you</span>.</h1>
+  <div class="body">
+    <ol class="points">
+      <li>Is the strict grounding rule the right primary mapping, with lenient as a follow-up?</li>
+      <li>The research paper: what scope and timeline do you expect?</li>
+      <li>Where should fellowship code live: the org GitHub or my personal repo?</li>
+      <li>Is there a shared Drive folder for video masters?</li>
+      <li>Direct-post access to the Fellows repo (requested 12/06), and what happens to PR #485 once I have it.</li>
+    </ol>
+  </div>
+  <div class="foot"><span>Nilay R. · Brutalist · PM: Tanmay Sangam</span><span>08</span></div>
+</section>
+
+</div>
+<div id="counter"></div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  let i = 0;
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('current', k === i));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  });
+  show(0);
+</script>
+</body>
+</html>

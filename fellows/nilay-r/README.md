@@ -24,6 +24,7 @@
 | [2026-12-05-prior-work-reading/](2026-12-05-prior-work-reading/README.md) | Prior-work reading and direction change: RAGTruth's `implicit_true` flag |
 | [2026-12-06-progress-week-of-11-30/](2026-12-06-progress-week-of-11-30/README.md) | Brutalist video: progress update, week of 2026-11-30 |
 | [2026-12-06-what-is-rag/](2026-12-06-what-is-rag/README.md) | Brutalist video: what is RAG, and why does it still make things up? |
+| [2026-12-06-weekly-report/](2026-12-06-weekly-report/REPORT.md) | Weekly report and deck for the week of 2026-11-30 |
 
 ## Frictional Logs
 
