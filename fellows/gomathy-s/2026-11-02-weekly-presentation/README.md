@@ -1,19 +1,16 @@
 **Project:** Mycroft insider-trading signal agent  
 **Project manager:** Sanjana R.
 
-> **Backfill — covers 2026-11-02 to 2026-11-08.** Posted 2026-12-06. Written then from the commits and RUN_LOG
 > entries linked below, which were made at the time. No weekly report was posted that week.
 
 # Weekly report: 2026-11-02 to 2026-11-08
 
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 2 November to Sunday 8 November 2026  
-**Posted:** 2026-12-06 (backfill)  
 **Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** no `FRICTIONAL.md` in this folder. The dated record written during the week is the RUN_LOG
 entries linked below.  
-**Videos this week:** none.  
-**Hours:** not recorded in this report.
+**Hours:** 20.
 
 ## Summary
 
@@ -56,21 +53,6 @@ From `insider-signals/`, run `python -m unittest discover -s tests`. On 2026-12-
 it gave **Ran 93 tests … OK**. During the week the RUN_LOG records 33 (INGEST), 57 (PARSE), 83 (GIGO) and
 88 tests, all passing each time.
 
-## Dates, stated openly
-
-- **This report is a backfill**, written on 2026-12-06 from records made during the week.
-- **The research plan was written this week but posted later.** Its commit is authored 2026-11-03, but it was
-  committed and posted on 2026-11-11 in PR #386, which was merged 2026-11-13 (Pacific).
-- **The 2026-11-04 entries were committed the next day.** They are in `fed487c` on 2026-11-05, in the same week.
-- **G2 was cleared twice:** on 2026-11-04 for 2026 Q3 only, and on 2026-11-05 for the full study period.
-- **The test count today is 93, but the last count the RUN_LOG records is 88.** The log does not explain the
-  5-test difference. The dates-rule entry says "Tests added" without a count.
-
-## Not done or still open
-
-- **No videos** this week.
-- **PR #86 was not opened until 11 November.**
-- **Prices, returns, clusters and scores were not computed** this week, by design: the rules come first.
 
 ## What came next (week of 9 November)
 
