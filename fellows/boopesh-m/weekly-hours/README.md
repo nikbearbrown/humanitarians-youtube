@@ -19,9 +19,13 @@ Boopesh's split, as he describes it:
 | Nov 1–7 | Raman Effect and AI+1: video and code review | 10 | [The Backtest Mirage](../2026-11-08-backtest-mirage/README.md) · [What the Fellows Taught](../2026-11-08-what-the-fellows-taught/README.md) | 10 | 20 | [STEM log](../2026-11-08-backtest-mirage/FRICTIONAL.md) · [progress log](../2026-11-08-what-the-fellows-taught/FRICTIONAL.md) |
 | Nov 8–14 | Raman Effect and AI+1: video and code review | 10 | [Why Did the AI Say No?](../2026-11-15-why-did-the-ai-say-no/README.md) · [What Got in the Way](../2026-11-15-what-got-in-the-way/README.md) | 10 | 20 | [STEM log](../2026-11-15-why-did-the-ai-say-no/FRICTIONAL.md) · [progress log](../2026-11-15-what-got-in-the-way/FRICTIONAL.md) |
 | Nov 15–21 | Raman Effect and AI+1: video and code review | 10 | [How an AI Sells a Big Order](../2026-11-22-ai-sells-a-big-order/README.md) · [What a Finished Folder Looks Like](../2026-11-22-what-a-finished-folder-looks-like/README.md) | 10 | 20 | [STEM log](../2026-11-22-ai-sells-a-big-order/FRICTIONAL.md) · [progress log](../2026-11-22-what-a-finished-folder-looks-like/FRICTIONAL.md) |
-| Nov 22–28 | *week in progress* | | | | | |
-| Nov 29–30 (agreement ends Mon Nov 30) | *to log* | | | | | |
-| **To date (Oct 13 – Nov 21)** | | **70** | | **50** | **120** | |
+| Nov 22–28 *(backfill, written Dec 7)* | Raman Effect and AI+1 review; team meeting; GitHub folder and renewal report | — | produced the Nov 15–21 pair on Nov 23 (counted under Nov 15–21) | — | 20 | [weekly report](../2026-11-28-weekly-report-backfill/README.md) · [log](../2026-11-28-weekly-report-backfill/FRICTIONAL.md) |
+| Nov 29 – Dec 5 *(backfill, written Dec 7)* | Raman Effect and AI+1 review; team meeting; research and planning for the series | — | none finished | — | 20 | [weekly report](../2026-12-05-weekly-report-backfill/README.md) · [log](../2026-12-05-weekly-report-backfill/FRICTIONAL.md) |
+| Dec 6–12 | *week in progress* | | | | | |
+| **To date (Oct 13 – Dec 5)** | | **70**¹ | | **50**¹ | **160** | |
+
+¹ The review / own-video split is recorded for Oct 13 – Nov 21. For Nov 22 – Dec 5 only the weekly total was
+recorded, so those 40 hours are in the total only.
 
 **Evidence:** review work is in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) (Google Sheet, open to everyone in the
 organisation), logged by Boopesh at the end of each week. Rendered videos are in the

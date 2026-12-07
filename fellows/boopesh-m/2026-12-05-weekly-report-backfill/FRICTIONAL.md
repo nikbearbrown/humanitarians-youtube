@@ -1,0 +1,15 @@
+# FRICTIONAL — weekly report, 29 Nov – 5 Dec 2026
+
+_Drafted by Claude (Claude Code) on 2026-12-07 from Boopesh's answers that day; written later than the week it
+describes. Boopesh to read, correct and add his own notes._
+
+## 2026-12-07 — backfill for 29 Nov – 5 Dec
+
+- **What was worked on (as Boopesh reports it):** reviews for Raman Effect and AI+1; research on the AI-in-finance
+  papers and the plan for the next one; the weekly team meeting.
+- **What has evidence:** the reviews are in the Video Review Logs. The research has no dated file from this week:
+  it shows up in the work produced on 7 Dec.
+- **What was not done:** no video was finished, and no slide deck was saved, although decks were required from 1 Dec.
+- **What Claude contributed:** this backfill text, from Boopesh's answers. Nothing in this folder was produced during
+  29 Nov – 5 Dec.
+- **Still open:** from the week of 6 Dec, the report, slides and Frictional entry are written in the week itself.
