@@ -8,7 +8,10 @@
 **Posted:** 2026-12-06, in the pull request that adds this folder  
 **Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)  
-**Videos this week:** none. Neither the STEM video nor the progress video was made.  
+**Videos this week:**
+- Project update: *From 50,000 Insider Buys to 518 Strong Signals*. Source: [`2026-12-06-insider-signals-scoring/`](../2026-12-06-insider-signals-scoring/README.md); masters: [Drive](https://drive.google.com/drive/folders/1qwzpxPSMe3w1PWXcISjZv7U_F1PfT5AW?usp=drive_link)
+- STEM explainer: *Why You Decide the Rules Before You See the Results* (pre-registration). Source: [`2026-12-06-pre-registration/`](../2026-12-06-pre-registration/README.md); masters: [Drive](https://drive.google.com/drive/folders/1sboI6X6aAOXLBc_0Wl8NB2xoJ0DX_rGH?usp=drive_link)
+
 **Hours:** not recorded in this report.
 
 ## Summary
@@ -73,7 +76,6 @@ for example, lists six such bugs ([RUN_LOG](https://github.com/GomathySelvamuthi
 
 ## Not done or still open
 
-- **No videos this week.** Neither the STEM video nor the progress video was made.
 - **G6 not started.** No attestation has been written for run `isa-20261206T070023Z`. The recipe stays DRAFT and
   the G6 reviewer is myself until an external reviewer is named.
 - **Rule 14 backtest not run**, so no returns have been read or reported.
@@ -86,4 +88,3 @@ for example, lists six such bugs ([RUN_LOG](https://github.com/GomathySelvamuthi
 1. Write the G6 attestation for run `isa-20261206T070023Z` at
    `logs/attestations/insider-signal-agent-isa-20261206T070023Z.md`, with an honest "Did not test" section.
 2. Run the Rule 14 backtest exactly as registered, and report the survivorship caveat with it.
-3. Make this week's two videos.
