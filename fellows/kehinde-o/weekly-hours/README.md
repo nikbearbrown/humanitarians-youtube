@@ -22,12 +22,14 @@
 | Week 12 | Nov 4 - Nov 10, 2026 | 30 | Chapter 32 text corrections; Chapters 5, 7, 12 and 16 fact-check reviews and text corrections |
 | Week 13 | Nov 11 - Nov 17, 2026 | 28 | Chapters 11 and 15 reviews with every sentence decided, not only the flagged ones; text corrections merged (PR #50, PR #53) |
 | Week 14 | Nov 18 - Nov 20, 2026 | 26 | Ten Brutalist videos for video weeks 8 to 12; evidence runs on five of my own repositories; fix to the sequential test in product-analytics-engine |
+| Week 15 | Nov 21 - Nov 27, 2026 | 25 | Folder guide, hours and research plan brought up to date; IARC Group 1 classifications checked for Chapter 3 |
+| Week 16 | Nov 28 - Dec 6, 2026 | 25 | Chapters 29, 3 and 4 reviews completed, four verification passes each; text corrections in PR #58 (77 edits across 15 files); first weekly presentation; Brutalist videos for video week 13, with an evidence run on my own gradmesh |
 
 **Minimum required:** 20 hours per reported week.
 
 ## Evidence Index
 
-Links for weeks 9 to 14 point at the open pull request holding that folder, until it is merged.
+Links for weeks 9 to 16 point at the open pull request holding that folder, until it is merged.
 
 | Week | Video links | Frictional log | Work evidence |
 |---|---|---|---|
@@ -57,3 +59,5 @@ Links for weeks 9 to 14 point at the open pull request holding that folder, unti
 | Week 14 | [Every Look Was Right](https://drive.google.com/drive/folders/1uzsEqyuOdUHjgOWCFHAsc-94NnuNb2bm?usp=drive_link) | [2026-11-18-every-look-was-right/FRICTIONAL.md](https://github.com/nikbearbrown/humanitarians-youtube/pull/424) | [Every Look Was Right folder](https://github.com/nikbearbrown/humanitarians-youtube/pull/424) |
 | Week 14 | [The Answer Did Not Move](https://drive.google.com/drive/folders/1xuJiVtZS1ToZprp0ChjTPXiLxS5OCGc5?usp=drive_link) | [2026-11-18-the-answer-did-not-move/FRICTIONAL.md](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) | [The Answer Did Not Move folder](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) |
 | Week 14 | [The Check That Passed](https://drive.google.com/drive/folders/1YE452Ql5N9XSulackFiN93JbQBVtfToC?usp=drive_link) | [2026-11-18-the-check-that-passed/FRICTIONAL.md](https://github.com/nikbearbrown/humanitarians-youtube/pull/426) | [The Check That Passed folder](https://github.com/nikbearbrown/humanitarians-youtube/pull/426) |
+| Week 16 | [Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp) | [2026-12-06-chapters-29-3-4-review/FRICTIONAL.md](https://github.com/nikbearbrown/humanitarians-youtube/pull/526) | [Chapters 29, 3 and 4 folder](https://github.com/nikbearbrown/humanitarians-youtube/pull/526), [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) |
+| Week 16 | [Never More Than Twice](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp) | [2026-12-06-never-more-than-twice/FRICTIONAL.md](https://github.com/nikbearbrown/humanitarians-youtube/pull/526) | [Never More Than Twice folder](https://github.com/nikbearbrown/humanitarians-youtube/pull/526) |
