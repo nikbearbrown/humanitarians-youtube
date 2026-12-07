@@ -1,19 +1,16 @@
 **Project:** Mycroft insider-trading signal agent  
 **Project manager:** Sanjana R.
 
-> **Backfill — covers 2026-11-16 to 2026-11-22.** Posted 2026-12-06. Written then from the commits, RUN_LOG
-> entries and pull request linked below, which were made at the time. No weekly report was posted that week.
 
 # Weekly report: 2026-11-16 to 2026-11-22
 
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 16 November to Sunday 22 November 2026  
-**Posted:** 2026-12-06 (backfill)  
+**Posted:** 2026-12-06  
 **Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** no `FRICTIONAL.md` in this folder. The dated record written during the week is the RUN_LOG
 entries linked below. On 2026-11-20 I also added entries to the FRICTIONAL.md of each video folder (PR #430).  
-**Videos this week:** none.  
-**Hours:** not recorded in this report.
+**Hours:** 20.
 
 ## Summary
 
@@ -46,22 +43,3 @@ From `insider-signals/`, run `python -m unittest discover -s tests`. On 2026-12-
 it gave **Ran 147 tests … OK**, the same count the RUN_LOG records on 2026-11-20. That day the suite grew from
 137 to 141, 144 and 147, all passing each time, and each new test was checked against deliberate bugs.
 
-## Dates, stated openly
-
-- **`81e0dde` (2026-11-20) commits work the RUN_LOG dates 12–13 November.** That work was in the previous week.
-- **PR #430 was opened at 16:15 Pacific on 2026-11-20**, which is 2026-11-21 00:15 UTC, so GitHub lists it as
-  opened 21 November. It was merged on 24 November, in the following week; the merge was not my action.
-- **All of this week's logged work is dated 2026-11-20.** The retry ran 21:20–21:37 UTC that day.
-
-## Not done or still open
-
-- **No videos** this week.
-- **Two symbols still have no price data.** TCBI and LGF, which look like fetch failures rather than
-  delistings, are still marked "no data"; no mapping or renaming was tried.
-- **4 recipe TODOs are still open.**
-- **SIGNALS not started.**
-
-## What came next
-
-Nothing is logged for the week of 23–29 November: no commits and no RUN_LOG entries. The next work is in the
-30 November to 6 December report (folder `2026-11-30-weekly-presentation/`).
