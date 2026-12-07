@@ -5,6 +5,7 @@
 **Group:** Brutalist team
 **GitHub:** [@khennyG](https://github.com/khennyG)
 **Last updated:** December 6, 2026
+**Last day:** December 13, 2026
 
 > This folder contains my work as an HAI fellow. I fact-check an AI-generated cancer textbook (Medhavy) and produce weekly Brutalist videos documenting what I find.
 
@@ -82,11 +83,10 @@ On this repository, the weeks 8 to 13 work is still in review as of 6 December 2
 
 ## Next Steps
 
-- Chapters 29, 3 and 4 are done; the remaining chapters follow in master workbook order
-- Continue fact-check reviews for remaining chapters (targeting 2-3 per week)
-- Submit text edit PRs for each completed chapter
-- Produce 2 Brutalist videos per week
-- Weekly YouTube engagement (comment on own videos + 5 other HAI videos)
+- My last day is 13 December 2026. Week 14, 7 to 13 December, is my final video batch
+- 22 of the 38 chapters are reviewed; the remaining chapters follow in master workbook order
+- [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) on the textbook is open for review, with the Chapters 29, 3 and 4 corrections
+- Weekly YouTube engagement (comment on own videos + 5 other HAI videos) through my last day
 
 ## Frictional Log Policy
 

@@ -3,6 +3,7 @@
 **Fellow:** Kehinde Obidele
 **Project:** Medhavy Cancer Textbook Fact-Checking
 **Agreement period:** 21 August through 30 September 2026, renewed 1 October 2026 through 31 January 2027
+**Last day:** 13 December 2026
 
 ## Hours Log
 
