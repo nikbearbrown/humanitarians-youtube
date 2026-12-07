@@ -83,7 +83,7 @@ On this repository, the weeks 8 to 13 work is still in review as of 6 December 2
 
 ## Next Steps
 
-- My last day is 13 December 2026. Week 14, 7 to 13 December, is my final video batch
+- My last day is 13 December 2026
 - 22 of the 38 chapters are reviewed; the remaining chapters follow in master workbook order
 - [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) on the textbook is open for review, with the Chapters 29, 3 and 4 corrections
 - Weekly YouTube engagement (comment on own videos + 5 other HAI videos) through my last day
