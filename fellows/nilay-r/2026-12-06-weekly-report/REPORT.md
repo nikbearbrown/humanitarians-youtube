@@ -21,7 +21,7 @@
 - **Weekly deck and office hours (12-03).** Folder: [2026-12-03-weekly-presentation/](../2026-12-03-weekly-presentation/README.md). Built a six-slide deck and attended office hours; no host joined.
 - **Prior-work reading and direction change (12-05 to 12-06).** Folder: [2026-12-05-prior-work-reading/](../2026-12-05-prior-work-reading/README.md).
   - Read two papers closely related to the `implicit_true` finding: VeriGray ([arXiv 2510.21118](https://arxiv.org/abs/2510.21118)) and Cao, Dong, Cheung, "Hallucinated but Factual!" ([ACL 2022](https://aclanthology.org/2022.acl-long.236/)). My reading of both papers is a first pass and not yet checked against them.
-  - Dropped the paraphrase-consistency comparison: RAGTruth has no fabricated-premise cases, the paraphrase check would need fresh answers from generator models, some of which are retired, and paraphrasing applies only to the QA task.
+  - Dropped the paraphrase-consistency comparison: RAGTruth's label types don't include a fabricated-premise category, the paraphrase check would need fresh answers from generator models, some of which are retired, and paraphrasing applies only to the QA task.
   - New question: are RAGTruth's `implicit_true` spans actually correct, and does whether a detector flags them depend on its grounding rule rather than its skill?
   - Decision: the strict grounding rule (content not in the source counts as unsupported, even when true) is the primary label mapping; the lenient rule is a planned follow-up.
   - Evidence: [commit a8cc711](https://github.com/NilayRaut/humanitarians-youtube/commit/a8cc7111f4c3eb90e5983a5d74c98bc11481dabd).
