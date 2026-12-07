@@ -8,7 +8,7 @@
 **Posted:** 2026-12-06, in the pull request that adds this folder  
 **Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)  
-**Videos this week:**
+**Videos this week:** 2 of 2
 - Project update: *From 50,000 Insider Buys to 518 Strong Signals*. Source: [`2026-12-06-insider-signals-scoring/`](../2026-12-06-insider-signals-scoring/README.md); masters: [Drive](https://drive.google.com/drive/folders/1qwzpxPSMe3w1PWXcISjZv7U_F1PfT5AW?usp=drive_link)
 - STEM explainer: *Why You Decide the Rules Before You See the Results* (pre-registration). Source: [`2026-12-06-pre-registration/`](../2026-12-06-pre-registration/README.md); masters: [Drive](https://drive.google.com/drive/folders/1sboI6X6aAOXLBc_0Wl8NB2xoJ0DX_rGH?usp=drive_link)
 
