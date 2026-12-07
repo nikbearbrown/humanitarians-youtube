@@ -6,7 +6,7 @@
 
 ## What's in this folder
 
-11 dated work folders, one per weekly report or video (weeks 1-11):
+18 dated work folders, one per weekly report or video (weeks 1-18):
 
 - `2026-08-03-data-analyst-book/`
 - `data-analyst-interview-prep-week2-3-4/2026-08-10-data-analyst-interview-prep-end-to-end-part1/`
@@ -19,6 +19,14 @@
 - `2026-09-28-claude-code-explained/`
 - `2026-10-05-correlation-is-not-causation/`
 - `2026-10-12-ab-testing-can-lie-to-you/`
+- `2026-10-19-what-is-rag-eli5/`
+- `2026-10-26-why-rag-came-into-picture/`
+- `2026-11-02-from-rules-to-rag/`
+- `2026-11-09-why-ai-cant-count-letters/`
+- `2026-11-16-why-ai-confidently-lies/`
+- `2026-11-23-the-99-percent-accuracy-trap/`
+- `2026-11-30-why-more-data-doesnt-always-mean-a-better-model/`
+- `2026-12-07-what-a-vector-database-actually-does-differently/`
 
 Earlier versions, kept as uploaded:
 
@@ -53,4 +61,12 @@ performance review. See <https://www.humanitarians.ai/fellows> for what an entry
 | Week 9 (Sep 28-Oct 4) | 23 | [Drive folder](https://drive.google.com/drive/folders/15FmplEvO7l-as-C_hcc_JmMXCa--XNON) — `2026-09-28-claude-code-explained.mp4` / `-vertical.mp4` |
 | Week 10 (Oct 5-11) | 22 | [Drive folder](https://drive.google.com/drive/folders/12Z09Y0qHNXFdsu9cp8kOGwyR72zqxadS) — `2026-10-05-correlation-is-not-causation.mp4` / `-vertical.mp4` |
 | Week 11 (Oct 12-18) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-12-ab-testing-can-lie-to-you.mp4` / `-vertical.mp4` |
+| Week 12 (Oct 19-25) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-19-what-is-rag-eli5.mp4` / `-vertical.mp4` |
+| Week 13 (Oct 26-Nov 1) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-10-26-why-rag-came-into-picture.mp4` / `-vertical.mp4` |
+| Week 14 (Nov 2-8) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-02-from-rules-to-rag.mp4` / `-vertical.mp4` |
+| Week 15 (Nov 9-15) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-09-why-ai-cant-count-letters.mp4` / `-vertical.mp4` |
+| Week 16 (Nov 16-22) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-16-why-ai-confidently-lies.mp4` / `-vertical.mp4` |
+| Week 17 (Nov 23-29) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-23-the-99-percent-accuracy-trap.mp4` / `-vertical.mp4` |
+| Week 18 (Nov 30-Dec 6) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-30-why-more-data-doesnt-always-mean-a-better-model.mp4` / `-vertical.mp4` |
+| Week 19 (Dec 7-13) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-07-what-a-vector-database-actually-does-differently.mp4` / `-vertical.mp4` |
 

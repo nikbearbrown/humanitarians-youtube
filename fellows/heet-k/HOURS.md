@@ -16,13 +16,20 @@ weekly reports generated via Addams (Frictional Learning Journal).
 | 22 | 26 Oct – 1 Nov | Analysed the 200+ video repository — what video types to add (18) · self-review (1) | 19.0 | 2.0 | **21.0** |
 | 23 | 2–8 Nov | Created the first Quantum Computing & Information videos (10) · built a skill to generate more of the type (10) · self-review (1) | 21.0 | 2.0 | **23.0** |
 | 24 | 9–15 Nov | Created and refined 5 QC&I videos (11) · continued the skill (8) · self-review (1) | 20.0 | 2.0 | **22.0** |
-| **Total** | | | **213.0** | **25.0** | **238.0** |
+| 25 | 16–22 Nov | Segregated the 200+ video catalogue into sections (8) · created 5 new videos (8) — **both professor-confirmed** · planned the prompt-to-video automation skill (3) · self-review (1) | 20.0 | 2.0 | **22.0** |
+| 26 | 23–29 Nov | Built the physics-topic automation skill — input topic details, get a video (10) · created ~7 QC&I videos (8) — **skill and videos both professor-confirmed** · self-review (1) | 19.0 | 2.0 | **21.0** |
+| 27 | 30 Nov – 6 Dec | Created ~7 more videos **through** the automation skill, completing a 14-video batch (12) — **professor-confirmed** · uploaded them as Shorts to the channel (7) · self-review (1) | 20.0 | 2.0 | **22.0** |
+| **Total** | | | **272.0** | **31.0** | **303.0** |
 
 Each week meets the 20-hour requirement at the stated split.
 
+Week 27 is recorded on 3 Dec from that week's report; the week runs to 6 Dec.
+
 Professor confirmations (intros Week 14; intro+outro and the explainer Week 15;
-final outro Week 16; the Brutalist-skill intro/outro Week 19) are logged as
-results in [README.md](README.md), not as separate hours buckets.
+final outro Week 16; the Brutalist-skill intro/outro Week 19; the catalogue
+segregation and five videos Week 25; the automation skill and its videos Weeks
+26–27) are logged as results in [README.md](README.md), not as separate hours
+buckets.
 
 If actual hours differ from these figures they should replace them here — the
 numbers must be the volunteer's own reconstruction.

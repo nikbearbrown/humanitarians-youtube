@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Environments Week 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #F2F0E9;
+    --card: #FAF9F5;
+    --ink: #3D3929;
+    --ink-2: #5F5A4B;
+    --muted: #807A6A;
+    --rule: #DAD5C8;
+    --spark: #D97757;
+    --vb: #C2603E;   /* value-based learners (VDN, QMIX, IQL) */
+    --pg: #3A6EA5;   /* policy-gradient learners (IPPO, MAPPO) */
+    --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+    --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--page); color: var(--ink); }
+  body { font-family: var(--sans); overflow: hidden; }
+  #viewport { position: fixed; inset: 0; overflow: hidden; }
+  #stage { width: 1600px; height: 900px; position: absolute; left: 50%; top: 50%; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; padding: 72px 96px 84px; display: none; flex-direction: column; background: var(--page); }
+  .slide.active { display: flex; }
+  .kicker { font: 600 18px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  h1, h2 { font-family: var(--serif); font-weight: 500; margin: 0; letter-spacing: -.01em; }
+  h1 { font-size: 92px; line-height: 1.02; }
+  h2 { font-size: 56px; line-height: 1.08; margin-bottom: 36px; }
+  h2 .dot, h1 .dot { color: var(--spark); }
+  p, li { font-size: 26px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin: 0 0 14px; }
+  li::marker { color: var(--muted); }
+  b, strong { font-weight: 600; }
+  .num { font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; flex: 1; min-height: 0; align-items: start; }
+  .note { font-size: 19px; line-height: 1.45; color: var(--muted); margin-top: auto; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .note code, li code, p code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86em; background: #E8E4D8; padding: 1px 6px; border-radius: 4px; }
+  .legend { display: flex; gap: 28px; font-size: 19px; color: var(--ink-2); margin: 0 0 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; background: var(--c); }
+  .legend .ring::before { background: none; border: 2px solid var(--ink-2); border-radius: 50%; width: 12px; height: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 23px; font-variant-numeric: tabular-nums; }
+  th { font-weight: 600; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 0 14px 12px; border-bottom: 1px solid var(--rule); }
+  td { padding: 13px 14px; border-bottom: 1px solid var(--rule); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  td.world { color: var(--muted); font-size: 19px; }
+  table.tight { font-size: 21px; }
+  table.tight td { white-space: nowrap; padding: 13px 10px; }
+  table.tight th { padding: 0 10px 12px; }
+  .fam { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 10px; background: var(--c); }
+  .callout { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 26px 30px; }
+  .callout p { margin: 0 0 12px; font-size: 23px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .big { font: 500 64px/1 var(--serif); color: var(--ink); }
+  .q { display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; margin-bottom: 26px; }
+  .q .n { font: 500 44px/1 var(--serif); color: var(--spark); }
+  .q p { margin: 0; }
+  .title-meta { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; font-size: 24px; }
+  .title-meta dt { color: var(--muted); }
+  .title-meta dd { margin: 0; }
+  a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+  svg text { font-family: var(--sans); fill: var(--ink); }
+  svg .axis text { fill: var(--muted); font-size: 16px; }
+  svg .grid line { stroke: var(--rule); stroke-width: 1; }
+  svg .hit { fill: transparent; cursor: default; }
+  #counter { position: fixed; right: 18px; bottom: 14px; font: 500 14px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+  #hint { position: fixed; left: 18px; bottom: 14px; font: 14px var(--sans); color: var(--muted); }
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    body { overflow: visible; }
+    #viewport { position: static; display: block; }
+    #stage { transform: none !important; position: static; width: 1600px; height: auto; }
+    .slide { position: relative; display: flex !important; height: 900px; break-after: page; }
+    #counter, #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 -->
+<section class="slide">
+  <p class="kicker">RL Environments · Weekly presentation · Week 7</p>
+  <h1>Three times<br>the training<span class="dot">.</span></h1>
+  <p style="font-size:30px;color:var(--ink-2);margin-top:28px;max-width:1100px">Ant-foraging multi-agent RL: tuned VDN and QMIX trained to 3M steps, a probe of why value-based holders split, and the two-puller free world trained to 3M steps.</p>
+  <dl class="title-meta">
+    <dt>Project</dt><dd>RL Environments (ant foraging)</dd>
+    <dt>Project managers</dt><dd>Dhruv P. and Dev S.</dd>
+    <dt>Fellow</dt><dd>Sudhanva D. (<a href="https://github.com/sdevanathan96">@sdevanathan96</a>)</dd>
+    <dt>Week</dt><dd>November 30 to December 6, 2026</dd>
+    <dt>Code</dt><dd><a href="https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments/ant-foraging">Nenyax-AI/team-work</a>, branch <code>ant-head-research</code>, commit <a href="https://github.com/Nenyax-AI/team-work/commit/d1226dcb83b37e0a99adce50c1cf3a384812130f"><code>d1226dc</code></a></dd>
+    <dt>Public mirror</dt><dd><a href="https://github.com/sdevanathan96/ant-head-rl-research">sdevanathan96/ant-head-rl-research</a> (same files), commit <a href="https://github.com/sdevanathan96/ant-head-rl-research/commit/dbf8c2626069d6c58d96ee16020e4b98f65ca894"><code>dbf8c26</code></a></dd>
+  </dl>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">Where week 6 left off</p>
+  <h2>Three open questions<span class="dot">.</span></h2>
+  <div class="q"><span class="n">1</span><p>At 1M steps, tuned VDN and QMIX scored <b class="num">8.55</b> and <b class="num">8.44</b> of 12 on the grid, against <b class="num">11.85</b> and <b class="num">11.61</b> for IPPO and MAPPO. <b>Does more training close the gap?</b></p></div>
+  <div class="q"><span class="n">2</span><p>Value-based holders pulled the same way on only 63–69% of grid co-holding steps, against 93–98% for PPO. <b>Why do they split, and what does it cost?</b></p></div>
+  <div class="q"><span class="n">3</span><p>With two pullers required in the free world, no learner pulled clearly ahead at 1M steps: IPPO <span class="num">8.54</span> with widely spread seeds, the rest <span class="num">7.40–7.58</span>. <b>Does longer training separate them?</b></p></div>
+  <p class="note">This week: 32 new training runs to 3M steps, a holder probe (<code>antrl/probe.py</code>, <code>scripts/holder_probe.py</code>) with 5 new tests, and README and RESULTS updated. All scores are team food per episode out of 12, sampled the way each learner acts in training, on 50 held-out episodes per seed.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Question 1 · Grid world</p>
+  <h2>On the grid, 3M steps close most of the gap<span class="dot">.</span></h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><span style="--c:var(--vb)">Value-based, 3M steps</span><span style="--c:var(--pg)">PPO, 1M steps</span><span class="ring">Same learner at 1M</span></div>
+      <div class="chart" id="c-grid"></div>
+    </div>
+    <ul>
+      <li>VDN went from <b class="num">8.55</b> to <b class="num">10.67</b>; QMIX from <b class="num">8.44</b> to <b class="num">11.14</b>.</li>
+      <li>QMIX ends 0.5 below MAPPO's 1M score and 0.7 below IPPO's; VDN ends 0.9 and 1.2 below.</li>
+      <li>Each learner's five seeds lie within 0.6 of one another.</li>
+      <li>Both have nearly levelled off: from 2M to 3M, VDN gained 0.2 and QMIX 0.3.</li>
+    </ul>
+  </div>
+  <p class="note">Tuned = learning rate 2.5e-4 and target sync every 2,000 updates. VDN and QMIX: seeds 0–4. PPO on the grid was run only to 1M steps, where it already scores close to 12, so this is not an equal-budget comparison. RESULTS.md §8.5.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Question 1 · Free world</p>
+  <h2>In the free world, at the same budget, PPO is ahead<span class="dot">.</span></h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><span style="--c:var(--pg)">PPO</span><span style="--c:var(--vb)">Value-based (tuned)</span></div>
+      <div class="chart" id="c-free"></div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>3M steps</th><th>Pieces delivered</th><th>Paired</th></tr></thead>
+        <tbody>
+          <tr><td><span class="fam" style="--c:var(--pg)"></span>IPPO</td><td>3.63</td><td><b>2.77</b></td></tr>
+          <tr><td><span class="fam" style="--c:var(--pg)"></span>MAPPO</td><td>3.33</td><td>2.41</td></tr>
+          <tr><td><span class="fam" style="--c:var(--vb)"></span>VDN</td><td>3.47</td><td>1.82</td></tr>
+          <tr><td><span class="fam" style="--c:var(--vb)"></span>QMIX</td><td>3.42</td><td>2.26</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:23px;margin-top:22px">At 1M, tuned VDN was level with PPO. At 3M, PPO scores higher on average and pairs a larger share of its pieces: 76% and 72%, against 52% (VDN) and 66% (QMIX).</p>
+    </div>
+  </div>
+  <p class="note">All four at 3M steps. PPO: seeds 0–2; VDN and QMIX: seeds 0–4. Seed ranges overlap (VDN 9.42–10.32, MAPPO 10.02–10.48). One QMIX seed (6.76) has nearly stopped collecting crumbs. Pieces are out of 4. RESULTS.md §8.5.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Question 2 · Holder probe</p>
+  <h2>Value-based holders split on near-ties<span class="dot">.</span></h2>
+  <div class="cols">
+    <div>
+      <p style="font-size:22px;color:var(--ink-2);margin:0">Co-holding steps where the two holders prefer different actions</p>
+      <div class="chart" id="c-split"></div>
+    </div>
+    <div>
+      <div class="callout">
+        <p>On the grid, the two holders of a piece saw <b>identical observations</b> on every co-holding step (in the free world, on over 99%). When a shared network gives them different preferred actions, the ant id it appends decided it.</p>
+        <p>Value-based learners: best and second-best action values differ by a median of <b class="num">0.02–0.05</b> in Q units.</p>
+        <p>PPO on the grid: the preferred action is over <b class="num">1,000</b> times likelier than the runner-up.</p>
+      </div>
+      <p style="font-size:22px;margin-top:16px">Ants carrying a crumb alone show gaps just as small, so the near-ties are not caused by co-holding.</p>
+    </div>
+  </div>
+  <p class="note">Probe: <code>antrl/probe.py</code> asks the network what each ant would choose for the same observation. Value-based: the 3M-step models, 5 seeds. PPO: seed 0 at 1M steps only. RESULTS.md §6.3.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Question 2 · Copy test</p>
+  <h2>Splits cost little food<span class="dot">.</span></h2>
+  <div class="cols" style="grid-template-columns:1.55fr 1fr">
+    <table class="tight">
+      <thead><tr><th>Learner</th><th>World</th><th>Stalled pulls / episode<br>as is → copy</th><th>Team food<br>as is → copy</th></tr></thead>
+      <tbody>
+        <tr><td><span class="fam" style="--c:var(--vb)"></span>VDN, tuned</td><td class="world">grid</td><td>28.9 → 7.0</td><td>10.67 → 10.89 <b>(+0.22)</b></td></tr>
+        <tr><td><span class="fam" style="--c:var(--vb)"></span>QMIX, tuned</td><td class="world">grid</td><td>32.5 → 8.9</td><td>11.14 → 11.41 <b>(+0.28)</b></td></tr>
+        <tr><td><span class="fam" style="--c:var(--vb)"></span>VDN, tuned</td><td class="world">free</td><td>2.4 → 0.0</td><td>9.88 → 9.74 (−0.14)</td></tr>
+        <tr><td><span class="fam" style="--c:var(--vb)"></span>QMIX, tuned</td><td class="world">free</td><td>3.2 → 0.0</td><td>9.11 → 9.18 (+0.07)</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Copy test: on every co-held piece, the higher-id holder takes the lower-id holder's action. A diagnostic only; no learner uses it.</li>
+      <li>On the grid, copying cuts stalls about fourfold but adds only 0.2–0.3 food.</li>
+      <li>What remains: value-based holders' preferred pulls point toward the nest on <b>70–78%</b> of grid co-holding steps, against <b>97–100%</b> for PPO.</li>
+    </ul>
+  </div>
+  <p class="note">Means over seeds 0–4 of the 3M-step models, on the same 50 held-out episodes. In the free world only opposite pulls stall, and perpendicular pulls still move a piece. Per seed, the grid change ranges from −0.06 to +0.58. RESULTS.md §6.3.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Question 3 · Two pullers required, free world</p>
+  <h2>At 3M steps PPO pulls ahead<span class="dot">.</span></h2>
+  <div class="cols">
+    <div>
+      <div class="legend"><span style="--c:var(--pg)">PPO seed</span><span style="--c:var(--vb)">Value-based seed (tuned)</span><span style="--c:var(--ink)">Mean</span></div>
+      <div class="chart" id="c-nsd"></div>
+    </div>
+    <ul>
+      <li>Every PPO seed (<span class="num">9.16–11.10</span>) scores above every value-based seed (<span class="num">7.86–9.10</span>), by 0.06 at the closest.</li>
+      <li>From 1M to 3M: IPPO <span class="num">8.54 → 10.45</span>, MAPPO <span class="num">7.40 → 9.85</span>, IQL <span class="num">7.58 → 8.85</span>, VDN <span class="num">7.57 → 8.42</span>.</li>
+      <li>VDN, which shares one network and the team reward, is still not above IQL, whose ants can't see each other. What separates the learners here is the learning method, not whether ants sense their teammates.</li>
+    </ul>
+  </div>
+  <p class="note"><code>no_solo_drag=true</code>: a piece moves only when both holders pull. Seeds 0–2, 3M steps. For PPO the switch now costs about 0.4 points (IPPO 10.45 against 10.86 without it); for tuned VDN it costs 1.5 (8.42 against 9.88). MAPPO is still improving at 3M. RESULTS.md §4.2.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Checks</p>
+  <h2>How the results were checked<span class="dot">.</span></h2>
+  <ul style="max-width:1250px">
+    <li><b class="num">46</b> tests pass, 5 of them new for the probe. Two of those check that the copy test leaves the learner unchanged and that the probe restores the random state.</li>
+    <li>The 24 new runs with a 1M counterpart match it at all 10 shared evaluations: over their first 1M steps, the 3M runs reproduce the earlier runs.</li>
+    <li>The evaluation files of all 32 new runs, and the <code>holder_probe.json</code> files, are committed under <code>results/fix-compare/</code>. The 3M-step means in this deck were recomputed from those files.</li>
+    <li>No code used in training changed. The probe and the copy test only read trained models.</li>
+  </ul>
+  <p class="note">Project repository: <a href="https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments/ant-foraging">Nenyax-AI/team-work</a>, commit <a href="https://github.com/Nenyax-AI/team-work/commit/d1226dcb83b37e0a99adce50c1cf3a384812130f"><code>d1226dc</code></a>. Public mirror with identical files: <a href="https://github.com/sdevanathan96/ant-head-rl-research">sdevanathan96/ant-head-rl-research</a>, commit <a href="https://github.com/sdevanathan96/ant-head-rl-research/commit/dbf8c2626069d6c58d96ee16020e4b98f65ca894"><code>dbf8c26</code></a>.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Next</p>
+  <h2>Next steps<span class="dot">.</span></h2>
+  <div class="q"><span class="n">1</span><p><b>Find what else holds the value-based learners back on the grid.</b> Splits cost only 0.2–0.3 food; their preferred pulls point toward the nest less often than PPO's.</p></div>
+  <div class="q"><span class="n">2</span><p><b>Train grid PPO to 3M steps</b> for an equal-budget comparison with the 3M value-based runs.</p></div>
+  <div class="q"><span class="n">3</span><p><b>Train the two-puller free world past 3M steps</b>, where MAPPO is still improving, and add seeds.</p></div>
+  <div class="q"><span class="n">4</span><p><b>Find out why some greedy policies deadlock.</b></p></div>
+  <p class="note">From the project README, "Next steps", at commit <code>d1226dc</code>.</p>
+</section>
+
+</div></div>
+<div id="counter"></div>
+<div id="hint">← → or click to move</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const css = getComputedStyle(document.documentElement);
+const C = { vb: css.getPropertyValue("--vb").trim(), pg: css.getPropertyValue("--pg").trim(),
+            ink: css.getPropertyValue("--ink").trim(), page: css.getPropertyValue("--page").trim() };
+
+function el(tag, attrs, parent, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+// Horizontal bar with a square baseline end and a 4px rounded data end.
+function barPath(x0, y, w, h, r = 4) {
+  r = Math.min(r, w, h / 2);
+  return `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`;
+}
+function hbar(id, { rows, max, ticks, fmt = v => v.toFixed(2), unit = "", row = 72, bh = 30 }) {
+  const W = 760, L = 150, R = 70, top = 8;
+  const H = top + rows.length * row + 34;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img" }, document.getElementById(id));
+  const x = v => L + (v / max) * (W - L - R);
+  const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
+  for (const t of ticks) {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 30 }, g);
+    el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, ax, t + unit);
+  }
+  rows.forEach((d, i) => {
+    const y = top + i * row + (row - bh) / 2;
+    const grp = el("g", {}, svg);
+    el("title", {}, grp, d.tip);
+    el("text", { x: L - 16, y: y + bh / 2 + 7, "text-anchor": "end", "font-size": 22, "font-weight": 500 }, grp, d.label);
+    el("path", { d: barPath(x(0), y, x(d.value) - x(0), bh), fill: C[d.fam] }, grp);
+    if (d.ref !== undefined) {
+      el("circle", { cx: x(d.ref), cy: y + bh / 2, r: 8, fill: C.page, stroke: C.ink, "stroke-width": 2 }, grp);
+    }
+    el("text", { x: x(d.value) + 10, y: y + bh / 2 + 7, "font-size": 21, "font-weight": 600 }, grp, fmt(d.value) + unit);
+    el("rect", { class: "hit", x: 0, y: top + i * row, width: W, height: row }, grp);
+  });
+}
+function dotStrip(id, { rows, lo, hi, ticks }) {
+  const W = 760, L = 150, R = 30, row = 92, top = 8;
+  const H = top + rows.length * row + 34;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img" }, document.getElementById(id));
+  const x = v => L + ((v - lo) / (hi - lo)) * (W - L - R);
+  const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
+  for (const t of ticks) {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - 30 }, g);
+    el("text", { x: x(t), y: H - 6, "text-anchor": "middle" }, ax, t);
+  }
+  rows.forEach((d, i) => {
+    const cy = top + i * row + row / 2;
+    el("text", { x: L - 16, y: cy + 7, "text-anchor": "end", "font-size": 22, "font-weight": 500 }, svg, d.label);
+    const m = el("g", {}, svg);
+    el("title", {}, m, `${d.label} mean, 3M steps: ${d.mean.toFixed(2)}`);
+    el("line", { x1: x(d.mean), x2: x(d.mean), y1: cy - 24, y2: cy + 24, stroke: C.ink, "stroke-width": 2 }, m);
+    el("text", { x: x(d.mean), y: cy - 30, "text-anchor": "middle", "font-size": 19, "font-weight": 600 }, m, d.mean.toFixed(2));
+    d.seeds.forEach((v, s) => {
+      // Lift a dot that would sit on an earlier seed's dot.
+      const dy = d.seeds.slice(0, s).some(u => Math.abs(u - v) < 0.12) ? -16 : 0;
+      const p = el("g", {}, svg);
+      el("title", {}, p, `${d.label}, seed ${s}: ${v.toFixed(2)}`);
+      el("circle", { cx: x(v), cy: cy + 8 + dy, r: 9, fill: C[d.fam], stroke: C.page, "stroke-width": 2 }, p);
+      el("circle", { class: "hit", cx: x(v), cy: cy + 8 + dy, r: 18 }, p);
+    });
+  });
+}
+
+// Numbers: sampled team food (/12), recomputed from results/fix-compare/ at d1226dc.
+hbar("c-grid", { max: 12, ticks: [0, 3, 6, 9, 12], rows: [
+  { label: "IPPO", value: 11.85, fam: "pg", tip: "IPPO, grid, 1M steps, seeds 0–4: 11.85" },
+  { label: "MAPPO", value: 11.61, fam: "pg", tip: "MAPPO, grid, 1M steps, seeds 0–4: 11.61" },
+  { label: "QMIX", value: 11.14, ref: 8.44, fam: "vb", tip: "Tuned QMIX, grid: 11.14 at 3M steps (seeds 0–4); 8.44 at 1M (seeds 0–2)" },
+  { label: "VDN", value: 10.67, ref: 8.55, fam: "vb", tip: "Tuned VDN, grid: 10.67 at 3M steps (seeds 0–4); 8.55 at 1M (seeds 0–2)" },
+]});
+hbar("c-free", { max: 12, ticks: [0, 3, 6, 9, 12], rows: [
+  { label: "IPPO", value: 10.86, fam: "pg", tip: "IPPO, free world, 3M steps, seeds 0–2: 10.86 (11.38, 10.54, 10.66)" },
+  { label: "MAPPO", value: 10.27, fam: "pg", tip: "MAPPO, free world, 3M steps, seeds 0–2: 10.27 (10.48, 10.02, 10.32)" },
+  { label: "VDN", value: 9.88, fam: "vb", tip: "Tuned VDN, free world, 3M steps, seeds 0–4: 9.88 (9.42–10.32)" },
+  { label: "QMIX", value: 9.11, fam: "vb", tip: "Tuned QMIX, free world, 3M steps, seeds 0–4: 9.11 (6.76–10.28)" },
+]});
+document.getElementById("c-split").insertAdjacentHTML("beforeend",
+  '<p style="font:600 17px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 0">Grid</p><div id="c-split-g"></div>' +
+  '<p style="font:600 17px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0">Free world</p><div id="c-split-f"></div>');
+const pct = v => Math.round(v).toString();
+hbar("c-split-g", { max: 50, ticks: [0, 25, 50], unit: "%", fmt: pct, row: 42, bh: 22, rows: [
+  { label: "QMIX", value: 23.8, fam: "vb", tip: "Tuned QMIX, grid, 3M: 24% (seeds 21–28%)" },
+  { label: "VDN", value: 15.3, fam: "vb", tip: "Tuned VDN, grid, 3M: 15% (seeds 13–18%)" },
+  { label: "IPPO", value: 1.1, fam: "pg", tip: "IPPO, grid, seed 0, 1M: 1%" },
+  { label: "MAPPO", value: 0.4, fam: "pg", tip: "MAPPO, grid, seed 0, 1M: 0.4%" },
+]});
+hbar("c-split-f", { max: 50, ticks: [0, 25, 50], unit: "%", fmt: pct, row: 42, bh: 22, rows: [
+  { label: "QMIX", value: 41.5, fam: "vb", tip: "Tuned QMIX, free world, 3M: 42% (seeds 37–52%)" },
+  { label: "VDN", value: 31.6, fam: "vb", tip: "Tuned VDN, free world, 3M: 32% (seeds 28–36%)" },
+  { label: "IPPO", value: 14.1, fam: "pg", tip: "IPPO, free world, seed 0, 1M: 14%" },
+  { label: "MAPPO", value: 12.6, fam: "pg", tip: "MAPPO, free world, seed 0, 1M: 13%" },
+]});
+dotStrip("c-nsd", { lo: 7, hi: 12, ticks: [7, 8, 9, 10, 11, 12], rows: [
+  { label: "IPPO", fam: "pg", mean: 10.45, seeds: [11.10, 10.14, 10.12] },
+  { label: "MAPPO", fam: "pg", mean: 9.85, seeds: [10.08, 9.16, 10.30] },
+  { label: "IQL", fam: "vb", mean: 8.85, seeds: [8.94, 8.58, 9.02] },
+  { label: "VDN", fam: "vb", mean: 8.42, seeds: [7.86, 8.30, 9.10] },
+]});
+
+// Navigation
+const slides = [...document.querySelectorAll(".slide")];
+const stage = document.getElementById("stage"), counter = document.getElementById("counter");
+let cur = 0;
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle("active", j === cur));
+  counter.textContent = `${cur + 1} / ${slides.length}`;
+  if (location.hash !== `#${cur + 1}`) history.replaceState(null, "", `#${cur + 1}`);
+}
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+});
+addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  show(cur + (e.clientX > innerWidth / 3 ? 1 : -1));
+});
+addEventListener("resize", fit);
+fit();
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

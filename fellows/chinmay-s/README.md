@@ -8,7 +8,7 @@ Remotion, Manim; no API keys).
 
 ## What's in this folder
 
-11 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
+16 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
 `beat_sheet.json`, README, gate paperwork, build sources and `FRICTIONAL.md`.
 
 Master MP4s are **not** committed — this repository keeps large distribution media out of
@@ -27,12 +27,25 @@ Git. The beat sheet is the source of truth and each reel rebuilds from it.
 | 2026-10-12 | [Static Into Pictures](2026-10-12-static-into-pictures/) | 4:16 | 23 |
 | 2026-10-19 | [Teaching a Machine to Be Nice](2026-10-19-teaching-a-machine-to-be-nice/) | 5:05 | 22 |
 | 2026-10-26 | [Practising In Its Sleep](2026-10-26-practising-in-its-sleep/) | 4:55 | 18 |
+| 2026-11-03 | [The Matching Game](2026-11-03-the-matching-game/) | 4:09 | 16 |
+| 2026-11-11 | [The Forger and the Detective](2026-11-11-the-forger-and-the-detective/) | 4:15 | 16 |
+| 2026-11-21 | [The Sticker](2026-11-21-the-sticker/) | 5:17 | 17 |
+| 2026-11-28 | [The Team of Specialists](2026-11-28-the-team-of-specialists/) | 4:33 | 16 |
+| 2026-12-04 | [Making It Small](2026-12-04-making-it-small/) | 5:16 | 17 |
 
 Two strands run through these. The **teardowns** check a notebook's own claims by
 re-running its code — three of them found real defects, and the figures on screen are
 recomputed at build time under assertions rather than transcribed. The **kid-friendly
 cuts** carry the same findings in plain words and cartoon metaphor, with no technical
 content softened into being wrong.
+
+The five reels added in November and December 2026 — CLIP, GANs, LoRA,
+Mixture-of-Experts and model compression — share a deliberate habit: each is built
+around the place where its notebook's result contradicts the technique's own marketing.
+LoRA forgot *more* than full fine-tuning did. The Mixture-of-Experts model does not beat
+the dense one, only costs less. CLIP holds colour at 93% and drops shape to a coin flip.
+Those are the beats the reels lead with, and each is pinned by an assertion in the build
+script so the argument fails loudly if the data stops supporting it.
 
 ## Frictional log
 

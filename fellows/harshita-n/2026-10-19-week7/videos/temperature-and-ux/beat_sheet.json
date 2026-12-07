@@ -1,0 +1,517 @@
+{
+  "metadata": {
+    "slug": "temperature-and-ux",
+    "title": "What Temperature Actually Does to Your Product's UX",
+    "topic": "Temperature is a real sampling parameter that controls how a language model picks its next word — low temperature sharpens toward the most likely word (consistent, predictable), high temperature flattens the distribution so less-likely words get picked more often (varied, creative). This isn't just a model setting: it directly shapes whether a product feels reliable or fresh, with the same underlying model. Low temperature suits factual/high-stakes tasks; high temperature suits brainstorming/creative tasks. The common design mistake is leaving the API default untested against the actual task. Good design means deliberately choosing (and sometimes exposing) the right level of randomness for what a feature is for.",
+    "purpose": "ai-explainer — fuller ~3.5min cut (8 beats), 16:9 landscape. Technical topic (temperature as a real sampling parameter) — accuracy checked against standard, stable ML/sampling knowledge, not a web-search-dependent current-events topic. See FACTCHECK.md.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — temperature explained accurately as a real sampling parameter, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (sampling temperature is standard, well-established ML terminology, consistent across every major model provider's API docs). No specific product, vendor, or numeric temperature value is named — the mechanism is universal and doesn't date. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 — this reel is landscape, NOT native-portrait like the channel's recent 916 reels (context-windows-design, teaching-ai-preferences)."
+    },
+    "total_estimated_duration_seconds": 183,
+    "duration_note": "Word-count estimate at 163 wpm (same calibration used across this channel's recent reels, from real measured Kokoro af_bella output). Lands around 3:03 against the ~3.5min ask — per DURATION-PLANNER doctrine this is an output, not a hard target; narration was written for real explanatory depth at each beat rather than padded to hit a number.",
+    "sections": [
+      "HOOK — same question, different answer, one number controls it",
+      "WHAT TEMPERATURE IS — the real sampling mechanism, low vs high",
+      "WHY IT MATTERS FOR UX — same model, different user experience",
+      "LOW-TEMPERATURE CASE — factual, support, high-stakes: predictability wins",
+      "HIGH-TEMPERATURE CASE — brainstorming, creative: variety is the feature",
+      "THE DESIGN MISTAKE — leaving the untested default in either direction",
+      "TAKEAWAY — deliberately choose (or expose) the right randomness",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 5,
+      "remotion_new": 0,
+      "body_total": 8,
+      "note": "Gate L run before drafting: searched 'temperature dial slider predictable to creative', 'probability distribution sharpening flattening diagram', 'low setting vs high setting comparison two use cases', 'default setting mistake not tested against task', and 'randomness knob model output variation visualization' — no generic or reel-local match for a temperature/sampling-specific visual. Checked context-windows-design (the suggested prior reel) — it's 100% FormACard916 (portrait); this reel is landscape, so the direct analog is FormACard (the 16:9 base version, same component, same schema). Reused that validated template for all 7 body beats, close on ClaudeTitleOutro (16:9). Zero new components needed. One real correction made while reusing the pattern: this session's earlier 916 reels described a 'terracotta last line' in shot.show annotations, but FormACard's actual source code (runtime/remotion/src/scenes/FormACard.tsx) uses one uniform text color for every line — no per-line accent exists. This draft's shot.show descriptions are written to match the REAL render (no false terracotta claim). UPDATE (post-user-feedback, 2026-11-20): the all-text FormACard cut felt text-heavy, so 3 of the 7 body beats (B01, B03, B04 — the core mechanism and the two use-case beats, which are the most naturally diagrammatic) were converted to real Manim scenes (B01_TemperatureBars, B03_LowTempRepeat, B04_HighTempRepeat) — a schematic bar-chart of candidate next-words that sharpens (low temp) or flattens (high temp), reused across all three beats for visual continuity. Gate L re-confirmed no existing component covers this; these are genuine new builds, not reuse. B00/B02/B05/B06 remain FormACard (hook/thesis/mistake/takeaway read better as text), B07 remains ClaudeTitleOutro.",
+      "manim_new": 3
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. Deliberately NOT the full mandatory ai-explainer skeleton (no ClaudeComposerAsk cold open, no 'Your Turn' beat) — exact 8-beat structure supplied by the user. At 8 beats / ~3 minutes, used FormACard's 'dark' polarity prop on B05 (the design-mistake beat) for intentional visual variation at this length — seeded by content/position (the one beat describing failure modes), not randomly, per DESIGN-PRINCIPLES.md's polarity-balance rule ('seeded... never random', dark used sparingly to break monotony). No specific temperature VALUE (e.g. '0.7') is named anywhere — deliberate, keeps the explanation at the level of the universal low/high mechanism rather than a vendor-specific default that would date. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-20T13:23:25",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 11,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: why does asking your AI the exact same question twice sometimes give you two completely different answers? It comes down to one number most people have never heard of.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the one-number reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why does the same question to your AI sometimes get a different answer?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "What Temperature Actually Does to Your Product's UX",
+            "runningText": "checking the sampling settings…",
+            "output": [
+              "One number controls that.",
+              "It's called temperature —",
+              "and most people have never heard of it."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-20T21:08:12.536490+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 15.04,
+      "render_duration_s": 15.041666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-20T13:23:25"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT TEMPERATURE IS",
+      "estimated_duration_s": 33,
+      "narration_text": "That number is called temperature, and it's a real, technical parameter — not marketing language. Every time a model generates text, it's actually choosing from a list of possible next words, each with its own probability. Temperature controls how strictly it sticks to the top choice. At a low temperature, the model almost always picks the single most likely word — the result reads consistent, predictable, almost deterministic. At a high temperature, it will sometimes reach for a less obvious word further down that list — the result reads varied, surprising, more creative.",
+      "new_visual_element": "The real mechanism, explained plainly — low vs high",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "row of 5 candidate-word bars draws in, one bar dominating tall (terracotta) — labeled LOW TEMPERATURE"
+          },
+          {
+            "at": 0.45,
+            "event": "a small dial slider sweeps left to right"
+          },
+          {
+            "at": 0.65,
+            "event": "the same bars morph into a near-even, flatter distribution — label changes to HIGH TEMPERATURE"
+          },
+          {
+            "at": 0.9,
+            "event": "caption: 'reaches further down the list'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 36.82,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 36.833333333333336,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_TemperatureBars",
+        "production_viz": {
+          "label": "one number reshapes the odds",
+          "mechanic": "schematic bar chart of candidate next-words; sharp (low temp) morphs to flat (high temp) as a dial sweeps",
+          "note": "Gate L confirmed no existing temperature/probability-distribution component — built new, schematic only (no invented numeric data)."
+        }
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY IT MATTERS FOR UX",
+      "estimated_duration_s": 24,
+      "narration_text": "Here's the part most teams miss: temperature isn't just a model setting buried in an API call. It directly shapes whether your product feels reliable and consistent, or fresh and varied, to an actual human being using it. Two products can run the exact same underlying model, with the exact same prompt, and still deliver a completely different user experience, just because of this one number.",
+      "new_visual_element": "The reel's thesis — same model, different experience",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'Temperature isn't just a setting buried in an API call.'"
+          },
+          {
+            "at": 0.22,
+            "event": "line 2 types in: 'It shapes whether your product feels reliable and consistent,'"
+          },
+          {
+            "at": 0.46,
+            "event": "line 3 types in: 'or fresh and varied, to the person actually using it.'"
+          },
+          {
+            "at": 0.68,
+            "event": "line 4 types in: 'Same model. Same prompt.'"
+          },
+          {
+            "at": 0.85,
+            "event": "line 5 types in: 'A completely different user experience.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Temperature isn't just a setting buried in an API call.",
+              "It shapes whether your product feels reliable and consistent,",
+              "or fresh and varied, to the person actually using it.",
+              "Same model. Same prompt.",
+              "A completely different user experience."
+            ]
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-11-20T08:08:19.387634+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 23.49,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 23.5
+    },
+    {
+      "beat_id": "B03",
+      "act": "LOW-TEMPERATURE CASE",
+      "estimated_duration_s": 24,
+      "narration_text": "Picture a low-temperature setting. Factual answers. Customer support. Medical or financial information — anything genuinely high-stakes. In those cases, you want the same question to produce the same correct answer, every single time a customer asks it. A support bot that gives three different answers to the exact same billing question doesn't feel helpful — it feels broken. Here, predictability isn't boring. Predictability is the entire product.",
+      "new_visual_element": "Where low temperature is the right call",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "sharp bar distribution (one dominant bar, terracotta) redraws — labeled LOW TEMPERATURE, captioned with the use cases"
+          },
+          {
+            "at": 0.4,
+            "event": "three RUN chips appear in a row"
+          },
+          {
+            "at": 0.65,
+            "event": "each run produces an identical 'same answer' output chip beneath it"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'same question → same correct answer, every time'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 27.05,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 27.083333333333332,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_LowTempRepeat",
+        "production_viz": {
+          "label": "low temperature — predictable",
+          "mechanic": "sharp bar distribution; 3 repeated runs all land on the identical highlighted output",
+          "note": "Gate L confirmed no existing component — built new, reuses this reel's own bar-chart visual language from B01."
+        }
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "HIGH-TEMPERATURE CASE",
+      "estimated_duration_s": 24,
+      "narration_text": "Now picture the opposite case. Brainstorming. Creative writing. Idea generation — anywhere the goal is variety. Here, users genuinely want the model to surprise them a little. If you ask for ten taglines and get the exact same one back ten times, that's not reliable — that's a broken brainstorming tool. In this case, the randomness isn't a flaw to tolerate. The randomness is the actual feature.",
+      "new_visual_element": "Where high temperature is the right call",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "flat bar distribution (even heights, no dominant bar) redraws — labeled HIGH TEMPERATURE, captioned with the use cases"
+          },
+          {
+            "at": 0.38,
+            "event": "three RUN chips appear in a row"
+          },
+          {
+            "at": 0.62,
+            "event": "each run produces a DIFFERENT output chip beneath it (idea A / idea B / idea C)"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'same question → a different answer, every time'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.7,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 24.708333333333332,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_HighTempRepeat",
+        "production_viz": {
+          "label": "high temperature — varied",
+          "mechanic": "flat bar distribution; 3 repeated runs land on 3 different highlighted outputs",
+          "note": "Gate L confirmed no existing component — built new, reuses this reel's own bar-chart visual language from B01."
+        }
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "THE DESIGN MISTAKE",
+      "estimated_duration_s": 32,
+      "narration_text": "Here's the mistake teams actually make, over and over: they leave the default temperature exactly where the API shipped it, and never test it against the real task in front of them. A support bot running hot — high temperature — starts improvising answers to factual questions, and it feels inconsistent, untrustworthy, even a little unhinged. A creative tool running cold — low temperature — keeps handing back the same safe, obvious idea, and it feels boring, repetitive, not worth opening twice. Same mistake, opposite direction: nobody chose the setting on purpose.",
+      "new_visual_element": "The mistake — an untested default in either direction",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'Here's the mistake teams make, over and over:'"
+          },
+          {
+            "at": 0.16,
+            "event": "line 2 types in: 'leaving the default temperature exactly where it shipped,'"
+          },
+          {
+            "at": 0.32,
+            "event": "line 3 types in: 'never tested against the real task in front of them.'"
+          },
+          {
+            "at": 0.5,
+            "event": "line 4 types in: 'A support bot running hot starts improvising answers —'"
+          },
+          {
+            "at": 0.65,
+            "event": "line 5 types in: 'it feels inconsistent, untrustworthy, a little unhinged.'"
+          },
+          {
+            "at": 0.8,
+            "event": "line 6 types in: 'A creative tool running cold keeps repeating the same safe idea —'"
+          },
+          {
+            "at": 0.92,
+            "event": "line 7 types in: 'it feels boring, not worth opening twice.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "dark": true,
+            "lines": [
+              "Here's the mistake teams make, over and over:",
+              "leaving the default temperature exactly where it shipped,",
+              "never tested against the real task in front of them.",
+              "A support bot running hot starts improvising answers —",
+              "it feels inconsistent, untrustworthy, a little unhinged.",
+              "A creative tool running cold keeps repeating the same safe idea —",
+              "it feels boring, not worth opening twice."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-11-20T08:18:54.701706+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 37.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 37.625
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 30,
+      "narration_text": "So here's what good AI product design actually looks like. It means deliberately choosing the right level of randomness for what a specific feature is actually for — not inheriting whatever number the API happened to ship with. Sometimes it means going further, and letting the user adjust it themselves, in plain language, not as an arbitrary number on an unlabeled scale. The model didn't decide how consistent or how creative your product feels. Somebody made that choice. Make sure it's actually you.",
+      "new_visual_element": "The takeaway — somebody decided; make it you",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'Good AI product design means deliberately choosing'"
+          },
+          {
+            "at": 0.16,
+            "event": "line 2 types in: 'the right level of randomness for what a feature is actually for —'"
+          },
+          {
+            "at": 0.34,
+            "event": "line 3 types in: 'not inheriting whatever number the API happened to ship with.'"
+          },
+          {
+            "at": 0.52,
+            "event": "line 4 types in: 'Sometimes it means letting the user adjust it themselves,'"
+          },
+          {
+            "at": 0.68,
+            "event": "line 5 types in: 'in plain language, not as an unlabeled number.'"
+          },
+          {
+            "at": 0.82,
+            "event": "line 6 types in: 'Somebody decides how consistent or creative your product feels.'"
+          },
+          {
+            "at": 0.94,
+            "event": "line 7 types in: 'Make sure it's actually you.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Good AI product design means deliberately choosing",
+              "the right level of randomness for what a feature is actually for —",
+              "not inheriting whatever number the API happened to ship with.",
+              "Sometimes it means letting the user adjust it themselves,",
+              "in plain language, not as an unlabeled number.",
+              "Somebody decides how consistent or creative your product feels.",
+              "Make sure it's actually you."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-20T08:22:28.145999+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 31.42,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 31.458333333333332
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 6,
+      "narration_text": "What Temperature Actually Does to Your Product's UX. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "What Temperature Actually Does to Your Product's UX",
+            "slug": "temperature-and-ux"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-20T07:55:57.064106+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 4.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-20T13:23:25"
+      },
+      "render_duration_s": 4.25
+    }
+  ]
+}

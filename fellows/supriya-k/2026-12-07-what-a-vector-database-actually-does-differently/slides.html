@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 19 — What a Vector Database Actually Does Differently</title>
+<style>
+  :root {
+    --bg: #faf6ef; --ink: #2b2420; --accent: #b5542e;
+    --muted: #8a7f72; --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1713; --ink: #f2ece2; --accent: #e08a62; --muted: #a89d8f; --card: #26211c; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg); color: var(--ink);
+    height: 100vh; overflow: hidden;
+  }
+  .deck { height: 100%; display: flex; }
+  .slide {
+    min-width: 100vw; height: 100vh; display: none;
+    flex-direction: column; justify-content: center;
+    padding: 6vh 8vw; position: relative;
+  }
+  .slide.active { display: flex; }
+  h1 { font-size: 2.6em; margin: 0 0 0.3em; line-height: 1.15; }
+  h2 { font-size: 1.5em; color: var(--accent); margin: 0 0 0.6em; }
+  p, li { font-size: 1.15em; line-height: 1.55; }
+  .meta { color: var(--muted); font-size: 0.95em; margin-bottom: 2em; }
+  ul { padding-left: 1.2em; }
+  code {
+    background: rgba(0,0,0,0.06); padding: 0.1em 0.4em; border-radius: 4px;
+    font-family: Menlo, Consolas, monospace; font-size: 0.85em;
+  }
+  a { color: var(--accent); }
+  .card {
+    background: var(--card); border-radius: 10px; padding: 1.2em 1.5em;
+    margin: 0.6em 0; border-left: 4px solid var(--accent);
+  }
+  .nav {
+    position: fixed; bottom: 2vh; right: 3vw; font-size: 0.9em; color: var(--muted);
+  }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 4px; background: var(--accent);
+    transition: width 0.2s;
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck">
+
+  <div class="slide active">
+    <div class="meta">Humanitarians AI — Fellows Weekly Presentation</div>
+    <h1>What a Vector Database<br>Actually Does Differently</h1>
+    <p class="meta">Week 19 &middot; Dec 7&ndash;13, 2026</p>
+    <p><strong>Project:</strong> AI1 Educational Video Content (Brutalist)<br>
+       <strong>Project Manager:</strong> Sanjana<br>
+       <strong>Fellow:</strong> Supriya Kushwaha</p>
+  </div>
+
+  <div class="slide">
+    <h2>This Week</h2>
+    <h1>One STEM/AI video, fully built and verified</h1>
+    <ul>
+      <li>Topic: SQL exact-match search vs. real vector/embedding similarity search</li>
+      <li>Both a 16:9 and full-length 9:16 master, genuine 4K</li>
+      <li>Real demo: local embedding model + SQLite, not an illustration</li>
+    </ul>
+  </div>
+
+  <div class="slide">
+    <h2>The Real Demo</h2>
+    <h1>Zero shared words, still found</h1>
+    <div class="card">
+      <p><strong>Question:</strong> &ldquo;What snacks does the furry pet enjoy?&rdquo;</p>
+      <p>SQL (word match): returns the wrong note &mdash; a false-positive trap, &ldquo;No pets are allowed on the school bus,&rdquo; because &ldquo;pet&rdquo; sits inside &ldquo;pets.&rdquo;</p>
+      <p>Vector search (same table): correctly finds &ldquo;Our hamster likes to eat broccoli and popcorn&rdquo; at similarity 0.486 &mdash; <strong>zero words in common</strong> with the question.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2>Rigor</h2>
+    <h1>Verified, not asserted</h1>
+    <ul>
+      <li>Every demo script run twice, byte-identical output both times</li>
+      <li>Every on-screen number traced to a saved script output or a cited source</li>
+      <li>One schematic visual (scale illustration) explicitly labeled &ldquo;SCHEMATIC &mdash; NOT REAL DATA&rdquo;</li>
+      <li>Sources: model card, Sentence-BERT paper, SQLite/sqlite-vec/pgvector docs</li>
+    </ul>
+  </div>
+
+  <div class="slide">
+    <h2>Evidence</h2>
+    <h1>Direct links</h1>
+    <div class="card">
+      <p><strong>Commit (brutalist.art, source):</strong><br>
+      <code>c066135a</code> &mdash; what-a-vector-database-actually-does-differently branch</p>
+      <p><strong>Fellows report (humanitarians-youtube, main):</strong><br>
+      <code>6b4b4b281</code> &mdash; README.md, FRICTIONAL.md, index row</p>
+      <p><strong>Videos (Google Drive):</strong><br>
+      2026-12-07-what-a-vector-database-actually-does-differently.mp4 (16:9) &amp; -vertical.mp4 (9:16)</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2>Hours</h2>
+    <h1>23 hours this week</h1>
+    <p>Research &amp; source verification, demo build (local embedding model + SQLite/sqlite-vec),
+    narration script + fact-check + pedagogy sign-off, Manim/Remotion scene build, 4K render
+    (16:9 + 9:16), QC/layout fixes, documentation and reporting.</p>
+  </div>
+
+  <div class="slide">
+    <h2>Frictional Log</h2>
+    <h1>What resisted this week</h1>
+    <ul>
+      <li>Local Python setup needed for the sqlite-vec extension (Homebrew Python only)</li>
+      <li>Gate A's stand-in renderer required explicit shape-state changes per beat</li>
+      <li>Layout needed safe-area fixes in both aspects (16:9: B05, B11; 9:16: B10, B11) before passing cleanly</li>
+    </ul>
+    <p class="meta">Full dated entry: FRICTIONAL.md in this week's work folder</p>
+  </div>
+
+  <div class="slide">
+    <h2>Next Steps</h2>
+    <h1>Continuing the series</h1>
+    <ul>
+      <li>Next topic: TBD — continuing AI-engineering/data-engineering fundamentals</li>
+      <li>Starting weekly Frictional PM audits per Dec 1 program update</li>
+      <li>Confirming Project Manager of record for weekly reporting</li>
+    </ul>
+  </div>
+
+</div>
+<div class="nav" id="nav">1 / 8</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function show(n) {
+    slides[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    document.getElementById('nav').textContent = (i+1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((i+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i+1);
+    if (e.key === 'ArrowLeft') show(i-1);
+  });
+  document.addEventListener('click', () => show(i+1));
+  show(0);
+</script>
+</body>
+</html>

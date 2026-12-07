@@ -1,0 +1,26 @@
+Real local demo -- singleton_leak_demo.py
+chromadb version: 1.5.9
+
+======================================================================
+  PATTERN 1: NaiveRebuildStore (the bug -- looks fresh, isn't)
+======================================================================
+Request 1 (Feed Set A selected) -- collection count: 1
+Request 2 (Feed Set B selected, Feed A deselected) -- collection count: 2 (expected if isolated: 1)
+Request 2 similarity_search('Tell me about the Acme Corp fraud enforcement action') returned ids: ['feedA-doc1', 'feedB-doc1']
+Feed A (deselected, PRIOR request) leaked into Feed-B-only request: True
+
+======================================================================
+  PATTERN 2: ExplicitResetStore (the fix -- explicit reset enforced)
+======================================================================
+Request 1 (Feed Set A selected) -- collection count: 1
+Request 2 (Feed Set B selected, Feed A deselected) -- collection count: 1 (expected if isolated: 1)
+Request 2 similarity_search('Tell me about the Acme Corp fraud enforcement action') returned ids: ['feedB-doc1']
+Feed A (deselected, PRIOR request) leaked into Feed-B-only request: False
+
+======================================================================
+  SUMMARY (both real runs, same process, same two-request scenario)
+======================================================================
+NaiveRebuildStore  -- request-2 count: 2 (1 if isolated) -- Feed A leaked: True
+ExplicitResetStore -- request-2 count: 1 (1 if isolated) -- Feed A leaked: False
+
+All assertions passed: contamination reproduced in Pattern 1, absent in Pattern 2.

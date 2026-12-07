@@ -1,7 +1,8 @@
 # Five QC&I videos refined, and the skill continued
 
 - **Week:** 9–15 Nov 2026 (Week 24)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** [Jash S.](../../jash-s/)
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Status:** **5 videos in refinement. Skill still in progress.** Both
   self-reviewed and **held — not shared with the professor, not confirmed.**

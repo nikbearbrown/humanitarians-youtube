@@ -2,6 +2,7 @@
 
 - **Week:** 9–15 Nov 2026 · **Group:** RL Environment
 - **Project:** Predictive Autoscaling with Reinforcement Learning
+- **Project Managers:** Dhruv P. and Dev S.
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [35e922d](https://github.com/lakshdhamija/rl-autoscaler/commit/35e922d)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **This week's explainer:** [What PPO is, in plain words](../2026-11-15-what-is-ppo/README.md)
@@ -30,7 +31,7 @@ Next: real traces several weeks long, a "same time last week" baseline, the base
 
 - **Toolkit:** brutalist.art commit `3a6d3979`, checked 2026-11-15 (Fellow Tier `ai-explainer` with the `hai` persona).
 - **Source:** `lakshdhamija/rl-autoscaler` at `35e922d`. Data: Azure Functions Trace 2019, CC-BY 4.0, Shahrad et al., USENIX ATC 2020.
-- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository (including its `results/ppo/*.json`) and writes `evidence/evidence.json`. Recorded run: `evidence/pytest_stdout.txt`.
+- **Numbers on screen:** `evidence/make_evidence.py` computes every number and curve from the repository (including its `results/ppo/*.json`) and writes `evidence/evidence.json`. Recorded run: [`evidence/pytest_stdout.txt`](evidence/pytest_stdout.txt).
 - **Build:** copy this folder into a reel folder, then `./art run <reel>` for a review cut and `./art final <reel>` for the master. The vertical version uses `vertical/beat_sheet.json` with the same `scenes.py`.
 - **Checks:** [FACTCHECK.md](FACTCHECK.md), [SOURCES.md](SOURCES.md).
 
