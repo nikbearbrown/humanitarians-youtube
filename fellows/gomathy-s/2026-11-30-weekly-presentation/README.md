@@ -6,6 +6,7 @@
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 30 November to Sunday 6 December 2026 (current week)  
 **Posted:** 2026-12-06, in the pull request that adds this folder  
+**Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)  
 **Videos this week:** none. Neither the STEM video nor the progress video was made.  
 **Hours:** not recorded in this report.
