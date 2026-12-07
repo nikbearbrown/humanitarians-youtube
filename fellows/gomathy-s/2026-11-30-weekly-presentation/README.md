@@ -73,7 +73,6 @@ for example, lists six such bugs ([RUN_LOG](https://github.com/GomathySelvamuthi
 ## Not done or still open
 
 - **No videos this week.** Neither the STEM video nor the progress video was made.
-- **Not presented** to the PM or group this week.
 - **G6 not started.** No attestation has been written for run `isa-20261206T070023Z`. The recipe stays DRAFT and
   the G6 reviewer is myself until an external reviewer is named.
 - **Rule 14 backtest not run**, so no returns have been read or reported.
@@ -86,4 +85,4 @@ for example, lists six such bugs ([RUN_LOG](https://github.com/GomathySelvamuthi
 1. Write the G6 attestation for run `isa-20261206T070023Z` at
    `logs/attestations/insider-signal-agent-isa-20261206T070023Z.md`, with an honest "Did not test" section.
 2. Run the Rule 14 backtest exactly as registered, and report the survivorship caveat with it.
-3. Present this deck at the next team meeting, and make this week's two videos.
+3. Make this week's two videos.
