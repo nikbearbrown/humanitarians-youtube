@@ -46,3 +46,7 @@ This week's deck is in its own folder: [2026-12-03-weekly-presentation/](../2026
 
 - README.md: what was done and where the evidence is.
 - FRICTIONAL.md: process log, dated entries.
+
+## Update 2026-12-07
+
+Pointer only, no new work in this folder. The Next steps above (written 12-03) changed on 12-06: the baseline-verifier step is replaced by an audit of RAGTruth's `implicit_true` spans. See [research-plan.md](../research-plan.md), Revision 1.

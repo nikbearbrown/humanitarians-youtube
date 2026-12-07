@@ -6,12 +6,12 @@
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
 **Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 
 ## Quick Review
 
 - [Weekly hours](weekly-hours/README.md).
-- [Research plan](research-plan.md).
+- [Research plan](research-plan.md) (updated 2026-12-07).
 
 ## Folder Guide and Evidence
 

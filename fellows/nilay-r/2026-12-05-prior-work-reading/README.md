@@ -64,3 +64,7 @@ Reading on 2026-12-05, 12:34-15:23 and 18:44-20:20 (2.81 + 1.60 h); writing this
 
 - README.md: what was done and where the evidence is.
 - FRICTIONAL.md: process log, dated entries.
+
+## Update 2026-12-07
+
+Pointer only, no new work in this folder. The full deck for the week is [2026-12-06-weekly-report/slides.html](../2026-12-06-weekly-report/slides.html), not the 12-03 deck named in the Slides line above.
