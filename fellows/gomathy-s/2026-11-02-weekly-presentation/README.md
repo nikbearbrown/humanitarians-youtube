@@ -9,8 +9,6 @@
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 2 November to Sunday 8 November 2026  
 **Posted:** 2026-12-06 (backfill)  
-**Presentation:** not presented to the PM or group. The deck is [slides.html](slides.html), made on 2026-12-06
-for this backfill.  
 **Frictional log:** no `FRICTIONAL.md` in this folder. The dated record written during the week is the RUN_LOG
 entries linked below.  
 **Videos this week:** none.  
