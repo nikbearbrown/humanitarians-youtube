@@ -63,7 +63,6 @@ committed until 20 November (`81e0dde`).
 ## Not done or still open
 
 - **No STEM video** this week.
-- **Not presented** to the PM or group.
 - **The video doesn't use the required opening line**, as its README states.
 - **G3 not cleared** this week.
 - **No return was viewed.**
