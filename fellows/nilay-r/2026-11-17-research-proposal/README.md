@@ -1,5 +1,7 @@
 # 01 — Research proposal: When LLM hallucination checks actually work
 
+Made 11-16 to 11-17 as outreach before I joined the fellowship; not counted in my weekly hours.
+
 A narrated 16:9 proposal video (2:51, 13 beats) for the Humanitarians AI fellowship. It covers:
 - what I want to research: when hallucination detectors really catch errors, and when they only look like they do;
 - what my own Aegis pilot and its audit showed (qualitatively; no figures);

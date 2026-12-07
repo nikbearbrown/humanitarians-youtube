@@ -2,10 +2,11 @@
 
 **Role:** AI Research Engineer (volunteer)
 **Project:** Source-grounded hallucination verification for LLM/RAG systems (research paper)
+**Project manager:** Tanmay Sangam (confirmed 2026-12-06)
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
 **Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-06
 
 ## Quick Review
 
@@ -17,9 +18,12 @@
 | Folder | What is inside |
 |---|---|
 | [weekly-hours/](weekly-hours/README.md) | Weekly hours records and index |
-| [2026-11-17-research-proposal/](2026-11-17-research-proposal/README.md) | Research proposal video: when LLM hallucination checks actually work |
+| [2026-11-17-research-proposal/](2026-11-17-research-proposal/README.md) | Research proposal video: when LLM hallucination checks actually work (made before I joined; not counted in hours) |
 | [2026-12-02-ragtruth-inspection/](2026-12-02-ragtruth-inspection/README.md) | RAGTruth inspection: how the hallucination labels attach to text (code in the research repo) |
 | [2026-12-03-weekly-presentation/](2026-12-03-weekly-presentation/README.md) | Weekly presentation slides for the week of 2026-11-30 (prepared for 12/03 office hours; not yet presented) |
+| [2026-12-05-prior-work-reading/](2026-12-05-prior-work-reading/README.md) | Prior-work reading and direction change: RAGTruth's `implicit_true` flag |
+| [2026-12-06-progress-week-of-11-30/](2026-12-06-progress-week-of-11-30/README.md) | Brutalist video: progress update, week of 2026-11-30 |
+| [2026-12-06-what-is-rag/](2026-12-06-what-is-rag/README.md) | Brutalist video: what is RAG, and why does it still make things up? |
 
 ## Frictional Logs
 

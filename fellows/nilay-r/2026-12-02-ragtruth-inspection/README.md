@@ -1,7 +1,7 @@
 # RAGTruth inspection: how the hallucination labels attach to text
 
 - **Project:** Brutalist (source-grounded hallucination verification)
-- **Project manager:** Nik Bear Brown
+- **Project manager:** Nik Bear Brown (as of 12-03; I had no PM confirmed yet). Update 2026-12-06: my PM is Tanmay Sangam.
 - **Week:** 2026-11-30 through 2026-12-06
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Slides:** [2026-12-03-weekly-presentation/](../2026-12-03-weekly-presentation/)

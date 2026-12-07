@@ -1,7 +1,7 @@
 # Weekly presentation: week of 2026-11-30
 
 - **Project:** Brutalist (source-grounded hallucination verification)
-- **Project manager:** Nik Bear Brown
+- **Project manager:** Nik Bear Brown (as of 12-03; I had no PM confirmed yet). Update 2026-12-06: my PM is Tanmay Sangam.
 - **Week:** 2026-11-30 through 2026-12-06
 - **This week's work:** [RAGTruth inspection](../2026-12-02-ragtruth-inspection/)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
