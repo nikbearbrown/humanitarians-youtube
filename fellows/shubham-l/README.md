@@ -12,7 +12,7 @@ Renders: [Google Drive](https://drive.google.com/drive/folders/1wGT_paFqo03H4KRq
 
 ## What's in this folder
 
-12 work folders, one per video: seven weekly progress updates on Medhavy and five STEM / AI explainers.
+14 work folders, one per video: 9 weekly progress updates on Medhavy and 5 STEM / AI explainers.
 
 - [`2026-10-08-week-1-onboarding/`](2026-10-08-week-1-onboarding/README.md) — Week 1: Onboarding to Medhavy
 - [`2026-10-15-week-2-physics-engine/`](2026-10-15-week-2-physics-engine/README.md) — Week 2: Learning the Physics Engine
@@ -26,6 +26,8 @@ Renders: [Google Drive](https://drive.google.com/drive/folders/1wGT_paFqo03H4KRq
 - [`2026-11-12-week-6-medhavy-2-5/`](2026-11-12-week-6-medhavy-2-5/README.md) — Week 6: Medhavy 2.5 and What We Could Do Differently
 - [`2026-11-19-hallucination/`](2026-11-19-hallucination/README.md) — Why AI Makes Things Up
 - [`2026-11-19-week-7-pilot-isolation-rule/`](2026-11-19-week-7-pilot-isolation-rule/README.md) — Week 7: The Pilot Isolation Rule
+- [`2026-11-30-week-8-lti-and-config-docs/`](2026-11-30-week-8-lti-and-config-docs/README.md) — Week 8: Documenting Medhavy's LTI Code
+- [`2026-12-07-week-9-pilot-aws-costs/`](2026-12-07-week-9-pilot-aws-costs/README.md) — Week 9: Sizing the Medhavy Pilot on AWS
 
 ## Frictional log
 

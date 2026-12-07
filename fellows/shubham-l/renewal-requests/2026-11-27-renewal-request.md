@@ -16,7 +16,7 @@ per week. Each week is covered by a Brutalist progress video, and five STEM / AI
 
 - [Fellow folder: all 12 work folders](../README.md)
 - [All renders on Google Drive (16:9 and 9:16, 4K)](https://drive.google.com/drive/folders/1wGT_paFqo03H4KRqjkETQ5ESL5Rw_ELP)
-- [Medhavy commit: pilot isolation rule](https://github.com/Medhavy/medhavi-hub/commit/1876c3b25fe800e7c6605661825058a01ec282d8) (branch `docs/pilot-isolation-rule`, awaiting review)
+- [Medhavy commit: pilot isolation rule](https://github.com/Medhavy/medhavi-hub/commit/1876c3b25fe800e7c6605661825058a01ec282d8) (PR #29, merged into main on 2026-11-29)
 
 | Week | Progress video | STEM / AI video |
 |---|---|---|
@@ -41,5 +41,5 @@ work and link each commit from my Frictional logs, and keep two Brutalist videos
 ## Open Items
 
 - Frictional logs hold one entry per work folder, dated 2026-11-27; weekly entries are being added.
-- The pilot isolation PR is not yet merged.
+- The pilot isolation PR (#29) was merged into main on 2026-11-29, after this request was written.
 - Supervision: I meet with my supervisor weekly.

@@ -30,7 +30,7 @@ The pull request Chaitanya and I opened to add a pilot isolation rule to the Med
 
 ## Still unverified
 
-- The pilot isolation PR was awaiting review when this film was made.
+- The pilot isolation PR was awaiting review when this film was made; it merged into main on 2026-11-29 (PR #29).
 - Vertical (9:16) master passes GATE V frame QC but not GATE T's portrait type-size floor.
 
 ## Rebuild
