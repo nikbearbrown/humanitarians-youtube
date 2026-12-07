@@ -15,5 +15,7 @@
 | 2026-12-05, 18:44-20:20 — Prior-work reading and notes: VeriGray (arXiv 2510.21118) and Cao, Dong, Cheung 2022 'Hallucinated but Factual!' (added later) | 1.60 | [VeriGray: arXiv 2510.21118](https://arxiv.org/abs/2510.21118), [Cao et al., ACL 2022](https://aclanthology.org/2022.acl-long.236/) |
 | 2026-12-06, 00:44-02:20 — Wrote the 2026-12-05 prior-work reading report and direction change; in parallel from 01:08, reviewed the hours tool and HANDOFF restructure in Claude Code (added later) | 1.60 | [Prior-work reading report](../2026-12-05-prior-work-reading/README.md) |
 | 2026-12-06, 02:20-03:51 — Hours tool review, report copy for fellows folder, HANDOFF update, citation checks | 1.51 | [Prior-work reading report](../2026-12-05-prior-work-reading/README.md), [commit fb516f1](https://github.com/NilayRaut/humanitarians-fellowship/commit/fb516f15a86b365ff89041daf2b34d4b36fb83e2) |
+| 2026-12-06, 15:20-16:00 — Read the 12/06 emails from Tanmay and Prof. Brown; re-studied how other fellows structure their folders (added later) | 0.66 | 12/06 emails from Tanmay and Prof. Brown |
+| 2026-12-06, 16:00-17:37 — Paper reading for the project (added later) | 1.61 | [Prior-work reading report](../2026-12-05-prior-work-reading/README.md) |
 | 2026-12-06, 18:22-21:48 — Email review, session plan, PR #485 sync; two Brutalist videos (progress update, RAG explainer) | 3.43 | [Progress video](../2026-12-06-progress-week-of-11-30/README.md), [RAG video](../2026-12-06-what-is-rag/README.md), [commit 56630c8](https://github.com/NilayRaut/humanitarians-fellowship/commit/56630c8e5177d944fe237f97bddad24202527161), [PR #485](https://github.com/nikbearbrown/humanitarians-youtube/pull/485) |
-| **Total** | **18.51** | |
+| **Total** | **20.78** | |
