@@ -4,7 +4,7 @@
 **Type:** STEM / AI explainer
 
 - **Video:** not yet published
-- **Drive:** [Medhavy_Kehinde / STEM Topic / never-more-than-twice](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+- **Drive:** [Medhavy_Kehinde / STEM Topic / never-more-than-twice](https://drive.google.com/drive/folders/1mWoL1LnLlGTkZ1crMTQ7V6ESD9Sdy9Vl?usp=drive_link)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 
 ## What it covers

@@ -20,7 +20,7 @@ Narration is an AI voice (Kokoro). Research and script are mine.
 ## Video files
 
 The 4K renders are on the shared Google Drive:
-[Week 13 - Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+[Week 13 - Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1EAkHfEfG36_Kf17lWxc3ZN19wp5r4qPi?usp=drive_link)
 
 - `chapters29-3-4.mp4` (16:9, 3840x2160)
 - `chapters29-3-4-short.mp4` (9:16, 2160x3840)

@@ -4,7 +4,7 @@
 **Type:** Project update
 
 - **Video:** not yet published
-- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1EAkHfEfG36_Kf17lWxc3ZN19wp5r4qPi?usp=drive_link)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 
 ## What it covers

@@ -23,7 +23,7 @@ Narration is an AI voice (Kokoro). Research and script are mine.
 ## Video files
 
 The 4K renders are on the shared Google Drive:
-[Week 13 - never-more-than-twice](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+[Week 13 - never-more-than-twice](https://drive.google.com/drive/folders/1mWoL1LnLlGTkZ1crMTQ7V6ESD9Sdy9Vl?usp=drive_link)
 
 - `never-more-than-twice.mp4` (16:9, 3840x2160)
 - `never-more-than-twice-short.mp4` (9:16, 2160x3840)

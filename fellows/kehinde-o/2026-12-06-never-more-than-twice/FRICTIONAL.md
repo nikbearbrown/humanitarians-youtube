@@ -3,7 +3,7 @@
 ## 2026-12-06 — Ring all-reduce, measured
 
 - **Video:** not yet published
-- **Drive:** [Medhavy_Kehinde / STEM Topic / never-more-than-twice](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+- **Drive:** [Medhavy_Kehinde / STEM Topic / never-more-than-twice](https://drive.google.com/drive/folders/1mWoL1LnLlGTkZ1crMTQ7V6ESD9Sdy9Vl?usp=drive_link)
 - **Report:** [REPORT.md](REPORT.md)
 - **Source project:** github.com/Kenny0bi/gradmesh
 - **Paired report:** [Fact-Checking Chapters 29, 3 and 4](../2026-12-06-chapters-29-3-4-review/)

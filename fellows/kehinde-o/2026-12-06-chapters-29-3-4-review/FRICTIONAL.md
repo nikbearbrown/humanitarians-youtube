@@ -3,7 +3,7 @@
 ## 2026-12-02 — Facts that were true where they came from
 
 - **Video:** not yet published
-- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1EAkHfEfG36_Kf17lWxc3ZN19wp5r4qPi?usp=drive_link)
 - **Report:** [REPORT.md](REPORT.md)
 - **Project repository:** `Medhavy/medhavi-cancer` (private), branch `text-edits`, PR #58
 - **Paired explainer:** [Never More Than Twice](../2026-12-06-never-more-than-twice/)
@@ -52,7 +52,7 @@ undated rather than wrong.
 ## 2026-12-06 — Making the video
 
 - **Video:** not yet published
-- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
+- **Drive:** [Medhavy_Kehinde / Fact Check / Chapters 29, 3 and 4](https://drive.google.com/drive/folders/1EAkHfEfG36_Kf17lWxc3ZN19wp5r4qPi?usp=drive_link)
 
 **What I was working on.**
 
