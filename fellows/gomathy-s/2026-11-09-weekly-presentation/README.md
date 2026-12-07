@@ -9,8 +9,6 @@
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 9 November to Sunday 15 November 2026  
 **Posted:** 2026-12-06 (backfill)  
-**Presentation:** not presented to the PM or group. The deck is [slides.html](slides.html), made on 2026-12-06
-for this backfill.  
 **Frictional log:** no `FRICTIONAL.md` in this folder. The dated records written during the week are the
 RUN_LOG entries linked below and the video's own
 [FRICTIONAL.md](../2026-11-10-most-insider-trades-arent-buys/FRICTIONAL.md), whose 2026-11-10 entry covers this
