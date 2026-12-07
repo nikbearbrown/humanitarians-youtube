@@ -27,8 +27,8 @@ Drive folders are named Week 1–4. The work folders here are named by the Frida
 | [15–21 Nov](./2026-11-20-backpropagation/) | STEM AI · Backpropagation, One Error at a Time | *Backpropagation sends the error backward.* | [drive](https://drive.google.com/drive/folders/1zudlUZG4n6vUShgp1M1VU1pwPly0YjMR) |
 | [15–21 Nov](./2026-11-20-gradient-descent/) | STEM AI · Gradient Descent, One Step at a Time | *Training a model keeps stepping downhill.* | [drive](https://drive.google.com/drive/folders/1zudlUZG4n6vUShgp1M1VU1pwPly0YjMR) |
 | 15–21 Nov | RL Environment video reviews | 12 videos reviewed | [tracker](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit) |
-| [6–12 Dec](./2026-12-11-cross-entropy-loss/) | STEM AI · Cross-Entropy Loss, How a Model Gets Graded | *A model is graded on its bet on the truth.* | drive: to be added |
-| [6–12 Dec](./2026-12-11-dropout/) | STEM AI · Dropout, Training With Missing Pieces | *Switching off neurons helps a network generalize.* | drive: to be added |
+| [6–12 Dec](./2026-12-11-cross-entropy-loss/) | STEM AI · Cross-Entropy Loss, How a Model Gets Graded | *A model is graded on its bet on the truth.* | [drive](https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1) |
+| [6–12 Dec](./2026-12-11-dropout/) | STEM AI · Dropout, Training With Missing Pieces | *Switching off neurons helps a network generalize.* | [drive](https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1) |
 
 Every STEM AI video is a 3840×2160 master. Each one passed the toolkit's gates: GATE V frames, GATE T type, the bookend check, a no-label and no-bottom-strip check, the master check and the loudness check. Its folder has the build report, the fact-check and a runnable evidence demo.
 

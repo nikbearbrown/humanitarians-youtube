@@ -2,7 +2,7 @@
 
 ## 2026-12-06 — from topic to a gated 4K master
 
-- **Drive:** to be added when the master is uploaded
+- **Drive:** https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1
 
 **What I was working on.** The second of this week's two STEM AI videos: dropout, the regularizer that switches neurons off during training. I picked the topic from Claude's suggestions and asked for the series format, the greeting "Hello", and no footer or bottom strip. Claude Code built it with the brutalist.art toolkit; I approved the narration before any audio was recorded.
 
@@ -38,3 +38,7 @@
     - Whisper hears "thinned" as "thin" before "network"; no human listen is recorded.
     - The averaged thinned networks scored better on test than the full network (0.065 vs 0.083) on the example dataset; the film does not claim either way.
     - The film is not published, and the Drive link is not added yet.
+
+## 2026-12-06 — update: Drive link added
+
+- The 4K master is now in the Drive folder linked at the top of this log, so the "Drive link is not added yet" note above is resolved. The film is still not published on YouTube.

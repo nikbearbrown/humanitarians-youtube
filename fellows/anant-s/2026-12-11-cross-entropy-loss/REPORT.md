@@ -6,7 +6,7 @@
 
 **Toolkit:** brutalist.art
 
-- **Drive:** to be added when the master is uploaded
+- **Drive:** https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Video:** `exports/landscape/claude-liam-cross-entropy.mp4` (16:9, 3840×2160, 24 fps, 3:14)
 
