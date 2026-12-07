@@ -9,6 +9,7 @@
 **Fellow:** Gomathy S. ([@GomathySelvamuthiah](https://github.com/GomathySelvamuthiah))  
 **Reporting period:** Monday 9 November to Sunday 15 November 2026  
 **Posted:** 2026-12-06 (backfill)  
+**Presentation:** none scheduled for my role this term, per my PM (Sanjana R.); this week's [summary deck](slides.html) is included.  
 **Frictional log:** no `FRICTIONAL.md` in this folder. The dated records written during the week are the
 RUN_LOG entries linked below and the video's own
 [FRICTIONAL.md](../2026-11-10-most-insider-trades-arent-buys/FRICTIONAL.md), whose 2026-11-10 entry covers this
