@@ -68,7 +68,6 @@ it gave **Ran 93 tests … OK**. During the week the RUN_LOG records 33 (INGEST)
 ## Not done or still open
 
 - **No videos** this week.
-- **Not presented** to the PM or group.
 - **PR #86 was not opened until 11 November.**
 - **Prices, returns, clusters and scores were not computed** this week, by design: the rules come first.
 
