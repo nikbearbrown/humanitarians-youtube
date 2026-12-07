@@ -26,7 +26,7 @@ The main open issue for mapping labels to verdicts: 74% of Subtle Baseless Info 
   - [`research/ragtruth-notes.md`](https://github.com/NilayRaut/humanitarians-fellowship/blob/feat/ragtruth-inspect/research/ragtruth-notes.md), [commit 6272185](https://github.com/NilayRaut/humanitarians-fellowship/commit/6272185979ed7c859022825163823f0e0d49821e): source, license, file layout, label counts, open questions. The label-to-verdict mapping section is still empty.
   - Where fellowship code should live (org GitHub or personal) is still an open question for my PM; it may move.
 - **Research proposal video (2026-11-17):** <https://youtu.be/pMp-RvhekmQ>. No video yet for this piece of work.
-- **Dataset:** [ParticleMedia/RAGTruth](https://github.com/ParticleMedia/RAGTruth) (Wu et al., ACL 2024; MIT). Downloaded locally from commit `c103204b`; not copied into either repo.
+- **Dataset:** [ParticleMedia/RAGTruth](https://github.com/ParticleMedia/RAGTruth) (Niu et al., ACL 2024; MIT). Downloaded locally from commit `c103204b`; not copied into either repo.
 - **PM feedback:** not yet received.
 
 ## Slides
@@ -40,7 +40,7 @@ This week's deck is in its own folder: [2026-12-03-weekly-presentation/](../2026
 
 ## Hours
 
-**Week total so far: 7.21 hrs** (recorded 2026-12-04; the week runs to 2026-12-06): 0.83 history cleanup of the research repo, 1.05 RAGTruth release/license check and inspection script, 0.51 locating the RAGTruth paper and data release, 1.40 reading and running the inspection script, 0.78 walkthrough, notes, public push and this folder, 0.36 attending Prof. Brown's office hours (no host joined), 1.13 restructuring the weekly report and slides, 1.15 PR #485 fixes, research repo PR #1 and HANDOFF update. See [weekly-hours/2026-11-30-weekly-hours.md](../weekly-hours/2026-11-30-weekly-hours.md).
+**Week total so far: 15.08 hrs** (recorded 2026-12-06; the week runs to 2026-12-06): 0.83 history cleanup of the research repo, 1.05 RAGTruth release/license check and inspection script, 0.51 locating the RAGTruth paper and data release, 1.40 reading and running the inspection script, 0.78 walkthrough, notes, public push and this folder, 0.36 attending Prof. Brown's office hours (no host joined), 1.13 restructuring the weekly report and slides, 1.15 PR #485 fixes, research repo PR #1 and HANDOFF update, 0.35 logging the 12-03 late session, 2.81 + 1.60 prior-work reading (12-05), 1.60 writing the prior-work report, 1.51 hours-tool review, report copy and citation checks. See [weekly-hours/2026-11-30-weekly-hours.md](../weekly-hours/2026-11-30-weekly-hours.md).
 
 ## Folder Contents
 
