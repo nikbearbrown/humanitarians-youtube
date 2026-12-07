@@ -1,0 +1,16 @@
+data: 20 train / 1000 test from sin(pi x) + N(0, 0.2^2); net 1-100-100-1 ReLU, 10401 weights; Adam lr 0.003, 10000 full-batch steps; seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+scaling: h=0.8, p=0.5 -> kept 1.60 or 0; mean of 200k draws 0.8002
+no dropout   median train 0.0066  test 0.1058
+dropout 0.5  median train 0.0174  test 0.0692
+dropout wins on 7/10 seeds
+show seed 0: no dropout train 0.0063 test 0.5772; dropout train 0.0118 test 0.0832
+sweep p=0.0: median train 0.0066 test 0.1058
+sweep p=0.1: median train 0.0085 test 0.0701
+sweep p=0.3: median train 0.0120 test 0.0712
+sweep p=0.5: median train 0.0174 test 0.0692
+sweep p=0.7: median train 0.0265 test 0.0685
+sweep p=0.9: median train 0.1351 test 0.1469
+ensemble: full net vs mean of 1000 thinned nets, mean |gap| 0.0333; single thinned net spread 0.1413
+ensemble test MSE: full 0.0832, average of 200 thinned 0.0649
+possible thinned networks: 2^200 = 10^60.2
+script sha256 e1dd6d7b43087cfedcf1e34bcf2d36e7292e2629977daec642de46577d530b4b
