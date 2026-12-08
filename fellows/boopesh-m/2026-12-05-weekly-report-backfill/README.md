@@ -15,8 +15,8 @@ to log each week in the week itself; from the week of 6 Dec I do.
 - **Research and planning for the AI-in-finance series.** Read back through the five papers behind my STEM videos
   and planned the next paper and the literature review *(stated by me)*. The resulting work is dated
   7 Dec and is reported in the week of 6–12 Dec, not here.
-- **Team meeting.** Attended and presented to my Project Manager and group *(stated by me)*. No deck was saved for
-  that meeting; see Slides below.
+- **No meeting with my Project Manager.** No meeting was held with Sanjana R. this week, so I did not present
+  *(stated by me)*.
 - **No video was finished during the week itself.** Backfill videos for this week, made on 7 Dec 2026 and labelled as
   backfill:
   - [Spotting a Market Regime](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md): regime detection
@@ -32,8 +32,8 @@ to log each week in the week itself; from the week of 6 Dec I do.
 
 ## Slides
 
-[slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill: no deck was saved during the
-week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
+[slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill. These slides were **not presented**:
+there was no PM meeting this week, and no deck was saved during the week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
 my research, the STEM video, and the week 9 plan.
 
 ## Hours

@@ -15,3 +15,11 @@ describes. Boopesh to read, correct and add his own notes._
 - **What Claude contributed:** this backfill text, from Boopesh's answers. Nothing in this folder was produced during
   29 Nov – 5 Dec.
 - **Still open:** from the week of 6 Dec, the report, slides and Frictional entry are written in the week itself.
+
+## 2026-12-08 — correction
+
+_Added by Claude (Claude Code) at Boopesh's request; the entry above is left as written._
+
+- **Correction (Boopesh's account):** no meeting was held with his Project Manager, Sanjana R., in the week of
+  29 Nov – 5 Dec, so nothing was presented that week. The entry above, the weekly report, the hours page, the week 8
+  slides and the progress video "The Week Slides Became Required" were corrected on 8 Dec to say so.
