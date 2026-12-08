@@ -6,7 +6,9 @@
 **Reporting period:** 22–28 Nov 2026
 **Backfill:** written on 2026-12-07, after the week it covers. **Why it is late:** I had an interview during this
 period and did not submit my weekly report on time *(stated by me)*. Items with a link can be opened; items marked
-*(stated by me)* have no file in a repository.
+*(stated by me)* have no file in a repository. This also misses the commitment in my
+[renewal request](../renewal-requests/2026-11-24-renewal-request.md) to log each week in the week itself; from the week of
+6 Dec I do.
 
 ## Work this week
 
@@ -20,17 +22,18 @@ period and did not submit my weekly report on time *(stated by me)*. Items with 
   weekly work folders (Oct 18 – Nov 21) from the source archives delivered in those weeks.
   Pull request [nikbearbrown/humanitarians-youtube#446](https://github.com/nikbearbrown/humanitarians-youtube/pull/446),
   opened 24 Nov 05:40 UTC and merged 24 Nov 18:29 UTC.
-- **Renewal report (24–25 Nov).** [Renewal request](../renewal-requests/2026-11-24-renewal-request.md) and
+- **Renewal report (24 Nov; PDF copy and HR reply on 25 Nov, stated by me).** [Renewal request](../renewal-requests/2026-11-24-renewal-request.md) and
   [weekly hours index](../weekly-hours/README.md). I sent the renewal request to HR and Professor Bear
   *(stated by me)*.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
 - **Team meeting.** Attended and presented my work to my Project Manager and group *(stated by me)*.
-
 - **Backfill videos for this week (made on 7 Dec 2026, labelled as backfill):**
   - [Catching the Odd Trade](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/README.md): anomaly detection with an
     Isolation Forest on synthetic trades (2:13 + Short 0:47);
+    *Evidence:* [code](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/code/isolation_forest.py) → [results.json](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/code/results.json) · [run.log](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/code/run.log) · [BUILD-LOG](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/BUILD-LOG.md)
   - [Getting on the Record](../2026-12-07-backfill-nov-22-28-getting-on-the-record/README.md): progress for 22–28 Nov from
     the git history (2:08 + Short 0:44).
+    *Evidence:* [code](../2026-12-07-backfill-nov-22-28-getting-on-the-record/code/week_stats.py) → [results.json](../2026-12-07-backfill-nov-22-28-getting-on-the-record/code/results.json) · [run.log](../2026-12-07-backfill-nov-22-28-getting-on-the-record/code/run.log) · [BUILD-LOG](../2026-12-07-backfill-nov-22-28-getting-on-the-record/BUILD-LOG.md)
 
 ## Video masters
 

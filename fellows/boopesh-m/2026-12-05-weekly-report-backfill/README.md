@@ -6,7 +6,8 @@
 **Reporting period:** 29 Nov – 5 Dec 2026
 **Backfill:** written on 2026-12-07, after the week it covers. **Why it is late:** I had an interview during this
 period and did not submit my weekly report on time *(stated by me)*. Items marked *(stated by me)* have no file in a
-repository.
+repository. This also misses the commitment in my [renewal request](../renewal-requests/2026-11-24-renewal-request.md)
+to log each week in the week itself; from the week of 6 Dec I do.
 
 ## Work this week
 
@@ -14,13 +15,16 @@ repository.
 - **Research and planning for the AI-in-finance series.** Read back through the five papers behind my STEM videos
   and planned the next paper and the literature review *(stated by me)*. The resulting work is dated
   7 Dec and is reported in the week of 6–12 Dec, not here.
-- **Team meeting.** Attended and presented to my Project Manager and group *(stated by me)*.
+- **Team meeting.** Attended and presented to my Project Manager and group *(stated by me)*. No deck was saved for
+  that meeting; see Slides below.
 - **No video was finished during the week itself.** Backfill videos for this week, made on 7 Dec 2026 and labelled as
   backfill:
   - [Spotting a Market Regime](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md): regime detection
     with a two-state hidden Markov model on synthetic returns (2:16 + Short 0:46);
+    *Evidence:* [code](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/code/regime_hmm.py) → [results.json](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/code/results.json) · [run.log](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/code/run.log) · [BUILD-LOG](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/BUILD-LOG.md)
   - [The Week Slides Became Required](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md): progress for
     29 Nov – 5 Dec from the git history (2:07 + Short 0:43).
+    *Evidence:* [code](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/code/week_stats.py) → [results.json](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/code/results.json) · [run.log](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/code/run.log) · [BUILD-LOG](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/BUILD-LOG.md)
 
 ## Video masters
 

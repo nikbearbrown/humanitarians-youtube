@@ -10,6 +10,7 @@
 
 - [Renewal request](renewal-requests/2026-11-24-renewal-request.md).
 - [Weekly hours and evidence index](weekly-hours/README.md).
+- **Weekly reports:** [22–28 Nov (backfill)](2026-11-28-weekly-report-backfill/README.md) · [29 Nov – 5 Dec, week 8 (backfill, with slides)](2026-12-05-weekly-report-backfill/README.md).
 - **Videos:** [Google Drive folder](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing).
 - **Project Manager:** Sanjana R.
 - **Review records:** [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) (Raman Effect and AI+1).
