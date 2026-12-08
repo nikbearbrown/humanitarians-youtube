@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker — Weekly Update — Week of Dec 7, 2026</title>
+<style>
+  :root {
+    --paper: #f1efe8;
+    --ink: #0a0a0a;
+    --accent: #ff3d00;
+    --rule: 0.9vmin;
+    --sans: "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--ink); }
+  body { font-family: var(--sans); color: var(--ink); overflow: hidden; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    padding: 4vmin 6vmin 5vmin;
+  }
+  .slide.active { display: flex; }
+  .slide.inv { background: var(--ink); color: var(--paper); border-color: var(--accent); }
+  .slide.hot { background: var(--accent); color: var(--ink); }
+
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 0.4vmin solid currentColor; padding-bottom: 1.2vmin;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3vmin; padding-top: 3vmin; }
+
+  h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; }
+  h1 { font-size: clamp(40px, 15vmin, 220px); }
+  h2 { font-size: clamp(30px, 8.5vmin, 120px); }
+  h2 .a, h1 .a, .a { color: var(--accent); }
+  .inv .a { color: var(--accent); }
+  .hot .a { color: var(--paper); }
+
+  p.lead { font-size: clamp(18px, 3.6vmin, 46px); font-weight: 700; line-height: 1.2; max-width: 80vw; }
+  .mono, code { font-family: var(--mono); }
+  code { background: var(--ink); color: var(--paper); padding: 0.1em 0.35em; font-size: 0.9em; }
+  .inv code { background: var(--paper); color: var(--ink); }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-weight: 700;
+    font-size: clamp(12px, 2vmin, 24px); text-transform: uppercase; letter-spacing: 0.1em;
+    border: 0.4vmin solid currentColor; padding: 0.6vmin 1.4vmin; align-self: flex-start;
+  }
+
+  .rows { display: flex; flex-direction: column; border-top: 0.5vmin solid currentColor; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 3vmin; align-items: center;
+    border-bottom: 0.5vmin solid currentColor; padding: 1.6vmin 0;
+    font-size: clamp(16px, 3.4vmin, 42px); font-weight: 700;
+  }
+  .row .v { font-family: var(--mono); font-size: 0.8em; }
+  .row .v.ok { background: var(--ink); color: var(--paper); padding: 0.3vmin 1.2vmin; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vmin; }
+  .box { border: 0.6vmin solid currentColor; padding: 2.4vmin; }
+  .box .k { font-family: var(--mono); font-size: clamp(11px, 1.8vmin, 20px); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1vmin; }
+  .box .t { font-size: clamp(16px, 3.4vmin, 40px); font-weight: 800; line-height: 1.15; }
+  .box.fill { background: var(--ink); color: var(--paper); }
+
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .flow .step {
+    font-family: var(--mono); font-weight: 700; font-size: clamp(13px, 2.6vmin, 32px);
+    border: 0.5vmin solid var(--ink); background: var(--paper); padding: 1.2vmin 2vmin;
+  }
+  .flow .step.fill { background: var(--ink); color: var(--paper); }
+  .flow .step.hot { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+  .flow .arrow { font-family: var(--mono); font-weight: 900; font-size: clamp(14px, 2.6vmin, 30px); padding: 0.3vmin 0 0.3vmin 2.4vmin; line-height: 1; }
+
+  .huge-num { font-size: clamp(60px, 26vmin, 360px); font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; }
+  .strike { text-decoration: line-through; text-decoration-thickness: 1.2vmin; text-decoration-color: var(--accent); }
+
+  .foot { font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 0.9vmin; background: var(--accent); z-index: 10; transition: width 0.15s linear; }
+  #hint { position: fixed; right: 2vmin; bottom: 2.2vmin; font-family: var(--mono); font-size: 11px; color: #888; z-index: 10; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    .slide { display: flex !important; position: relative; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+    #progress, #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 -->
+<section class="slide inv">
+  <div class="bar"><span>Humanitarians AI · Fellows</span><span>Week of Dec 7, 2026</span></div>
+  <div class="body">
+    <h1>Walker<span class="a">.</span></h1>
+    <h2>Weekly<br>update</h2>
+    <p class="lead">Yeshwanth Balaji · AI Engineer<br><span class="mono" style="font-weight:400">Project manager: Nik Bear Brown</span></p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Weekly update</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">Part 1</span>
+    <h1>Shipped<br>this week<span class="a">.</span></h1>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="bar"><span>Issue #1 · The bug</span><span class="n"></span></div>
+  <div class="body">
+    <h2>asset-gen<br><span class="a">didn't install</span><br>on Macs.</h2>
+    <p class="lead"><code>onnxruntime-gpu</code> + <code>nvidia-cudnn-cu12</code><br>No macOS builds.</p>
+    <p class="lead mono" style="font-weight:700"><code>pip install -r requirements.txt</code> → <span class="a">ERROR</span></p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="bar"><span>Issue #1 · The fix</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Fix<span class="a">.</span></h2>
+    <div class="grid2">
+      <div class="box"><div class="k">Linux + Windows</div><div class="t">NVIDIA GPU packages.<br>Unchanged.</div></div>
+      <div class="box fill"><div class="k">macOS</div><div class="t">CPU <span class="mono">onnxruntime</span>.<br>CoreML-capable.</div></div>
+    </div>
+    <p class="lead mono" style="font-weight:400">onnxruntime-gpu; platform_system != "Darwin"<br>nvidia-cudnn-cu12==9.*; platform_system != "Darwin"<br><span class="a" style="font-weight:700">onnxruntime; platform_system == "Darwin"</span></p>
+    <p class="foot">2 files · 3 requirement lines + 1 setup note · no code changes</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="bar"><span>Issue #1 · Evidence</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Tested on<br>a Mac<span class="a">.</span></h2>
+    <div class="rows">
+      <div class="row"><span>pip install</span><span class="v ok">exit 0</span></div>
+      <div class="row"><span>Imports · onnxruntime rembg pymatting genai xai</span><span class="v ok">OK</span></div>
+      <div class="row"><span>CoreML provider</span><span class="v ok">available</span></div>
+      <div class="row"><span>Background removal · real image</span><span class="v ok">cut-out PNG</span></div>
+    </div>
+    <p class="foot">Apple Silicon · Python 3.14.4 · fresh venv outside the repo</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide inv">
+  <div class="bar"><span>Issue #1 · Status</span><span class="n"></span></div>
+  <div class="body">
+    <p class="lead mono" style="font-weight:400">branch</p>
+    <h2 style="font-size:clamp(24px,6.5vmin,96px)">fix/macos-<br>requirements</h2>
+    <div class="rows">
+      <div class="row"><span>Issue</span><span class="v">nikbearbrown/walker #1 · open</span></div>
+      <div class="row"><span>Pull request</span><span class="v">#2 · open · Fixes #1</span></div>
+      <div class="row"><span>Commit</span><span class="v">687356c</span></div>
+      <div class="row"><span>Merged</span><span class="v a">not yet · waits for approval</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Weekly update</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">Part 2 · Proposal</span>
+    <h1>Next<span class="a">.</span></h1>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="bar"><span>The gap · What the GDD demands</span><span class="n"></span></div>
+  <div class="body">
+    <h2>The GDD asks for<br><span class="a">one row</span> per asset.</h2>
+    <p class="lead">Source. Model. Provider. License. Credit.</p>
+    <div class="box fill" style="align-self:flex-start"><div class="t">No license → IT DOES NOT SHIP.</div></div>
+    <p class="foot">/gdd w4 (art) · /gdd w5 (audio) · /gdd g1 (compile) · /gdd reverse</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="bar"><span>The gap · What asset-gen does</span><span class="n"></span></div>
+  <div class="body">
+    <h2>asset-gen<br>knows all of it.</h2>
+    <p class="lead">Model ID. Prompt. References. Cost.</p>
+    <h2 class="a">Then it forgets.</h2>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide inv">
+  <div class="bar"><span>The gap · Provenance</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Nothing is<br><span class="a">written down.</span></h2>
+    <p class="lead">Apart from a resume file for 3D jobs.<br>The agent rebuilds provenance from memory.</p>
+    <p class="lead mono">Long run. Compaction. <span class="a">GONE.</span></p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="bar"><span>The gap · Spend</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Spend:<br>confirmed <span class="a">before.</span></h2>
+    <h2><span class="strike">Totalled.</span></h2>
+    <p class="lead">Never.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide hot">
+  <div class="bar"><span>The proposal</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Every generation<br>→ one ledger<br>record.</h2>
+    <p class="lead mono">design/asset-ledger.jsonl</p>
+    <span class="tag">Filed as issue #3 · proposed</span>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="bar"><span>The proposal · How it flows</span><span class="n"></span></div>
+  <div class="body">
+    <div class="flow">
+      <div class="step">asset_gen.py image | video | glb | rig | retarget</div>
+      <div class="arrow">↓</div>
+      <div class="step fill">ledger · path · model · prompt · refs · cost · time</div>
+      <div class="arrow">↓</div>
+      <div class="step">asset_gen.py ledger</div>
+      <div class="arrow">↓</div>
+      <div class="step hot">SOURCES TABLE + TOTAL SPEND</div>
+      <div class="arrow">↓</div>
+      <div class="step">/gdd w4 · /gdd w5 · /gdd g1</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="bar"><span>Why it matters</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Why it<br>matters<span class="a">.</span></h2>
+    <div class="grid2">
+      <div class="box fill"><div class="k">Responsible AI</div><div class="t">Generated content, labelled.</div></div>
+      <div class="box"><div class="k">Cost</div><div class="t">Budgets, visible.</div></div>
+    </div>
+    <p class="lead">NGOs. Classrooms. Small teams.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="bar"><span>Planned scope</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Small<span class="a">.</span></h2>
+    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+      <div><div class="huge-num">1</div><p class="lead">tool</p></div>
+      <div><div class="huge-num">3</div><p class="lead">spec files</p></div>
+      <div><div class="huge-num a">0</div><p class="lead">new dependencies</p></div>
+    </div>
+    <p class="foot">Plan, pending approval (issue #3) · asset_gen.py · gdd w4 / w5 / reverse</p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide inv">
+  <div class="bar"><span>Decision needed</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">One question</span>
+    <h2>Record only<span class="a">?</span></h2>
+    <h2>Or record<br>+ <span class="a">spend cap?</span></h2>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Weekly update</span><span class="n"></span></div>
+  <div class="body">
+    <h1>Approve<span class="a">→</span><br>Build<span class="a">→</span><br>PR<span class="a">.</span></h1>
+    <p class="foot" style="opacity:1">github.com/nikbearbrown/walker · issue #1 · PR #2 · issue #3</p>
+  </div>
+</section>
+
+<div id="progress"></div>
+<div id="hint">← → to navigate</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const n = s.querySelector('.bar .n');
+    if (n) n.textContent = pad(i + 1) + ' / ' + pad(total);
+  });
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(total - 1);
+  });
+  document.addEventListener('click', e => show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)));
+  window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
