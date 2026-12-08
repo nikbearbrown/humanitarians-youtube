@@ -25,9 +25,12 @@ of subsystems first read in those weeks.
 The through-line is not the videos. It is that **each reel is an audit that
 produced a finding**, and the findings are in the codebase, not just on camera:
 
-- **Two subsystems documented as built-but-unconsumed.** The Concept Map's
-  verified output has zero readers; the Memory API has zero callers. Both
-  established by reading the code and grepping for consumers, not by asking.
+- **A subsystem documented as built-but-unconsumed.** The Concept Map's
+  verified output has zero readers, established by reading the code and
+  grepping for consumers, not by asking.
+  **Correction (Dec 2026):** I also wrote that the Memory API has zero callers.
+  That is wrong. The cancer book has called it since 28 Apr 2026 and quantum
+  since 3 Aug 2026. I had only searched the hub repository, not the books.
 - **Two security defects found by fact-checking my own narration.** Writing
   "the signature is checked" sent me to read the enforcement path, and the
   signature is not a gate — `verify/route.ts` catches the `jwt.verify` throw
@@ -48,7 +51,7 @@ produced a finding**, and the findings are in the codebase, not just on camera:
 | Date | Reel | Runtime | Finding | Drive | Log | Commit |
 |---|---|---:|---|---|---|---|
 | 28 Aug | [What Is a Concept Map](./2026-08-28-what-is-a-concept-map/) | 3:49 | Verified concept maps have **zero readers** — `writeVerifiedMap` has no counterpart | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-08-28-what-is-a-concept-map/FRICTIONAL.md) | [`efaa029`](https://github.com/nikbearbrown/humanitarians-youtube/commit/efaa029) · [#69](https://github.com/nikbearbrown/humanitarians-youtube/pull/69) |
-| 13 Sep | [Memory API](./2026-09-13-memory-api/) | 2:51 | **Zero callers**; auth skipped in non-production when the secret is unset | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-09-13-memory-api/FRICTIONAL.md) | [`c79c1cf`](https://github.com/nikbearbrown/humanitarians-youtube/commit/c79c1cf) · [#122](https://github.com/nikbearbrown/humanitarians-youtube/pull/122) |
+| 13 Sep | [Memory API](./2026-09-13-memory-api/) | 2:51 | ~~Zero callers~~ (wrong: cancer and quantum call it, see the correction above); auth skipped in non-production when the secret is unset | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-09-13-memory-api/FRICTIONAL.md) | [`c79c1cf`](https://github.com/nikbearbrown/humanitarians-youtube/commit/c79c1cf) · [#122](https://github.com/nikbearbrown/humanitarians-youtube/pull/122) |
 | 17 Sep | [Who Can Open What](./2026-09-17-who-can-open-what/) | 3:48 | 15/15 claims verified; archived classes silently withdraw access with no explanation to the student | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-09-17-who-can-open-what/FRICTIONAL.md) | [`98a2f48`](https://github.com/nikbearbrown/humanitarians-youtube/commit/98a2f48) |
 | 21 Sep | [One Sign-In, Many Books](./2026-09-21-one-sign-in-many-books/) | 3:28 | **Signature is not enforced** — `jwt.verify` throw is caught and the token read as unsigned base64 | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-09-21-one-sign-in-many-books/FRICTIONAL.md) | [`98a2f48`](https://github.com/nikbearbrown/humanitarians-youtube/commit/98a2f48) |
 | 1 Oct | [Lookup, Not Training](./2026-10-01-lookup-not-training/) | 3:27 | 12/12 claims verified; primary source doc is uncommitted, so eight claims are unauditable | [drive](https://drive.google.com/drive/folders/17fbvQu3dP4PzBrAFZpMxKRLyIzHInZ_v) | [log](./2026-10-01-lookup-not-training/FRICTIONAL.md) | [`f67c94f`](https://github.com/nikbearbrown/humanitarians-youtube/commit/f67c94f) |
@@ -108,6 +111,35 @@ Two reasons, one good and one not:
   four reels were already built. Those logs are retrospective and labelled as
   such, with `[NOT RECORDED]` where a contemporaneous answer does not exist. I
   did not backfill them with plausible detail.
+
+## Progress in the requested period (from 1 Nov)
+
+The work changed shape this period. After Gaurav left, Shubham and I took over
+backend and release duties for the Medhavi textbooks, and the 10 Nov meeting set
+our role on Medhavy 2.0: agents build, we review the plan and test. Reels paused
+while that took priority. Weekly detail and evidence are in
+[weekly-hours/](weekly-hours/).
+
+- **Releases.** Took over cancer Dev releases: merged and verified
+  [#50](https://github.com/Medhavy/medhavi-cancer/pull/50),
+  [#53](https://github.com/Medhavy/medhavi-cancer/pull/53),
+  [#54](https://github.com/Medhavy/medhavi-cancer/pull/54),
+  [#55](https://github.com/Medhavy/medhavi-cancer/pull/55) and
+  [#56](https://github.com/Medhavy/medhavi-cancer/pull/56) on `development`.
+  On 20 Nov, after the editor approved Dev, released the full 288-commit
+  backlog to live in [#57](https://github.com/Medhavy/medhavi-cancer/pull/57).
+- **Reviews.** Reviewed and merged Shubham's hub PRs
+  [#29](https://github.com/Medhavy/medhavi-hub/pull/29) (pilot isolation rule)
+  and [#30](https://github.com/Medhavy/medhavi-hub/pull/30) (LTI and config
+  reference).
+- **Medhavy 2.0 review.** Wrote current-state notes on the 2.0 plan, raised the
+  hub branch divergence, and on 7 Dec presented a review of Gaurav's handoff
+  documentation: six findings, five documentation fixes, four decisions.
+- **Pilot hosting.** Priced a separate test server against the current EC2
+  servers, and proposed an extra disk on the dev server as the cheaper option.
+
+Still open from the plan below: the `verify/route.ts` fix, the logout fix on
+`development`, the tutor doc commit and reel publication.
 
 ## Plan for the requested period
 
