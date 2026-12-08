@@ -13,7 +13,7 @@
 - Training 2 more independent agents per environment (9 in total) and benchmarking all of them (`models/*_s1.pt`, `*_s2.pt` → `results/<env>/seed<k>/`).
 - Baselines: one-line hand-written rules written before seeing any result, plus a random policy ([`src/baselines.py`](https://github.com/maitripasale/policy-decompilation/blob/main/src/baselines.py)).
 - Disagreement analysis: every mismatch is classed as a float32 tie, rare state, close call, switch moment or other ([`analyze.py`](https://github.com/maitripasale/policy-decompilation/blob/main/analyze.py), [`src/disagreement.py`](https://github.com/maitripasale/policy-decompilation/blob/main/src/disagreement.py)).
-- An explorer app where the network and program play the same game side by side, with a mismatch timeline and live rounding and code editing checked against the real network ([`app/`](https://github.com/maitripasale/policy-decompilation/tree/main/app), `python cli.py app`), plus a published [interactive demo page](https://claude.ai/artifact/D3uiXrGXMeerFSDRgfZ2Je).
+- An explorer app where the network and program play the same game side by side, with a mismatch timeline and live rounding and code editing checked against the real network ([`app/`](https://github.com/maitripasale/policy-decompilation/tree/main/app), `python cli.py app`), plus a published [interactive demo page](https://raw.githack.com/nikbearbrown/humanitarians-youtube/main/fellows/maitri-p/2026-11-30-fair-evaluation-explorer/slides.html).
 - Tests: 79 passing.
 
 ## 2. What was tried, and what was expected

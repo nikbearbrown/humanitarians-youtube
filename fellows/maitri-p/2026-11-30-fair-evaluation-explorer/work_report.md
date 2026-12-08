@@ -5,8 +5,8 @@
 - **Project:** Policy Decompilation
 - **Primary systems investigated:** Seed-Separated Evaluation Protocol, 95% Confidence Intervals, Held-Out Final Test, Independent Agents per Environment, A-Priori Baselines, Disagreement Taxonomy, Float32 Tie Investigation, Explorer App (Flask + JavaScript)
 - **Code:** [maitripasale/policy-decompilation](https://github.com/maitripasale/policy-decompilation)
-- **Interactive demo:** [Policy Decompilation demo](ARTIFACT_LINK) and [html file](slides.html). Both have similar contents.
-- **Progress video:** [Progress Video](DRIVE_LINK)
+- **Interactive demo:** [Policy Decompilation demo](https://raw.githack.com/nikbearbrown/humanitarians-youtube/main/fellows/maitri-p/2026-11-30-fair-evaluation-explorer/slides.html) and [html file](slides.html). Both have similar contents.
+- **Progress video:** [Progress Video](https://drive.google.com/file/d/1PXtOjgQbqsRtPFvLg6aAjF1t0VLyUzbz/view?usp=sharing)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 
 ## 1. Introduction
@@ -19,7 +19,7 @@ This week made the evaluation rigorous and made the results inspectable. Six str
 2. Two more independent agents per environment, 9 in total.
 3. Baselines written before any result ([`src/baselines.py`](https://github.com/maitripasale/policy-decompilation/blob/main/src/baselines.py)).
 4. Disagreement analysis ([`analyze.py`](https://github.com/maitripasale/policy-decompilation/blob/main/analyze.py), [`src/disagreement.py`](https://github.com/maitripasale/policy-decompilation/blob/main/src/disagreement.py)).
-5. An explorer app ([`app/`](https://github.com/maitripasale/policy-decompilation/tree/main/app)) and an [public demo](https://claude.ai/artifact/D3uiXrGXMeerFSDRgfZ2Je).
+5. An explorer app ([`app/`](https://github.com/maitripasale/policy-decompilation/tree/main/app)) and an [public demo](https://raw.githack.com/nikbearbrown/humanitarians-youtube/main/fellows/maitri-p/2026-11-30-fair-evaluation-explorer/slides.html).
 6. Tests (79 passing).
 
 The main outcome: **on the held-out final test, certified code was perfect on 300/300 games in CartPole and Acrobot, and 274/300 in MountainCar.** All 35 MountainCar misses are float32 ties in the network, not decompiler errors. "Exact" is solved; "short and exact" is not.
@@ -77,8 +77,6 @@ Findings:
 - a mismatch timeline
 - the results table and chart
 - **live rounding and code editing, checked against the real network**
-
-A published interactive demo page presents the results: https://claude.ai/artifact/D3uiXrGXMeerFSDRgfZ2Je
 
 ## 7. Status and Next Steps
 
