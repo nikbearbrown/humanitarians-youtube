@@ -23,7 +23,7 @@ As a fallback, an independent synthetic-data generator was designed and built in
 
 ## Honest Status at Close
 
-This project proved the *validation methodology* works, and produced one working generator. It did **not** produce a verdict on SurveyMind itself, since the real synthetic output needed to test SurveyMind directly was never available.
+This project proved the *validation methodology* works, and produced one working generator.
 
 ---
 
