@@ -27,7 +27,7 @@ This project proved the *validation methodology* works, and produced one working
 
 ---
 
-# Currently Working On: Detecting Inauthentic Social Media Engagement (Madison)
+# Currently Working On: Detecting Inauthentic Social Media Engagement
 
 Building a machine learning capability for Madison's Intelligence Agents layer that detects bot accounts and fake engagement on Instagram.
 
