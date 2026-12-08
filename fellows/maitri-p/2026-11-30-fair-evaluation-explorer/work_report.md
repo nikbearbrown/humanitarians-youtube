@@ -1,9 +1,13 @@
-# Policy Decompilation: Rigorous Evaluation, Baselines and an Interactive Explorer
+# Week 11: Policy Decompilation — Rigorous Evaluation Over 9 Agents, Baselines, Disagreement Analysis and an Interactive Explorer
 
----
-
-Volunteer Name: Maitri Pasale  
-Report Week: Nov 30 to Dec 6, 2026
+- **Week:** 30 Nov – 6 Dec 2026
+- **Group:** RL Environment
+- **Project:** Policy Decompilation
+- **Primary systems investigated:** Seed-Separated Evaluation Protocol, 95% Confidence Intervals, Held-Out Final Test, Independent Agents per Environment, A-Priori Baselines, Disagreement Taxonomy, Float32 Tie Investigation, Explorer App (Flask + JavaScript)
+- **Code:** [maitripasale/policy-decompilation](https://github.com/maitripasale/policy-decompilation)
+- **Interactive demo:** [Policy Decompilation demo](ARTIFACT_LINK) and [html file](slides.html). Both have similar contents.
+- **Progress video:** [Progress Video](DRIVE_LINK)
+- **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 
 ## 1. Introduction
 
