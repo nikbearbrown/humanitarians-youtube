@@ -10,5 +10,5 @@ folder, not against intent.
 | Worked example | 2 | Real repository history, pinned to one commit: 40 PRs, 142 folders (102 dated earlier), 38 weekly-report-named folders, 10 slides.html files arriving on one Friday |
 | Falsifiability / edge | 1 | Rules and limits are written down; the weekly-report count is called rough on screen; the deck saved under another name is shown, not hidden. There is no second, independent count (for example by PR file lists) |
 | Active task | 2 | B80 "Your turn" prompt, read aloud and explained: list the weeks since 1 Dec missing a deck or a Frictional log |
-| Friction | 2 | B60 says plainly what Boopesh did not do that week (no video, no deck) and that his three items are his own account; B30 names this video as a backfill |
+| Friction | 2 | B60 says plainly what Boopesh did not do that week (no PM meeting, no video, no deck) and that his three items are his own account; B30 names this video as a backfill |
 | **Total** | **10 / 12** | |

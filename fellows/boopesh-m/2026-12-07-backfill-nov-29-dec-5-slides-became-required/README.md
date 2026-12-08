@@ -9,7 +9,7 @@ No video was submitted for 29 Nov – 5 Dec at the time (Boopesh had an intervie
 account in [his weekly report](../2026-12-05-weekly-report-backfill/README.md)). This folder was made
 on 7 Dec 2026 to cover that week; nothing in it was made during 29 Nov – 5 Dec.
 
-**Status: rendered and verified.** The 16:9 runs 2:06.5 and the Short 0:43.2. Both passed `./art final`
+**Status: rendered and verified.** The 16:9 runs 2:06.9 and the Short 0:45.4. Both passed `./art final`
 (GATE T, then the final frame check). Delivery files are normalized to −14.1 / −14.1 LUFS.
 
 ## This week's record (29 Nov – 5 Dec 2026, America/New_York)
@@ -24,10 +24,11 @@ on 7 Dec 2026 to cover that week; nothing in it was made during 29 Nov – 5 Dec
   (a rough name count); **10 `slides.html` files from 4 fellows, all arriving on Friday 4 Dec**, none on
   29–30 Nov; one more deck saved as `presentation-slides.html` (not counted); 10 more by Mon 7 Dec.
 - **Boopesh's own week (his own account, from his weekly report):** reviews of videos and code for
-  Raman Effect and AI+1; reading back through his AI-in-finance papers and planning the next one; the
-  team meeting (attended and presented). No video was finished that week and no slide deck was saved.
-  None of these items has a file in a repository.
-- **Next.** As his report says, from 7 Dec each week's deck is saved as `slides.html`.
+  Raman Effect and AI+1; reading back through his AI-in-finance papers and planning the next one.
+  **No meeting with his PM that week, so nothing was presented** (corrected at Boopesh's request on 8 Dec
+  2026). No video was finished that week and no slide deck was saved during it. None of these items has a
+  file in a repository.
+- **Next.** As his report says, he logs each week in the week itself from the week of 6 Dec.
 
 No fellow is named in the narration or on screen. Folder paths appear only in FACTCHECK.md and run.log.
 
@@ -46,10 +47,10 @@ No fellow is named in the narration or on screen. Folder paths appear only in FA
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/slides-became-required-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 126.50 s | `281a826f138962214699183962554c371cffbd025457d21e5505e1b4ac885023` |
-| 16:9 delivery `landscape/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 126.60 s | `6bb8e522cc3517fd76835acac25e5ebbdf901d9efbbc71a832955489eb796cad` |
-| 9:16 master `vertical/slides-became-required-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 43.21 s | `f95f8bd72eb19125bcf00db106043c9453342f430940de1c5100807d5d590b88` |
-| 9:16 delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 43.30 s | `aabcf452447bd7d1a3182337a648fab8874eb73dd09de88236a31afeedb26625` |
+| 16:9 master `landscape/slides-became-required-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 126.92 s | `40b147b947814529ce6da5583cdd3fd3d40c507edb43d40e2b85f420072e15de` |
+| 16:9 delivery `landscape/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 127.00 s | `b9e48ee07ba9a75dea32a96ac2a13e683df774ea88efcf77d64030484dece1c4` |
+| 9:16 master `vertical/slides-became-required-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
+| 9:16 delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11, linear requested), AAC 320k, faststart.

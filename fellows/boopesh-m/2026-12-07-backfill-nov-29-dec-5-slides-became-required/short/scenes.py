@@ -158,7 +158,7 @@ class B30_MyWeek(Scene):
         c = Clock(self, "B30")
         head = header("MY WEEK", "My own account")
         items = [("Reviews", "Raman Effect, AI+1", 1.75), ("Research", "AI-in-finance papers", 0.75),
-                 ("Team meeting", "attended, presented", -0.25)]
+                 ("No PM meeting", "nothing presented", -0.25)]
         cards, ghosts, txt = [], [], []
         for a, b, y in items:
             cards.append(card(RX - LX, 0.85).move_to([CX, y, 0]))
@@ -173,7 +173,9 @@ class B30_MyWeek(Scene):
         n2g = ghost(RX - LX, 0.6).move_to(n2.get_center())
         self.add(head, *ghosts, n1g, n2g)
         c.until("reviews")
-        c.run(*[FadeOut(g) for g in ghosts], *[FadeIn(k) for k in cards], *[FadeIn(t) for t in txt], rt=0.9)
+        c.run(*[FadeOut(g) for g in ghosts[:2]], *[FadeIn(k) for k in cards[:2]], *[FadeIn(t) for t in txt[:2]], rt=0.9)
+        c.until("No meeting")
+        c.run(ghosts[2].animate.set_stroke(INK, 3), FadeIn(txt[2]), rt=0.6)
         c.until("No video finished")
         c.run(Create(n1), FadeIn(t1), rt=0.5)
         c.until("no deck saved")

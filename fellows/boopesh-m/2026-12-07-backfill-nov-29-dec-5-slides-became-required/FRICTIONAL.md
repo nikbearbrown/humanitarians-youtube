@@ -42,3 +42,19 @@ folder was made on 7 Dec 2026.
     narration has not yet been listened to by a person; Drive links are not yet added.
 - **Render stage (same evening):** GATE T failed the Short's B20 on a teal label's local contrast (made INK),
   and a look at the delivered frames found a box edge under that label that no gate flagged (moved; re-rendered).
+
+## 2026-12-08 — correction at Boopesh's request (no PM meeting that week)
+
+_Drafted by Claude (Claude Code) from the build session on 8 Dec 2026, for Boopesh to read and correct.
+Earlier entries above are left as written._
+
+- **What changed:** Boopesh corrected the record on 8 Dec (relayed by the coordinator): there was no meeting
+  with his Project Manager in 29 Nov – 5 Dec, so nothing was presented. B60 (16:9) and B30 (Short) no longer
+  say he attended and presented at a team meeting; they say there was no PM meeting and nothing was presented.
+- **Knock-on fix:** the weekly report had been revised in the meantime, and the line B70 quoted ("From 7 Dec
+  each week's deck is saved as slides.html") is no longer in it. B70 now quotes the report's current
+  commitment, to log each week in the week itself from the week of 6 Dec.
+- **Still open:** the weekly report's "Work this week" list still carries a "Team meeting. Attended and
+  presented" item that contradicts its own Slides section ("there was no PM meeting this week"). This build
+  does not edit the report; Boopesh to correct it.
+- Only B60, B70 and Short B30 were re-voiced and re-rendered; the rest of the film is unchanged.

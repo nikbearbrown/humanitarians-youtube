@@ -78,7 +78,34 @@ sheets before audio. `make_sheet.py` preserves the block.
 |---|---|
 | code/results.json | f64808d0bcbf0a658c512e4744f8a1a03da43b6b8c8dfa212781e5eb5f753b76 |
 | code/run.log | fccfc7035c4d964591326ec1af86c75e975c91debd150b996de056dcffa7ce80 |
-| landscape/slides-became-required-master.mp4 | 281a826f138962214699183962554c371cffbd025457d21e5505e1b4ac885023 |
-| landscape/SlidesBecameRequired_BoopeshM.mp4 | 6bb8e522cc3517fd76835acac25e5ebbdf901d9efbbc71a832955489eb796cad |
-| vertical/slides-became-required-short-master.mp4 | f95f8bd72eb19125bcf00db106043c9453342f430940de1c5100807d5d590b88 |
-| vertical/SlidesBecameRequired_BoopeshM.mp4 | aabcf452447bd7d1a3182337a648fab8874eb73dd09de88236a31afeedb26625 |
+| landscape/slides-became-required-master.mp4 | 40b147b947814529ce6da5583cdd3fd3d40c507edb43d40e2b85f420072e15de |
+| landscape/SlidesBecameRequired_BoopeshM.mp4 | b9e48ee07ba9a75dea32a96ac2a13e683df774ea88efcf77d64030484dece1c4 |
+| vertical/slides-became-required-short-master.mp4 | 1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f |
+| vertical/SlidesBecameRequired_BoopeshM.mp4 | 0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e |
+
+## 8 Dec: corrected at Boopesh's request: no PM meeting that week
+Boopesh corrected the record himself on 8 Dec 2026 (relayed by the coordinator): there was no meeting with his
+Project Manager in 29 Nov – 5 Dec, so nothing was presented. Changed:
+- **B60 (16:9)** narration and scene: the "attended and presented at the team meeting" line and card became
+  "There was no meeting with my project manager that week, so nothing was presented" and an outlined card
+  "No meeting with my PM this week · nothing presented"; title "Two things done, three not".
+- **B30 (Short)**: same correction ("No meeting with my project manager, so nothing presented"; card "No PM meeting").
+- **B70 (16:9)**: the weekly report had been revised and no longer contains the quoted line "From 7 Dec each
+  week's deck is saved as slides.html"; B70 now quotes its current commitment ("… to log each week in the week
+  itself; from the week of 6 Dec I do."). make_sheet.py's report-phrase assertions were updated to the
+  current report text.
+- Gates A, W, B and fillcheck re-run on the three changed scenes: clean. `./art approvals` exit 0 on both sheets
+  (approval record untouched). Only B60, B70 and Short B30 were re-voiced (`generate_audio_kokoro.py --only`):
+  B60 18.38 s, B70 11.57 s, Short B30 12.36 s. Narration now 126.67 s (16:9) and 45.32 s (Short).
+- Those three beats re-rendered at 4K with `./art run` (Gate V review-cut BLOCKERs: `edge-bleed` from burned-in
+  labels only); GATE T PASS (16:9 and Short); `./art final` 16:9 then Short, both exit 0; deliveries re-made.
+  | | master in | delivery out (ebur128) | duration |
+  |---|---|---|---|
+  | 16:9 | -24.59 LUFS, TP -5.91 | **-14.1 LUFS**, TP -1.0 | 126.92 s master / 127.00 s delivery |
+  | Short | -24.35 LUFS, TP -6.55 | **-14.1 LUFS**, TP -1.0 | 45.42 s master / 45.50 s delivery |
+- The Hashes table above now lists the corrected files. Previous (superseded) SHA-256s: 16:9 master
+  281a826f138962214699183962554c371cffbd025457d21e5505e1b4ac885023, 16:9 delivery 6bb8e522cc3517fd76835acac25e5ebbdf901d9efbbc71a832955489eb796cad, Short master f95f8bd72eb19125bcf00db106043c9453342f430940de1c5100807d5d590b88, Short delivery aabcf452447bd7d1a3182337a648fab8874eb73dd09de88236a31afeedb26625.
+- Still open: the weekly report's "Work this week" list still has "Team meeting. Attended and presented …",
+  which contradicts its own Slides section; not edited by this build.
+
+- 8 Dec (later): the weekly report `2026-12-05-weekly-report-backfill/README.md` was corrected on the same day to say there was no PM meeting, so it no longer contradicts this film.

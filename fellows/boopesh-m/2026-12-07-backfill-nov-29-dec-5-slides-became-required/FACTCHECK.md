@@ -50,11 +50,11 @@ week) or on screen. Folder paths appear below only as evidence.
 | B50 | screen "(29 fellows added work)" | ✓ code | fellows_with_work |
 | B60 | "I reviewed videos and code for the Raman Effect and AI plus one projects" | ✓ his own account | `../2026-12-05-weekly-report-backfill/README.md`: "Video and code review for Raman Effect and AI+1. Logged in the Video Review Logs (stated by me)". The Video Review Logs spreadsheet was not opened in this build |
 | B60 | "I read back through my AI-in-finance papers, and planned the next one" | ✓ his own account | same README: "Read back through the five papers behind my STEM videos and planned the next paper and the literature review (stated by me)" |
-| B60 | "I attended and presented at the team meeting" | ✓ his own account | same README: "Team meeting. Attended and presented to my Project Manager and group (stated by me)" |
-| B60 | "Those three items are my own account" | ✓ | the README marks all three "(stated by me)"; "Items marked (stated by me) have no file in a repository" |
-| B60 | "I finished no video that week, and saved no slide deck" | ✓ | same README: "No new videos were finished this week." and "Slides: None saved for this week". git: no new `fellows/boopesh-m` folder on main in the window (`boopesh_m_new_in_week` = 0) |
+| B60 | "There was no meeting with my project manager that week, so nothing was presented" | ✓ his own account (correction) | Boopesh's own correction on 8 Dec 2026, relayed by the coordinator: no meeting with his Project Manager in 29 Nov – 5 Dec, nothing presented. The weekly report's Slides section agrees ("These slides were **not presented**: there was no PM meeting this week"); its "Work this week" list still has an older "Team meeting. Attended and presented …" item, which this film no longer uses ⚠️ (the report is not edited by this build) |
+| B60 | "All of that is my own account" | ✓ | the README marks the review and research items "(stated by me)"; "Items marked (stated by me) have no file in a repository". The no-meeting item is Boopesh's own correction |
+| B60 | "I finished no video that week, and saved no slide deck" | ✓ | same README: "No video was finished during the week itself" and "no deck was saved during the week" (a backfill deck was prepared on 7 Dec, after the week). git: no new `fellows/boopesh-m` folder on main in the window (`boopesh_m_new_in_week` = 0) |
 | B70 | "In that first week, ten decks did, and mine didn't" | ✓ | B50 + B60 |
-| B70 | "As my report says, from December seventh each week's deck is saved as slides dot H T M L" + on-screen quote | ✓ quoted | same README: "From 7 Dec each week's deck is saved as `slides.html`." (asserted in make_sheet.py) |
+| B70 | "As my report says, from the week of December sixth, I log each week in the week itself" + on-screen quote "… to log each week in the week itself; from the week of 6 Dec I do." | ✓ quoted | same README (Backfill line): "This also misses the commitment in my renewal request to log each week in the week itself; from the week of 6 Dec I do." (asserted in make_sheet.py). Changed on 8 Dec: the earlier quote "From 7 Dec each week's deck is saved as slides.html" is no longer in the report |
 | B90 | "Data: humanitarians-youtube git history (code/week_stats.py)"; "Backfill for 29 Nov – 5 Dec 2026, made 7 Dec 2026" | ✓ | — |
 
 Merged PRs, 29 Nov – 5 Dec (from `run.log`): #301 #352 #416 #448 #452 #453 #463 #464 #466 #467 #469
@@ -70,4 +70,4 @@ Merged PRs, 29 Nov – 5 Dec (from `run.log`): #301 #352 #416 #448 #452 #453 #46
 - The weekly-report count is a name rule and is said to be rough (B40).
 - Folder dates come from folder names, which fellows choose; one undated-looking name
   (`pooja-b/2026_12_2`) uses underscores and is not counted as dated.
-- Boopesh's own items (B60) rest on his own report; no repository file shows them.
+- Boopesh's own items (B60) rest on his own report and his 8 Dec correction; no repository file shows them.

@@ -52,11 +52,14 @@ assert R["other_new_html"] == ["fellows/anjana-n/2026-12-04-weekly-work-progress
 # Boopesh's own week: only what his report says (his own account)
 for phrase in ("Video and code review for Raman Effect and AI+1",
                "Research and planning for the AI-in-finance series",
-               "Team meeting.** Attended and presented",
-               "No new videos were finished this week",
-               "None saved for this week",
-               "From 7 Dec each week's deck is saved as `slides.html`"):
+               "No video was finished during the week itself",
+               "no deck was saved during the week",
+               "there was no PM meeting this week",
+               "to log each week in the week itself; from the week of 6 Dec I do"):
     assert phrase in REPORT, phrase
+# Correction from Boopesh himself (8 Dec 2026, relayed by the coordinator): there was NO meeting with his
+# Project Manager in 29 Nov - 5 Dec, so nothing was presented. This overrides the report's "Team meeting" item.
+NO_PM_MEETING = True
 
 TITLE = "The Week Slides Became Required"
 SLUG = "slides-became-required"
@@ -186,21 +189,22 @@ LANDSCAPE = [
          {"at": "By Monday", "event": "+10 more by Mon 7 Dec"}]),
     man("B60", "MY WEEK",
         "My own week, as I reported it. I reviewed videos and code for the Raman Effect and AI plus one "
-        "projects. I read back through my AI-in-finance papers, and planned the next one. And I attended and presented "
-        "at the team meeting. Those three items are my own account. I finished no video that week, "
+        "projects. I read back through my AI-in-finance papers, and planned the next one. There was no meeting with my "
+        "project manager that week, so nothing was presented. All of that is my own account. I finished no video that week, "
         "and saved no slide deck.",
         "B60_MyWeek",
         "Three cards with an 'own account' tag: reviews (Raman Effect, AI+1), research and planning "
-        "(AI-in-finance papers, the next one), team meeting; then two hollow cards: no video finished, no deck saved.",
+        "(AI-in-finance papers, the next one), and an outlined card: no meeting with my PM, nothing presented; then "
+        "two outlined cards: no video finished, no deck saved.",
         [{"at": "I reviewed", "event": "card 1"},
          {"at": "I read back", "event": "card 2"},
-         {"at": "team meeting", "event": "card 3"},
+         {"at": "no meeting", "event": "card 3 (outlined): no PM meeting, nothing presented"},
          {"at": "my own account", "event": "'own account' tag lights on all three"},
          {"at": "I finished no video", "event": "two hollow cards: no video, no deck"}]),
     man("B70", "TAKEAWAY",
         "So the takeaway. A rule shows up in the record only when the file does. In that first week, "
-        f"{w(N['slides'])} decks did, and mine didn't. As my report says, from December seventh each "
-        "week's deck is saved as slides dot H T M L.",
+        f"{w(N['slides'])} decks did, and mine didn't. As my report says, from the week of December sixth, "
+        "I log each week in the week itself.",
         "B70_Takeaway",
         "Dark takeaway: 'a rule shows up when the file does'; 10 slide tiles + one hollow tile (mine); "
         "the commitment line quoted from the weekly report.",
@@ -252,7 +256,8 @@ SHORT = [
          {"at": "before the week", "event": "split bar: 102 earlier"}]),
     man("B30", "MY WEEK",
         "My own week, by my own account: reviews for Raman Effect and AI plus one, research on "
-        "AI-in-finance papers, and the team meeting. No video finished, and no deck saved.",
+        "AI-in-finance papers. No meeting with my project manager, so nothing presented. No video finished, "
+        "and no deck saved.",
         "B30_MyWeek",
         "Portrait: three 'own account' cards, two hollow cards.",
         [{"at": "reviews", "event": "three cards"},

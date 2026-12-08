@@ -336,10 +336,10 @@ class B50_Slides(Scene):
 class B60_MyWeek(Scene):
     def construct(self):
         c = Clock(self, "B60")
-        head = header("MY WEEK · AS I REPORTED IT", "Three things, and two I didn't do")
+        head = header("MY WEEK · AS I REPORTED IT", "Two things done, three not")
         items = [("Reviews: videos and code", "Raman Effect and AI+1", 1.05),
                  ("Research and planning", "my AI-in-finance papers, and the next one", -0.05),
-                 ("Team meeting", "attended and presented", -1.15)]
+                 ("No meeting with my PM this week", "nothing presented", -1.15)]
         cards, txt, ghosts = [], [], []
         for a, b, y in items:
             cards.append(card(7.6, 0.95).move_to([-2.4, y, 0]))
@@ -361,9 +361,12 @@ class B60_MyWeek(Scene):
         n2g = ghost(5.9, 0.85).move_to(n2.get_center())
 
         self.add(head, *ghosts, n1g, n2g)
-        for k, phrase in enumerate(("I reviewed", "I read back", "team meeting")):
+        for k, phrase in enumerate(("I reviewed", "I read back", "no meeting")):
             c.until(phrase)
-            c.run(FadeIn(cards[k]), FadeIn(txt[k]), rt=0.6)
+            if k == 2:      # not done: an outlined card, no fill
+                c.run(ghosts[k].animate.set_stroke(INK, 3), FadeIn(txt[k]), rt=0.6)
+            else:
+                c.run(FadeIn(cards[k]), FadeIn(txt[k]), rt=0.6)
         c.until("my own account")
         c.run(GrowFromEdge(brk, UP), FadeIn(own), FadeIn(src), rt=0.8)
         c.until("I finished no video")
@@ -383,13 +386,14 @@ class B70_Takeaway(Scene):
         mine = Square(0.62, stroke_color=MUTED_DARK, stroke_width=4)
         row = VGroup(*tiles, mine).arrange(RIGHT, buff=0.2).move_to([-6.0, 0.85, 0], aligned_edge=LEFT)
         l1 = T(f"the first week's {n} decks", 30, ON_DARK).move_to([-6.0, 0.0, 0], aligned_edge=LEFT)
-        l2 = T("the hollow one is mine: none saved", 30, MUTED_DARK).move_to([-6.0, -0.5, 0], aligned_edge=LEFT)
+        l2 = T("the hollow one is mine: none that week", 30, MUTED_DARK).move_to([-6.0, -0.5, 0], aligned_edge=LEFT)
         box = card(12.4, 1.65, DARK_PANEL).move_to([0, -2.05, 0])
         bgh = ghost(12.4, 1.65, GHOST_DARK).move_to(box.get_center())
-        q1 = T("“From 7 Dec each week's deck is saved as slides.html.”", 34, ON_DARK, SERIF).move_to(
-            [-5.85, -1.8, 0], aligned_edge=LEFT)
+        q1 = VGroup(T("“… to log each week in the week itself;", 30, ON_DARK, SERIF),
+                    T("from the week of 6 Dec I do.”", 30, ON_DARK, SERIF)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.08).move_to([-5.85, -1.75, 0], aligned_edge=LEFT)
         q2 = T("my weekly report, 29 Nov – 5 Dec (backfill, written 7 Dec)", 24, MUTED_DARK).move_to(
-            [-5.85, -2.4, 0], aligned_edge=LEFT)
+            [-5.85, -2.5, 0], aligned_edge=LEFT)
 
         self.add(head, bgh)
         c.until("only when the file does")
