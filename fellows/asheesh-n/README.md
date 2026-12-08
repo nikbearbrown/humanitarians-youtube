@@ -3,7 +3,8 @@
 **Role:** Research Analyst  
 **GitHub:** [@asheeshnellutla92](https://github.com/asheeshnellutla92)
 
-# [SurveyMind Response Pattern Realism Study](https://github.com/asheeshnellutla92/surveymind-response-realism-study)
+# SurveyMind Response Pattern Realism Study
+(https://github.com/asheeshnellutla92/surveymind-response-realism-study)
 
 **Status: Closed**
 
