@@ -4,7 +4,23 @@
 **Project:** Medhavy
 **GitHub:** [@ShubhamLakhotia-ui](https://github.com/ShubhamLakhotia-ui)
 
-Renders: [Google Drive](https://drive.google.com/drive/folders/1wGT_paFqo03H4KRqjkETQ5ESL5Rw_ELP). Agreement period: 2026-10-08 to 2026-11-30. Narration voice for the series: Liam (Kokoro `am_onyx`).
+Renders: [Google Drive](https://drive.google.com/drive/folders/1wGT_paFqo03H4KRqjkETQ5ESL5Rw_ELP). First agreement: 2026-10-08 to 2026-11-30; renewal requested for 2026-12-01 to 2027-02-28. Narration voice for the series: Liam (Kokoro `am_onyx`).
+
+## Current work (updated 2026-12-08)
+
+**Now:** sizing the Medhavy 2.0 pilot on AWS with Chaitanya. On 2026-12-08 we sent the Professor and
+Sri a plan: run the pilot on the dev server with an extra EBS volume, test data and its own database;
+automate snapshots of both servers (monthly, keep 3, copied to a second region); copy cover images
+to S3; test one restore. Details: [week 9](2026-12-07-week-9-pilot-aws-costs/README.md) ·
+[proposal](2026-12-07-week-9-pilot-aws-costs/2026-12-08-pilot-proposal.md).
+
+**Open items:**
+
+- Waiting on the Professor's approval to run the pilot on the dev server (pilot isolation rule, PR #29), and a decision on the old prod snapshots.
+- Raise the medhavi-hub PR into `main` for the broken-link and deploy-notes fix (`cfeb121`, branch `docs/fix-stale-and-broken-docs`). See [week 8](2026-11-30-week-8-lti-and-config-docs/README.md).
+- Plan code fixes for the four LTI issues found while documenting (week 8), starting with `/api/test-canvas-auth`, which needs no login.
+
+**Done recently:** LTI and configuration reference docs merged into `development` (PR #30, 2026-12-04); pilot isolation rule merged into `main` (PR #29, 2026-11-29).
 
 ## Renewal
 
