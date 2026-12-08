@@ -144,6 +144,13 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
 - [2026-12-01 — Compared To What?](./2026-12-01-compared-to-what/) —
   explainer on AI wildfire prediction: a score means nothing without naming which
   prediction, against which baseline, at what cost. 11 beats · ~4:37.
+- [2026-12-08 — Fifty Either Way](./2026-12-08-mycroft-weekly-fifty-either-way/) —
+  weekly work report on `mycroft` @ `2aa82a3`, **episode 16** and a build episode
+  rather than a defect hunt: measuring the original before replacing it, and two
+  lines that return fifty whichever branch is taken. 12 beats · ~3:52.
+- [2026-12-08 — A Label Is Not A Fix](./2026-12-08-a-label-is-not-a-fix/) —
+  explainer on AI incident response: the published systems assign a category to
+  an incident, and categorising is not resolving. 11 beats · ~4:17.
 - [2026-12-04 — Weekly presentation](./2026-12-04-weekly-presentation/) —
   report for 30 Nov – 4 Dec with the [slides](./2026-12-04-weekly-presentation/slides.html)
   presented to the project manager and team.
@@ -164,7 +171,7 @@ closes on "gate 2 cannot clear"; ep 2 resolves two rows of that list; ep 3's
 falsifiability beat lands back on ep 1's frozen corpus; ep 4 closes the ledger
 at six of six steps and finds the same ep-1 defect one level up (a gate with
 nothing to fail). Watch them in order:
-`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c`.
+`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3`.
 
 **Dual-use note:** *The Gap You Can Actually Close* is a security topic handled
 defensively. It explains what the term names, reports published statistics, and
