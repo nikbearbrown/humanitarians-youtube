@@ -4,7 +4,7 @@
 **Project:** Brutalist ([brutalist.art](https://github.com/nikbearbrown/brutalist.art)) — fellow videos made with the Brutalist toolkit
 **GitHub:** [@BoopeshMohanraj](https://github.com/BoopeshMohanraj)
 **Group:** Brutalist team
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-08
 
 ## Quick Review
 
@@ -36,6 +36,11 @@ Rendered MP4s are on Google Drive, not in GitHub.
 | Nov 8–14 | [2026-11-15-why-did-the-ai-say-no/](2026-11-15-why-did-the-ai-say-no/README.md) | STEM / AI in finance: explainable credit decisions and reason codes (2:27 + Short 0:46) |
 | Nov 15–21 | [2026-11-22-what-a-finished-folder-looks-like/](2026-11-22-what-a-finished-folder-looks-like/README.md) | Progress: which of nine paperwork pieces the week's 54 new folders carry (2:20 + Short 0:46) |
 | Nov 15–21 | [2026-11-22-ai-sells-a-big-order/](2026-11-22-ai-sells-a-big-order/README.md) | STEM / AI in finance: reinforcement learning for trade execution in a synthetic market (2:13 + Short 0:46) |
+| Nov 22–28 (backfill, made Dec 7) | [2026-12-07-backfill-nov-22-28-catching-the-odd-trade/](2026-12-07-backfill-nov-22-28-catching-the-odd-trade/README.md) | STEM / AI in finance: anomaly detection with an Isolation Forest (2:13 + Short 0:47) |
+| Nov 22–28 (backfill, made Dec 7) | [2026-12-07-backfill-nov-22-28-getting-on-the-record/](2026-12-07-backfill-nov-22-28-getting-on-the-record/README.md) | Progress: the week of 22–28 Nov from the git history (2:08 + Short 0:44) |
+| Nov 29 – Dec 5 (backfill, made Dec 7) | [2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/](2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md) | STEM / AI in finance: market-regime detection with a hidden Markov model (2:16 + Short 0:46) |
+| Nov 29 – Dec 5 (backfill, made Dec 7) | [2026-12-07-backfill-nov-29-dec-5-slides-became-required/](2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md) | Progress: the week of 29 Nov – 5 Dec from the git history (2:07 + Short 0:43) |
+| Weekly reports | [2026-11-28-weekly-report-backfill/](2026-11-28-weekly-report-backfill/README.md) · [2026-12-05-weekly-report-backfill/](2026-12-05-weekly-report-backfill/README.md) | Backfilled weekly reports for 22–28 Nov and 29 Nov – 5 Dec (week 8 slides included) |
 
 All ten folders were built and delivered in their weeks. Their commits are dated 2026-11-24, because
 GitHub access for this folder only arrived that day (an earlier fork attempt failed).

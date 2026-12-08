@@ -13,13 +13,20 @@ repository.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
 - **Research and planning for the AI-in-finance series.** Read back through the five papers behind my STEM videos
   and planned the next paper and the literature review *(stated by me)*. The resulting work is dated
-  7 Dec and is reported in the [week of 6–12 Dec](../2026-12-07-weekly-presentation/README.md), not here.
+  7 Dec and is reported in the week of 6–12 Dec, not here.
 - **Team meeting.** Attended and presented to my Project Manager and group *(stated by me)*.
-- **No new videos were finished this week.** This week's research went into the two videos produced on 7 Dec.
+- **No video was finished during the week itself.** Backfill videos for this week, made on 7 Dec 2026 and labelled as
+  backfill:
+  - [Spotting a Market Regime](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md): regime detection
+    with a two-state hidden Markov model on synthetic returns (2:16 + Short 0:46);
+  - [The Week Slides Became Required](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md): progress for
+    29 Nov – 5 Dec from the git history (2:07 + Short 0:43).
 
 ## Slides
 
-None saved for this week (decks became required on 1 Dec). From 7 Dec each week's deck is saved as `slides.html`.
+[slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill: no deck was saved during the
+week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
+my research, the STEM video, and the week 9 plan.
 
 ## Hours
 
