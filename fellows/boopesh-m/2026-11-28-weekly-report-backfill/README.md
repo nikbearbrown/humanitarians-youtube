@@ -32,6 +32,10 @@ period and did not submit my weekly report on time *(stated by me)*. Items with 
   - [Getting on the Record](../2026-12-07-backfill-nov-22-28-getting-on-the-record/README.md): progress for 22–28 Nov from
     the git history (2:08 + Short 0:44).
 
+## Video masters
+
+- [Google Drive folder: backfill videos for 22–28 Nov (16:9 + 9:16, 4K)](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link). The videos were made on 7 Dec 2026.
+
 ## Slides
 
 None saved for this week. Weekly presentation decks are required from 1 Dec 2026.

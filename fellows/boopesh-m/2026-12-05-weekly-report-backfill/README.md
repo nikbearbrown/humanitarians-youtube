@@ -22,6 +22,10 @@ repository.
   - [The Week Slides Became Required](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md): progress for
     29 Nov – 5 Dec from the git history (2:07 + Short 0:43).
 
+## Video masters
+
+- [Google Drive folder: backfill videos for 29 Nov – 5 Dec (16:9 + 9:16, 4K)](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link). The videos were made on 7 Dec 2026.
+
 ## Slides
 
 [slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill: no deck was saved during the
