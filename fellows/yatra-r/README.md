@@ -34,6 +34,7 @@ and its paperwork; the rendered mp4s are not committed.
 | [`2026-11-21-film-the-impossible`](2026-11-21-film-the-impossible/) | Film the Impossible. | 11 | 2:14.4 | 16:9 + 9:16, both 4K |
 | [`2026-11-30-not-just-an-assistant`](2026-11-30-not-just-an-assistant/) | Not Just an Assistant. | 12 | 2:32.8 | 16:9 + 9:16, both 4K |
 | [`2026-11-30-the-ad-in-the-answer`](2026-11-30-the-ad-in-the-answer/) | The Ad in the Answer. | 12 | 2:32.5 | 16:9 + 9:16, both 4K |
+| [`2026-12-08-invisible-not-removed`](2026-12-08-invisible-not-removed/) | Invisible, Not Removed. | 12 | 2:44.9 | 16:9 + 9:16, both 4K |
 
 ## What a beat sheet is
 
