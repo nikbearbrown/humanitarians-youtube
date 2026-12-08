@@ -14,7 +14,8 @@
 | Reviewed the Hetzner test-server proposal | 1 | Email thread (4 Dec) |
 | Weekly team meeting | 2 | Weekly meeting |
 | Reading and updating the handoff and project documents | 3 | My estimate |
+| Meetings with the project manager: explaining the new work (releases, the 2.0 review, the handoff) | 1 | Meetings |
 | Connecting with other team members | 0.5 | Weekly check-ins |
-| **Total** | **20.5** | |
+| **Total** | **21.5** | |
 
-**Total: 20.5 hours.** Below 20: no.
+**Total: 21.5 hours.** Below 20: no.
