@@ -1,5 +1,7 @@
 # Fellows
 
+Read the [weekly report feedback](feedback.md) and find your folder heading. Heet’s report is the model.
+
 ## Find your project manager
 
 Start with the [Project Manager directory](project-managers/README.md). It links to PM folders and project information. If you do not know your individual project, group project or PM, contact the project managers in your Fellows team channel to confirm. If you do not yet have a team channel, follow the [Fellows Program instructions](https://www.humanitarians.ai/fellows) and contact HR before starting work.
