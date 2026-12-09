@@ -69,6 +69,10 @@ week where slides were presented:
 - [`2026-12-01-optimus-week-5-known-unknowns-part-4/`](2026-12-01-optimus-week-5-known-unknowns-part-4/README.md) —
   1–7 Dec. Part 4: the first model measurements. The model names the occluded definition in 0 of 58
   tasks, 0.000 in every repository. With slides.
+- [`2026-12-08-optimus-week-6-known-unknowns-part-5/`](2026-12-08-optimus-week-6-known-unknowns-part-5/README.md) —
+  8–14 Dec. Part 5: a second model family, from a different vendor, on identical tasks. Also 0 —
+  0 of 55 and 0 of 56. The two models separate on the easy condition and are indistinguishable on
+  the hard one. Also found that week 5's tasks could not be rebuilt, and fixed the sampler.
 
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).
