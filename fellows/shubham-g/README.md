@@ -14,6 +14,8 @@
 - [`2026-09-30-hai-third-week-midjourney/`](2026-09-30-hai-third-week-midjourney/) — "Week 3 Learning: How to Use Midjourney?" — 2:30 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
 - [`2026-09-30-why-great-content-doesnt-perform/`](2026-09-30-why-great-content-doesnt-perform/) — "Why Great Content Doesn't Always Perform?" — 2:57 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
 - [`2026-09-30-hai-fourth-week-reverse-engineer/`](2026-09-30-hai-fourth-week-reverse-engineer/) — "Week 4 Learning: Build It, Then Reverse Engineer It" — 2:45 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
+- [`2026-10-20-hai-fifth-week-mascot/`](2026-10-20-hai-fifth-week-mascot/) — "Week 5 Learning: Meet Our Mascot" — 2:11 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
+- [`2026-10-21-engagement-vs-followers/`](2026-10-21-engagement-vs-followers/) — "Engagement vs. Followers: 100,000 Followers or 1,000 Customers?" — 2:10 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
 
 **Voice:** Kokoro `af_bella` (Bella), used across the series.
 
