@@ -1,21 +1,25 @@
 # Saurabh K.
 
 **Role:** AI Software Engineer  
-**Project:** Iacon Optimus Program — from 2026-11-01  
+**Project:** Known Unknowns — Iacon Optimus Program, from 2026-11-01  
 **Previous project:** Brutalist — explainer and progress videos (trial month, complete)  
 **GitHub:** [@K-sau07](https://github.com/K-sau07)  
 **Organization:** [Humanitarians AI](https://www.humanitarians.ai) (Iacon Optimus Program — Prof. Nik Bear Brown & Dev Shah)  
 **Group:** Brutalist team (through 2026-10)  
-**Reports to:** Sanjana R.  
+**Reports to:** Shilpa V. (Iacon Optimus, from 2026-11)  
 **Kokoro voice:** `am_onyx` — chosen for this series and kept across every episode  
-**Last updated:** 2026-11-01
+**Last updated:** 2026-12-04
 
 ## Status
 
-On the **Iacon Optimus Program** as of 2026-11-01. Optimus work is filed in dated folders
-alongside the Brutalist weeks — the first is
-[`2026-11-01-optimus-onboarding/`](2026-11-01-optimus-onboarding/README.md), whose scope is
-open until it is agreed with the PM.
+On the **Iacon Optimus Program** since 2026-11-01, working on **Known Unknowns** — a research
+project in the Cognitive Architectures vertical of the Nenyax `team-work` repository, proposed
+2026-11-12 and approved by Dhruv (@dhruv0206) on 2026-11-13.
+
+The question I am working on: when a system does not have enough to answer, can it say what it is
+missing by name, instead of giving a confidence score? Four parts so far. The first three build the
+measuring tools and check them. The fourth puts the question to a model, and the model scores 0 out
+of 58 on the test that matters.
 
 The Brutalist trial month before it is complete — six videos across three weeks, all
 documented in this folder.
@@ -45,10 +49,30 @@ its own `beat_sheet.json`, README, evidence trail and `FRICTIONAL.md`.
   - `explainer-calling-voice-ai/` — Calling Voice AI. 1:59, 10 beats.
   - `progress-week-3/` — Repo Sensei, Week Three. 2:27, 20 beats, 13 drawn in Manim.
 
-Iacon Optimus work, from 2026-11-01, is filed in dated folders rather than numbered weeks:
+Iacon Optimus work, from 2026-11-01, is filed in dated folders rather than numbered weeks. One
+folder per reporting week, each with its README, its Frictional log, and the slides presented that
+week where slides were presented:
 
-- [`2026-11-01-optimus-onboarding/`](2026-11-01-optimus-onboarding/README.md) — period
-  opened; scope and first work item still to be agreed with the PM.
+- [`2026-11-01-optimus-onboarding/`](2026-11-01-optimus-onboarding/README.md) — period opened.
+- [`2026-11-03-optimus-week-1-onboarding/`](2026-11-03-optimus-week-1-onboarding/README.md) —
+  3–9 Nov. Brutalist close-out and Arkenos onboarding. A light week, and I say so.
+- [`2026-11-10-optimus-week-2-known-unknowns-part-1/`](2026-11-10-optimus-week-2-known-unknowns-part-1/README.md) —
+  10–16 Nov. Project proposed and approved. Part 1: the required evidence can be computed for about
+  a third of cases, at a coverage the tool measures and reports. 0.33 to 0.79–0.92 over 4,815
+  definitions.
+- [`2026-11-17-optimus-week-3-known-unknowns-part-2/`](2026-11-17-optimus-week-3-known-unknowns-part-2/README.md) —
+  17–23 Nov. Part 2: a census of 3,263 closures shows the quality filter's bias reverses sign
+  between repositories, so nothing can be pooled.
+- [`2026-11-24-optimus-week-4-known-unknowns-part-3/`](2026-11-24-optimus-week-4-known-unknowns-part-3/README.md) —
+  24–30 Nov. Part 3: built the task harness and the grader, then measured the grader. A static
+  analyser solves the obvious task outright, so I built the `occluded` condition where it cannot.
+- [`2026-12-01-optimus-week-5-known-unknowns-part-4/`](2026-12-01-optimus-week-5-known-unknowns-part-4/README.md) —
+  1–7 Dec. Part 4: the first model measurements. The model names the occluded definition in 0 of 58
+  tasks, 0.000 in every repository. With slides.
+- [`2026-12-08-optimus-week-6-known-unknowns-part-5/`](2026-12-08-optimus-week-6-known-unknowns-part-5/README.md) —
+  8–14 Dec. Part 5: a second model family, from a different vendor, on identical tasks. Also 0 —
+  0 of 55 and 0 of 56. The two models separate on the easy condition and are indistinguishable on
+  the hard one. Also found that week 5's tasks could not be rebuilt, and fixed the sampler.
 
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).
@@ -59,9 +83,12 @@ boundary between them is the fellow's to set rather than inferred here.
 
 ## Renders
 
-Per the collection rule, rendered media is not committed here. Every cut exists as a 4K
-landscape and 4K vertical master pending upload to the shared Drive. Each video README
-carries the viewing-link slot, marked NOT PROVIDED until the Drive URL is in place.
+Per the collection rule, rendered media is not committed here. All twelve masters — a 4K
+landscape and a 4K vertical for each of the six videos — are on the shared Drive:
+<https://drive.google.com/drive/folders/1LEVPhkELBUQBtHTcdykCaaczGpYg38-q>
+
+Each video README still carries a per-video viewing-link slot marked NOT PROVIDED; those are
+pending the PM's pre-approval of the individual links.
 
 ## Frictional log
 
