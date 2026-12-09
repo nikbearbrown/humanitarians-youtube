@@ -15,6 +15,12 @@ and portrait-specific configuration where applicable.
 
 - [Weekly hours summary](./HOURS.md) · [Detailed weekly breakdowns](./weekly-hours/README.md)
 
+## Week of 2026-12-09
+
+- Reviewed 14 videos from the Claude_bear Google Drive folder and published them to the Humanitarians AI Claude Basics and Extending Claude playlists.
+- Created [How Rate Limiters Protect APIs from Traffic Spikes](./2026-12-08_rate_limiters_protect_apis_from_traffic_spikes/) as a Brutalist technical explainer in 4K landscape (16:9) and portrait (9:16) formats.
+- Created weekly update videos in 16:9 and 9:16 aspect ratios and 4K resolution.
+
 ## Week of 2026-12-02
 
 - Reviewed 14 videos from the Claude_bear folder and published them to the Humanitarians AI YouTube channel.
