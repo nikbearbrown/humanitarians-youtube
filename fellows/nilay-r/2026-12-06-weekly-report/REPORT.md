@@ -6,7 +6,7 @@
 **Reporting period:** Mon 2026-11-30 to Sun 2026-12-06
 
 - **Deck:** [slides.html](slides.html) (arrow keys or space to move; `f` for fullscreen)
-- **Presentation:** not presented this week. No host joined Prof. Brown's office hours on 12/03, where I brought the [12/03 deck](../2026-12-03-weekly-presentation/). This deck covers the whole week and will be presented at office hours on 12/08.
+- **Presentation:** not presented this week. No host joined Prof. Brown's office hours on 12/03, where I brought the [12/03 deck](../2026-12-03-weekly-presentation/). This deck covers the whole week. I brought it to office hours on 12/08, but an audio problem on my side meant Prof. Brown couldn't hear me. He asked me to email my questions, which I did on 12/09. I'll present it at the next office hours.
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md); each work folder below also has its own.
 - **Evidence for my first contribution:** [PR #485](https://github.com/nikbearbrown/humanitarians-youtube/pull/485) ([diff](https://github.com/nikbearbrown/humanitarians-youtube/pull/485/files)). I can't post directly to the repo yet, so this week's work is on that PR's branch.
 - **PM:** until 12-06 I had no confirmed PM, so the 12-02 and 12-03 reports name Prof. Brown. Tanmay confirmed on 12-06.
