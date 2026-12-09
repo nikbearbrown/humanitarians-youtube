@@ -64,10 +64,10 @@ explains it. (H1, `ea887d4`, was pushed 2026-12-04 — the fork's remote HEAD no
 |  |  | STEM | Embedding Model Staleness: The Index That Quietly Split in Two | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-19-embedding-model-staleness) |
 | 24 Nov | 20 | Work | The Chat That Remembered What You Forgot | [`ae470ff`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ae470ff) — G1: delete stale Chroma collection before each vectorstore rebuild | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-24-the-chat-that-remembered-what-you-forgot) |
 |  |  | STEM | Shared Mutable State in Singletons: Reused Isn't Reset | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-11-24-shared-state-in-singletons) |
-| 2 Dec | 20 | Work | The Alert That Trusted The Wrong Score | [`ea887d4`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ea887d4) — H1: gate alert emails on `impact_level`, not `urgency_score` | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-the-alert-that-trusted-the-wrong-score) |
-|  |  | STEM | Multi-Head Models: When the Score and the Label Disagree | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-multi-head-models-score-vs-label) |
-| 7 Dec | 20 | Work | The Review That Never Got the Memo | [`57f260c`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/57f260c) — I1: match Layer 2 LLM re-score gate to H1's new alert gate | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-the-review-that-never-got-the-memo) |
-|  |  | STEM | Duplicated Gates: When the Same Rule Lives in Two Places | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-duplicated-gates-two-places-one-rule) |
+| 2 Dec | 20 | Work | The Alert That Trusted The Wrong Score | [`ea887d4`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/ea887d4) — H1: gate alert emails on `impact_level`, not `urgency_score` | [landscape](https://drive.google.com/drive/folders/1c_SPYgJGI_kR8E40gbZSQKXtelgG_HZg) · [vertical](https://drive.google.com/drive/folders/1CmqM7LLMe5AbU0jRdhKR0-zxnbCfECXu) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-the-alert-that-trusted-the-wrong-score) |
+|  |  | STEM | Multi-Head Models: When the Score and the Label Disagree | — | [landscape](https://drive.google.com/drive/folders/1elFtUx4rux-prTe-vWs-Oq8YOqTxd7Lx) · [vertical](https://drive.google.com/drive/folders/1s4FEiLi3j7Ft12mcgAW5JORYoVnYdAq9) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-multi-head-models-score-vs-label) |
+| 7 Dec | 20 | Work | The Review That Never Got the Memo | [`57f260c`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/57f260c) — I1: match Layer 2 LLM re-score gate to H1's new alert gate | [landscape](https://drive.google.com/drive/folders/1gG6bZWfyQCGkFF9Q1zUiX7puPsSudaNa) · [vertical](https://drive.google.com/drive/folders/1lPhY4Smw2dJe8eBtYS_Nxkqy1CyZUqcU) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-the-review-that-never-got-the-memo) |
+|  |  | STEM | Duplicated Gates: When the Same Rule Lives in Two Places | — | [landscape](https://drive.google.com/drive/folders/1CEOHpGbRn3Emcw7lTBi6FmzmsYSFRqjT) · [vertical](https://drive.google.com/drive/folders/1s8a8j_KtHv4FvPiCOncJYgLw34aBBswA) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-duplicated-gates-two-places-one-rule) |
 
 Weekly hours: [HOURS.md](HOURS.md) — 20 hours every week, no week fell short. Tracked on the
 org-wide "Humanitarians AI" [sprint tracker](https://docs.google.com/spreadsheets/d/1G36Cfm9-qoAeuKdmpuyrv4pqIeGP099wg4ffhGmP1fs/edit?gid=314844973#gid=314844973)
@@ -102,3 +102,16 @@ office, not this report.
   have been retrofitted from the full surname to "Sai Pranavi J.", with audio regenerated and
   masters rebuilt and re-verified (Gate V, 0 BLOCKER) where narration changed. The Drive links
   above point to the retrofitted masters.
+- **`metadata.approvals` sign-off records — missing for all 20 weeks, flagged not backfilled.**
+  `brutalist/docs/PIPELINE-SAFETY.md` (added to the toolkit 2026-09-07, commit `ba2d0e0f`) requires
+  a real human-review record (`status`/`reviewed_by`/`reviewed_at`/fingerprint) in each video's
+  `beat_sheet.json`, and says `./art final` should refuse to export without one. None of the 20
+  weeks had it. Root cause, confirmed by testing directly against the toolkit's own
+  `build_safety.py`: the gate only activates when `metadata.kind` (or `profile`/`skill`) is set to
+  `"fellows"`, or `metadata.voice_policy` is the exact string `"persistent-fellow-selected"` — none
+  of this fellow's beat sheets ever set either, so the check silently never ran. This was not a
+  skipped sign-off; the video builds never actually hit the gate that would have required one.
+  Fixed going forward only: the two 7 Dec `beat_sheet.json` files now set `metadata.kind: "fellows"`
+  and carry a real `metadata.approvals` block with fingerprints recomputed via
+  `./art approvals <reel> --fingerprints`, with the fellow's confirmed review recorded against
+  them. The prior 18 weeks were deliberately **not** retroactively backfilled.
