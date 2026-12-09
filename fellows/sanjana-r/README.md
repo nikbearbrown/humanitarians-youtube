@@ -4,10 +4,12 @@
 **Project:** Fellows YouTube pipeline, content review and video essays  
 **Group:** Marketing  
 **GitHub:** [@SanjanaGRao](https://github.com/SanjanaGRao)  
-**Last updated:** 11/19/2026
+**Last day:** 11 December 2026 — offboarded; see [OFFBOARDING.md](OFFBOARDING.md)  
+**Last updated:** 12/09/2026
 
 ## Quick Review
 
+- [Offboarding report](OFFBOARDING.md) — role handover, team, workstreams, access to transition.
 - [Weekly hours and evidence index](weekly-hours/README.md).
 - [Renewal request](RENEWAL.md).
 - **Supervisor(s):** Professor Nik Bear Brown and Professor Nina, Humanitarians AI.
