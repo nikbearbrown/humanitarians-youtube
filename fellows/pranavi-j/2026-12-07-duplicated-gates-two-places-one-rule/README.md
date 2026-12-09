@@ -16,8 +16,8 @@ illustration — confirmed by direct source read, never a live bug report. See `
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/DuplicatedGates_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/DuplicatedGates_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/DuplicatedGates_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1CEOHpGbRn3Emcw7lTBi6FmzmsYSFRqjT)
+- Vertical (4K 9:16): `deliverables/vertical/DuplicatedGates_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1s8a8j_KtHv4FvPiCOncJYgLw34aBBswA)
 
 This video teaches a reusable 3-question test — **Name the Rule / Count the Copies / Collapse to One
 Source** — for reasoning about any system where the same business rule or invariant must be checked
@@ -92,7 +92,8 @@ this evidence was found and verified.
   frame-exact match with the landscape master. GATE V on the true clean master: **0 BLOCKER, 0 MAJOR.**
 - Publishing: **ready for review, not authorized** — masters stay in this folder only; requires
   fellow/PM sign-off per `brutalist/docs/FELLOWS-SUBMISSION.md`. Drive links:
-  [pending Drive upload — publishing not authorized this session]
+  [landscape](https://drive.google.com/drive/folders/1CEOHpGbRn3Emcw7lTBi6FmzmsYSFRqjT) /
+  [vertical](https://drive.google.com/drive/folders/1s8a8j_KtHv4FvPiCOncJYgLw34aBBswA)
 
 ## Built under the toolkit's official submission spec
 

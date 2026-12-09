@@ -17,8 +17,8 @@ last week's H1, there is no "not yet pushed" caveat this time.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1gG6bZWfyQCGkFF9Q1zUiX7puPsSudaNa)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1lPhY4Smw2dJe8eBtYS_Nxkqy1CyZUqcU)
 
 This video covers a bug found and fixed today (I1) in Project 29's regulatory intelligence
 pipeline. Last week's H1 fix (2026-12-02) changed the `High Priority Filter` n8n node to gate
