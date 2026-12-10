@@ -1,0 +1,2 @@
+# SHOTLIST
+B00 Composer · B01 LessonExcerpt (reading the weights: dead / always on / switching) · B02 LessonExcerpt (empirical folding miss) · B03 LessonExcerpt (certified folding) · B04 LessonExcerpt (evaluation protocol) · B05 EvidenceBars (perfect games out of 100, five methods) · B06 LessonExcerpt (not done yet) · B07 AgentToolLoop (more environments → known-rule networks → simplifying) · B08 handoff · B09 outro. No open slots.

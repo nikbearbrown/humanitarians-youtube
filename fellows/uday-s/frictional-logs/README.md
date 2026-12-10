@@ -31,6 +31,7 @@ These cover the six steps of `market-sentiment-analysis-part-1` in
 | 2026-11-18 | [The YAML batch that never ran](./2026-11-18-yaml-batch-never-ran.md) | `08b92d3`, on `fix/conformance-multidoc-yaml` |
 | 2026-11-27 | [Promoting the scenario agent](./2026-11-27-promote-scenario-agent.md) | `20795b2`, on `chore/promote-scenariostresstestingagent` |
 | 2026-12-01 | [Gate tests that cannot fail](./2026-12-01-gate-tests-that-cannot-fail.md) | `3afab8c`, on `feat/check-gate-tests-that-cannot-fail` |
+| 2026-12-08 | [Retail anxiety index, week 1](./2026-12-08-retail-anxiety-week1.md) | `2aa82a3`, on `feat/retail-anxiety-index-week1` |
 
 ## Where the video work's logs are
 

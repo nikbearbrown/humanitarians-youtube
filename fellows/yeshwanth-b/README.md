@@ -6,9 +6,12 @@
 
 ## What's in this folder
 
-12 work folders, one per report or video set. Each holds its own README with the
+15 work folders, one per report or video set. Each holds its own README with the
 recipe (beat sheets, scripts, records); the videos themselves are on Google Drive,
 linked from that README.
+
+[`EVIDENCE.md`](EVIDENCE.md) is the week-by-week record: hours, work, Drive links to
+every video and game build, code and PRs, and slides.
 
 ### Godot games — three films each (GDD · walkthrough · gamedev, 16:9 + 9:16)
 
@@ -27,6 +30,12 @@ linked from that README.
 - [`2026-10-13-muse/`](2026-10-13-muse/) — Meet Muse: What It Is and Why It's Useful (2026-10-13)
 - [`2026-11-10-background-ai-agents/`](2026-11-10-background-ai-agents/) — Background AI Agents — How AI Works While You Don't (2026-11-10)
 - [`2026-11-22-llm-trust/`](2026-11-22-llm-trust/) — Can You Trust Your AI? How We Test Large Language Models (2026-11-22)
+- [`2026-12-07-trojanpony/`](2026-12-07-trojanpony/) — Poisoned AI Skills: The TrojanPony Attack on Claude Code (2026-12-07)
+
+### Walker framework contributions
+
+- [`2026-12-01-walker-review/`](2026-12-01-walker-review/) — Walker, Reviewed: What It Does, What's Broken, How to Fix It (2026-12-01)
+- [`2026-12-07-walker-weekly/`](2026-12-07-walker-weekly/) — Walker Weekly Update: The Mac Fix and the Asset Ledger (2026-12-07) · [report](2026-12-07-walker-weekly/REPORT.md) · [slides](2026-12-07-walker-weekly/slides.html)
 
 ## Frictional log
 

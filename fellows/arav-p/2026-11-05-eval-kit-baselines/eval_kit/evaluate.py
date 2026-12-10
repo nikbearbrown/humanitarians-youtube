@@ -1,0 +1,238 @@
+import mujoco
+import numpy as np
+from pathlib import Path
+from scipy.spatial.transform import Rotation as R
+
+PHYSICS_PARAMS = {
+    'friction': [2.0, 0.05, 0.0001],
+    'solimp': [0.95, 0.99, 0.001, 0.5, 2],
+    'solref': [0.01, 1.0],
+    'timestep': 0.002
+}
+
+def get_tilt(cube_mat, box_mat):
+    rel_mat = box_mat.T @ cube_mat
+    z_dots = np.abs(rel_mat[2, :])
+    tilt_rad = np.arccos(np.clip(np.max(z_dots), -1.0, 1.0))
+    return np.degrees(tilt_rad)
+
+def success(model, data):
+    box_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "box")
+    box_pos = data.xpos[box_id]
+    box_mat = data.xmat[box_id].reshape(3, 3)
+    
+    cube_geom_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "cube0_geom")
+    pos = data.geom_xpos[cube_geom_id]
+    
+    cube_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "cube0")
+    cube_mat = data.xmat[cube_body_id].reshape(3, 3)
+    
+    jnt_id = model.body_jntadr[cube_body_id]
+    dof_adr = model.jnt_dofadr[jnt_id]
+    vel = data.qvel[dof_adr:dof_adr+3]
+    
+    rel_pos = pos - box_pos
+    local_pos = box_mat.T @ rel_pos
+    
+    in_bounds_xy = abs(local_pos[0]) < 0.03 and abs(local_pos[1]) < 0.03
+    target_z = 0.02875
+    good_z = abs(local_pos[2] - target_z) <= 0.005
+    tilt = get_tilt(cube_mat, box_mat)
+    good_tilt = tilt < 10.0
+    at_rest = (np.linalg.norm(vel) < 0.05)
+    
+    return in_bounds_xy and good_z and good_tilt and at_rest
+
+def sample_env(seed, model, data):
+    rng = np.random.RandomState(seed)
+    
+    table_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "table")
+    table_pos = model.geom_pos[table_id]
+    table_size = model.geom_size[table_id]
+    
+    while True:
+        box_x = rng.uniform(0.3, 0.7)
+        box_y = rng.uniform(-0.2, 0.2)
+        box_yaw = rng.uniform(-np.pi, np.pi)
+        
+        if np.sqrt(box_x**2 + box_y**2) < 0.3:
+            continue
+            
+        box_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "box")
+        model.body_pos[box_id] = [box_x, box_y, 0]
+        model.body_quat[box_id] = [np.cos(box_yaw/2), 0, 0, np.sin(box_yaw/2)]
+        
+        placed = False
+        for _ in range(100):
+            cx = rng.uniform(0.25, 0.75)
+            cy = rng.uniform(-0.25, 0.25)
+            
+            dist_to_box = np.sqrt((cx - box_x)**2 + (cy - box_y)**2)
+            if dist_to_box < 0.15: 
+                continue
+                
+            dist_to_base = np.sqrt(cx**2 + cy**2)
+            if dist_to_base < 0.2:
+                continue
+                
+            cube_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "cube0")
+            j_id = model.body_jntadr[cube_id]
+            idx = model.jnt_qposadr[j_id]
+            
+            data.qpos[idx:idx+2] = [cx, cy]
+            data.qpos[idx+2] = 0.01875
+            yaw = rng.uniform(-np.pi, np.pi)
+            data.qpos[idx+3:idx+7] = [np.cos(yaw/2), 0, 0, np.sin(yaw/2)]
+            placed = True
+            break
+            
+        if placed:
+            break
+            
+    data.qpos[:7] = model.key("home_scene").qpos[:7]
+
+def evaluate_controller(controller_fn):
+    model = mujoco.MjModel.from_xml_path(str(Path(__file__).parent / "scene.xml"))
+    
+    model.opt.timestep = PHYSICS_PARAMS['timestep']
+    for i in range(model.ngeom):
+        name = model.geom(i).name
+        if "cube" in name or "table" in name or "finger" in name:
+            model.geom_friction[i] = PHYSICS_PARAMS['friction']
+            model.geom_solimp[i, :5] = PHYSICS_PARAMS['solimp']
+            model.geom_solref[i, :2] = PHYSICS_PARAMS['solref']
+    
+    print("| Seed | Result | Failure Type | Final Pos (Local) | Hit Wall |")
+    print("|------|--------|--------------|-------------------|----------|")
+    
+    total_success = 0
+    failure_counts = {
+        "Missed grasp": 0,
+        "Dropped in transport": 0,
+        "Hit wall on entry": 0,
+        "Landed outside box": 0,
+        "Perched or tilted": 0,
+        "Inside but not at rest": 0,
+        "Box moved": 0,
+        "Crash": 0
+    }
+    
+    for seed in range(50):
+        data = mujoco.MjData(model)
+        sample_env(seed, model, data)
+        mujoco.mj_forward(model, data)
+        
+        box_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "box")
+        initial_box_pos = data.xpos[box_id].copy()
+        
+        tracker = {
+            'max_z': 0.0,
+            'hit_wall': False,
+            'dropped': False,
+            'lifted': False
+        }
+        
+        def control_cb(m, d):
+            try:
+                cube_id = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, "cube0_geom")
+                box_bid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "box")
+                c_pos = d.geom_xpos[cube_id]
+                b_pos = d.xpos[box_bid]
+                b_mat = d.xmat[box_bid].reshape(3, 3)
+                
+                if c_pos[2] > tracker['max_z']:
+                    tracker['max_z'] = c_pos[2].item()
+                    
+                if c_pos[2] > 0.04:
+                    tracker['lifted'] = True
+                    
+                if tracker['lifted'] and c_pos[2] < 0.025:
+                    dist = np.hypot(c_pos[0] - b_pos[0], c_pos[1] - b_pos[1])
+                    if dist > 0.15:
+                        tracker['dropped'] = True
+                        
+                for i in range(d.ncon):
+                    con = d.contact[i]
+                    g1 = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, con.geom1)
+                    g2 = mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, con.geom2)
+                    if g1 and g2:
+                        if ("cube0" in g1 and "box_wall" in g2) or ("cube0" in g2 and "box_wall" in g1):
+                            c_pos_local = b_mat.T @ (c_pos - b_pos)
+                            if c_pos_local[2] > 0.035:
+                                tracker['hit_wall'] = True
+            except:
+                pass
+                
+        mujoco.set_mjcb_control(control_cb)
+        
+        crashed = False
+        crash_msg = ""
+        try:
+            controller_fn(model, data)
+        except Exception as e:
+            crashed = True
+            crash_msg = str(e)[:50]
+        finally:
+            mujoco.set_mjcb_control(None)
+            
+        final_box_pos = data.xpos[box_id].copy()
+        box_moved = np.linalg.norm(final_box_pos - initial_box_pos) > 1e-4
+        
+        is_success = success(model, data) and not box_moved and not crashed
+        
+        cube_geom_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "cube0_geom")
+        pos = data.geom_xpos[cube_geom_id]
+        box_mat = data.xmat[box_id].reshape(3, 3)
+        local_pos = box_mat.T @ (pos - final_box_pos)
+        pos_str = f"[{local_pos[0]:.3f}, {local_pos[1]:.3f}, {local_pos[2]:.3f}]"
+        
+        res = "Fail"
+        fail_type = ""
+        
+        if is_success:
+            res = "Pass"
+            fail_type = "-"
+            total_success += 1
+        else:
+            if crashed:
+                fail_type = f"Crash: {crash_msg}"
+                failure_counts["Crash"] += 1
+            elif box_moved:
+                fail_type = "Box moved"
+                failure_counts["Box moved"] += 1
+            elif not tracker['lifted']:
+                fail_type = "Missed grasp"
+                failure_counts["Missed grasp"] += 1
+            elif tracker['dropped']:
+                fail_type = "Dropped in transport"
+                failure_counts["Dropped in transport"] += 1
+            elif tracker['hit_wall']:
+                fail_type = "Hit wall on entry"
+                failure_counts["Hit wall on entry"] += 1
+            else:
+                cube_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "cube0")
+                cube_mat = data.xmat[cube_body_id].reshape(3, 3)
+                in_bounds_xy = abs(local_pos[0]) < 0.03 and abs(local_pos[1]) < 0.03
+                target_z = 0.02875
+                good_z = abs(local_pos[2] - target_z) <= 0.005
+                tilt = get_tilt(cube_mat, box_mat)
+                good_tilt = tilt < 10.0
+                
+                if not in_bounds_xy:
+                    fail_type = "Landed outside box"
+                    failure_counts["Landed outside box"] += 1
+                elif not good_z or not good_tilt:
+                    fail_type = "Perched or tilted"
+                    failure_counts["Perched or tilted"] += 1
+                else:
+                    fail_type = "Inside but not at rest"
+                    failure_counts["Inside but not at rest"] += 1
+            
+        print(f"| {seed} | {res} | {fail_type} | {pos_str} | {tracker['hit_wall']} |")
+        
+    print(f"\nFinal Result: {total_success}/50 trials succeeded.")
+    print("\nFailure Totals:")
+    for k, v in failure_counts.items():
+        if v > 0:
+            print(f"- {k}: {v}")
+

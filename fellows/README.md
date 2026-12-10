@@ -1,5 +1,21 @@
 # Fellows
 
+Read the [weekly report feedback](feedback.md) and find your folder heading. Heet’s report is the model.
+
+## Find your project manager
+
+Start with the [Project Manager directory](project-managers/README.md). It links to PM folders and project information. If you do not know your individual project, group project or PM, contact the project managers in your Fellows team channel to confirm. If you do not yet have a team channel, follow the [Fellows Program instructions](https://www.humanitarians.ai/fellows) and contact HR before starting work.
+
+## Weekly reporting for project managers
+
+Identify your role as **Project Manager** on your folder README and list every project you supervise. For a project you manage and contribute to, list **Project manager: Self (your name)** on your own report. List the actual manager for any separate work you do under someone else's supervision. If someone oversees your work as a PM, list that person separately as your supervisor.
+
+Post one dated **PM report** each week covering **every project you supervise**, including projects with no change or missing evidence. For each project, say what changed, what was checked, what is blocked, and who owns the next step. Link directly to the contributor's weekly Markdown report and the specific work, result or slides that support each status claim. Label missing or unverified evidence. Keep private personnel, agreement and immigration details out of the public report. Your PM report does not replace your own weekly work report or your contributors' reports.
+
+| Project | Progress this week | Evidence reviewed | Blocker or gap | Next action, owner and date |
+| --- | --- | --- | --- | --- |
+| [Project name](https://example.com/project) | What changed, or no change | Link to the dated report and exact artifact | What's missing or unverified | Action, owner, date |
+
 ## Requirements at a glance
 
 The full rules are on the [Fellows page](https://www.humanitarians.ai/fellows). In short:
@@ -92,11 +108,13 @@ Every fellow folder carries a `README.md` opening with exactly this block:
 # Firstname L.
 
 **Role:** <role>
-**Project:** <project>
 **GitHub:** [@handle](https://github.com/handle)
+**Individual project:** <name and link to your specific work>
+**Group project:** <team project name and link>
+**Project manager:** <first name and last initial; link to their directory entry or folder>
 ```
 
-Below that block the README says what is in the folder — one line per dated work
+Below the opening block, index the dated weekly Markdown reports, with direct links. Each report should say what you personally did, link the exact evidence and slides, and point separately to the Frictional log. Then list the rest of your work — one line per dated work
 subfolder — followed by the Frictional note. Each piece of work keeps its own
 `YYYY-MM-DD-short-slug/` subfolder holding its `beat_sheet.json`, README, sources and
 build assets.
