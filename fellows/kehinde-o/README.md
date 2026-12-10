@@ -52,8 +52,10 @@ Every chapter goes through the same loop.
 | [2026-10-05-nothing-errored](2026-10-05-nothing-errored/) | Oct 5, 2026 | STEM video | STEM/AI explainer: how you find out a working model has quietly stopped working, on a simulated year of drift monitoring. |
 | [2026-10-13-chapter-9-review](2026-10-13-chapter-9-review/) | Oct 13, 2026 | Fact-check | Chapter 9 review: 292 sentences, 145 flagged, 30 in scope. A gene count superseded in 2003, UV damage attributed to the wrong lesion, and a correction to my own earlier finding. |
 | [2026-10-13-every-reading-said-fine](2026-10-13-every-reading-said-fine/) | Oct 13, 2026 | STEM video | STEM/AI explainer: why a warning score correct on every single reading still misses a deteriorating patient, measured on my own streaming vitals pipeline. |
+| [2026-12-10-chapters-22-24-34-38-review](2026-12-10-chapters-22-24-34-38-review/) | Dec 10, 2026 | Fact-check | The last seven chapters: 1,594 workbook rows, 188 corrections, 160 text edits. 65 rows traced to uncited sources, 46 of them in Chapters 37 and 38. |
+| [2026-12-10-weekly-presentation](2026-12-10-weekly-presentation/) | Dec 10, 2026 | Weekly presentation | Chapters 22, 24 and 34 to 38. One-page sheet, talking notes and the video brief for the final batch. |
 
-The twelve folders for weeks 8 to 13, and the two weekly presentation folders, are not on `main` yet. They are in the open pull requests listed below, and the files can be read there.
+The twelve folders for weeks 8 to 13, and the two earlier weekly presentation folders, are not on `main` yet. They are in the open pull requests listed below, and the files can be read there.
 
 ## Voice Choice
 
@@ -80,7 +82,7 @@ The twelve folders for weeks 8 to 13, and the two weekly presentation folders, a
 
 On the textbook, [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) is open with the corrections for Chapters 3, 4, 8, 20, 21, 22, 24, 26, 29, 33, 34, 35, 36, 37 and 38, and with the whole-book pass. Everything before it is merged. The textbook repository is private to the Medhavy team, so those pull request links only open for people with access.
 
-On this repository, eight pull requests are still in review as of 10 December 2026. Weeks 8 to 12 are in [#422](https://github.com/nikbearbrown/humanitarians-youtube/pull/422), [#423](https://github.com/nikbearbrown/humanitarians-youtube/pull/423), [#424](https://github.com/nikbearbrown/humanitarians-youtube/pull/424), [#425](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) and [#426](https://github.com/nikbearbrown/humanitarians-youtube/pull/426). Week 13 is in [#526](https://github.com/nikbearbrown/humanitarians-youtube/pull/526). The two weekly presentations are in [#482](https://github.com/nikbearbrown/humanitarians-youtube/pull/482) and [#558](https://github.com/nikbearbrown/humanitarians-youtube/pull/558). The current list is always at [my open pull requests](https://github.com/nikbearbrown/humanitarians-youtube/pulls?q=is%3Apr+author%3AkhennyG+is%3Aopen).
+On this repository, eight pull requests are still in review as of 10 December 2026. Weeks 8 to 12 are in [#422](https://github.com/nikbearbrown/humanitarians-youtube/pull/422), [#423](https://github.com/nikbearbrown/humanitarians-youtube/pull/423), [#424](https://github.com/nikbearbrown/humanitarians-youtube/pull/424), [#425](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) and [#426](https://github.com/nikbearbrown/humanitarians-youtube/pull/426). Week 13 is in [#526](https://github.com/nikbearbrown/humanitarians-youtube/pull/526). The two earlier weekly presentations are in [#482](https://github.com/nikbearbrown/humanitarians-youtube/pull/482) and [#558](https://github.com/nikbearbrown/humanitarians-youtube/pull/558). The current list is always at [my open pull requests](https://github.com/nikbearbrown/humanitarians-youtube/pulls?q=is%3Apr+author%3AkhennyG+is%3Aopen).
 
 Because #526 and #558 were branched before this page was rewritten on 10 December, both of them carry an older copy of this README. When they are merged, keep `main`'s version of `fellows/kehinde-o/README.md` and take only their new folders, otherwise the chapter counts on this page go backwards.
 
@@ -88,6 +90,7 @@ Because #526 and #558 were branched before this page was rewritten on 10 Decembe
 
 - My last day is 13 December 2026
 - The fact-checking is complete. PR #58 is the last of the text corrections and is waiting on review
+- The final batch still needs its two videos rendered; the scripts, shot lists and on-screen text are written and checked
 - Confirm with the Medhavy team whether Chapters 17 and 18 are meant to be reviewed, since no workbook was ever issued for them
 - Produce 2 Brutalist videos per week
 - Weekly YouTube engagement (comment on own videos + 5 other HAI videos)
