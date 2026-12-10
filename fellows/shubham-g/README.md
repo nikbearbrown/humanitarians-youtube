@@ -14,6 +14,10 @@
 - [`2026-09-30-hai-third-week-midjourney/`](2026-09-30-hai-third-week-midjourney/) — "Week 3 Learning: How to Use Midjourney?" — 2:30 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
 - [`2026-09-30-why-great-content-doesnt-perform/`](2026-09-30-why-great-content-doesnt-perform/) — "Why Great Content Doesn't Always Perform?" — 2:57 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
 - [`2026-09-30-hai-fourth-week-reverse-engineer/`](2026-09-30-hai-fourth-week-reverse-engineer/) — "Week 4 Learning: Build It, Then Reverse Engineer It" — 2:45 ai-explainer, 16:9 + 9:16, source only (renders on Drive).
+- [`2026-12-10-positioning-not-content/`](2026-12-10-positioning-not-content/) — "Your content isn't bad. Your positioning is." — 2:22 explainer (brutalist), 16:9 + 9:16, source only (renders on Drive).
+- [`2026-12-10-why-brands-chase-viral/`](2026-12-10-why-brands-chase-viral/) — "Why brands are obsessed with making everything go viral" — 2:06 explainer (brutalist), 16:9 + 9:16, source only (renders on Drive).
+- [`2026-12-10-psychology-of-scrolling/`](2026-12-10-psychology-of-scrolling/) — "The psychology behind why you can't stop scrolling" — 2:22 explainer (brutalist), 16:9 + 9:16, source only (renders on Drive).
+- [`2026-12-10-ai-in-video-production/`](2026-12-10-ai-in-video-production/) — "How AI is shaping the video production industry" — 2:27 explainer (brutalist), 16:9 + 9:16, source only (renders on Drive).
 
 **Voice:** Kokoro `af_bella` (Bella), used across the series.
 
