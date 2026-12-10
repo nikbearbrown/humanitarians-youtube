@@ -712,6 +712,65 @@ import {TblBluf916, TblSide916, TblTable916, TblInterview916, TblWalk916, TblTru
         defaultProps={{data: {durationS: 10} as any}}
         calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
       {/* ── ANS-END ── */}
+      {/* ── TWN-BEGIN yatra-the-twin-youll-never-meet — Twn* scenes, each at 1920×1080 and as <id>916 at 1080×1920.
+           Length is a PROP: calculateMetadata reads data.durationS (the MEASURED Kokoro length). ── */}
+      <Composition id="TwnBluf" component={TwnBluf as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnBluf916" component={TwnBluf as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLaunch" component={TwnLaunch as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLaunch916" component={TwnLaunch as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMatch" component={TwnMatch as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMatch916" component={TwnMatch as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnStory" component={TwnStory as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnStory916" component={TwnStory as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMystery" component={TwnMystery as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMystery916" component={TwnMystery as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLesson" component={TwnLesson as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLesson916" component={TwnLesson as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLimits" component={TwnLimits as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLimits916" component={TwnLimits as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      {/* ── TWN-END ── */}
       {/* ── INV-BEGIN yatra-invisible-not-removed — Inv* scenes, each at 1920×1080 and as <id>916 at 1080×1920.
            Length is a PROP: calculateMetadata reads data.durationS (the MEASURED Kokoro length). ── */}
       <Composition id="InvBluf" component={InvBluf as any}
