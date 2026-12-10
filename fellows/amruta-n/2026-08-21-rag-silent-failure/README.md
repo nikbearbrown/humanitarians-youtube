@@ -1,25 +1,27 @@
-# RAG's Silent Failure
+﻿# Why Your RAG Confidently Retrieves the Wrong Thing
 
-An AI/STEM explainer on the most dangerous failure mode of Retrieval-Augmented
-Generation: **when retrieval quietly returns the wrong context, the model answers
-confidently and wrongly — with no error and no warning.**
+**Series:** AI STEM Explainer  
+**Channel:** @HumanitariansAI  
+**Date:** 2026-08-21  
 
-## The teach
-RAG feels safe because it "grounds" answers in retrieved documents. But retrieval
-can fail silently: it pulls chunks that *look* relevant but aren't, and the language
-model dutifully builds a fluent, confident answer on that bad foundation. Nothing
-crashes. Nothing flags a problem. The failure is invisible unless you check the
-retrieved context yourself. The lesson: trust the *retrieval*, not just the answer —
-a confident RAG answer is only as good as the chunks it was given.
+## Description
 
-## Production notes
-- **Voice:** Kokoro `am_onyx` (fellow-documented voice for this report series).
-- **Series:** AI/STEM Explainers
-- **Channel:** @HumanitariansAI
-- **Rebuild:** local, audio-first, via the brutalist.art toolkit. The beat sheet
-  drives narration; measured audio is the clock; visual beats compile from the
-  beat sheet. Rendered MP3/MP4 are intentionally not committed (root .gitignore).
+An AI/STEM explainer on the four silent-failure modes of RAG retrieval: similarity is not relevance, embeddings have no clock, chunks lose their context, and nothing checks for contradictions. The teach is a reusable four-axis diagnostic a viewer can run on their own RAG system.
 
-## Files
-- `beat_sheet.json` — the source of truth for this video (copy in from your render folder)
-- `README.md` — this file
+## Beat Summary
+
+| Beat | Act | Summary |
+|------|-----|---------|
+| B00 | Cold Open | Retrieval scores look healthy — but the model answers with confident nonsense. |
+| B01 | Framework | Standard RAG: chunk, embed, retrieve by similarity, generate — four steps, four places to fail silently. |
+| B02 | Axis 1 | Similarity is not relevance: a password-reset query retrieves the most similar-sounding unhelpful doc. |
+| B03 | Axis 2 | Embeddings have no clock: outdated docs score high because semantic similarity is timeless. |
+| B04 | Axis 3 | Chunks lose context: splitting at 500 tokens tears sentences from the paragraph that explains them. |
+| B05 | Axis 4 | No contradiction check: even perfect retrieval can return chunks that disagree with each other. |
+| BEDGE | Falsifiability | More compute does not fix these — they are architectural, not performance, problems. |
+| BHTF | Your Turn | Take one real query your RAG gets wrong; pull the top five chunks and run all four axes. |
+| BOUT | Outro | Four axes: relevance, freshness, context, conflict. Fix retrieval before you build anything on top. |
+
+## Key Takeaway
+
+> "Retrieval quality sets the ceiling — fix it before you build anything on top."
