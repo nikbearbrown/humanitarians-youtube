@@ -40,3 +40,21 @@
 ## Your own notes
 
 _Add what you remember: what surprised you, what you rejected, what you would do differently._
+
+---
+
+**Later on 2026-12-10.**
+
+- The second round went past the battery: three more agents (grounding words, DEV gap analysis,
+  second DEV batch) in separate branches, each re-checked with new numbers and a scan that no
+  UGPhysics problem text entered the repo, then merged.
+- I first told Param the −4 kg bug had been fixed by the team's negative-input rule. Reading
+  Harsh's notes showed it still failed on the live build that contained that rule, because the
+  minus was lost earlier, in parsing. Corrected, and fixed in grounding instead.
+- The DEV split was given to the agents as a file holding only DEV problems, and the full
+  download was deleted, so the TEST split could not be opened by accident.
+- Changing the user-facing message touched `physics_mode.py` and `server.py`; one existing test
+  expected the old generic wording and was updated to the new one. Caught before anything left
+  the laptop.
+- Card count 33 → 54; DEV hand-parse 9 → 28 of 83. The second number is easy to over-read, so
+  every place it appears says it is not an accuracy number.

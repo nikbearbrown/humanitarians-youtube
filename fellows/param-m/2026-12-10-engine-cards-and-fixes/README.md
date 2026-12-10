@@ -1,63 +1,85 @@
-# Physics Engine: 7 formula cards, a solver fix, symbolic scoring
+# Physics Engine: 21 formula cards, two live-bug fixes, symbolic scoring
 
 **Date:** 10 Dec 2026 · **Repo:** [`jashshah127/humanitariansai`](https://github.com/jashshah127/humanitariansai), `physics-engine/` ·
-**Branch:** `param/catch-up` (PR link added here once opened) · **Base:** `d56ca20`
+**Branch:** `param/catch-up` (PR link added here once opened) · **Base:** `d56ca20` (9 Dec)
 
 ## Why
 
-The team's test battery (9 Dec, live app) solved 15 of 23 physics problems. Six of the eight
-misses were problems the engine had no formula card for, so it answered "Unverified" instead of
-solving. This work adds those cards, fixes a solver stall found while testing them, and makes
-the benchmark's symbolic scoring path run for the first time.
+The team's test battery (9 Dec, live app) solved 15 of 23 physics problems. Six of the misses
+were problems the engine had no formula card for, and a separate hand-run found the engine
+reading "mass −4 kg" as 4 kg and still badging the answer Verified. This work adds the missing
+cards, fixes that bug and a second one found while testing, makes the benchmark's symbolic
+scoring run for the first time, and maps the frozen DEV split to show where cards are still missing.
 
 ## What changed
 
-**7 new formula cards** (33 → 40; cards with an independent check 13 → 20). Each is tested
-against the battery's worked answer, a value printed in OpenStax *University Physics*, a case
-that must still decline when an input is missing, and a check that the nearest existing card's
-problems route exactly as before.
+| | Before (`d56ca20`) | After |
+|---|---|---|
+| Formula cards | 33 | **54** |
+| Cards with an independent check (`verify_fn`) | 13 | **34** |
+| CI checks (`eval/ci_check.py`) | 44 | **50**, all passing |
+| DEV problems answered correctly with a hand-written parse (not an accuracy number) | 9 / 83 | **28 / 83** |
+
+**1. Cards for the battery's six "no card" misses (7 cards).** Each is tested against the
+battery's worked answer, a value printed in OpenStax *University Physics*, a case that must
+decline when an input is missing, and a check that the nearest existing card's problems route
+exactly as before.
 
 | Card | Battery case | Battery answer | Textbook check |
 |---|---|---|---|
-| `EM-CAP-PARALLEL-IDENTICAL` | P021 capacitors in parallel | 4 µF, 0.08 J | Vol. 2 Ex. 8.9 (400 J) |
-| `EM-CAP-PARALLEL-THREE` | — | — | Vol. 2 Ex. 8.5 (14.0 µF) |
-| `EM-ELEC-SPHERE-POTENTIAL` | P020 charge on a soap bubble | 1.11×10⁻¹⁰ C | Vol. 2 Ex. 7.11 (1.39 µC) |
-| `EM-CIRC-OHM-DC` | P023 R in a box with L and C, on DC | 1 kΩ | Vol. 2 Ex. 9.8a (3.00 kΩ) |
-| `WAVE-STRING-FIXED` | P018 wave speed on a violin string | 200 m/s | Vol. 1 Ex. 16.7 (57.15 m/s, λ₁₋₃) |
-| `MECH-DYN-INCLINE-UP` | P017 brick sliding up an incline | 0.245 s | Vol. 1 Ex. 6.14 (friction sign flipped) |
+| `EM-CAP-PARALLEL-IDENTICAL` | P021 capacitors in parallel | 4 µF, 0.08 J | Vol. 2 Ex. 8.9 |
+| `EM-CAP-PARALLEL-THREE` | — | — | Vol. 2 Ex. 8.5 |
+| `EM-ELEC-SPHERE-POTENTIAL` | P020 charge on a soap bubble | 1.11×10⁻¹⁰ C | Vol. 2 Ex. 7.11 |
+| `EM-CIRC-OHM-DC` | P023 R in a box with L and C, on DC | 1 kΩ | Vol. 2 Ex. 9.8a |
+| `WAVE-STRING-FIXED` | P018 wave speed on a violin string | 200 m/s | Vol. 1 Ex. 16.7 |
+| `MECH-DYN-INCLINE-UP` | P017 brick sliding up an incline | 0.245 s | Vol. 1 Ex. 6.14 (friction flipped) |
 | `WAVE-ECHO-BEAT` | P022 beats from a fork and its echo | 3.19 Hz | Vol. 1 Ex. 17.8, 17.7 |
 
-**Solver fix (a bug on `main`).** The projectile and slide-down-incline cards returned *no
-answer* at angles like 13° and 37°: exact values such as sin(37π/180) stalled SymPy's solver.
-37° is the common 3-4-5 textbook angle. Numeric angles now use float sin/cos; symbolic angles
-stay exact, so general formulas are unchanged. With the fix, OpenStax Ex. 6.14 (13°, μ = 0.20)
-gives the printed 0.29 m/s². New CI line: `odd angles solve`.
+**2. Cards from the DEV split (14 cards).** A hand reading of all 83 DEV problems
+([`eval/dev_gap_analysis.md`](https://github.com/jashshah127/humanitariansai/blob/main/physics-engine/eval/dev_gap_analysis.md) once merged)
+sorts each into covered / coverable by a new card / out of reach. The 14 cards cover the most
+general coverable ones: string tension and hanging mass, energy in a sound tube, Q from energy
+decay, lossless transmission line, solenoid and gapped-toroid inductance, open/closed pipe
+length, Doppler pass-by and source speed, distance from a point source, stopping force after a
+fall, work to separate an isolated capacitor's plates, and pressure on a charged shell. Each is
+tested against the DEV answer, hand-computed values with other numbers, missing inputs,
+out-of-range inputs, and no-stealing cases; a deliberate mutation test confirmed the checks bite.
+The TEST split was never opened, and no problem text is committed (CC-BY-NC-SA).
 
-**Symbolic answer scoring.** `eval/answer_match.py`'s LaTeX comparison was documented as
-"written but not executed". It now runs (antlr4 4.11 added to requirements so CI runs it too).
-Running it surfaced silent misreads, all fixed: `g(m_1-m_2)` read as a function call, `e^{-bt}`
-and `\pi` read as plain symbols, unit text parsed as variables, and the engine's own `I`, `E`,
-`Q` read as SymPy's imaginary unit / Euler's number. 24 hand-written cases cover equal forms
-and must-not-match errors (sign, factor of 2). The TEST split was not opened.
+**3. Live bug: dropped minus signs (battery V004, V005).** "Mass −4 kg" was read as 4 kg and
+answered Verified; the existing negative-input rule never saw the minus. The grounding check
+now compares the parse with the problem's own text: if the problem writes a minus and the
+parse reads a positive value, the answer is **Needs review** and the message says *"the problem
+writes a minus sign before m1, but it was read as positive"*. 27 cases make sure ranges ("4-6 kg"),
+subtraction, exponents, dates and charge magnitudes raise nothing.
 
-**README restored.** `physics-engine/README.md` had been replaced on 15 Oct by grade-mode patch
-instructions; the overview is back, updated to the current app, docs and open items.
+**4. Bug on `main`: no answer at 13° and 37°.** The projectile and slide-down cards returned
+nothing at common angles (exact sin(37π/180) stalled SymPy). Numeric angles now use floats;
+symbolic angles stay exact. OpenStax Ex. 6.14 (13°) now gives the printed 0.29 m/s².
 
-## Results
+**5. Grounding understands harmonic words and written roots.** "Fundamental" grounds
+`n_harmonic = 1` (only for that variable), and values written as √3/12, \frac{1}{8}, 2π ground
+their numeric value, so battery P017/P018 can be Verified when the parse is right. Overtone
+words stay unverified, because their meaning differs for closed pipes.
 
-`python3 eval/ci_check.py` → **All checks passed** (golden set 16/16, UGPhysics regression 5/5,
-determinism, all 40 cards symbolic, plus the four new lines). `python3 eval/demo.py` → 16/16.
+**6. Symbolic answer scoring runs.** The benchmark's LaTeX comparison was "written but not
+executed". It now runs (antlr4 added to requirements so CI runs it), after fixing silent misreads:
+`g(m_1-m_2)` as a function call, `e^{-bt}` and `\pi` as plain symbols, unit text as variables,
+the engine's `I`, `E`, `Q` as SymPy's imaginary unit and Euler's number. 24 cases.
+
+**7. README restored.** The engine README had been replaced on 15 Oct by grade-mode patch
+instructions; the overview is back and current.
 
 ## Not yet known
 
-- **Live behaviour.** New cards are tested with fixed inputs. Whether the live parser emits
-  their variable names (`C_eq`, `Q_sphere`, `R_dc`, `L_string`, `t_stop`, `f_beat`, …) shows only
-  in the next battery run.
-- **Found while testing, not fixed here:** the grounding check marks `n_harmonic = 1` from the
-  word "fundamental", and `mu = √3/12`, as not written in the problem, so P018 and P017 may show
-  "Needs review" rather than "Verified" (fix belongs in `grounding.py`). And an up-slope problem
-  parsed as asking `a` is answered by the slide-down card with the down-slope value.
-- **Baseline and benchmark numbers:** still not run; they need a model key.
+- **Live behaviour.** Cards are tested with fixed parses. Whether the live parser emits their
+  variable names shows only in the next battery run.
+- **The 28/83 is not an accuracy number.** The parses were written by hand after reading the
+  answers; real misses come mostly from parsing. The honest number needs the benchmark run.
+- **Baseline and benchmark runs** still need a model key (free tier is enough).
+- **Dataset issues found:** DEV CE-21's printed answer is 10× off its own formula; CE-54's
+  printed answer uses a long-solenoid formula on a coil as long as it is wide.
 
-Credit: the battery, the grounding check and the card conventions these build on are the
-team's work (Atharva Dalvi, Shailly, Maitry Dave, Harsh Gujarati, Dhruv; project lead Jash Shah).
+Credit: the battery, the grounding check, the sanity rules and the card conventions this builds
+on are the team's work (Atharva Dalvi, Shailly, Maitry Dave, Harsh Gujarati, Dhruv; project
+lead Jash Shah).
