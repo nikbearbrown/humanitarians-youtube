@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 14 — Recommendation vs real traffic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --ink:#2a1a0e; --red:#C8102E;
+  --secondary:#545454; --border:#D4D4D4; --ochre:#C8860E;
+  --display:'EB Garamond','Garamond',Georgia,serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--white);color:var(--ink);font-family:var(--body);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#deck{width:100%;max-width:1180px;aspect-ratio:16/9;max-height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;padding:clamp(28px,4.2vw,64px);
+  display:none;flex-direction:column;justify-content:center;gap:0.9em;
+}
+.slide.on{display:flex}
+.kicker{
+  font-size:clamp(10px,1.05vw,13px);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red);font-weight:600;margin-bottom:.4em;
+}
+h1{font-family:var(--display);font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.015em}
+h2{font-family:var(--display);font-size:clamp(26px,3.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+p{font-size:clamp(14px,1.55vw,21px);line-height:1.5;max-width:60ch;color:var(--ink)}
+p.sub{color:var(--secondary);font-size:clamp(13px,1.35vw,18px)}
+.lede{font-family:var(--display);font-size:clamp(19px,2.3vw,31px);line-height:1.34;max-width:34ch}
+ul{list-style:none;display:flex;flex-direction:column;gap:.62em;max-width:62ch}
+li{font-size:clamp(13px,1.5vw,20px);line-height:1.45;padding-left:1.15em;position:relative}
+li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:1px;background:var(--red)}
+.rule{height:1px;background:var(--border);margin:.2em 0}
+.big{font-family:var(--display);font-size:clamp(52px,10vw,132px);line-height:.92;color:var(--red);font-weight:600;letter-spacing:-.03em}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,3.4vw,54px);margin-top:.3em}
+.stat{display:flex;flex-direction:column;gap:.18em}
+.stat .n{font-family:var(--display);font-size:clamp(30px,4.6vw,60px);line-height:1;font-weight:600}
+.stat .n.accent{color:var(--red)}
+.stat .l{font-size:clamp(10px,1.05vw,13px);letter-spacing:.09em;text-transform:uppercase;color:var(--secondary)}
+code,.mono{font-family:var(--mono);font-size:.88em;background:#F7F4F0;padding:.1em .34em;border:1px solid var(--border);border-radius:3px}
+.note{border-left:3px solid var(--ochre);padding-left:.9em;color:var(--secondary);font-size:clamp(12px,1.3vw,17px);line-height:1.45;max-width:58ch}
+table{border-collapse:collapse;font-size:clamp(12px,1.4vw,19px);max-width:46em}
+th,td{text-align:left;padding:.42em .95em .42em 0;border-bottom:1px solid var(--border)}
+th{font-size:clamp(10px,1vw,12px);letter-spacing:.09em;text-transform:uppercase;color:var(--secondary);font-weight:600}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.hi{color:var(--red);font-weight:600}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--red);transition:width .22s ease}
+#count{
+  position:fixed;right:18px;bottom:14px;font-family:var(--mono);font-size:11px;
+  color:var(--secondary);letter-spacing:.06em;
+}
+a.commit{color:var(--red);text-decoration:none;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.86em}
+a.commit:hover{border-bottom-color:var(--red)}
+#hint{position:fixed;left:18px;bottom:14px;font-size:11px;color:var(--secondary);letter-spacing:.04em}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --white:#17120d; --ink:#F2EDE6; --secondary:#A69B8E; --border:#3A2F25; --red:#FF5C73;
+  }
+  :root:not([data-theme="light"]) code,:root:not([data-theme="light"]) .mono{background:#221a13}
+}
+@media print{
+  body{overflow:visible;display:block}
+  #deck{max-width:none;aspect-ratio:auto;height:auto}
+  .slide{display:flex!important;position:static;page-break-after:always;min-height:95vh}
+  #bar,#count,#hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main id="deck">
+  <section class="slide on">
+    <div class="kicker">Mycroft · Adaptive Model Routing &amp; Inference Gateway</div>
+    <h1>The recommendation<br>meets real traffic</h1>
+    <div class="rule"></div>
+    <p class="sub">Sprint 14 of 15 · Simbaremuteuro Chinombe · PM Durga Sai Tanmay Sangam</p>
+    <p class="sub"><a class="commit" href="https://github.com/nikbearbrown/mycroft/commit/5fa83a5a7553da8ae1c63e934ff07f356039ea0d">github.com/nikbearbrown/mycroft · commit 5fa83a5</a></p>
+  </section>
+  <section class="slide">
+    <div class="kicker">Progress · 11 real requests · both tiers · one attempt each</div>
+    <table>
+      <tr><th></th><th>cheap</th><th>mid</th></tr>
+      <tr><td>served</td><td class="num">10 <span style="opacity:.6">(1 rate-limited)</span></td><td class="num">11</td></tr>
+      <tr><td><strong>check passed</strong></td><td class="num hi">4/10 — 40%</td><td class="num hi">7/11 — 64%</td></tr>
+      <tr><td>mean per request</td><td class="num">$0.000269</td><td class="num">$0.000548</td></tr>
+      <tr><td>p50 latency</td><td class="num">1,237 ms</td><td class="num">2,110 ms</td></tr>
+    </table>
+    <p>The benchmark put the tiers <strong>6 points</strong> apart. Real work puts them <strong>24</strong>. Same direction, four times wider.</p>
+    <p class="note">But four of 21 calls truncated at exactly 1,024 — the budget I set last sprint from three samples. Excluding truncation: cheap 50%, mid 78%. Break-even flips on a $0.000006 margin.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">Progress · the verdict, stated exactly</div>
+    <h2>Suspended, not withdrawn</h2>
+    <ul>
+      <li><strong>Suspended for <span class="mono">contradiction_report</span></strong> — pending re-measurement at a corrected budget</li>
+      <li><strong>Unchanged for the six benchmark task types</strong> — nothing new measured there</li>
+      <li>Neither the 40/64 split nor the break-even result is quotable until the budget is fixed</li>
+      <li>These are <em>check-pass rates, not correctness</em> — no answer key exists for real requests</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">STEM topic · prefill-decode disaggregation</div>
+    <h2>Why split one job onto two pools of GPUs?</h2>
+    <p class="lede">Prefill is compute-bound. Decode is memory-bound. Share a GPU and they fight for the same resource at the same moment.</p>
+    <ul>
+      <li><strong>Two pools</strong> — compute-heavy for prefill, memory-heavy for decode, each tuned to its own bottleneck instead of compromising between both</li>
+      <li><strong>The bill it creates:</strong> decode cannot start until the KV cache prefill just computed arrives on the decode machine</li>
+      <li>Mooncake streams each layer's cache over RDMA as that layer finishes, overlapped with its own computation — so the transfer starts before prefill does. A scheduler it calls the <em>Conductor</em> pairs the instances per request</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">STEM topic · the takeaway</div>
+    <h2>Two systems, same direction — the size is yours to measure</h2>
+    <table>
+      <tr><th>System</th><th>Reported</th></tr>
+      <tr><td>DistServe vs. a coupled baseline</td><td class="num">7.4× more requests · 12.6× tighter SLO</td></tr>
+      <tr><td>Mooncake, in simulation</td><td class="num">up to 525% more throughput</td></tr>
+      <tr><td>Mooncake, Kimi production traffic</td><td class="num hi">75% more requests handled</td></tr>
+    </table>
+    <p class="note"><strong>Not free:</strong> the KV cache crosses a network for every request, fast enough that the transfer does not eat the savings. Measure the collision on one shared GPU first — chunking the prefill closes much of the gap for a fraction of the complexity. The DistServe pair still needs a check on whether both figures hold at once.</p>
+  </section>
+</main>
+<div id="count"></div>
+<div id="hint">← → to navigate</div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0,
+      bar=document.getElementById('bar'),c=document.getElementById('count');
+  function go(n){
+    i=Math.max(0,Math.min(s.length-1,n));
+    s.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    bar.style.width=((i+1)/s.length*100)+'%';
+    c.textContent=(i+1)+' / '+s.length;
+    try{location.hash=i?'#'+(i+1):''}catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(s.length-1)}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    go(e.clientX<innerWidth*0.28?i-1:i+1);
+  });
+  var h=parseInt((location.hash||'').slice(1),10);
+  go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

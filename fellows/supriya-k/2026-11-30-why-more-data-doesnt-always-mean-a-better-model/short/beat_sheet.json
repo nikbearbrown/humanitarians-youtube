@@ -1,0 +1,541 @@
+{
+  "metadata": {
+    "skill": "cli-explainer",
+    "tool": "claude",
+    "persona": "none",
+    "narrator_identity": "Supriya",
+    "channel": null,
+    "channel_title": "",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "typography": {
+      "serif": "EB Garamond",
+      "sans": "Montserrat",
+      "mono": "PT Mono"
+    },
+    "aspect_ratio": "9:16",
+    "resolution": "3840x2160",
+    "resolution_note": "4K target. compile.py --height 2160 (16:9) / --height 3840 (9:16), opt-in --vbitrate on both final encodes. ffprobe each master; if bitrate undershoots on flat frames, STOP and flag to Supriya — no padding without approval.",
+    "no_paid_services": true,
+    "shorts_length_flag": "NO shortened 9:16. ./art shorts must report 'under the cap → full reformat, no beats cut'. If measured audio exceeds ~170s, STOP and re-tighten — never drop a beat.",
+    "code_layout_note": "On-screen py/ excerpts ≤35-char lines, ≤17 lines (ClaudeCodeBeat fit floor), double blank lines collapsed.",
+    "composer_scale_note": "16:9 composer beats use ClaudeComposerAsk scale 1.5. ClaudeComposerAsk916 ignores it.",
+    "title": "Why More Data Doesn't Always Mean a Better Model",
+    "slug": "why-more-data-doesnt-always-mean-a-better-model-short",
+    "topic": "DIABETES DATA · SCIKIT-LEARN · 442 PATIENTS",
+    "register": "plain language, no unexplained jargon; overfitting (learning noise as a rule) and when more data helps, stated precisely",
+    "source": [
+      "py/data.py (scikit-learn diabetes data, 442 patients, Efron et al. 2004), py/models.py (line, tree 3 levels, tree no limit; average miss), py/fit_bmi.py (BMI only, 30 / 412, seed 6), py/more_data.py (all ten measurements, 30/100/300, medians over 50 splits) — scikit-learn 1.6.0; outputs in py/*.out, byte-identical on re-run.",
+      "Sources: James et al., ISLR 2nd ed. pp. 22, 32; scikit-learn User Guide §1.10, §3.1, §3.5; Efron et al. 2004 — see FACTCHECK.md."
+    ],
+    "description": "Why a model can ace the data it learned from and fail on new data: real diabetes patients, a straight line against a tree that memorises, and what ten times more data did (and didn't) fix.",
+    "date": "2026-12-05",
+    "gate_p": "PASS",
+    "gate_p_note": "Signed by Supriya Kushwaha 2026-12-05 (PEDAGOGY.md, given in session chat). Plan flags A–F approved as suggested; G, H: no change.",
+    "note": "CLI-explainer, 15-beat spine (two build cycles + explain/output beats). Branding (PM): exact intro; visible 'Supriya' on every beat. 50-split medians for every more-data claim; the single split only for B01/B04/B05 (decision 3). Every demo number is parsed from py/*.out.",
+    "final_filenames": {
+      "16:9": "2026-11-30-why-more-data-doesnt-always-mean-a-better-model.mp4",
+      "9:16": "2026-11-30-why-more-data-doesnt-always-mean-a-better-model-vertical.mp4"
+    },
+    "total_estimated_duration_seconds": 164.38,
+    "build": {
+      "at": "2026-12-05T23:12:50",
+      "cut": "master",
+      "filled": 16,
+      "of": 16,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'ClaudeComposerAsk916' — COLD OPEN LAW wants ClaudeComposerAsk",
+        "END: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    },
+    "fit": "crop",
+    "kind": "short",
+    "reformat": "center-cut, focus-aware; pantry/<bid>-916.* is the human replacement slot; -916 overrides honored",
+    "derived_from": "why-more-data-doesnt-always-mean-a-better-model",
+    "dropped_beats": [],
+    "playlist_short": "Shorts"
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW — exact required intro (PM).",
+      "narration_text": "Hi, I am Supriya and this video is about why a model can ace the data it learned from, fail on new data, and why more data doesn't always fix it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "command": "claude \"why does my model score perfectly in training and badly on new data?\"",
+            "topic": "DIABETES DATA · SCIKIT-LEARN · 442 PATIENTS",
+            "segment": "More Data, Better Model?",
+            "greeting": "Hi, I am Supriya",
+            "runningText": "looking at the data…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5,
+            "output": [
+              "it memorised the noise",
+              "test it on data it never saw"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "estimated_duration_s": 12.7,
+      "actual_duration_s": 9.15,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "PROBLEM",
+      "role_note": "Manim — perfect on the 30 it learned from (0.0), 71.4 on new patients",
+      "narration_text": "Four hundred forty-two real patients, each with a diabetes progression score a year later. One model learned from thirty of them and predicts their scores perfectly. On patients it hasn't seen, it misses by seventy-one points.",
+      "visual_intent": "\"442 patients · 10 measurements · progression score 25–346\" (`data.out`). Then one model, two numbers (`more_data.out`, 30 patients, the picture's split): \"on the 30 it learned from: average miss **0.0**\" → \"on 412 new patients: **71.4**\". Chip \"scikit-learn diabetes data · Efron et al. 2004\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B01_PerfectThenWrong",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "estimated_duration_s": 14.6,
+      "actual_duration_s": 14.57,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_PerfectThenWrong",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "CLI",
+      "role_note": "Cycle 1 ask — two models, 30 patients' BMI",
+      "narration_text": "The ask. Fit two models to thirty patients' BMI, then test both on everyone else.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "command": "claude \"fit a straight line and an unlimited tree to 30 patients' BMI, then test both on everyone else\"",
+            "topic": "DIABETES DATA · SCIKIT-LEARN · 442 PATIENTS",
+            "segment": "Line vs Tree",
+            "greeting": "The ask,",
+            "runningText": "fitting 30 patients…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "estimated_duration_s": 6.6,
+      "actual_duration_s": 5.67,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 1, the actual code: py/models.py lines 14–30 verbatim (double blank lines collapsed).",
+      "narration_text": "One is a straight line. The other is a tree: it sorts patients with yes-or-no questions, and with no limit it keeps going until each patient has their own answer.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat916",
+          "props": {
+            "title": "models.py",
+            "code": "def models():\n    return {\n        \"straight line\":\n            LinearRegression(),\n        \"tree, 3 levels\":\n            DecisionTreeRegressor(\n                max_depth=3,\n                random_state=0),\n        \"tree, no limit\":\n            DecisionTreeRegressor(\n                random_state=0)}\n\ndef score(m, Xtr, Xte, ytr, yte):\n    p = m.fit(Xtr, ytr).predict\n    return (miss(ytr, p(Xtr)),\n            miss(yte, p(Xte)))",
+            "sparkLine": "Score it twice.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "estimated_duration_s": 12.3,
+      "actual_duration_s": 10.11,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "OUTPUT",
+      "role_note": "Manim — the real fitted line and staircase; 412 held-back patients",
+      "narration_text": "Here they are, really fitted. The line follows the trend; the unlimited tree is a staircase through the dots. On its own thirty patients it misses by eleven points, the line by fifty-three. On four hundred twelve new patients, the line misses by fifty-two, the tree by about seventy.",
+      "visual_intent": "the real fit (`fit_bmi.out`): BMI across, score up; the 30 training patients as dots; the straight line; the tree's staircase through the dots. Then the 412 held-back patients fade in behind. Two score cards: line **53.0 → 52.1**, unlimited tree **10.7 → 70.5** (\"learned from → new\"). Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B04_ThePicture",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "estimated_duration_s": 19.6,
+      "actual_duration_s": 18.2,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_ThePicture",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "EXPLAIN",
+      "role_note": "Manim — noise: same BMI 27.0, scores 277 · 67 · 109",
+      "narration_text": "Look at three patients with exactly the same BMI: scores of two hundred seventy-seven, sixty-seven, and one hundred nine. BMI can't explain that; it's noise. A flexible enough model learns the noise as a rule, and new patients don't follow it. That's overfitting.",
+      "visual_intent": "the three real patients at BMI 27.0 (`fit_bmi.out`), scores 277 · 67 · 109, highlighted on the scatter. Quote chip, ISLR: \"picking up some patterns that are just caused by random chance\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B05_Noise",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "estimated_duration_s": 17.3,
+      "actual_duration_s": 17.73,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim:B05_Noise",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "EXPLAIN",
+      "role_note": "Manim — the honest test: patients it never saw",
+      "narration_text": "So the only honest test is patients the model never saw. A score on its own training data measures memory, not skill.",
+      "visual_intent": "\"learned from\" vs \"never saw\" as two piles. Quote chip, scikit-learn: \"would have a perfect score but would fail to predict anything useful on yet-unseen data\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B06_HonestTest",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "estimated_duration_s": 9.3,
+      "actual_duration_s": 7.59,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim:B06_HonestTest",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLI",
+      "role_note": "Cycle 2 — the change (revision)",
+      "narration_text": "The change. Give the models more data: thirty, then a hundred, then three hundred patients, using all ten measurements, over fifty different random splits.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "command": "claude \"give each model 30, 100, then 300 patients, all ten measurements, and test on the rest; repeat over 50 splits\"",
+            "topic": "DIABETES DATA · SCIKIT-LEARN · 442 PATIENTS",
+            "segment": "More Data",
+            "greeting": "The change,",
+            "runningText": "updating…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "estimated_duration_s": 10.0,
+      "actual_duration_s": 9.47,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 2, the actual code: py/more_data.py lines 11–24 verbatim.",
+      "narration_text": "Fifty splits, so no lucky draw decides the result. We keep the middle value for each model.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat916",
+          "props": {
+            "title": "more_data.py",
+            "code": "def medians(n, runs=50):\n    # 50 different random splits,\n    # so no lucky split decides it\n    ms = models()\n    res = {k: [] for k in ms}\n    for s in range(runs):\n        part = split(ALL, n, s)\n        for k, m in ms.items():\n            r = score(m, *part)\n            res[k].append(r)\n    out = {}\n    for k, v in res.items():\n        out[k] = np.median(v, 0)\n    return out",
+            "sparkLine": "No lucky split.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "estimated_duration_s": 7.3,
+      "actual_duration_s": 5.85,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "OUTPUT",
+      "role_note": "Manim — 30/100/300 medians: tree 0.0 train, 65.8→63.4 new; line 55.1→44.6",
+      "narration_text": "The unlimited tree is perfect on its own patients every time: a miss of zero. On new patients: sixty-six, then sixty-four, then sixty-three. The straight line: fifty-five, forty-six, forty-five.",
+      "visual_intent": "three groups of bars from `more_data.out` (medians of 50): unlimited tree \"learned from 0.0 · 0.0 · 0.0\", \"new 65.8 · 63.6 · 63.4\"; straight line \"new 55.1 · 46.3 · 44.6\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B09_MoreData",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "estimated_duration_s": 12.0,
+      "actual_duration_s": 13.61,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B09.mp4",
+        "filled_by": "manim:B09_MoreData",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "OUTPUT",
+      "role_note": "Manim — the catch: about 2 points; 63.4 > 55.1",
+      "narration_text": "Here's the catch. Ten times the data made the tree only about two points better, and it still missed by more than the straight line trained on just thirty.",
+      "visual_intent": "\"30 → 300 patients: 65.8 → 63.4 (about 2 points)\" for the unlimited tree; then \"tree with 300: 63.4 > line with 30: 55.1\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B10_TheCatch",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "estimated_duration_s": 12.0,
+      "actual_duration_s": 8.81,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B10.mp4",
+        "filled_by": "manim:B10_TheCatch",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "EXPLAIN",
+      "role_note": "Manim — gaps; the fix: 3 levels 61.7→50.2",
+      "narration_text": "The line can't memorize, so more patients pull it toward the real trend. The unlimited tree memorizes the new patients too, noise and all. The fix is to limit it: stopped at three questions, it misses by fifty.",
+      "visual_intent": "the line's gap closing (learned-from vs new: 34.8 vs 55.1 → 42.9 vs 44.6); the unlimited tree's gap staying (0.0 vs 63.4). Then \"tree, 3 levels: 61.7 → 54.0 → 50.2\". Chip, scikit-learn: \"setting the maximum depth of the tree [is] necessary to avoid this problem\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B11_TheFix",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B11.mp3",
+      "estimated_duration_s": 15.4,
+      "actual_duration_s": 13.95,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B11.mp4",
+        "filled_by": "manim:B11_TheFix",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SUMMARY",
+      "role_note": "Manim — three lines",
+      "narration_text": "So judge a model on data it hasn't seen. More data helps a model that has to find the pattern. A model that can memorize everything mostly memorizes more.",
+      "visual_intent": "three lines: \"test on data it never saw\" · \"more data helps a model that must find the pattern\" · \"a model that can memorise everything mostly memorises more\". Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B12_JudgeOnNew",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B12.mp3",
+      "estimated_duration_s": 12.0,
+      "actual_duration_s": 10.33,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B12.mp4",
+        "filled_by": "manim:B12_JudgeOnNew",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "NEXT STEPS",
+      "role_note": "HANDOFF LAW — 'Your turn.' prompt, read aloud and discussed",
+      "narration_text": "Your turn. Paste this into Claude: split my data, fit a simple and a flexible model, and show each one's error on the training part and on the held-back part. Watch for the gap.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "command": "claude \"split my data, fit a simple and a flexible model, and show each one's error on the training part and on the held-back part\"",
+            "topic": "DIABETES DATA · SCIKIT-LEARN · 442 PATIENTS",
+            "segment": "Your Own Gap",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B13.mp3",
+      "estimated_duration_s": 13.9,
+      "actual_duration_s": 10.94,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "OUTRO",
+      "role_note": "title-restate outro — LAST beat. Full-size visible handle 'Supriya'.",
+      "narration_text": "Why more data doesn't always mean a better model. I am Supriya.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutroFilled916",
+          "props": {
+            "title": "Why More Data Doesn't Always Mean a Better Model",
+            "handle": "Supriya",
+            "subline": "Built with Claude.",
+            "scale": 1.1
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B14.mp3",
+      "estimated_duration_s": 5.4,
+      "actual_duration_s": 3.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T23:12:50"
+      },
+      "outro_scale_note": "1.1 for the long portrait title (checked by Gate V on the clean master)."
+    },
+    {
+      "beat_id": "END",
+      "narration_text": "",
+      "actual_duration_s": 4.5,
+      "audio_file": "mp3/beat-END.mp3",
+      "shot": {
+        "type": "CARD",
+        "source": "own",
+        "motion": "hold",
+        "treatment": "none"
+      },
+      "card": {
+        "handle": "Supriya",
+        "next": "",
+        "silent": true
+      },
+      "build": {
+        "status": "STILL",
+        "src": "media/END.png",
+        "filled_by": "still",
+        "at": "2026-12-05T23:12:50"
+      }
+    }
+  ]
+}

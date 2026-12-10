@@ -1,0 +1,2 @@
+# SHOTLIST
+B00 Composer · B01 LessonExcerpt (stricter protocol) · B02 LessonExcerpt (more agents, fair baselines) · B03 LessonExcerpt (held-out final test, perfect games) · B04 EvidenceBars (CartPole same move: certified / tree / hand rule / random) · B05 LessonExcerpt (MountainCar float32 ties) · B06 LessonExcerpt (where programs disagree) · B07 LessonExcerpt (explorer app) · B08 AgentToolLoop (tighter bounds → fold more → rounding vs pruning → short + exact) · B09 handoff · B10 outro. No open slots.

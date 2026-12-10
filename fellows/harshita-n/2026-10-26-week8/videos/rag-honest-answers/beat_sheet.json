@@ -1,0 +1,483 @@
+{
+  "metadata": {
+    "slug": "rag-honest-answers",
+    "title": "Why RAG Changes What an AI Product Can Honestly Answer",
+    "topic": "RAG (retrieval-augmented generation) means that before a model answers, a system searches real documents or data and feeds the relevant pieces into the model, instead of the model answering purely from patterns memorized at training time. Without RAG, a model is just recalling patterns — it can sound completely confident while stating something outdated or invented, because nothing was checked against anything real. With RAG, the answer is grounded in something retrieved in real time, so the product can show its source instead of a bare assertion. Whether to show sources, what to do when retrieval finds nothing, and whether to answer anyway or say 'I don't know' are explicit product design decisions, not backend defaults. RAG doesn't eliminate wrong answers — it changes the kind, from invented to misretrieved — so real failure design is still required.",
+    "purpose": "ai-explainer — ~3min cut (8 beats), 16:9 landscape. Technical topic (RAG as a real architecture pattern) — accuracy checked against standard, stable, well-established RAG literature and product practice. See FACTCHECK.md. Extra attention paid to visual polish and Gate V density per explicit user request: 5 of 8 beats are new, richly-detailed Manim diagrams (not sparse single-element scenes), reusing one consistent pipeline visual language across B01/B02/B03 for continuity.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — RAG explained accurately as a real architecture pattern, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (retrieval-augmented generation is standard, well-established terminology, consistent across the RAG literature and every major vendor's documentation). No specific product, vendor, or dataset is named. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 landscape — matches temperature-and-ux and context-windows-design's landscape base."
+    },
+    "total_estimated_duration_seconds": 181,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 3:01 against the ~3min ask.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk cold open: the framing question",
+      "WHAT RAG ACTUALLY IS — retrieval pipeline diagram",
+      "THE HONESTY PROBLEM WITHOUT RAG — the missing-lookup gap diagram",
+      "WHAT RAG CHANGES — the same pipeline, now with a citation",
+      "WHY THIS IS A DESIGN DECISION — the 3-way decision fork",
+      "THE HONESTY TRADEOFF — invented vs. misretrieved, two failure cards",
+      "TAKEAWAY — 'here's where I got this' vs. 'trust me'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 2,
+      "remotion_new": 0,
+      "manim_new": 5,
+      "body_total": 8,
+      "note": "Gate L run before drafting (2026-11-20): searched 'retrieval augmented generation pipeline diagram', 'document search citation source diagram', 'query documents model answer flow', 'decision tree branch fork diagram yes no', 'knowledge base lookup grounding diagram'. Leads found (AlgArtPipeline, SkillTeardownPipeline, CwcMemoryRetrieval, MusiniqueSortBranch, etc.) are all reel-local bespoke diagrams built for unrelated prior content (other skills/case studies) — none is a generic, reusable RAG/retrieval component, so this is a genuine miss, not reuse. Per the user's explicit request this time ('pay extra attention to visual polish and Gate V density... widen/enhance any new component layouts rather than leaving them sparse'), 5 of the 7 body beats (B01-B05) were built as new, intentionally rich Manim diagrams rather than defaulting to text cards: a retrieval pipeline (B01), a contrasting no-retrieval gap (B02, visually rhymes with B01's pipeline), the same pipeline with a citation attached (B03), a 3-level product-decision fork (B04), and a two-card failure-mode comparison (B05). Only B06 (takeaway) uses FormACard text, since it's an argumentative closing line rather than a mechanism. B00 is ClaudeComposerAsk (cold open), B07 is ClaudeTitleOutro (close) — both real, already-registered components, matching the COLD OPEN LAW convention established in prior reels."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 5 new Manim scenes live in scenes.py (B01_RagPipeline, B02_NoRetrievalGap, B03_RagPipelineWithCitation, B04_DesignForkDiagram, B05_WrongAnswerTypes) — all pass Gate A static pre-flight clean on first check. All document icons and pipeline labels are schematic placeholders (QUERY/RETRIEVAL/MODEL/ANSWER, generic doc cards) — no invented real file names, real retrieved text, or real product names anywhere. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-20T15:10:54",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 12,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: why does RAG change what an AI product can honestly answer? It comes down to one extra step most people never see.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the one-extra-step reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why does RAG change what an AI product can honestly answer?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Why RAG Changes What an AI Product Can Honestly Answer",
+            "runningText": "checking where the answer comes from…",
+            "output": [
+              "It comes down to one extra step —",
+              "before the model ever answers,",
+              "it goes and looks something up."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-20T21:49:35.201916+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 13.08,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 13.083333333333334
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT RAG ACTUALLY IS",
+      "estimated_duration_s": 33,
+      "narration_text": "RAG stands for retrieval-augmented generation. Here's what that actually means: before the model answers, the system searches real documents or data — your product's own knowledge base, a set of support articles, a live database — and pulls out whatever's actually relevant to the question. Those pieces get fed into the model alongside the question itself. So instead of answering purely from patterns it memorized months ago during training, the model is answering with real material that was just retrieved, sitting right in front of it, in that exact moment.",
+      "new_visual_element": "Retrieval pipeline diagram: QUERY → RETRIEVAL → relevant docs pulled from a stack → MODEL → ANSWER",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "QUERY chip fades in; arrow grows to a RETRIEVAL chip (terracotta) — caption: 'searches real documents or data'"
+          },
+          {
+            "at": 0.35,
+            "event": "arrow grows to a small stack of 3 generic document cards; the middle one highlights terracotta — caption: 'pulls out what's actually relevant'"
+          },
+          {
+            "at": 0.6,
+            "event": "arrow grows from the highlighted doc to a MODEL chip — caption: 'fed in alongside the question'"
+          },
+          {
+            "at": 0.85,
+            "event": "arrow grows to an ANSWER chip; verdict line: 'grounded in real material — not just memory'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 35.22,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 35.25,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_RagPipeline",
+        "production_viz": {
+          "label": "look it up, then answer",
+          "mechanic": "5-node schematic pipeline (query/retrieval/docs/model/answer), one stage revealed at a time with captions",
+          "note": "Gate L confirmed no generic reusable RAG-pipeline component — built new, schematic only (no invented file names or retrieved text). Reused across B02/B03 for visual continuity."
+        }
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "THE HONESTY PROBLEM WITHOUT RAG",
+      "estimated_duration_s": 35,
+      "narration_text": "Without that step, a model is just recalling patterns from what it was trained on, whenever that training happened to end. And that's the honesty problem: it can sound completely confident while stating something that's outdated, slightly wrong, or flat-out invented — because nothing it just said was actually checked against anything real. It isn't lying on purpose. It's doing exactly what it was built to do: predict a plausible next word. Confidence and correctness are two very different things, and a model with no retrieval only ever gives you one of them for certain.",
+      "new_visual_element": "Contrast diagram: the same row position where RETRIEVAL/DOCS sat is now a dashed, empty gap — nothing looked up",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "TRAINING DATA chip fades in — caption: 'from however long ago training ended'"
+          },
+          {
+            "at": 0.3,
+            "event": "arrow grows to a dashed, empty 'no lookup' chip — the gap where retrieval/docs sat in the prior beat"
+          },
+          {
+            "at": 0.5,
+            "event": "arrow grows to a MODEL chip — caption: 'nothing was just checked against anything real'"
+          },
+          {
+            "at": 0.75,
+            "event": "arrow grows to an ANSWER chip; a terracotta '?' badge pops in above it — label: 'sounds completely confident'"
+          },
+          {
+            "at": 0.95,
+            "event": "verdict line: 'confidence and correctness are two different things'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 33.87,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 33.875,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_NoRetrievalGap",
+        "production_viz": {
+          "label": "just recalling a pattern",
+          "mechanic": "same node row as B01 but the retrieval/docs stage is a dashed empty gap; a warning badge flags the ungrounded answer",
+          "note": "Gate L confirmed no reusable component — built new, deliberately visually rhymes with B01's layout to make the missing step legible."
+        }
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "WHAT RAG CHANGES",
+      "estimated_duration_s": 18,
+      "narration_text": "RAG changes that. Now the answer is grounded in something retrieved in real time, which means the product can actually show its work — a citation, a document snippet, a link straight back to the source — instead of a bare assertion you're just supposed to trust on faith.",
+      "new_visual_element": "The B01 pipeline, already assembled, with a citation chip attached beneath ANSWER",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "the full QUERY→RETRIEVAL→MODEL→ANSWER pipeline fades in already-formed (abbreviated, shorter beat)"
+          },
+          {
+            "at": 0.4,
+            "event": "a thin line drops from ANSWER to a new '[1] source snippet' chip"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'a citation, instead of a bare assertion'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 17.43,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 17.458333333333332,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_RagPipelineWithCitation",
+        "production_viz": {
+          "label": "here's where I got this",
+          "mechanic": "same pipeline as B01, condensed, with a source-citation chip newly attached to the output",
+          "note": "Gate L confirmed no reusable component — built new, intentionally reuses B01's visual language for continuity rather than a new diagram grammar."
+        }
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "WHY THIS IS A DESIGN DECISION",
+      "estimated_duration_s": 36,
+      "narration_text": "This is where it stops being a backend detail and becomes a real design decision. Whether to show the source to the user, or quietly keep it behind the scenes. What to do when retrieval comes back empty, with nothing in the knowledge base actually relevant to what was asked. Whether the product answers anyway and hopes for the best, or says plainly, I don't know, I couldn't find anything on that. None of that happens automatically — every one of those is a choice somebody on the product team has to actually sit down and make.",
+      "new_visual_element": "3-level decision-fork diagram: retrieval runs → found relevant / found nothing → show source / answer anyway / say I don't know",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a 'RETRIEVAL RUNS' chip appears at the top"
+          },
+          {
+            "at": 0.2,
+            "event": "two branches fan out: 'found relevant docs' (solid) and 'found nothing' (dashed) — caption: 'whether to show the source to the user'"
+          },
+          {
+            "at": 0.45,
+            "event": "'found relevant docs' branches down to 'show source + answer' — caption: 'what to do when nothing's actually relevant'"
+          },
+          {
+            "at": 0.65,
+            "event": "'found nothing' forks into 'answer anyway' (dashed, tagged 'risky') and 'say I don't know' (solid, tagged 'safer')"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict line: 'every one of these is a choice someone has to make'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 31.95,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 31.958333333333332,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_DesignForkDiagram",
+        "production_viz": {
+          "label": "three choices, not one setting",
+          "mechanic": "3-level schematic decision tree; leaf nodes tagged risky/safer, not a real UI mockup",
+          "note": "Gate L confirmed no reusable decision-tree component fits this specific content — built new."
+        }
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "THE HONESTY TRADEOFF",
+      "estimated_duration_s": 29,
+      "narration_text": "RAG doesn't eliminate wrong answers. It changes the kind of wrong answer you get. Without retrieval, a wrong answer is invented out of nowhere, built from nothing but a statistical guess. With retrieval, a wrong answer is misretrieved — grounded in the wrong document, an outdated file, or a passage that technically matched the keywords but missed the actual point. The product still needs real failure design for when retrieval gets it wrong, not only for when the model does.",
+      "new_visual_element": "Two side-by-side failure cards: INVENTED (dashed, no source) vs. MISRETRIEVED (a doc icon marked wrong)",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a dashed 'INVENTED' card fades in on the left — caption: 'built from nothing, a statistical guess'"
+          },
+          {
+            "at": 0.3,
+            "event": "a solid 'MISRETRIEVED' card fades in on the right, with a small doc icon marked with an ✕ — caption: 'grounded in the wrong document'"
+          },
+          {
+            "at": 0.55,
+            "event": "header: 'STILL WRONG — just differently so'"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'real failure design has to cover both'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 27.67,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 27.708333333333332,
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_WrongAnswerTypes",
+        "production_viz": {
+          "label": "two different kinds of wrong",
+          "mechanic": "two-card schematic comparison; dashed/ghost styling for 'invented', solid card with a marked doc icon for 'misretrieved'",
+          "note": "Gate L confirmed no reusable comparison-card component fits this content — built new."
+        }
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 13,
+      "narration_text": "RAG is what lets a product say, here's where I got this — instead of just, trust me. That distinction isn't only technical. It's a UX decision, as much as anything else you'll ever design.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'RAG is what lets a product say,'"
+          },
+          {
+            "at": 0.2,
+            "event": "line 2 types in: '\"here's where I got this\" —'"
+          },
+          {
+            "at": 0.4,
+            "event": "line 3 types in: 'instead of just, \"trust me.\"'"
+          },
+          {
+            "at": 0.62,
+            "event": "line 4 types in: 'That distinction isn't only technical.'"
+          },
+          {
+            "at": 0.82,
+            "event": "line 5 types in: 'It's a UX decision,'"
+          },
+          {
+            "at": 0.94,
+            "event": "line 6 types in: 'as much as anything else you'll design.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "RAG is what lets a product say,",
+              "\"here's where I got this\" —",
+              "instead of just, \"trust me.\"",
+              "That distinction isn't only technical.",
+              "It's a UX decision,",
+              "as much as anything else you'll design."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-20T21:53:26.241328+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 11.99,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 12.0
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 5,
+      "narration_text": "Why RAG Changes What an AI Product Can Honestly Answer. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why RAG Changes What an AI Product Can Honestly Answer",
+            "slug": "rag-honest-answers"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-20T21:54:01.647424+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 5.63,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-20T15:10:54"
+      },
+      "render_duration_s": 5.666666666666667
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "_": "AI Debt Tracker, WEEK 8. Every on-screen number in this reel is read from here by build_beat_sheet.py. Nothing is typed into a scene. Transcribed from the author's own saved results: pantry/adt-w8-once.svg, adt-w8-results.svg, adt-w8-where.svg, adt-w8-groups.svg, the note block and source table in narration_script.md, and description.txt. All 16 bars across the four figures were recomputed as ratios and had to agree with their printed values before any number here was accepted.",
+
+  "run": {
+    "what": "the test split, held back since week 1",
+    "how": "v1 exactly as frozen, 400 quarters nobody had run",
+    "when": "quarters to June 2026",
+    "rows": [
+      { "label": "Episodes completed", "got": 400, "of": 400, "hot": false, "note": "every test quarter, run once" },
+      { "label": "Company records valid", "got": 398, "of": 400, "hot": true, "note": "the signal contract refused two" },
+      { "label": "Sector records valid", "got": 12, "of": 12, "hot": false, "note": "" }
+    ],
+    "crashes": 0,
+    "minutes": 276,
+    "sessions": [47, 43, 185],
+    "sessions_note": "Session lengths are rounded to the minute, so they do not add to the total exactly.",
+    "stops": 2,
+    "stop_what": "stopped by the system for low memory, after 34 quarters and again after 81",
+    "resume": "Each resume skipped finished quarters and continued the rest from checkpoints: every quarter ran once.",
+    "headline": "0 crashes. 276 minutes over 3 sessions.",
+    "once": "The test split only counts if you open it once.",
+    "frozen": "Before every run: 48 files hashed, 0 changed, the week 7 grader amendment logged, the model digest the same.",
+    "split": { "ai": 25, "ai_quarters": 100, "other": 75, "other_quarters": 300 }
+  },
+
+  "table": {
+    "name": "the week 8 check — the complete results table",
+    "graded": "329 of the 400 quarters graded bond by bond",
+    "graded_n": 329,
+    "td_of": 358,
+    "td_label": "Total debt within 2%",
+    "td_note": "of the 358 quarters gradable on total debt — a different population from the 329",
+    "intervals": "paired 95% bootstrap intervals",
+    "rows": [
+      { "key": "b1", "label": "B1 regex, applied naively", "note": "B0's starting ledger, then the filings v1's triage kept, read by regex", "hot": false, "recall": 0.957, "precision": 0.927, "td": 174 },
+      { "key": "a4", "label": "A4 v1, oracle start", "note": "not a system you could run: its starting ledger is borrowed from the answer key", "hot": false, "recall": 0.957, "precision": 0.914, "td": 169 },
+      { "key": "b0", "label": "B0 carry forward", "note": "last quarter's report, copied forward. The floor.", "hot": false, "recall": 0.916, "precision": 0.926, "td": 163 },
+      { "key": "v1", "label": "v1, the full agent", "note": "the tracker, exactly as frozen in week 7", "hot": true, "recall": 0.738, "precision": 0.910, "td": 133 }
+    ],
+    "b2": { "label": "B2, one model call per document", "recall": 0.933, "where": "on the 25 AI companies only, so it is not in the table" },
+    "verdict": "v1 is last on every measure it is graded on."
+  },
+
+  "floor": {
+    "scale": { "min": -28, "max": 28 },
+    "zero_label": "no difference",
+    "bands": [
+      {
+        "name": "v1 − carry forward (B0)",
+        "point": -17.8, "lo": -22.8, "hi": -13.2, "hot": true,
+        "read": "entirely below zero"
+      },
+      {
+        "name": "oracle start − v1",
+        "point": 21.9, "lo": 17.4, "hi": 26.8, "hot": false,
+        "read": "entirely above zero"
+      }
+    ],
+    "verdict": "Neither interval touches zero.",
+    "shown": "Last week every interval crossed zero and the honest sentence was \"no difference shown\". This week they do not, so the loss is real — and so is where it comes from.",
+    "cause": "Given B0's starting ledger, the same readings of the same filings find 95.7%. The quarter's filings are not the problem."
+  },
+
+  "causes": {
+    "total": 801,
+    "what": "bonds v1 misses that the oracle start finds",
+    "rows": [
+      { "label": "Bonds read without a due year", "n": 483, "hot": true, "id": "P69" },
+      { "label": "Bonds read with years, still missed", "n": 159, "hot": false, "id": "" },
+      { "label": "No debt table found", "n": 78, "hot": false, "id": "" },
+      { "label": "No bonds read", "n": 43, "hot": false, "id": "" },
+      { "label": "A different opening report", "n": 38, "hot": false, "id": "" }
+    ],
+    "example": { "who": "Mastercard", "got": 24, "of": 24, "what": "bonds found, with their coupons and their amounts. Not one with a year." },
+    "ledgers": { "noyear": 1529, "bonds": 4700, "of": 400, "what": "in all 400 opening ledgers had no year" },
+    "where": "The 483 are in the 81 episodes where half or more of the opening bonds have no year.",
+    "classes": "The five classes are computed by code. Why the years go missing is the author's reading of the ledgers."
+  },
+
+  "pairing": {
+    "_read": "NO SPECIFIC BOND IS QUOTED. The sources give only that all 24 Mastercard bonds were found with their coupons and amounts and none with a year. Naming a coupon or a principal here would be inventing a figure, so the card shows WHICH FIELDS were filled and never what was in them.",
+    "card": "one of Mastercard's 24 bonds — which fields the reader filled",
+    "read": [
+      { "field": "issuer", "value": "read", "got": true },
+      { "field": "coupon", "value": "read", "got": true },
+      { "field": "amount", "value": "read", "got": true },
+      { "field": "due year", "value": "not read", "got": false }
+    ],
+    "key": "The grader pairs a bond to the answer key on its issuer and its due year.",
+    "miss": { "label": "counts as a MISS", "what": "a bond with no year can never be paired, so recall falls", "value": "73.8%", "metric": "recall" },
+    "extra": { "label": "never counts as an EXTRA", "what": "the grader skips what it cannot pair, so precision is untouched", "value": "91.0%", "metric": "precision" },
+    "lesson": "A precision number that holds steady can hide a recall collapse when the grader skips what it cannot match.",
+    "sanity": "This is why v1's precision sits within two points of the baselines while its recall is eighteen below."
+  },
+
+  "groups": {
+    "metric": "Bonds found (recall), v1 against carry forward",
+    "rows": [
+      {
+        "label": "The 25 AI companies", "note": "100 quarters · every fix to the opening reader was made on their development reports",
+        "v1": 0.829, "b0": 0.892, "point": -6.3, "lo": -18.5, "hi": 5.2,
+        "crosses": true, "verdict": "no difference shown"
+      },
+      {
+        "label": "The 75 other companies", "note": "300 quarters · the tracker had never read any of them",
+        "v1": 0.716, "b0": 0.922, "point": -20.6, "lo": -26.2, "hi": -15.5,
+        "crosses": false, "verdict": "20.6 points behind"
+      }
+    ],
+    "reading": "That the reader fits the AI-25's tables and not other companies' is the author's reading, not a measurement.",
+    "crosses_note": "The AI-25 interval crosses zero: on those 25 it is level with the baseline, not better than it."
+  },
+
+  "nohelp": {
+    "scale_label": "measured against the 17.8-point gap v1 has to close",
+    "deficit": 17.8,
+    "rows": [
+      { "label": "The investigators", "id": "A1", "where": "all 400 quarters", "points": 0.1, "unit": "points" },
+      { "label": "Reading the exhibits", "id": "A2", "where": "the 25 AI companies only", "points": 0.4, "unit": "points" }
+    ],
+    "speed": { "id": "A3", "label": "Four companies at a time against one", "times": 1.11, "slow": 9.1, "fast": 8.2, "n": 16, "why": "the GPU serves one request at a time" },
+    "a5": "A5 was not run: v1 already uses qwen3:4b everywhere.",
+    "p71": { "id": "P71", "what": "SEC returned empty replies for seven seconds during the exhibits ablation and 40 quarters crashed at once. The client retries errors but not an empty reply. All 40 finished on resume; v1's own run was not touched." },
+    "verdict": "Two parts of the agent, built over three weeks, change nothing a 95% interval can see."
+  },
+
+  "refused": {
+    "n": 2,
+    "who": "Goodyear and Occidental",
+    "what": "both opening totals were summed from the wrong balance-sheet lines (P70), and then repayments were subtracted past them (P68).",
+    "ids": ["P70", "P68"]
+  },
+
+  "limits": {
+    "one_pass": "One test pass. Nothing here can be tuned on, and the split is opened once more at most.",
+    "reduced": "B2 and A2 ran on the 25 AI companies only. A5 was not run.",
+    "reading": "The five diagnosis classes are computed by code; why the years go missing is a reading of the ledgers, not a measurement.",
+    "upper": "The 483 is an upper bound on what one fix could recover, not a forecast.",
+    "unknown": "Why 159 bonds are missed even when their years were read is not known.",
+    "tag": "The v1 git tag is still the author's to make, and is not made."
+  },
+
+  "gate": {
+    "state": "CLEARED",
+    "by": "Om Mali, after manual review",
+    "where": "logs/RUN_LOG.md, 2026-12-05 gate entry",
+    "note": "I set the week's plan and checks and used Claude Code to write the code and run the jobs. I reviewed the week's outputs manually and cleared the gate (recorded 2026-12-05)."
+  },
+
+  "judgments": {
+    "note": "Which filings matter, which table rows are instruments, and what each filing announces are qwen3:4b's judgments, flagged in every record. Every number in a v1 ledger was parsed by code from a cited cell."
+  },
+
+  "next": {
+    "what": "Read the due year from the year column and from the year in a row label, by code.",
+    "detail": "Fix the opening total and the negative totals. All on development data only.",
+    "then": "Then the test split once more, as v2, with both results recorded."
+  }
+}
