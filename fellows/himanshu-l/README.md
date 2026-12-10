@@ -39,9 +39,19 @@ presentations and Frictional logs that point to that code.
 
 ## Brutalist videos
 
-**Missing for Weeks 1 and 2.** I have not yet made the two weekly Brutalist videos
-(one STEM/AI topic, one progress update). When they are made, they will be uploaded
-to the shared Drive and linked here and from the weekly reports.
+Made on 9 Dec 2026 with the Brutalist toolkit (Kokoro voice `af_bella`, 4K).
+Renders are uploaded to the shared fellows Drive folder; script, sources and
+fact-check for each are in its folder.
+
+| Week | Type | Video | Folder |
+|---|---|---|---|
+| 1 | STEM / AI | Look-Ahead Bias, Explained (2 min 38 s) | [2026-12-06-look-ahead-bias-video](2026-12-06-look-ahead-bias-video/) |
+| 1 | Progress | Pipeline-Induced Alpha, Week 1 (2 min 15 s) | [2026-12-06-pia-week-1-progress-video](2026-12-06-pia-week-1-progress-video/) |
+| 2 | STEM / AI | Reward: How an RL Agent Learns to Trade (2 min 31 s) | [2026-12-10-rl-reward-video](2026-12-10-rl-reward-video/) |
+| 2 | Progress | Pipeline-Induced Alpha, Week 2 (2 min 12 s) | [2026-12-10-pia-week-2-progress-video](2026-12-10-pia-week-2-progress-video/) |
+
+Two toolkit quality checks were waived for these videos (frame fill, minimum
+label size); each folder's FRICTIONAL.md says why.
 
 ## Notes on how the work was done
 

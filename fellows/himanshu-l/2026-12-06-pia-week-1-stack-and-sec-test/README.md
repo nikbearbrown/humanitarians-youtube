@@ -6,7 +6,7 @@
 - **Project manager:** [Dev S.](../../project-managers/README.md#program-roster)
 - **Role:** Fellow, Data & Knowledge · **GitHub:** [@Himanshu-Laddhad](https://github.com/Himanshu-Laddhad)
 - **Presentation:** **I did not present slides this week.**
-- **Brutalist videos:** **missing.** Not yet made for this week.
+- **Brutalist videos:** [Look-Ahead Bias, Explained](../2026-12-06-look-ahead-bias-video/) and [Week 1 progress](../2026-12-06-pia-week-1-progress-video/) (made 9 Dec 2026).
 - **Next week:** [Week 2, full SEC history loaded](../2026-12-10-pia-week-2-sec-backfill/README.md)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Dating:** written 9 Dec 2026, three days after the week ended, from the commits
@@ -53,7 +53,6 @@ The project repository is private to the Nenyax-AI organization.
 
 - The GitHub tracking issue and the paper reading carried over and were finished on
   9 Dec (Week 2).
-- No Brutalist videos.
 
 ## Hours
 

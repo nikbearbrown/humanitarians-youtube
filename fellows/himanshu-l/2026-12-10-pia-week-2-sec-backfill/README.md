@@ -9,7 +9,7 @@
   10 Dec team meeting, built from the
   [progress dashboard](https://claude.ai/artifact/QysGfkQqkB2vyz5RFurxNH) and
   [progress report](https://claude.ai/artifact/DLjnUwWqAFhXjqRRuxQTFp).
-- **Brutalist videos:** **missing.** Planned for 13 Dec.
+- **Brutalist videos:** [Reward: How an RL Agent Learns to Trade](../2026-12-10-rl-reward-video/) and [Week 2 progress](../2026-12-10-pia-week-2-progress-video/) (made 9 Dec 2026).
 - **Previous week:** [Week 1](../2026-12-06-pia-week-1-stack-and-sec-test/README.md)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Dating:** written 9 Dec 2026, mid-week. Work after 9 Dec will be added in an
