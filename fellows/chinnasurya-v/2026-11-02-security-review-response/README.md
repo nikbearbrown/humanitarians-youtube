@@ -10,7 +10,7 @@ the review had not, the fixes, and version 2 of the document.
 |---|---|
 | Period | From 1 November 2026, weeks 1 and 2 of the agreement |
 | Repository | `Medhavy/medhavi-hub`, private to the Medhavy organisation |
-| Branch | `security/review-followups`, off `feature/lti-integration` |
+| Branch | `feature/lti-integration` |
 | Document | Version 2 sent privately. Neither version is in this repository |
 
 ## How I worked through it
