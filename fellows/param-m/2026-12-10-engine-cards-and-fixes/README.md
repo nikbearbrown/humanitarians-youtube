@@ -1,7 +1,7 @@
 # Physics Engine: 21 formula cards, two live-bug fixes, symbolic scoring
 
 **Date:** 10 Dec 2026 · **Repo:** [`jashshah127/humanitariansai`](https://github.com/jashshah127/humanitariansai), `physics-engine/` ·
-**Branch:** `param/catch-up` (PR link added here once opened) · **Base:** `d56ca20` (9 Dec)
+**Pull request:** [jashshah127/humanitariansai#26](https://github.com/jashshah127/humanitariansai/pull/26) · **Base:** `d56ca20` (9 Dec)
 
 ## Why
 
@@ -36,7 +36,7 @@ exactly as before.
 | `WAVE-ECHO-BEAT` | P022 beats from a fork and its echo | 3.19 Hz | Vol. 1 Ex. 17.8, 17.7 |
 
 **2. Cards from the DEV split (14 cards).** A hand reading of all 83 DEV problems
-([`eval/dev_gap_analysis.md`](https://github.com/jashshah127/humanitariansai/blob/main/physics-engine/eval/dev_gap_analysis.md) once merged)
+([`eval/dev_gap_analysis.md`](https://github.com/parammadan/humanitariansai/blob/param-engine-cards/physics-engine/eval/dev_gap_analysis.md), in the PR)
 sorts each into covered / coverable by a new card / out of reach. The 14 cards cover the most
 general coverable ones: string tension and hanging mass, energy in a sound tube, Q from energy
 decay, lossless transmission line, solenoid and gapped-toroid inductance, open/closed pipe
