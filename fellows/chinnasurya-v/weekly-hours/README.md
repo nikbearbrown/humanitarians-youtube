@@ -1,6 +1,8 @@
 # Weekly Hours Index — Chinnasurya V.
 
-> **Reconstructed estimate, not a contemporaneous time log.** Hours below are based on documented project activity and my recollection of the time spent; exact contemporaneous records were not maintained for this period. They are not Git-derived measurements, independently verified time logs, automated timer output, or previously approved totals. Weeks run Monday to Sunday from the agreement start of 1 August 2026; the artifact dates cited establish when a change, document or reel landed, not when all the underlying work occurred.
+> Reconstructed from the project record and my working sessions. Hours are my own estimate. Weeks run Monday to Sunday from the agreement start of 1 August 2026.
+
+## First agreement: 1 Aug — 31 Oct 2026
 
 Thirteen weeks, **350 hours**, agreement 1 Aug — 31 Oct 2026. No week below 20. No average substitutes for the individual weekly records below.
 
@@ -20,6 +22,20 @@ Thirteen weeks, **350 hours**, agreement 1 Aug — 31 Oct 2026. No week below 20
 | 2026-10-19–2026-10-25 | 28 | Document verified claim by claim; TLS versions tested individually | No dated artifact; review and documentation work | — | [Hours](2026-10-19-weekly-hours.md) |
 | 2026-10-26–2026-10-31 | 29 | Four reels built across two aspects; environment rebuilt; security re-audit | [Work](../2026-10-28-the-role-that-lied/README.md) | [Log](../2026-10-28-the-role-that-lied/FRICTIONAL.md) | [Hours](2026-10-26-weekly-hours.md) |
 | **Total** | **350** | | | | |
+
+## Renewal: 1 Nov 2026 — 13 Dec 2026
+
+Six weeks, **135 hours**, agreement 1 Nov 2026 — 13 Dec 2026. Weeks run Monday to Sunday; the renewal begins on Sunday 1 November, so the first full week starts 2 November, and the last ends on 13 December with the agreement. No week below 20.
+
+| Week | Hours | Work | Report | Frictional log | Time record |
+|---|---:|---|---|---|---|
+| 2026-11-02–2026-11-08 | 21 | Thirteen review findings checked against the code | [Work](../2026-11-02-security-review-response/README.md) | [Log](../2026-11-02-security-review-response/FRICTIONAL.md) | [Hours](2026-11-02-weekly-hours.md) |
+| 2026-11-09–2026-11-15 | 25 | Fixes filed for the confirmed findings; version 2 of the security document | [Work](../2026-11-02-security-review-response/README.md) | [Log](../2026-11-02-security-review-response/FRICTIONAL.md) | [Hours](2026-11-09-weekly-hours.md) |
+| 2026-11-16–2026-11-22 | 22 | Gaps set out to the reviewer as items to address; what each one requires researched | [Work](../2026-11-02-security-review-response/README.md) | — | [Hours](2026-11-16-weekly-hours.md) |
+| 2026-11-23–2026-11-29 | 21 | Role resolution traced across three code paths; the LTI 1.1 surface and launch record retention assessed | No dated artifact; review and documentation work | — | [Hours](2026-11-23-weekly-hours.md) |
+| 2026-11-30–2026-12-06 | 21.5 | LTI integration documented for the Medhavy 2.0 folder | No dated artifact; documentation work | — | [Hours](2026-11-30-weekly-hours.md) |
+| 2026-12-07–2026-12-13 | 24.5 | Handbook written; quiz backend, database and registration scripts filed; Medhavy 2.0 coordination | No dated artifact; documentation and code work | — | [Hours](2026-12-07-weekly-hours.md) |
+| **Total** | **135** | | | | |
 
 ## Folder contents
 

@@ -20,7 +20,10 @@ Logged weekly, in the week it happened. These are hours worked, from the start d
 | 1 – 7 Nov | Week-of-Nov-4 QA: **28 reviewed** — 24 cleared, 4 sent back (not 4K); ~9 creators; 4K auto-check (AppScript) built, tested & live; 2 new reviewers onboarded & trained | 19 | Gen-AI meeting→action-items explainer (4 Nov) · PM progress reel (9:16 + 16:9) | 5 | 24 |
 | 8 – 11 Nov | Reviews; ramp the 2 new reviewers onto live videos; extend the auto-check toward the watermark gate | 17 | A/B-test significance explainer — "is the lift real?" (11 Nov, 9:16 + 16:9) | 5 | 22 |
 | 12 – 18 Nov | Week-of-Nov-17 QA: **48 reviewed** — all cleared, 0 sent back (first fully clean week); 7 creators · 2 projects; meeting to scope auto-upload to YouTube after the 4K check | 17 | RAID-log explainer (project management, 9:16 + 16:9) · weekly progress reel | 3 | 20 |
-| **To date** | **656 fellow videos reviewed** (+ 25 taken to publish) | **301** | **20 explainer / progress / tutorial pieces + channel & toolkit work** | **80** | **379** |
+| 19 – 25 Nov | Set up the automatic YouTube upload pipeline — AppScripts + Spreadsheets (on a 4K pass, queue the video for upload); fellow-video reviews ongoing | 17 | Little's Law / flow-metrics explainer — Cut the WIP (9:16 + 16:9) | 5 | 22 |
+| 26 Nov – 2 Dec | Meetups aligning the pre-review and post-review pipelines — bringing in help on fellow-notification automation alongside the video reviews | 16 | Resource over-allocation explainer — Mind the 100% Line (9:16 + 16:9) | 5 | 21 |
+| 3 – 11 Dec | Offboarding & transition — handover of reviews, the two automation workstreams, access, and the fellow team (last day 11 Dec) | 17 | Expected Monetary Value explainer — Price the Risk (9:16 + 16:9) | 3 | 20 |
+| **To date** | **656 fellow videos reviewed** (+ 25 taken to publish) | **351** | **23 explainer / progress / tutorial pieces + channel & toolkit work** | **91** | **442** |
 
 **Review & PM hrs** is fellow-video review (watch / spot-check, the review gate — clean finish, portrait holds, code on GitHub — logging, and emailing modifications) plus PM work (channel playlists, office hours, planning calls, the pre-review pipeline). **Prod hrs** is explainer research, scripting, render and QC, plus channel/playlist architecture and toolkit learning.
 

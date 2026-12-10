@@ -47,6 +47,7 @@ YouTube. Publishing is the first item of the next period.
 | [2026-10-12-security-data-handling-document/](2026-10-12-security-data-handling-document/README.md) | Written work, no video. The document Northeastern IT asked for, the instructor-scoping fix that writing it surfaced, and the two claims I withdrew as unverifiable. 58 hours across weeks 11 and 12 |
 | [2026-10-28-the-role-that-lied/](2026-10-28-the-role-that-lied/README.md) | "The Role That Lied" — 8 beats, 1:40, rendered in 16:9 and 9:16. Why a substring match is the wrong way to read an LTI role |
 | [2026-10-28-encrypted-twice/](2026-10-28-encrypted-twice/README.md) | "Encrypted Twice" — 8 beats, 1:47, rendered in 16:9 and 9:16. Why a stored credential gets a second layer above the database's own |
+| [2026-11-02-security-review-response/](2026-11-02-security-review-response/README.md) | Code work, no video. Working through the thirteen gaps the review of the security document came back with: what each one turned out to be in the code, four fixes, and version 2 of the document |
 | [weekly-hours/](weekly-hours/README.md) | One dated time record per week for the 1 Aug – 31 Oct agreement, thirteen weeks, with an index |
 | [renewal-requests/](renewal-requests/README.md) | Dated renewal requests, most recent first |
 | [research-plan.md](research-plan.md) | What the next period covers: the remaining code fixes, the developer key handoff, and the first live course launch |

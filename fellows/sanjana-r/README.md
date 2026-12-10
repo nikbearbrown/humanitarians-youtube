@@ -4,10 +4,12 @@
 **Project:** Fellows YouTube pipeline, content review and video essays  
 **Group:** Marketing  
 **GitHub:** [@SanjanaGRao](https://github.com/SanjanaGRao)  
-**Last updated:** 11/19/2026
+**Last day:** 11 December 2026 — offboarded; see [OFFBOARDING.md](OFFBOARDING.md)  
+**Last updated:** 12/10/2026
 
 ## Quick Review
 
+- [Offboarding report](OFFBOARDING.md) — role handover, team, workstreams, access to transition.
 - [Weekly hours and evidence index](weekly-hours/README.md).
 - [Renewal request](RENEWAL.md).
 - **Supervisor(s):** Professor Nik Bear Brown and Professor Nina, Humanitarians AI.
@@ -35,6 +37,9 @@
 | [11-11-2026-AB-test-is-the-lift-real/](11-11-2026%20AB-test-is-the-lift-real/README.md) | Explainer, A/B test significance — "is the lift real?" (product management) |
 | [11-18-2026-raid-log-nameIt-ownIt-rateIt/](11-18-2026%20raid-log-nameIt-ownIt-rateIt/README.md) | Explainer, the RAID log — turning a messy project status update into Risk / Assumption / Issue / Dependency, each item typed, owned, and dated (project management) |
 | [11-18-2026-pm-progress-update/](11-18-2026%20pm-progress-update/README.md) | PM progress report |
+| [11-25-2026-Cut-the-WIP/](11-25-2026%20Cut-the-WIP/README.md) | Explainer, Little's Law & flow metrics — cycle time = WIP ÷ throughput; cut work-in-progress, not head-count, to ship faster (project management) |
+| [12-02-2026-Mind-the-100-percent-line/](12-02-2026%20Mind-the-100-percent-line/README.md) | Explainer, resource over-allocation — the team-level capacity number hides who's double-booked; sum load per person and flag over 100% (project management) |
+| [12-09-2026-Price-the-Risk/](12-09-2026%20Price-the-Risk/README.md) | Explainer, Expected Monetary Value — choose a risk response by EMV = upfront + Σ(probability × impact); the cheapest-upfront option can be the costliest (project management) |
 
 ## Frictional Logs
 **Weekly diaries:** Each week’s running diary (what got done and what didn’t) lives in that week’s PM Progress Update folder — either as the folder’s README.md or as a dedicated FRICTIONAL.md. Please check both files in the progress-update folder for the week you’re after.

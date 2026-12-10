@@ -8,7 +8,7 @@ Remotion, Manim; no API keys).
 
 ## What's in this folder
 
-16 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
+18 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
 `beat_sheet.json`, README, gate paperwork, build sources and `FRICTIONAL.md`.
 
 Master MP4s are **not** committed — this repository keeps large distribution media out of
@@ -32,6 +32,8 @@ Git. The beat sheet is the source of truth and each reel rebuilds from it.
 | 2026-11-21 | [The Sticker](2026-11-21-the-sticker/) | 5:17 | 17 |
 | 2026-11-28 | [The Team of Specialists](2026-11-28-the-team-of-specialists/) | 4:33 | 16 |
 | 2026-12-04 | [Making It Small](2026-12-04-making-it-small/) | 5:16 | 17 |
+| 2026-12-07 | [Finding the Right Page](2026-12-07-finding-the-right-page/) | 6:16 | 19 |
+| 2026-12-08 | [Guessing What Comes Next](2026-12-08-guessing-what-comes-next/) | 5:32 | 17 |
 
 Two strands run through these. The **teardowns** check a notebook's own claims by
 re-running its code — three of them found real defects, and the figures on screen are
@@ -46,6 +48,17 @@ LoRA forgot *more* than full fine-tuning did. The Mixture-of-Experts model does 
 the dense one, only costs less. CLIP holds colour at 93% and drops shape to a coin flip.
 Those are the beats the reels lead with, and each is pinned by an assertion in the build
 script so the argument fails loudly if the data stops supporting it.
+
+The two December reels keep that habit on retrieval and decoding. **Finding the Right
+Page** opens on a retrieval setup that scores 0% — chunking a product catalogue one
+sentence at a time strips the product name off every chunk, so nothing can be found at
+all — then shows the keyword searcher and the meaning searcher failing in opposite
+places, and ends on the measured result that a better searcher alone still lets the model
+invent a price for a product that does not exist; only the careful prompt takes that to
+zero. **Guessing What Comes Next** gives the guessing job to a deliberately terrible
+draft model and asserts that the finished text is byte-identical either way — the point
+being that speculative decoding buys speed without spending any accuracy, which is the
+one claim worth proving rather than asserting.
 
 ## Frictional log
 
