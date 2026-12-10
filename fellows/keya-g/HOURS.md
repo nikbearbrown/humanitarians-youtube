@@ -13,6 +13,7 @@
 | Week 6 | Week 6 progress video, learning film as code in more depth, how landscape and vertical videos are built and how the gates treat 16:9 and 9:16 differently | 10 | [How Do Websites Know I'm Not a Robot?](2026-11-16-how-websites-know-im-not-a-robot/README.md) | 10 | 20 |
 | Week 7 | Week 7 progress video, renewal report and agreement, learning the full film-as-code flow | 11 | [Why a "Like" Count Looks Different on Two Phones](2026-11-23-why-a-like-count-looks-different/README.md) | 11 | 22 |
 | Week 8 | Week 8 progress video, topic selection and research, revisiting system design topics, learning the full explainer and progress flow | 10 | [How Concert Ticket Sites Hold a Million Fans in a Waiting Room](2026-11-30-how-ticket-sites-hold-millions-in-a-waiting-room/README.md) | 10 | 20 |
-| **Total so far** | | **81** | | **82.5** | **163.5** |
+| Week 9 | Week 9 progress video, choosing and re-choosing the topic, reading payment docs and websites, fact-check fixes, Monday and Thursday meetings, weekly report and slides | 10 | [What Happens When You Tap Pay Twice?](2026-12-07-what-happens-when-you-tap-pay-twice/README.md) | 10 | 20 |
+| **Total so far** | | **91** | | **92.5** | **183.5** |
 
 

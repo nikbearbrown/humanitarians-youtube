@@ -712,3 +712,121 @@ import {TblBluf916, TblSide916, TblTable916, TblInterview916, TblWalk916, TblTru
         defaultProps={{data: {durationS: 10} as any}}
         calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
       {/* ── ANS-END ── */}
+      {/* ── TWN-BEGIN yatra-the-twin-youll-never-meet — Twn* scenes, each at 1920×1080 and as <id>916 at 1080×1920.
+           Length is a PROP: calculateMetadata reads data.durationS (the MEASURED Kokoro length). ── */}
+      <Composition id="TwnBluf" component={TwnBluf as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnBluf916" component={TwnBluf as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLaunch" component={TwnLaunch as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLaunch916" component={TwnLaunch as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMatch" component={TwnMatch as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMatch916" component={TwnMatch as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnStory" component={TwnStory as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnStory916" component={TwnStory as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMystery" component={TwnMystery as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnMystery916" component={TwnMystery as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLesson" component={TwnLesson as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLesson916" component={TwnLesson as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLimits" component={TwnLimits as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="TwnLimits916" component={TwnLimits as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      {/* ── TWN-END ── */}
+      {/* ── INV-BEGIN yatra-invisible-not-removed — Inv* scenes, each at 1920×1080 and as <id>916 at 1080×1920.
+           Length is a PROP: calculateMetadata reads data.durationS (the MEASURED Kokoro length). ── */}
+      <Composition id="InvBluf" component={InvBluf as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvBluf916" component={InvBluf as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvRule" component={InvRule as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvRule916" component={InvRule as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvReach" component={InvReach as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvReach916" component={InvReach as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvCamera" component={InvCamera as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvCamera916" component={InvCamera as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvPage" component={InvPage as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvPage916" component={InvPage as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvCost" component={InvCost as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvCost916" component={InvCost as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvLimits" component={InvLimits as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="InvLimits916" component={InvLimits as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      {/* ── INV-END ── */}

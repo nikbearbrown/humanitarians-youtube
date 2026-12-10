@@ -1,6 +1,8 @@
 # Shivpriya M.
 
 **Role:** AI Engineer  
+**Status:** Former contributor  
+**Last day:** October 5, 2026  
 **Project:** _to be filled in_  
 **GitHub:** [@ShivpriyaMane20](https://github.com/ShivpriyaMane20)
 

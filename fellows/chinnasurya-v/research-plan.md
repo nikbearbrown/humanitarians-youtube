@@ -1,4 +1,4 @@
-# Research and Project Plan — November 2026 to January 2027
+# Research and Project Plan — November to December 2026
 
 ## Where the project stands
 
@@ -88,8 +88,9 @@ happens. Every renewal claim will have a clickable artifact behind it.
 
 ## Open issues
 
-- Supabase plan tier and backup retention window are unconfirmed. The account
-  owner has them; I do not have dashboard access to the project.
+- The project runs on the Supabase free plan, which includes no point in time
+  recovery and no self serve restore. There is no restore path without a paid
+  plan, and that is a budget decision rather than a code one.
 - No third-party penetration test, no SOC 2 for Medhavy itself, and no VPAT.
   Accessibility is the one a university is most likely to press on, and nobody has
   checked the textbook reader against WCAG.

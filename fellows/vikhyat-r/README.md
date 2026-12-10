@@ -32,6 +32,14 @@ Frictional log and Manim scenes (16:9 and 9:16). Finished 4K videos are on the G
 - `2026-11-17-fewer-bits/` — "Fewer Bits, Smaller Models": quantization
 - `2026-11-24-winning-subnetwork/` — "The Winning Subnetwork": the lottery ticket hypothesis
 - `2026-11-24-learning-without-forgetting/` — "Learning Something New, Forgetting Something Old": catastrophic forgetting
+- `2026-11-30-weekly-report-backfill/` — weekly report, backfill November 30 – December 6
+- `2026-12-02-bigger-gets-better-again/` — "When Bigger Gets Better Again": double descent (Belkin et al., 2019)
+- `2026-12-02-two-views-one-identity/` — "Two Views, One Identity": contrastive learning (Chen et al., 2020)
+- `2026-12-07-drive-to-youtube-pipeline/` — the Drive-to-YouTube publishing pipeline: Part 1 code, tests and status
+- `2026-12-07-weekly-report/` — weekly report, week of December 7
+- `2026-12-08-ai-pc/` — "What's Inside an AI PC": the parts of a computer for running AI at home
+- `2026-12-08-small-patch/` — "The Small Patch": LoRA (Hu et al., 2021)
+- `weekly-hours/` — weekly hours records
 
 ## Frictional log
 

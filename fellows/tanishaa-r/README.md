@@ -4,6 +4,9 @@
 **Project:** Lyrical Literacy
 **GitHub:** [@tanishaarao](https://github.com/tanishaarao)
 
+**Status:** Fellowship concluded.  
+**Last day with Humanitarians AI:** November 30, 2026 (confirmed by Tanishaa).
+
 **Narration voice:** Bella (Kokoro `af_bella`), chosen by me before the first audio and kept for the whole series.
 
 ## Work folders

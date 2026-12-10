@@ -78,6 +78,8 @@ for the full report series.
 | 2026-11-24 | [Shared Mutable State in Singletons: Reused Isn't Reset](2026-11-24-shared-state-in-singletons/) | Weekly STEM | General AI/STEM topic explainer |
 | 2026-12-02 | [The Alert That Trusted The Wrong Score](2026-12-02-the-alert-that-trusted-the-wrong-score/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
 | 2026-12-02 | [Multi-Head Models: When the Score and the Label Disagree](2026-12-02-multi-head-models-score-vs-label/) | Weekly STEM | General AI/STEM topic explainer |
+| 2026-12-07 | [The Review That Never Got the Memo](2026-12-07-the-review-that-never-got-the-memo/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2026-12-07 | [Duplicated Gates: When the Same Rule Lives in Two Places](2026-12-07-duplicated-gates-two-places-one-rule/) | Weekly STEM | General AI/STEM topic explainer |
 
 The first three were rebuilt 2026-08-26/28 for program-wide submission requirements: 4K (3840x2160), a title card + executive-summary opening beat, a 9:16 vertical companion (real Manim portrait relayout, not a crop), and self-assessment against each project's `PROOF.md`. Final deliverables are named per the fellowship convention (`Mycroft_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-work video, `<TopicName>_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-STEM videos) and live inside each project folder alongside the paperwork; code/paperwork for each is pushed to `github.com/nikbearbrown/humanitarians-youtube` on its own branch (see each project's `README.md` for the exact branch/commit).
 

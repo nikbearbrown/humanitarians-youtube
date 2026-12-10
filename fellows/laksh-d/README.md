@@ -23,6 +23,7 @@ Threshold autoscalers, such as the Kubernetes Horizontal Pod Autoscaler, react t
 | 9–15 Nov | PPO agents, plain and residual, 30 runs on Modal | No agent beats "same time yesterday" at equal cost; the best ties it. The data has a weekly shape, so next comes multi-week data | [Week 2 update](2026-11-15-can-ppo-beat-yesterday/README.md) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/35e922d) | [Frictional](2026-11-15-can-ppo-beat-yesterday/FRICTIONAL.md) |
 | 16–22 Nov | Multi-week Huawei traces; HPA as the only baseline; PPO that sets HPA's target; misleading-history training and test | At equal cost, PPO beats HPA in every run on 3 of 4 test sets (up to 57% fewer late requests), 8 of 15 on the bursty Azure held-out apps; with misleading history it still wins 76% of 360 cases when trained for it | [Week 3 update](2026-11-22-when-to-keep-spare-servers/README.md) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/a886c1b) | [Frictional](2026-11-22-when-to-keep-spare-servers/FRICTIONAL.md) |
 | 23–29 Nov | Presentation to the RL group; web-server logs (NASA, ClarkNet, 1995) as traffic the agents never saw | Trained on serverless only, the agents mostly lose to HPA on web traffic (NASA 2 of 15 runs better, ClarkNet 4 of 15), which is 3 to 6 times burstier | [Week 4 update](2026-11-29-tested-on-web-traffic/README.md) · [slides](2026-11-26-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/9ce5367) | [Frictional](2026-11-29-tested-on-web-traffic/FRICTIONAL.md) |
+| 30 Nov – 6 Dec | Presentation to the RL group; servers from measured boot delays and request costs; tests that cannot leak (training-day selection, validation group, locked test); Huawei Cloud 2025 | On validation, the agent beats HPA on Huawei 2023 (10 to 13% fewer late requests at the same cost); not yet on Azure or Huawei 2025 | [Week 5 update](2026-12-06-real-servers-honest-tests/README.md) · [slides](2026-12-03-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/c1b4565) | [Frictional](2026-12-06-real-servers-honest-tests/FRICTIONAL.md) |
 
 ## Topic explainers
 
@@ -34,6 +35,7 @@ Narration voice: Kokoro `af_bella`, kept for the whole series.
 | 9–15 Nov | What PPO is, in plain words | [Explainer](2026-11-15-what-is-ppo/README.md) | [Frictional](2026-11-15-what-is-ppo/FRICTIONAL.md) |
 | 16–22 Nov | When history misleads | [Explainer](2026-11-22-when-history-misleads/README.md) | [Frictional](2026-11-22-when-history-misleads/FRICTIONAL.md) |
 | 23–29 Nov | When test data looks different | [Explainer](2026-11-29-when-test-data-looks-different/README.md) | [Frictional](2026-11-29-when-test-data-looks-different/FRICTIONAL.md) |
+| 30 Nov – 6 Dec | Look at the test set only once | [Explainer](2026-12-06-test-set-once/README.md) | [Frictional](2026-12-06-test-set-once/FRICTIONAL.md) |
 
 ## Next steps
 
@@ -41,7 +43,7 @@ Narration voice: Kokoro `af_bella`, kept for the whole series.
 - Week of 9 Nov: PPO with Stable-Baselines3 on Modal, plain and residual (done).
 - Week of 16 Nov: Huawei multi-week traces; HPA as the only baseline; PPO that sets HPA's target; misleading-history training and test (done).
 - Week of 23 Nov: web-server logs as traffic the agents never saw (done).
-- Week of 30 Nov: simulated servers calibrated from Huawei's real instance and CPU data; varied, balanced training traffic with bursty apps and a validation group; retrain once; test on whole traffic types left out of training.
+- Week of 30 Nov: servers from measured boot delays and request costs; apps picked on training days only, a validation group and locked test sets; Huawei Cloud 2025 (done).
 - Then: final tests, report and `SKILL.md`.
 
 ## Hours
