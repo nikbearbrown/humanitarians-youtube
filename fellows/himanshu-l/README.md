@@ -1,0 +1,52 @@
+# Himanshu L.
+
+**Role:** Fellow, Data & Knowledge (individual project lead)
+**GitHub:** [@Himanshu-Laddhad](https://github.com/Himanshu-Laddhad)
+**Individual project:** Pipeline-Induced Alpha: reinforcement-learning trading agents on point-in-time SEC data ([project folder](https://github.com/Nenyax-AI/team-work/tree/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha) · [tracking issue #48](https://github.com/Nenyax-AI/team-work/issues/48))
+**Group project:** None. Pipeline-Induced Alpha is assigned to me as an individual project.
+**Project manager:** Dev S. ([program roster](../project-managers/README.md#program-roster))
+
+**Reporting period covered here:** 30 Nov – 13 Dec 2026 (project Weeks 1–2 of 14).
+
+## What this folder is
+
+Pipeline-Induced Alpha builds three reinforcement-learning agents (a trader, a risk
+manager and a hedger) that learn in a simulated US stock market built from free SEC
+XBRL filings and free daily prices. Every number is stored with the date it became
+public, so a backtest never uses a figure before it was filed. Each agent must beat
+simple rule-based baselines on a held-out 2022–2026 test period that is used once.
+
+The code lives in the project repository, linked above, on the
+`pipeline-induced-alpha` branch of the Nenyax-AI `team-work` repository, which is
+private to the organization. This folder holds the weekly reports, hours,
+presentations and Frictional logs that point to that code.
+
+## Weekly reports
+
+| Week | Report | Presentation | Frictional log |
+|---|---|---|---|
+| 1 · 30 Nov – 6 Dec 2026 | [Stack set up, SEC data tested, scope revised](2026-12-06-pia-week-1-stack-and-sec-test/README.md) | None. I did not present slides this week. | [log](2026-12-06-pia-week-1-stack-and-sec-test/FRICTIONAL.md) |
+| 2 · 7 – 13 Dec 2026 | [Full SEC history loaded through Airflow](2026-12-10-pia-week-2-sec-backfill/README.md) | [slides.html](2026-12-10-weekly-presentation/slides.html), for the 10 Dec team meeting | [log](2026-12-10-pia-week-2-sec-backfill/FRICTIONAL.md) |
+
+## Other work folders
+
+- [2026-12-10-weekly-presentation/](2026-12-10-weekly-presentation/): the Week 2
+  meeting deck, with its own [Frictional log](2026-12-10-weekly-presentation/FRICTIONAL.md).
+
+## Hours
+
+[HOURS.md](HOURS.md) lists hours for every week.
+
+## Brutalist videos
+
+**Missing for Weeks 1 and 2.** I have not yet made the two weekly Brutalist videos
+(one STEM/AI topic, one progress update). When they are made, they will be uploaded
+to the shared Drive and linked here and from the weekly reports.
+
+## Notes on how the work was done
+
+I used Claude (Claude Code) as a coding assistant throughout. In Week 2, Claude
+wrote most of the pipeline code at my direction while I was preparing for
+interviews; my review of that code is scheduled and recorded as open in the Week 2
+report. The Frictional logs say what Claude contributed and what I accepted, changed
+or left open.

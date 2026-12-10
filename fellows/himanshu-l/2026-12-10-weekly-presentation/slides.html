@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline-Induced Alpha: Week 2 update (Himanshu L., 10 Dec 2026)</title>
+<style>
+  :root { --bg:#faf9f5; --fg:#1f1e1d; --muted:#6b6a65; --accent:#2f6f4f; --warn:#a15c07; --line:#e3e1d9; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .slide { display:none; position:absolute; inset:0; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.on { display:flex; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:clamp(28px,5vw,56px); margin:0 0 2vh; line-height:1.1; }
+  h2 { font-family: Georgia, serif; font-weight:400; font-size:clamp(22px,3.4vw,40px); margin:0 0 3vh; }
+  p, li { font-size:clamp(16px,1.9vw,24px); line-height:1.45; }
+  ul { margin:0; padding-left:1.2em; } li { margin:.45em 0; }
+  .muted { color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2vw; margin-top:2vh; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:2.5vh 1.6vw; background:#fff; }
+  .kpi b { display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(26px,3.6vw,46px); font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:clamp(13px,1.3vw,17px); }
+  table { border-collapse:collapse; font-size:clamp(14px,1.6vw,20px); margin-top:1vh; }
+  td, th { border-bottom:1px solid var(--line); padding:.5em .9em; text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  .ok { color:var(--accent); } .warn { color:var(--warn); }
+  a { color:var(--accent); }
+  .nav { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:14px; user-select:none; }
+  .nav button { background:none; border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; color:var(--fg); }
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <p class="muted">Weekly team meeting · 10 December 2026</p>
+  <h1>Pipeline-Induced Alpha<br>Week 2 of 14</h1>
+  <p>Himanshu L. · Project manager: Dev S.</p>
+  <p class="muted">RL trading agents (trader, risk manager, hedger) learning on point-in-time SEC data and free daily prices.</p>
+</section>
+
+<section class="slide">
+  <h2>Where things stand</h2>
+  <div class="kpis">
+    <div class="kpi"><b>17 / 17</b><span>Week 1–2 tasks done</span></div>
+    <div class="kpi"><b>127.4 M</b><span>SEC facts loaded, every version kept</span></div>
+    <div class="kpi"><b>18,149</b><span>companies</span></div>
+    <div class="kpi"><b>488,121</b><span>filings, 2009 – Dec 2026</span></div>
+  </div>
+  <p class="muted">Live charts: <a href="https://claude.ai/artifact/QysGfkQqkB2vyz5RFurxNH">progress dashboard</a> · <a href="https://claude.ai/artifact/DLjnUwWqAFhXjqRRuxQTFp">written report</a></p>
+</section>
+
+<section class="slide">
+  <h2>Why point-in-time data matters</h2>
+  <ul>
+    <li>An RL agent learns whatever the data lets it learn, including mistakes that leak the future.</li>
+    <li>Companies restate numbers. Apple's FY2008 figure: <b>4.834 B</b> in the 10-K, then <b>6.119 B</b> in the 10-K/A three months later.</li>
+    <li>We keep both, each with its filing date. When the simulator replays a day, the agent sees only what investors could see that day.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Week 2: what got built</h2>
+  <ul>
+    <li><b>SEC backfill in Airflow:</b> 42 batches of 500 companies, about 13 minutes of loading. Re-running adds nothing (0 duplicates).</li>
+    <li><b>dbt checks:</b> 17 pass, 1 warning (10,425 numbers filed before their period ends, to check in Week 3).</li>
+    <li><b>Fama-French daily factors:</b> 15,940 days, 1963 – Oct 2026.</li>
+    <li><b>SEC ticker list:</b> 10,338 tickers to link filings to prices.</li>
+    <li><b>Spark removed:</b> not needed at this size.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Free price data: Yahoo vs Nasdaq</h2>
+  <table>
+    <tr><th>Result</th><th>Stocks</th></tr>
+    <tr><td class="ok">Exact match (99th-percentile gap 0.00%)</td><td>16 of 20</td></tr>
+    <tr><td class="warn">Differ before a spin-off (Yahoo adjusts, Nasdaq does not)</td><td>T, MMM, PFE, GE</td></tr>
+    <tr><td class="warn">Ticker reused by a different company</td><td>BBBY</td></tr>
+  </table>
+  <p>Decision: <b>yfinance</b> as the source, Nasdaq as the cross-check, prices matched by SEC company ID rather than ticker.</p>
+</section>
+
+<section class="slide">
+  <h2>Problems and how they were solved</h2>
+  <ul>
+    <li><b>Memory:</b> Delta Lake's merge was killed at 3 GB. Replaced with a DuckDB anti-join plus append: about 1 GB peak, 33 s a batch.</li>
+    <li><b>Laptop limit:</b> memory test passed with a warning; free memory dipped below 500 MB for under a minute during dbt.</li>
+    <li><b>Survivorship:</b> SEC's ticker list has no delisted firms (Lehman, Enron, SVB). Recorded as a known limit; fix on the plan.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Next: Week 3</h2>
+  <ul>
+    <li>Review the Week 2 pipeline code (written with Claude Code at my direction).</li>
+    <li>Load daily prices for the stock universe.</li>
+    <li>Investigate the 10,425 early-filed numbers.</li>
+    <li>Make the Week 1–2 Brutalist videos.</li>
+  </ul>
+  <p class="muted">Tracking issue: <a href="https://github.com/Nenyax-AI/team-work/issues/48">Nenyax-AI/team-work #48</a></p>
+</section>
+
+<div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button> <span id="count"></span> <button id="next" aria-label="Next slide">&rarr;</button></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+  });
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  show(i);
+</script>
+</body>
+</html>
