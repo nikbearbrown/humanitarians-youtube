@@ -1,4 +1,4 @@
-# Frictional log — weekly presentation, 10 December 2026
+# Frictional log: weekly presentation, 10 December 2026
 
 ## Seven chapters would not fit the page
 

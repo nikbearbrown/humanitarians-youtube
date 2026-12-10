@@ -1,4 +1,4 @@
-# SHOTLIST — Fact-Checking Chapters 22, 24 and 34 to 38
+# SHOTLIST: Fact-Checking Chapters 22, 24 and 34 to 38
 
 | Beat | Act | Pattern | What it shows |
 |---|---|---|---|

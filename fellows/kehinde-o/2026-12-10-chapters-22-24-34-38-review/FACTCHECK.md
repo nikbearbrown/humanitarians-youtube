@@ -1,4 +1,4 @@
-# FACTCHECK — Fact-Checking Chapters 22, 24 and 34 to 38
+# FACTCHECK: Fact-Checking Chapters 22, 24 and 34 to 38
 
 Source of record: the Chapter 22, 24, 34, 35, 36, 37 and 38 Evidence Documents, REVIEWED
 workbooks and MDX TextEdit guides, and open textbook PR #58 on `Medhavy/medhavi-cancer`

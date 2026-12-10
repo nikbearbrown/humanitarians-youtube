@@ -1,4 +1,4 @@
-# Project update — Fact-Checking Chapters 22, 24 and 34 to 38
+# Project update: Fact-Checking Chapters 22, 24 and 34 to 38
 
 **Week:** 14 (reviews 10 Dec 2026)
 **Type:** Project update

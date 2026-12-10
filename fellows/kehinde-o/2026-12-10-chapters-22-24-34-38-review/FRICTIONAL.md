@@ -1,4 +1,4 @@
-# Frictional log — Fact-Checking Chapters 22, 24 and 34 to 38
+# Frictional log: Fact-Checking Chapters 22, 24 and 34 to 38
 
 ## The count I could not make honest
 

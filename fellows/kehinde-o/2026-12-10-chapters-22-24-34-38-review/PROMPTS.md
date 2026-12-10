@@ -1,4 +1,4 @@
-# PROMPTS — Fact-Checking Chapters 22, 24 and 34 to 38
+# PROMPTS: Fact-Checking Chapters 22, 24 and 34 to 38
 
 On-screen text, beat by beat. Nothing here is generated at render time; every string is
 fixed so it can be checked against FACTCHECK.md.
