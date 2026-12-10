@@ -1,0 +1,44 @@
+Testing an AI Agent on Data It Has Never Seen — AI Debt Tracker, week 8
+
+I built an AI agent that reads companies' SEC filings and keeps a running record of every bond they owe. This week I
+froze it and ran it, once, on 400 company-quarters it had never seen: 25 AI companies and 75 others. It finished all
+400 with zero crashes, and it lost to the simplest possible baseline.
+
+THE RESULT. Share of bonds found, graded bond by bond against each company's official report (329 graded quarters):
+
+  Simple text patterns (regex)          95.7%
+  Copy last quarter's record forward    91.6%
+  My agent                              73.8%
+
+The agent is 17.8 points behind copying forward (95% interval −22.8 to −13.2). Of the bonds it does report, 91% are
+real, about the same as the baselines: it isn't inventing bonds, it is missing them.
+
+WHY. Given the correct starting record, the same run finds 95.7%. So the agent reads new filings well; what goes wrong is
+its first step, reading the company's existing debt table. Of the 801 bonds it loses, 483 were found without the year
+they are due, and the grader matches bonds on that year. Mastercard: all 24 bonds found, not one with a year.
+
+WHERE IT HOLDS. On the 25 AI companies it was developed on, it is close to the baseline (82.9% vs 89.2%, no
+statistical difference). On the 75 other companies it falls 20.6 points behind (71.6% vs 92.2%).
+
+WHAT DOES NOT HELP. Turning parts off one at a time: the follow-up investigators add 0.1 points, reading filing
+exhibits adds 0.4. Running four companies at once is only 1.11× faster, because the laptop's GPU serves one request at
+a time.
+
+HOW IT RAN. 276 minutes over three sessions; the laptop ran out of memory twice, and the run resumed from checkpoints,
+so every quarter still ran exactly once. The test data is only looked at once, so nothing was tuned on these numbers.
+
+LIMITS. Two comparisons ran on the 25 AI companies only. Why the due years go missing is my reading of the records;
+the counts are computed by code. I reviewed the week's outputs manually and cleared the gate.
+
+NEXT. Week 9: teach the agent to read due years correctly, using development data only, then run the unseen data once
+more as version 2 and record both results.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #AIAgents #LocalLLM #Evaluation #HumanitariansAI #Mycroft
