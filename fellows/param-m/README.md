@@ -6,6 +6,13 @@
 
 ## What's in this folder
 
+## Latest work
+
+| Date | Folder | What |
+|---|---|---|
+| 2026-12-10 | [Engine cards and fixes](2026-12-10-engine-cards-and-fixes/) | 7 formula cards for the test battery's misses, a solver fix for 13°/37° angles, symbolic answer scoring running for the first time, README restored |
+| 2026-12-10 | [Series corrections](2026-12-10-series-corrections/) | Every narration line in the 12 videos checked against the engine as it is now |
+
 **Physics Engine — 12 videos.** A brutalist explainer series on the Humanitarians AI
 physics engine (engine by Jash Shah, Harsh Gujarati, Atharva & Param Madan;
 source: [jashshah127/humanitariansai@2dc4aa4](https://github.com/jashshah127/humanitariansai/tree/2dc4aa4/physics-engine)).
