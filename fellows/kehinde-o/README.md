@@ -5,6 +5,7 @@
 **Group:** Brutalist team
 **GitHub:** [@khennyG](https://github.com/khennyG)
 **Last updated:** December 10, 2026
+**Last day:** December 13, 2026
 
 > This folder contains my work as an HAI fellow. I fact-check an AI-generated cancer textbook (Medhavy) and produce weekly Brutalist videos documenting what I find.
 
@@ -52,7 +53,7 @@ Every chapter goes through the same loop.
 | [2026-10-13-chapter-9-review](2026-10-13-chapter-9-review/) | Oct 13, 2026 | Fact-check | Chapter 9 review: 292 sentences, 145 flagged, 30 in scope. A gene count superseded in 2003, UV damage attributed to the wrong lesion, and a correction to my own earlier finding. |
 | [2026-10-13-every-reading-said-fine](2026-10-13-every-reading-said-fine/) | Oct 13, 2026 | STEM video | STEM/AI explainer: why a warning score correct on every single reading still misses a deteriorating patient, measured on my own streaming vitals pipeline. |
 
-The ten folders for weeks 8 to 12 are not on `main` yet. They are in the open pull requests listed below, and the files can be read there.
+The twelve folders for weeks 8 to 13, and the two weekly presentation folders, are not on `main` yet. They are in the open pull requests listed below, and the files can be read there.
 
 ## Voice Choice
 
@@ -71,17 +72,21 @@ The ten folders for weeks 8 to 12 are not on `main` yet. They are in the open pu
 - [PR #55](https://github.com/Medhavy/medhavi-cancer/pull/55) on Medhavy/medhavi-cancer, **merged 18 Nov 2026**, with rendering fixes for Chapters 2, 9, 23, 27 and 28, and Chapter 28 text edits
 - [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) on Medhavy/medhavi-cancer, **open since 3 Dec 2026**, with text corrections for Chapters 3, 4, 8, 20, 21, 22, 24, 26, 29, 33, 34, 35, 36, 37 and 38: 367 edits across 157 files in 26 chapters, plus a final pass over all 325 files in the book
 - Evidence documents and step-by-step guides for the thirty-four chapters taken through the workbook pipeline, and workbook update guides for Chapters 1 and 23
-- 24 Brutalist videos (12 STEM/AI explainers + 12 project updates) in both 16:9 and 9:16
+- 26 Brutalist videos (13 STEM/AI explainers + 13 project updates) in both 16:9 and 9:16
+- Weekly presentations for the weeks of 1 December and 8 December 2026
 - Video masters on [Google Drive](https://drive.google.com/drive/folders/1V-BZnGQ8a2soQqO7zD2N_atkRd7OYYPp)
 
 ## Open Pull Requests
 
 On the textbook, [PR #58](https://github.com/Medhavy/medhavi-cancer/pull/58) is open with the corrections for Chapters 3, 4, 8, 20, 21, 22, 24, 26, 29, 33, 34, 35, 36, 37 and 38, and with the whole-book pass. Everything before it is merged. The textbook repository is private to the Medhavy team, so those pull request links only open for people with access.
 
-On this repository, the weeks 8 to 12 work is still in review as of 10 December 2026: [#422](https://github.com/nikbearbrown/humanitarians-youtube/pull/422), [#423](https://github.com/nikbearbrown/humanitarians-youtube/pull/423), [#424](https://github.com/nikbearbrown/humanitarians-youtube/pull/424), [#425](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) and [#426](https://github.com/nikbearbrown/humanitarians-youtube/pull/426). The current list is always at [my open pull requests](https://github.com/nikbearbrown/humanitarians-youtube/pulls?q=is%3Apr+author%3AkhennyG+is%3Aopen).
+On this repository, eight pull requests are still in review as of 10 December 2026. Weeks 8 to 12 are in [#422](https://github.com/nikbearbrown/humanitarians-youtube/pull/422), [#423](https://github.com/nikbearbrown/humanitarians-youtube/pull/423), [#424](https://github.com/nikbearbrown/humanitarians-youtube/pull/424), [#425](https://github.com/nikbearbrown/humanitarians-youtube/pull/425) and [#426](https://github.com/nikbearbrown/humanitarians-youtube/pull/426). Week 13 is in [#526](https://github.com/nikbearbrown/humanitarians-youtube/pull/526). The two weekly presentations are in [#482](https://github.com/nikbearbrown/humanitarians-youtube/pull/482) and [#558](https://github.com/nikbearbrown/humanitarians-youtube/pull/558). The current list is always at [my open pull requests](https://github.com/nikbearbrown/humanitarians-youtube/pulls?q=is%3Apr+author%3AkhennyG+is%3Aopen).
+
+Because #526 and #558 were branched before this page was rewritten on 10 December, both of them carry an older copy of this README. When they are merged, keep `main`'s version of `fellows/kehinde-o/README.md` and take only their new folders, otherwise the chapter counts on this page go backwards.
 
 ## Next Steps
 
+- My last day is 13 December 2026
 - The fact-checking is complete. PR #58 is the last of the text corrections and is waiting on review
 - Confirm with the Medhavy team whether Chapters 17 and 18 are meant to be reviewed, since no workbook was ever issued for them
 - Produce 2 Brutalist videos per week
