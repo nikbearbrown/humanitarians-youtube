@@ -233,7 +233,9 @@ The hours and presentation exist. Bring them into a written report with both vid
 
 The dated report series and logs are useful. Add a root README to index them and link each week's deck directly. Add a root `README.md` with linked GitHub, both projects, PM and report index.
 
-### Hiranmai-d
+### hiranmai-d
+
+[Current folder](./hiranmai-d/).
 
 **Weekly format found.** [Folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Hiranmai-d) · [Sample checked](https://github.com/nikbearbrown/humanitarians-youtube/blob/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Hiranmai-d/week-04-ml-baseline-evaluation/work.md)
 
@@ -341,13 +343,17 @@ The overview is useful. Add dated reports so a reader can identify each week's c
 
 Keep run instructions as evidence and add the actual reporting date and work outcome to a weekly document; standardize the README filename. Rename the root file to `README.md`. Make these explicit in the root README: a direct GitHub profile link, a separately labeled individual project, a separately labeled group project, an explicit project manager.
 
-### Muskan-Agr
+### muskan-agr
+
+[Current folder](./muskan-agr/).
 
 **Work evidence found.** [Folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Muskan-Agr) · [Sample checked](https://github.com/nikbearbrown/humanitarians-youtube/blob/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Muskan-Agr/Week-4/README-RUN-THIS.md)
 
 Add a root index for the numbered run folders and confirm whether they belong with another folder before moving anything. Add a root `README.md` with linked GitHub, both projects, PM and report index.
 
-### Muskan-k
+### muskan-k
+
+[Current folder](./muskan-k/).
 
 **Work evidence found.** [Folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Muskan-k) · [Sample checked](https://github.com/nikbearbrown/humanitarians-youtube/tree/88fa7c4d3a05a107a73d702081a2796d316dab7c/fellows/Muskan-k/2026-12-09-vendor-intel-auth)
 

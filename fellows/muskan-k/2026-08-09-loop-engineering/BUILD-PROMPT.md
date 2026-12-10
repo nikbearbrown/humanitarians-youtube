@@ -7,7 +7,7 @@ Kokoro voice, no API keys.
 ```
 Build the ai-explainer reel "Loops That Know When to Stop." (loop engineering).
 
-REEL: /Users/muskankhandelwal/Documents/humanitarians-youtube/fellows/Muskan-k/2026-08-09-loop-engineering
+REEL: /Users/muskankhandelwal/Documents/humanitarians-youtube/fellows/muskan-k/2026-08-09-loop-engineering
 
 Ground truth, read first:
 1. <REEL>/beat_sheet.json — the master. Narration is GATE P for this text only.

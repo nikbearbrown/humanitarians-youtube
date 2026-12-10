@@ -5,7 +5,7 @@
 
 - **Project:** Mycroft
 - **Repository:** https://github.com/nikbearbrown/mycroft
-- **Reels & logs:** https://github.com/nikbearbrown/humanitarians-youtube — `fellows/Muskan-k/`
+- **Reels & logs:** https://github.com/nikbearbrown/humanitarians-youtube — `fellows/muskan-k/`
 - **Drive (all reels):** https://drive.google.com/drive/folders/1zhv9xw6eNUDYDYet6ezF8uMIOTIlg__G
 
 ## What the current period produced
@@ -13,7 +13,7 @@
 A measurement-first vendor-intelligence pipeline — collectors (news, EDGAR, arXiv,
 GitHub), an agent graph that writes one brief per company, with confidence,
 anomalies, and a human review step — plus a weekly STEM explainer. Figures below
-come from the dated change logs and reels in `fellows/Muskan-k/`, not estimates (the
+come from the dated change logs and reels in `fellows/muskan-k/`, not estimates (the
 one exception is weekly *hours*, which are self-reported — see `hours.md`).
 
 - **Honest confidence, not invented scores.** Wrong-company news was being stored as

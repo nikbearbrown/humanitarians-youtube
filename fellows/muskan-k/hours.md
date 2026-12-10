@@ -24,4 +24,4 @@ research, diagrams and production for that week's explainer.
 
 Evidence for each week's work — the beat sheet, the signed `PEDAGOGY.md`, the frame-level `_qc/REPORT.md`, the `FRICTIONAL.md` process log,
 and the rendered 16:9 + 9:16 cuts — lives in that week's dated folder under
-`fellows/Muskan-k/YYYY-MM-DD-slug/`. The commit history is part of the record.
+`fellows/muskan-k/YYYY-MM-DD-slug/`. The commit history is part of the record.
