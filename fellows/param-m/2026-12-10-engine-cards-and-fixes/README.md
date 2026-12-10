@@ -17,7 +17,7 @@ scoring run for the first time, and maps the frozen DEV split to show where card
 |---|---|---|
 | Formula cards | 33 | **54** |
 | Cards with an independent check (`verify_fn`) | 13 | **34** |
-| CI checks (`eval/ci_check.py`) | 44 | **50**, all passing |
+| CI checks (`eval/ci_check.py`) | 41 | **50**, all passing |
 | DEV problems answered correctly with a hand-written parse (not an accuracy number) | 9 / 83 | **28 / 83** |
 
 **1. Cards for the battery's six "no card" misses (7 cards).** Each is tested against the
