@@ -6,8 +6,8 @@
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/GoodhartsLaw_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/GoodhartsLaw_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/GoodhartsLaw_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1qe7LnRh2iLutAUnwJzxHGG3I6URw2c5c)
+- Vertical (4K 9:16): `deliverables/vertical/GoodhartsLaw_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1mU20bcMDfkQykwunorTh7E9ipE8QA59I)
 
 This video teaches a reusable 3-question test — **Name the Target / Find the Lever / Watch the
 Coupling** — for telling when and why a proxy metric (a measurable stand-in, chosen because it once
