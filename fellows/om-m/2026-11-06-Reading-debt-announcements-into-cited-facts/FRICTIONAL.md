@@ -87,13 +87,20 @@ so. They came from Claude, a different model from the one being tested, and I re
 
 What I did with it:
 
-- **I set the week's plan and the check** from the design.
-- **I reviewed the outputs manually**: the labels, the truth and the results.
+- **I set and approved the week's plan and the check** from the design.
+- **I supervised Claude Code through the week** and reviewed what it built: the event reader and
+  the two baselines.
+- **I reviewed the 50 fresh triage labels and agreed with them.** I noticed that the Applied
+  Digital label was wrong; labels are not changed after a run, so it stays and is reported.
+- **I read the reader results and the failed triage check**, and reviewed the defects found.
+- **I decided the failed triage check would not block week 5.** The miss (P46) is fixed and
+  checked again on a fresh set in week 5.
 - **The safeguards from earlier weeks still applied.** The pass lines were fixed in the design
   before any of this ran, sets were drawn by seed before reading, labels and truth were written
   before the runs, and defects found by a fresh check were logged rather than fixed against it.
 - **I cleared the gate** after my review (recorded 2026-12-05). `manifests/week4_gate.json` records
-  that the fresh triage check failed; that failure is logged, not hidden.
+  that the fresh triage check failed; that failure is logged, not hidden. My week 4 statement is
+  in the run log (2026-12-10).
 
 ## What I understand now, and what I still do not
 

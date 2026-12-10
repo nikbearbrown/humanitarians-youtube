@@ -126,8 +126,8 @@ Results so far:
   forward. About 91% of what it reports is real, so it misses bonds rather than inventing them.
   The cause is its starting record: given the correct one, the same run finds 95.7%.
 
-The gates for every week were reviewed and cleared by me, and each week's folder links to its
-evidence. Version 1 is not tagged yet.
+I set and approved each week's plan and delegated parts of the work to Claude Code. I reviewed
+that work and cleared every gate, and each week's folder links to its evidence. Version 1 is not tagged yet.
 
 ## Frictional log
 

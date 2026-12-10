@@ -96,13 +96,20 @@ every record. Every number in a ledger was parsed by code.
 
 What I did with it:
 
-- **I set the week's plan and the check** from the design, and made the decisions during the week,
-  including resuming the runs after the memory stop.
-- **I reviewed the outputs manually**: the transcriptions and the results.
+- **I set and approved the week's plan and the check** from the design, and had the runs resumed
+  after the memory stop.
+- **I worked on the fixes** for the merge step (P56-P58), the two triage false alarms and the
+  answer key findings, with Claude Code writing the code changes, and reviewed them.
+- **I reviewed what was built**: the opening-ledger reader and the investigators.
+- **I read the results**: the opening-reader results, the agent-start vs oracle-start gap, the
+  self-catch rate and the investigator results.
+- **I reviewed the 5 held-out transcriptions.**
+- **I decided to leave P59 open, and to fix P61 on development data** with both passes reported.
 - **The safeguards from earlier weeks still applied.** The held-out set was drawn by seed before
   reading and graded once; the defect it found was logged, not fixed against it. The fixes made after
   seeing results (P61) were made on development data, and both passes are reported.
-- **I cleared the gate** after that review (recorded 2026-12-05).
+- **I cleared the gate** after that review (recorded 2026-12-05; my week 6 statement is in the run
+  log, 2026-12-10).
 
 ## What I understand now, and what I still do not
 

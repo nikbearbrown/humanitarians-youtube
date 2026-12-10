@@ -106,11 +106,15 @@ came from Claude, a different model from the one being tested, and I reviewed th
 
 What I did with it:
 
-- **I set the week's plan and the check.** The pass line was fixed in the design in week 1. The
-  held-out sets are drawn before reading. The frozen test files refuse to be overwritten. The gate
-  needs a named human.
-- **I reviewed the outputs manually**: the labels, the transcriptions and the results.
-- **I cleared the gate** (recorded 2026-12-05).
+- **I approved and set the week's plan and the check.** The pass line was fixed in the design in
+  week 1. The held-out sets are drawn before reading. The frozen test files refuse to be
+  overwritten. The gate needs a named human.
+- **I supervised Claude Code through the week** and read what it produced.
+- **I reviewed the 50 triage labels and agreed with them**, and read the triage results.
+- **I decided to leave P38 and P39 open**, so that next week's fresh held-out check would not be
+  fitted to the reports that found them.
+- **I cleared the gate** (recorded 2026-12-05; my week 3 statement is in the run log,
+  2026-12-10).
 
 ## What I understand now, and what I still do not
 

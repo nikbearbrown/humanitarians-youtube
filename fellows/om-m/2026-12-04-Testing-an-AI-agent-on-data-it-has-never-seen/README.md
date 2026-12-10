@@ -35,7 +35,8 @@ This week I froze the agent and tested it, once, on 400 company-quarters it had 
   (82.9% vs 89.2%, no statistical difference); on 75 other companies it is 20.6 points behind.
 - **What does not help.** Follow-up investigators add 0.1 points, reading exhibits 0.4; running
   four companies at once is only 1.11× faster on one GPU.
-- **The week's gate is cleared.** I reviewed the week's outputs manually and cleared the gate
+- **The week's gate is cleared.** I set and approved the week's plan and delegated parts of the
+  work to Claude Code. I reviewed the week's outputs manually and cleared the gate
   (recorded 2026-12-05). Version 1 is not tagged yet.
 
 ## What I did

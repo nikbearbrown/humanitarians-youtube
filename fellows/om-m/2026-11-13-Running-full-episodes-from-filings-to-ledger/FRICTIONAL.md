@@ -95,14 +95,22 @@ from the one being tested, and I reviewed them.
 
 What I did with it:
 
-- **I set the week's plan and the check** from the design, and made the decisions during the
-  week, including resuming the runs after the memory stop.
-- **I reviewed the labels, the truth and the results manually.**
+- **I set and approved the week's plan and the check** from the design, and had the runs resumed
+  after the memory stop.
+- **I worked on the fixes** for the answer key (P41-P44), triage (P45-P46) and the event reader
+  (P50-P52), with Claude Code writing the code changes.
+- **I reviewed what was built**: the ledger engine, the self-checks and the LangGraph supervisor.
+- **I reviewed the 50 fresh triage labels and agreed with them**; nothing looked wrong. I also
+  reviewed the 27 instrument answers for the 15 filings after Claude wrote them.
+- **I read the results**: the episode results and the triage, reader and held-out checks.
+- **I reviewed Claude's tracing of the 26 wrongly added bonds** (P56-P58), and the timing-bug fix
+  (P55) made on development data with both runs reported.
 - **The safeguards from earlier weeks still applied.** Sets were drawn by seed before reading,
   labels and truth were written and hashed before the runs, and defects found by a fresh check were
   logged rather than fixed against it. The one fix made after seeing results (the timing bug) was
   made on development data, and both runs are reported.
-- **I cleared the gate** after my review (recorded 2026-12-05).
+- **I cleared the gate** after my review (recorded 2026-12-05; my week 5 statement is in the run
+  log, 2026-12-10).
 
 ## What I understand now, and what I still do not
 

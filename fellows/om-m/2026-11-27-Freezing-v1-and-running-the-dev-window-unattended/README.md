@@ -28,7 +28,8 @@ itself.
 - **Investigators search older filings.** 135 opened, 5 repaid bonds found that the opening
   ledger never held; 43 of 74 questions settled.
 - **The answer key, checked again.** 5 of 5 fresh reports agree after the P59 fix.
-- **The week's gate is cleared.** I reviewed the week's outputs manually and cleared the gate,
+- **The week's gate is cleared.** I set and approved the week's plan and delegated parts of the
+  work to Claude Code. I reviewed the week's outputs manually and cleared the gate,
   with P68 open (recorded 2026-12-05). The v1 git tag is not made yet.
 
 ## Files

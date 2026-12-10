@@ -110,14 +110,22 @@ computed by code. I reviewed these judgments along with the rest of the week's o
 
 What I did with it:
 
-- **I set the week's plan and its check** from the design: the dev window completing unattended, and
-  the signal contract validating.
+- **I set and approved the week's plan and its check** from the design: the dev window completing
+  unattended, and the signal contract validating.
+- **I reviewed the fixes**: the opening-reader fixes, the fix that stops denominations and deal
+  totals being read as bonds, the investigators that search older filings, and the P59 fix and its
+  narrowing.
+- **I reviewed what was built**: the batch scheduler, the debt signals and the signal contract, and
+  the v1 freeze.
 - **The safeguards from earlier weeks still applied.** The held-out set was drawn by seed before
   reading and graded once. The fixes were made on development data. The test split was not touched.
   The late grader change was logged, not hidden.
-- **I reviewed the outputs manually**: the transcriptions, the run and the results.
-- **I cleared the gate, with P68 open** (94 of 95 contract records), recorded 2026-12-05. I have not
-  tagged v1 yet; the git tag is mine to make.
+- **I read the results**: the unattended run and v1's accuracy, and reviewed the 5 held-out
+  transcriptions.
+- **I cleared the gate, with P68 open** (94 of 95 contract records), recorded 2026-12-05. The
+  refused record is one of 95 and the defect is logged for week 9, so I did not hold the gate on it.
+- **I decided to leave P66-P68 for week 9, and to hold off the v1 tag**; the git tag is mine to
+  make. My week 7 statement is in the run log (2026-12-10).
 
 ## What I understand now, and what I still do not
 

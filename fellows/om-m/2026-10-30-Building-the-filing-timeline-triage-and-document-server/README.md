@@ -31,7 +31,8 @@ agent itself still cannot read a filing into structured facts.
 - **A document server makes filings quotable.** It splits a filing into numbered sentences and
   table cells, so the agent can cite "sentence 5" instead of retyping a number, and it refuses to
   open the report the agent will be graded on.
-- **The week's gate is cleared.** I reviewed the week's outputs manually, including the triage
+- **The week's gate is cleared.** I set and approved the week's plan and delegated parts of the
+  work to Claude Code. I reviewed the week's outputs manually, including the triage
   report and its labels, and cleared the gate (recorded 2026-12-05).
 
 ---

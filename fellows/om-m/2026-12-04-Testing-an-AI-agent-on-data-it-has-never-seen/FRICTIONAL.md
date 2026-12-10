@@ -87,9 +87,12 @@ code. The explanations of P69 and P70 are Claude's reading of the records, which
 
 What I did with it:
 
-- **I set the week's plan and its check** from the design: run v1 once on the test split, the
-  baselines and ablations, and a complete results table. During the week I decided to resume the run
-  after each memory stop and closed other programs so it could finish.
+- **I set and approved the week's plan and its check** from the design: run v1 once on the test
+  split, the baselines and ablations, and a complete results table. Parts of the work were delegated
+  to Claude Code, and I reviewed them. During the week I decided to resume the run after each memory
+  stop and closed other programs so it could finish.
+- **I reviewed the week 8 harness, the ablation runs and the B2 run**, and accepted running B2 and
+  A2 on the AI-25 only.
 - **The safeguards held.** The frozen tree was checked before every run, and nothing in it changed.
   The test split ran once. Nothing was fixed on test data. The reduced runs (B2 and A2 on the AI-25
   only, A5 not run) are stated as such.
@@ -102,8 +105,10 @@ What I did with it:
   bonds have a year, but the labels show only a year and the currency of the notes ("2024 USD
   Notes"), not a due date, which does not match the report's "24 bonds, no year", so I logged it
   as an open question. Goodyear's rejected record shows total debt of -$1m but not why; the cause in
-  the report is a reading, not something the record shows.
-- **I cleared the gate** (recorded 2026-12-05). The v1 git tag is not made yet.
+  the report is a reading, not something the record shows. I also looked at the second refused
+  record, Occidental's.
+- **I cleared the gate** (recorded 2026-12-05). The v1 git tag is not made yet. My week 8
+  statement is in the run log (2026-12-10).
 
 ## What I understand now, and what I still do not
 
