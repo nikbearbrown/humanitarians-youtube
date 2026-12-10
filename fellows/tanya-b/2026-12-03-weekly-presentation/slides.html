@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress Update: Medhavy Cancer Textbook Videos</title>
+<style>
+:root{--bg:#f7f6f2;--card:#ffffff;--ink:#1d2433;--muted:#5b6475;--accent:#1f6f6b;--accent2:#c2622d;--line:#e2dfd6;--soft:#e9f3f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--card:#1c222c;--ink:#eceef2;--muted:#9aa3b2;--accent:#5fbfb8;--accent2:#e8905a;--line:#2c3441;--soft:#1d3433;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181f;--card:#1c222c;--ink:#eceef2;--muted:#9aa3b2;--accent:#5fbfb8;--accent2:#e8905a;--line:#2c3441;--soft:#1d3433;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+.deck{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;padding:clamp(20px,5vw,64px);display:none;flex-direction:column;justify-content:safe center;overflow-y:auto}
+.slide.active{display:flex}
+h1{font-size:clamp(1.8rem,5vw,3.2rem);margin:0 0 .8rem;line-height:1.15}
+h2{font-size:clamp(1.4rem,3.4vw,2.2rem);margin:0 0 .4rem;line-height:1.2}
+h3{font-size:1.05rem;margin:0 0 .6rem}
+p.lead{font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);max-width:46rem;margin:0 0 1.2rem}
+.note{color:var(--muted);font-size:.9rem;margin:.6rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;max-width:62rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+.card ul{margin:0;padding-left:1.1rem}
+.card li{margin:.35rem 0;line-height:1.4}
+.num{font-weight:800;color:var(--accent2)}
+/* pipeline strip */
+.pipe{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0 0 1.2rem}
+.pipe .st{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .8rem;font-size:.9rem;white-space:nowrap}
+.pipe .ar{color:var(--muted)}
+.ic{display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;font-size:.75rem;font-weight:800;border:2px solid var(--line);color:var(--muted)}
+.done .ic{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.done{border-color:var(--accent)!important}
+.wip .ic{border-color:var(--accent2);border-style:dashed}
+.wip{border-color:var(--accent2)!important}
+.matrix{width:100%;max-width:52rem;border-collapse:separate;border-spacing:0 .5rem}
+.matrix th{text-align:left;font-size:.85rem;color:var(--muted);font-weight:600;padding:0 .6rem}
+.matrix td{background:var(--card);border-block:1px solid var(--line);padding:.7rem .6rem;font-size:.95rem}
+.matrix td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;font-weight:700}
+.matrix td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.matrix .cell{display:inline-flex;align-items:center;gap:.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.legend span{display:inline-flex;align-items:center;gap:.35rem}
+/* before / after */
+.row{margin:0 0 1.1rem}
+.row h3 span{color:var(--muted);font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.6rem;max-width:68rem}
+.th{position:relative;margin:0;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;padding:0;font:inherit;color:inherit;text-align:left}
+.th img{display:block;width:100%;aspect-ratio:1000/707;object-fit:contain;background:#fff}
+.th figcaption,.th .cap{display:block;font-size:.78rem;padding:.3rem .45rem;background:var(--card);color:var(--ink)}
+.th.new{border-color:var(--accent2)}
+.th.gone{opacity:.45}
+.th.gone img{filter:grayscale(1)}
+.th.todo{cursor:default;border-style:dashed;background:var(--card)}
+.th.todo .ph{display:grid;place-items:center;aspect-ratio:1000/707;color:var(--muted);font-size:.78rem;text-align:center;padding:.5rem}
+.flag{position:absolute;top:.35rem;left:.35rem;font-size:.7rem;font-weight:800;border-radius:6px;padding:.1rem .45rem;background:var(--accent2);color:#fff}
+.flag.x{background:var(--muted)}
+/* video */
+.vid{max-width:60rem;width:100%}
+.vid video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+.frames figure{margin:0}
+.frames img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.frames figcaption{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+@media(max-width:600px){.frames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tracker */
+.bar{height:14px;border-radius:999px;background:var(--line);overflow:hidden;display:flex;margin:.3rem 0 .4rem}
+.bar i{display:block;height:100%}
+.bar .d{background:var(--accent)}
+.bar .w{background:repeating-linear-gradient(45deg,var(--accent2) 0 6px,transparent 6px 12px)}
+.check{list-style:none;padding:0!important;margin:0}
+.check li{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--line);margin:0!important}
+.check li:last-child{border-bottom:0}
+.check .ic{flex:none;margin-top:.1rem}
+.check small{display:block;color:var(--muted);font-size:.85rem}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,12,16,.88);display:none;align-items:center;justify-content:center;padding:4vw;z-index:9;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.8rem clamp(16px,4vw,48px);border-top:1px solid var(--line);background:var(--card)}
+.nav button{font:inherit;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:.5rem 1.1rem;min-height:44px;cursor:pointer;font-weight:600}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button:focus-visible,.th:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.dots{display:flex;gap:.5rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <h1>Weekly update for 3rd December</h1>
+  <p class="lead" style="font-size:clamp(1.2rem,3vw,1.8rem)">Medhavy Cancer Textbook</p>
+</section>
+
+<section class="slide">
+  <h2>Visual 20: before and after</h2>
+  <p class="lead">What changed after Evin's feedback. Click any panel to enlarge it.</p>
+  <div class="row">
+    <h3>Before <span>· 6 panels</span></h3>
+    <div class="thumbs" id="before"></div>
+  </div>
+  <div class="row">
+    <h3>After <span>· 7 panels</span></h3>
+    <div class="thumbs" id="after"></div>
+  </div>
+  <p class="note">New Panel 3 shows Topo II cutting both strands. New Panel 5 shows etoposide on Topo II before the replication fork. The old Panel 4 was dropped.</p>
+</section>
+
+<section class="slide">
+  <h2>Visual 20: the video</h2>
+  <p class="lead">Draft cut of the edited version, 1:13.</p>
+  <div class="vid">
+    <video controls preload="metadata" playsinline poster="img/poster.jpg">
+      <source src="visual20.mp4" type="video/mp4">
+    </video>
+    <div class="frames">
+      <figure><img src="img/frame_8.jpg" alt="Frame at 0:08"><figcaption>0:08</figcaption></figure>
+      <figure><img src="img/frame_22.jpg" alt="Frame at 0:22"><figcaption>0:22</figcaption></figure>
+      <figure><img src="img/frame_40.jpg" alt="Frame at 0:40"><figcaption>0:40</figcaption></figure>
+      <figure><img src="img/frame_60.jpg" alt="Frame at 1:00"><figcaption>1:00</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Visual 23</h2>
+  <p class="lead">Taxanes vs. Vinca Alkaloids: Opposing Microtubule Mechanisms</p>
+  <div class="pipe" data-v="v23"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Progress</h3>
+      <div class="bar" id="bar23"></div>
+      <p class="note" id="bar23txt" style="margin:0 0 .6rem"></p>
+      <ul class="check" id="check23"></ul>
+    </div>
+    <div class="card">
+      <ul>
+        <li>Studied and analyzed the visual: taxanes and vinca alkaloids act on microtubules in opposite ways.</li>
+        <li>Generated the storyboard.</li>
+        <li>Started generating the panels.</li>
+        <li>Narration is ready.</li>
+        <li>Currently working on completing the panels.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row" style="margin-top:1.2rem">
+    <h3>Panels <span id="p23n"></span></h3>
+    <div class="thumbs" id="panels23"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Visual 21</h2>
+  <p class="lead">Irinotecan Activation, Inactivation, and the UGT1A1*28 Pharmacogenomic Interaction</p>
+  <div class="pipe" data-v="v21"></div>
+  <div class="grid">
+    <div class="card">
+      <ul>
+        <li>Shared the file for Visual 21 with anatomical and non-anatomical figures.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div id="lb" role="dialog" aria-label="Enlarged panel"><img alt=""></div>
+
+<div class="nav">
+  <button id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Next</button>
+</div>
+
+<script>
+{
+  // 2 = done, 1 = in progress, 0 = not started
+  const STEPS=['Storyboard','Panels','Narration','Video'];
+  const VIS={
+    v20:{name:'Visual 20',s:[2,2,2,2]},
+    v23:{name:'Visual 23',s:[2,1,2,0]},
+    v21:{name:'Visual 21',s:[2,1,0,0]}
+  };
+  const cls=['','wip','done'], mark=['','','✓'];
+  const pill=(label,v)=>`<span class="st ${cls[v]}"><i class="ic">${mark[v]}</i>${label}</span>`;
+  document.querySelectorAll('.pipe').forEach(p=>{
+    const v=VIS[p.dataset.v];
+    p.innerHTML=STEPS.map((l,k)=>pill(l,v.s[k])).join('<span class="ar">→</span>');
+  });
+
+  // Visual 23 checklist
+  const T23=[
+    ['Studied and analyzed the visual','Opposite mechanisms on the same target',2],
+    ['Storyboard','6 panels, learning outcome and source map',2],
+    ['Narration','143 words, about 54 seconds',2],
+    ['Panels','Panel 1 of 6 done, the rest in progress',1],
+    ['Video','Starts once the panels are done',0]
+  ];
+  const done=T23.filter(t=>t[2]===2).length, wip=T23.filter(t=>t[2]===1).length, n=T23.length;
+  document.getElementById('bar23').innerHTML=`<i class="d" style="width:${done/n*100}%"></i><i class="w" style="width:${wip/n*100}%"></i>`;
+  document.getElementById('bar23txt').textContent=`${done} of ${n} steps done, ${wip} in progress`;
+  document.getElementById('check23').innerHTML=T23.map(t=>
+    `<li class="${cls[t[2]]}" style="border-color:var(--line)!important"><i class="ic">${mark[t[2]]}</i><span>${t[0]}<small>${t[1]}</small></span></li>`).join('');
+
+  // before / after
+  const BEFORE=[1,2,3,4,5,6].map(i=>({src:`img/v1_p${i}.jpg`,cap:`Panel ${i}`,gone:i===4}));
+  const AFTER=[1,2,3,4,5,6,7].map(i=>({src:`img/v2_p${i}.jpg`,cap:`Panel ${i}`,isNew:i===3||i===5}));
+  const th=p=>`<button class="th${p.isNew?' new':''}${p.gone?' gone':''}" data-src="${p.src}" aria-label="Enlarge ${p.cap}">`+
+    (p.isNew?'<span class="flag">New</span>':'')+(p.gone?'<span class="flag x">Removed</span>':'')+
+    `<img src="${p.src}" alt="${p.cap}" loading="lazy"><span class="cap">${p.cap}</span></button>`;
+  const P23=[
+    {src:'img/v23_p1.jpg',cap:'Panel 1 · Microtubules grow and shrink'},
+    {cap:'Panel 2 · Taxanes bind inside'},
+    {cap:'Panel 3 · Locked polymerized'},
+    {cap:'Panel 4 · Vinca binds elsewhere'},
+    {cap:'Panel 5 · Polymerization blocked'},
+    {cap:'Panel 6 · Same endpoint'}
+  ];
+  document.getElementById('p23n').textContent=`· ${P23.filter(p=>p.src).length} of ${P23.length} done`;
+  document.getElementById('panels23').innerHTML=P23.map(p=>p.src?th(p):
+    `<div class="th todo"><span class="ph">In progress</span><span class="cap">${p.cap}</span></div>`).join('');
+  document.getElementById('before').innerHTML=BEFORE.map(th).join('');
+  document.getElementById('after').innerHTML=AFTER.map(th).join('');
+  const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.th[data-src]').forEach(b=>b.onclick=()=>{lbi.src=b.dataset.src;lbi.alt=b.getAttribute('aria-label');lb.classList.add('on')});
+  lb.onclick=()=>lb.classList.remove('on');
+
+  // deck
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=document.getElementById('dots');
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  let i=0;
+  slides.forEach(()=>{const d=document.createElement('span');d.className='dot';dots.appendChild(d)});
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    prev.disabled=i===0;next.disabled=i===slides.length-1;
+    document.querySelectorAll('video').forEach(v=>{if(!slides[i].contains(v))v.pause()});
+  }
+  prev.onclick=()=>show(i-1);
+  next.onclick=()=>show(i+1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){lb.classList.remove('on');return}
+    if(e.target.tagName==='VIDEO')return;
+    if(e.key==='ArrowRight')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);
+  });
+  show(0);
+}
+</script>
+</body>
+</html>
