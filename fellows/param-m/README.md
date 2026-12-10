@@ -10,7 +10,7 @@
 
 | Date | Folder | What |
 |---|---|---|
-| 2026-12-10 | [Engine cards and fixes](2026-12-10-engine-cards-and-fixes/) | 7 formula cards for the test battery's misses, a solver fix for 13°/37° angles, symbolic answer scoring running for the first time, README restored |
+| 2026-12-10 | [Engine cards and fixes](2026-12-10-engine-cards-and-fixes/) | 21 formula cards (33 → 54), fix for the live dropped-minus-sign bug, fix for 13°/37° angles, symbolic answer scoring running, DEV-split gap analysis, README restored |
 | 2026-12-10 | [Series corrections](2026-12-10-series-corrections/) | Every narration line in the 12 videos checked against the engine as it is now |
 
 **Physics Engine — 12 videos.** A brutalist explainer series on the Humanitarians AI
