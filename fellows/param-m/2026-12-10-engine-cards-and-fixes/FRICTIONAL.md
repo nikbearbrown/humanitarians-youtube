@@ -58,3 +58,17 @@ _Add what you remember: what surprised you, what you rejected, what you would do
   the laptop.
 - Card count 33 → 54; DEV hand-parse 9 → 28 of 83. The second number is easy to over-read, so
   every place it appears says it is not an accuracy number.
+
+---
+
+**Third round, 2026-12-10.**
+
+- Re-checking a capacitor card by hand showed the final "Verified" check used a fixed
+  threshold. For answers near 10⁻¹² a 50%-wrong value slipped through. That was the most
+  important find of the day, and it was in the shared pipeline, not in a new card.
+- Replaying the battery offline turned up a regression already on `main`: "5 A" counted as
+  unitless. It was found because the replay was built, not because anyone was looking for it.
+- The naming agent declined one of the five rename cases it was given (P017 `t1`), because
+  guessing could produce a confident wrong answer. That refusal was kept.
+- Two agents changed the same glossary and CI files; the merges were resolved by keeping both
+  sides, and the full suite was rerun after each merge (56 checks, demo 16/16, phase-1 5/5).
