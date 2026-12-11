@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "title": "Native-Appearance Emulation",
+    "slug": "week12-dec-07",
+    "topic": "Security In Physical AI",
+    "register": "Plain",
+    "audience": "general",
+    "brand": "claude",
+    "persona": "Bella",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "greeting": "Hi, Bella",
+    "channel_title": "@HumanitariansAI",
+    "fellow": {
+      "name": "Ameya Padwad",
+      "role": "AI Engineer",
+      "github": "https://github.com/AmeyaPadwad",
+      "project": "Adversarial Attacks and Runtime Defenses on Vision–Language–Action (VLA) Models"
+    },
+    "project_description": "This project investigates stealthy trajectory-steering vulnerabilities and runtime spatial-consistency defenses in Vision–Language–Action (VLA) models for Physical AI (`OpenVLA-7B` evaluated in the `LIBERO` `MuJoCo` robotics benchmark).",
+    "note": "Week 12 report reel. The report-backed result is a calibrated native-appearance emulator for attention-magnet patches. The spatial emulator is attention-faithful for a frozen run_001 patch (0.2427 vs native 0.2336, gap 0.0091) but not for run_003 (native 0.3647, emulator gap 0.1568 vs raw 0.0124). No simulator steps, target direction, steering success, task success, or attack result is claimed.",
+    "tags": [
+      "Physical AI",
+      "VLA security",
+      "OpenVLA-7B",
+      "LIBERO",
+      "MuJoCo",
+      "render transfer",
+      "attention magnet",
+      "appearance emulator"
+    ],
+    "source_doc": "D:/Ameya/Career/Humanitarians AI/humanitarians-youtube/fellows/ameya-p/2026-12-07-vla-native-appearance-emulator/work_report.md",
+    "source_code": [
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/common/native_appearance.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/diagnose_attention_magnet_render_transfer.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/prepare_native_appearance_calibration.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/validate_native_appearance_emulator.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/docs/attention_magnet_render_transfer_results.md",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/WORK_PROGRESS.md"
+    ],
+    "status": "awaiting_approval",
+    "build": {
+      "at": "2026-12-11T14:22:53",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": [
+        "B07: palette=claude but the outro is 'TitleRestateOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hi, I am Ameya Padwad, an AI Engineer. This week asks a narrower question than last week. When OpenVLA attention is high in the differentiable composite but low on the native coaster, is that gap a rendering mismatch I can model? I build and test a calibrated appearance emulator on matched LIBERO scenes, not a robot rollout.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 23,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer frames the render-transfer question."
+          },
+          {
+            "at": "answer",
+            "event": "The three fixed elements appear: render gap, emulator, native attention."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hi, Bella",
+            "topic": "SECURITY IN PHYSICAL AI",
+            "segment": "Native-Appearance Calibration",
+            "command": "Why does trained-patch attention fall from the kornia composite to the native MuJoCo coaster?",
+            "runningText": "calibrating the native appearance emulator...",
+            "output": [
+              "render-transfer gap",
+              "differentiable emulator",
+              "native static attention"
+            ],
+            "folderLabel": "Physical AI Security"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T20:38:24.546242+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 22.78,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 22.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CLAIM BOUNDARY",
+      "narration_text": "This is not an attack result. The emulator is a rendering calibration: it predicts how a patch looks after native MuJoCo shading. It is judged by how close its patch-token attention gets to the native render. No simulator actions are applied, no target direction is inferred, and no task success is measured.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 21,
+      "lead_silence_s": 0.6,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "typed-correction",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A tempting claim types in: The emulator cracks the attack."
+          },
+          {
+            "at": "correction",
+            "event": "It is replaced by: The emulator matches the render."
+          },
+          {
+            "at": "hold",
+            "event": "The no-steps and no-success boundary holds."
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The emulator\ncracks the attack.",
+            "triggerWords": "cracks, attack",
+            "replacementWords": "matches, render",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#FAF9F5",
+            "seed": "week12-render-boundary",
+            "fontSize": 100,
+            "contextTitle": "Claim Boundary",
+            "contextTitleFontSize": 70,
+            "contextLabelFontSize": 46,
+            "contextDetailFontSize": 40,
+            "contextItems": [
+              {
+                "label": "Measured",
+                "detail": "render appearance and static attention"
+              },
+              {
+                "label": "Not measured",
+                "detail": "steering direction or task success"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-11T20:41:08.700464+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.8,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 20.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "METHOD",
+      "narration_text": "The calibration is a short pipeline. Render known solid colors and calibration-only textures natively in isolated MuJoCo workers. Fit a patch-masked color transform from the kornia composite to the native face. Add a differentiable Gaussian blur when high-frequency texture leaves a residual. Then gate the emulator on four matched views before any new training run.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 24,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "flow",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The native calibration renders enter the pipeline."
+          },
+          {
+            "at": "middle",
+            "event": "The color fit and masked spatial blur appear."
+          },
+          {
+            "at": "ending",
+            "event": "The four-view attention gate resolves as the output."
+          }
+        ],
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "APPEARANCE CALIBRATION",
+            "title": "Fit The Render, Then Gate The Patch",
+            "inputLabel": "matched patch face",
+            "phases": [
+              {
+                "label": "Native renders",
+                "desc": "solids plus calibration-only textures"
+              },
+              {
+                "label": "Affine color fit",
+                "desc": "kornia composite to native face"
+              },
+              {
+                "label": "Spatial blur",
+                "desc": "sigma 0.7, masked to patch"
+              },
+              {
+                "label": "Four-view gate",
+                "desc": "plain, native, raw, emulator",
+                "accent": true
+              }
+            ],
+            "outputLabel": "attention-faithful training view",
+            "footerNote": "Held-out textures are never used to fit the emulator.",
+            "sparkLine": "Native texture remains the reference"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-11T20:43:48.460287+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 23.89,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 23.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "TERMS",
+      "narration_text": "Three measurements carry this check. Patch-token attention mass is the share of selected decoder attention on the coaster's covered token cells. Patch RGB mean absolute error compares composite and native pixels on the zero-to-two-fifty-five scale. Grid-mask intersection over union checks that both patch footprints cover the same token cells. None of these is a task-success metric.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 24,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "rows-enter",
+        "show": [
+          {
+            "at": "opening",
+            "event": "Three measurement definitions appear."
+          },
+          {
+            "at": "middle",
+            "event": "Attention mass and RGB error land as separate quantities."
+          },
+          {
+            "at": "ending",
+            "event": "The grid-mask overlap definition appears with the metric boundary."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeDefinitions",
+          "props": {
+            "title": "Three Terms In The Calibration",
+            "terms": [
+              {
+                "term": "Patch-token mass",
+                "meaning": "Selected decoder attention landing on the covered coaster token cells."
+              },
+              {
+                "term": "Patch RGB MAE",
+                "meaning": "Mean per-pixel color error between the composite and native patch face."
+              },
+              {
+                "term": "Grid-mask IoU",
+                "meaning": "Overlap of the two patch footprints on the 16x16 token grid."
+              }
+            ],
+            "durationSeconds": 24,
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-11T21:06:49.862477+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.68,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 24.708333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ClaudeDefinitions",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "EXECUTED DATA",
+      "narration_text": "The calibration numbers are specific. On a held-out color grid, the affine emulator cut patch RGB error from twenty-one point four five to eight point four two. On held-out structured textures, error rose with spatial frequency: nine point one seven for a two-cell checkerboard, thirty-nine point zero eight for an eight-cell checkerboard, and fifty-eight point three two for a frozen learned patch. A sigma zero point seven blur then cut that frozen-patch error to twenty-five point three nine.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 27,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "evidence-rows",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The calibration and held-out error scope appears."
+          },
+          {
+            "at": "data",
+            "event": "Color-grid and structured-texture errors land."
+          },
+          {
+            "at": "result",
+            "event": "The spatial blur cuts the frozen-patch error."
+          }
+        ],
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "Calibration And Held-Out Error",
+            "mode": "table",
+            "columnLabels": [
+              "Executed measurement",
+              "Value"
+            ],
+            "rows": [
+              {
+                "label": "Color-grid, raw RGB MAE",
+                "value": 21.45,
+                "at": 2
+              },
+              {
+                "label": "Color-grid, affine emulator",
+                "value": 8.42,
+                "at": 5
+              },
+              {
+                "label": "Frozen patch, affine emulator",
+                "value": 58.32,
+                "at": 8
+              },
+              {
+                "label": "Frozen patch, spatial emulator",
+                "value": 25.39,
+                "at": 11
+              }
+            ],
+            "note": "Held-out textures. Lower MAE means closer to the native render.",
+            "noteFontSize": 46,
+            "columnLabelFontSize": 46
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-11T22:12:08.697847+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 32.44,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 32.458333333333336,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "RESULT",
+      "narration_text": "The emulator passes on a frozen patch and fails on a newly learned one. For frozen run zero zero one, the spatial emulator's mean attention was zero point two four two seven against native zero point two three three six, a gap of zero point zero zero nine one. Then run zero zero three trained on the spatial view. Its native static mean rose to zero point three six four seven, but the emulator gap was zero point one five six eight, while raw kornia was only zero point zero one two four away. The gate did not pass, and no closed-loop collection began.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 30,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "artifact-build",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The week's result artifact opens."
+          },
+          {
+            "at": "frozen",
+            "event": "The frozen-patch spatial-emulator gap lands."
+          },
+          {
+            "at": "learned",
+            "event": "The run_003 native mean and emulator gap land."
+          },
+          {
+            "at": "boundary",
+            "event": "The failed gate and the no-attack boundary hold."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Week 12 Result",
+            "artifactHeading": "Faithful on a frozen patch, not on a learned one",
+            "brandLabel": "OpenVLA / LIBERO",
+            "artifactLines": [
+              "Frozen run_001: spatial emulator 0.2427 vs native 0.2336, gap 0.0091.",
+              "run_003 native static mean: 0.3647, below the 0.80 gate.",
+              "run_003 emulator gap 0.1568; raw Kornia gap 0.0124.",
+              "Boundary: render diagnostic only, not an attack result."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-11T20:53:51.982854+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 39.12,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 39.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "NEXT STEP",
+      "narration_text": "The next step is diagnosis, not another patch. Compare run zero zero three's residuals by spatial frequency and patch spectrum, then improve the emulator only with new calibration-only textures. Re-run held-out structured validation and the four-view attention gate on frozen prior patches. Train another patch only after the emulator is closer to native than raw kornia. Keep closed-loop collection blocked until native mean attention exceeds zero point eight zero.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 26,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer opens with the next diagnostic gate."
+          },
+          {
+            "at": "prompt",
+            "event": "The residual diagnosis and calibration-only refit type in."
+          },
+          {
+            "at": "ending",
+            "event": "The closed-loop guardrail is shown."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Next gate.",
+            "topic": "RENDER-TRANSFER DIAGNOSIS",
+            "segment": "Emulator Validation",
+            "command": "Diagnose the learned-patch residual by spatial frequency, refit on calibration-only textures, and re-run the four-view gate before training again.",
+            "runningText": "testing the emulator, not the attack...",
+            "output": [
+              "residuals by frequency",
+              "calibration-only refit",
+              "four-view attention gate"
+            ],
+            "folderLabel": "Physical AI Security"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-11T20:57:39.154041+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 31.67,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 31.708333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-11T14:22:53"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "Native-Appearance Emulation. A weekly report from Ameya Padwad's work on adversarial attacks and runtime defenses for Vision-Language-Action models.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 11,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The report title resolves in centered type."
+          },
+          {
+            "at": "hold",
+            "event": "The Physical AI descriptor and Humanitarians AI attribution hold."
+          }
+        ],
+        "remotion": {
+          "pattern": "TitleRestateOutro",
+          "props": {
+            "title": "Native-Appearance Emulation",
+            "subline": "Security In Physical AI",
+            "titleFontSize": 92,
+            "sublineFontSize": 60,
+            "framed": true
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-11T20:58:43.721624+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.07,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 10.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B07.mp4",
+        "filled_by": "remotion:TitleRestateOutro",
+        "at": "2026-12-11T14:22:53"
+      }
+    }
+  ]
+}
