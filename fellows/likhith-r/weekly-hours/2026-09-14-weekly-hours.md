@@ -15,3 +15,5 @@
 | **Total** | **21** | **10 How KV Caching Speeds Up LLMs + 11 Mixture of Experts** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-09-14-weekly-report-backfill/REPORT.md)
