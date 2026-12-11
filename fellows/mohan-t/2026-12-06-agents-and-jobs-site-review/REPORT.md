@@ -7,7 +7,7 @@
 | **Project manager** | Durga Sai Tanmay Sangam |
 | **Week** | 6–12 Dec 2026 |
 | **Hours** | 20 |
-| **Slides** | [slides.html](slides.html) |
+| **Slides** | [slides.html](slides.html). Not presented live this week (no team call); shared with my PM with this report |
 | **Video** | See [README.md](README.md) |
 
 ## Summary
