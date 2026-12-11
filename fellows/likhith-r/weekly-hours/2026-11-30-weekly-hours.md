@@ -17,3 +17,5 @@
 | **Total** | **23** | **10 Constrained Decoding + 11 Google Flow + 2 meetings** |
 
 Per-video totals are actual; the split within each video is estimated. Meeting times are approximate.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-11-30-weekly-report-backfill/REPORT.md)

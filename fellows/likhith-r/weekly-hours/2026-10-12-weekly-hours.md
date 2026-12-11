@@ -16,3 +16,5 @@
 | **Total** | **21** | **10 Coding Agents + 9 Monorepos + 2 review pipeline** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-10-12-weekly-report-backfill/REPORT.md)

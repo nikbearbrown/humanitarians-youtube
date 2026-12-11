@@ -1,0 +1,40 @@
+1. AVALANCHE {
+ "trials": 1000,
+ "input_bytes": 64,
+ "output_bits": 256,
+ "mean": 127.5,
+ "std": 8.26,
+ "min": 98,
+ "max": 160,
+ "mean_pct": 49.8,
+ "example": {
+  "a": "Merkle",
+  "b": "Merkld",
+  "ha": "728beae3756e9ea17b15ecbc095a5c0d7bba2c3182b83606baf199560ba868ba",
+  "hb": "87ced0857b163d6df6c22e87b20436f084fb64677d457976d36d12ac304a6385",
+  "bits": 147
+ }
+}
+
+2. TREE over 8 blocks (hashes shown as first 12 hex chars)
+   level 0 (8): 8544d99393c3 3474e50fc599 798edc41e155 186612465095 838c397d5a41 aa5f08cb21e3 171a883fd79d 7f289aeb07e1
+   level 1 (4): ec5c7680afb4 6325381220a3 cc9f29aee01c f64b9d17d29f
+   level 2 (2): b8ec567f75cb 3504166e3681
+   level 3 (1): 7df6180225a4
+
+3. TAMPER block 5: b'block 5: Fay pays Gus 3' -> b'block 5: Fay pays Gus 8'
+   changed hashes (level, index): [[0, 5], [1, 2], [2, 1], [3, 0]]  = 4 of 15
+   root 7df6180225a46ab8… -> 0cd9cead8f8eb3aa…
+   walk down from the root: [{'level': 2, 'left_changed': False, 'right_changed': True}, {'level': 1, 'left_changed': True, 'right_changed': False}, {'level': 0, 'left_changed': False, 'right_changed': True}] -> block 5
+
+4. PROOF for block 5: 3 sibling hashes [('838c397d5a41', 'L'), ('f64b9d17d29f', 'R'), ('b8ec567f75cb', 'L')]
+   genuine block verifies: True | tampered block verifies: False
+
+5. 1,000,000 leaves: built in 0.44 s, 21 levels; proof for item 765432: 20 hashes = 640 bytes; verifies: True in 6 µs
+
+6. PROOF SIZE (SHA-256 = 32 bytes per hash)
+           1,000 leaves -> 10 hashes =  320 bytes   (all leaf hashes: 32,000 bytes)
+       1,000,000 leaves -> 20 hashes =  640 bytes   (all leaf hashes: 32,000,000 bytes)
+   1,000,000,000 leaves -> 30 hashes =  960 bytes   (all leaf hashes: 32,000,000,000 bytes)
+
+wrote merkle.json
