@@ -1,7 +1,7 @@
 # Jainil S.
 
 **Role:** Data Analytics Engineer  
-**Project:** _to be filled in_  
+**Project:** Brutalist  
 **GitHub:** [@jainil112](https://github.com/jainil112)
 
 ## What's in this folder
@@ -28,6 +28,7 @@ build assets.
 | [`2026-11-20-ai-it-tested-clean`](2026-11-20-ai-it-tested-clean) | educational (STEM / AI) | A model can be correct, untouched and converged, and still collapse in production because one feature is computed differently at serving than at training |
 | [`2026-11-27-ai-confidently-out-of-date`](2026-11-27-ai-confidently-out-of-date) | educational (STEM / AI) | A stale retrieval index does not fail loudly — a word whose meaning moved returns confident results from the wrong neighbourhood at a similarity score that barely drops |
 | [`2026-12-04-ai-ten-dimensions-in-a-thousand`](2026-12-04-ai-ten-dimensions-in-a-thousand) | educational (STEM / AI) | Distance concentration follows the intrinsic dimension of the data, not the number of columns it is stored in — so the famous curse is true for random data and misleading for real embeddings |
+| [`2026-12-11-ai-every-step-worked`](2026-12-11-ai-every-step-worked) | educational (STEM / AI) | End-to-end success is the product of per-step success, so a hundred steps that each work 99% of the time give a pipeline that works 37% of the time — and retries help only in proportion to how many failures are transient |
 
 **Video files are not in this repo.** They are delivered separately. Everything
 here is the record of how they were built and why each claim in them holds.
