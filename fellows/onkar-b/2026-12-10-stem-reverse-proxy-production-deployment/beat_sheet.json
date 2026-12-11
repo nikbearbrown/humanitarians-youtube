@@ -1,0 +1,620 @@
+{
+  "metadata": {
+    "slug": "claude-stem-front-door",
+    "title": "No Front Door",
+    "topic": "STEM & AI Architecture",
+    "purpose": "STEM & AI Architecture, Week 15 — production edge architecture: what a reverse proxy actually does, why multi-stage builds shrink an image and what that does and does not buy you, and the configuration mistake that leaves a 'hidden' service answering on its own port anyway.",
+    "skill": "ai-explainer",
+    "channel": "claude-stem",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows and practitioners taking an AI service to production",
+    "playlist": "STEM & AI Architecture",
+    "source": "Week 15: Reverse Proxies & Multi-Stage Containers in Production AI — 5-scene script, supplied 2026-12-10.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. Nginx, Docker, Vite and Uvicorn are named in narration and render as labelled panels, never their marks or chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "Overlap check run across all 28 built reels: nginx, reverse proxies and multi-stage builds are all new. Week 1 touched Docker isolation and Week 9 established the compose internal network — the added beat builds directly on that one. The 'proxy is not a lock' argument is deliberately the same SHAPE as Week 14's 'CORS is not a lock', and the reel says so, because it is the same category of mistake at a different layer.",
+    "authoring_note": "ThreeStageBand spark lines COUNTED at ≤18 chars (Week 14 shipped one annotated 18 that was actually 22). readyLine/failLine ≤40. Pattern order: Ask, Writer, Band, Compare, Code, Band, Code, Ask, Outro.",
+    "tags": [
+      "reverse proxy",
+      "nginx",
+      "multi-stage build",
+      "Docker",
+      "production",
+      "attack surface",
+      "AI infrastructure",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-10T21:34:46",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 24,
+      "narration_text": "Hi, I am Onkar Bhujbal. No restaurant lets guests walk past the stoves and take plates straight off the pass. There is a door, and a host, and one way in. Plenty of A.I. projects ship without either — every port open, the dev server exposed, the database answering the internet directly. Today: reverse proxies, multi-stage builds, and what production architecture is actually for.",
+      "new_visual_element": "Cold open — the stack with no entrance",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'scanning the host…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — everything that answers from outside"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: NO FRONT DOOR"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "STEM & AI Architecture",
+            "segment": "No Front Door",
+            "command": "My stack is deployed. Which of my services will answer a stranger who types the IP and a port number?",
+            "runningText": "scanning the host…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "8000 FastAPI · 6379 Redis · 5173 dev server",
+              "intended to be public: one of them",
+              "NO FRONT DOOR."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T02:06:28.011456+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The port list is illustrative of a typical development compose file, not a scan of any real host.",
+      "actual_duration_s": 20.03,
+      "render_duration_s": 20.041666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "A reverse proxy gives your stack one entrance. What it does not do is close the others — that is a separate decision, in a different file, and forgetting it is how a hidden service stays reachable.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'A proxy closes the other doors.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'closes' goes terracotta, deletes, retypes as 'adds'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "A proxy closes the other doors.\nYou still have to close them.",
+            "triggerWords": "closes",
+            "replacementWords": "adds",
+            "seed": "front-door-2026-12-10",
+            "fontSize": 86,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-11T02:08:13.041449+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are true sentences: 'A proxy closes the other doors.' (the belief) and, corrected, 'A proxy adds the other doors.' — reading as 'adds a door', which is exactly what it does. Line 2 holds for either and states the task.",
+      "actual_duration_s": 10.6,
+      "render_duration_s": 10.625,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — WHAT A PROXY DOES",
+      "lane": "remotion",
+      "estimated_duration_s": 25,
+      "narration_text": "A reverse proxy sits at the edge and is the only thing the outside world speaks to. A request arrives on eighty or four four three, and the proxy decides by path: static files it serves itself, straight off disk, and anything under slash A.P.I. it forwards inward to your service over a private network. Your cache, your vector store and your application port never appear in a U.R.L. anybody types.",
+      "new_visual_element": "One address in, three services behind",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the request token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 THE ONLY ADDRESS lights"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 ROUTE BY PATH lights"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 PRIVATE NETWORK lights"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: nothing behind it is published"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "One front door.",
+            "payloadLabel": "a request",
+            "readyLine": "internal ports published: none",
+            "stages": [
+              {
+                "index": "01",
+                "name": "THE ONLY ADDRESS",
+                "detail": "80 and 443 — the single public surface"
+              },
+              {
+                "index": "02",
+                "name": "ROUTE BY PATH",
+                "detail": "static served here; /api/ forwarded inward"
+              },
+              {
+                "index": "03",
+                "name": "PRIVATE NETWORK",
+                "detail": "app, cache, vector store — no public port"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-11T02:09:54.846298+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 20.84,
+      "render_duration_s": 20.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — MULTI-STAGE BUILDS",
+      "lane": "remotion",
+      "estimated_duration_s": 26,
+      "narration_text": "Second idea: stop shipping the workshop with the furniture. Compiling a frontend or a Python service needs package managers, compilers, headers — hundreds of megabytes of tooling that the running container never calls once. A multi-stage build does the compiling in stage one, then copies only the finished artefact into a clean stage two. One honest note on why that matters: it pulls faster, costs less to store, and removes a pile of build-tool vulnerabilities. It does not make your application secure. Your code is still the thing being attacked.",
+      "new_visual_element": "The crate full of tools, and the chair",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: the single-stage image inventory"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'never calls once', the toolchain weight highlights terracotta IN PLACE"
+          },
+          {
+            "at": 0.4,
+            "event": "note lands beneath: shipped to production, never executed"
+          },
+          {
+            "at": 0.54,
+            "event": "right panel reveals the two-stage Dockerfile"
+          },
+          {
+            "at": 0.74,
+            "event": "ink stamp lands: 25 MB"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "Ship the chair, not the workshop.",
+            "leftLabel": "SINGLE STAGE",
+            "leftText": "node + npm        ~ 180 MB\nnode_modules      ~ 600 MB\nbuild cache       ~ 100 MB\nyour built app    ~   2 MB\n-----------------------------\nimage             ~ 900 MB",
+            "leftHot": "node_modules      ~ 600 MB",
+            "hotNote": "shipped to production and never executed once",
+            "rightLabel": "MULTI STAGE",
+            "code": "FROM node:22-alpine AS build\nRUN npm ci && npm run build\n\nFROM nginx:1.27-alpine\nCOPY --from=build /app/dist \\\n     /usr/share/nginx/html\n\n# stage one is discarded entirely.\n# only dist/ survives.",
+            "stampText": "25 MB",
+            "stampBlocked": false,
+            "stampSub": "fewer build-tool CVEs — not a secure application"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-11T02:11:46.390826+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "SCOPED. The script says a small image leaves 'attackers with almost nothing to exploit.' Multi-stage shrinks the TOOLCHAIN surface, not the application surface — the app still runs and is still the primary target. The size figures are the script's own order of magnitude, shown as an itemised estimate rather than a measurement.",
+      "actual_duration_s": 30.88,
+      "render_duration_s": 30.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — DEV SERVER VS RUNTIME",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Which brings up the third separation: how you build is not how you serve. A dev server watches the filesystem, rebuilds on save and ships unminified code with source maps — all of it convenience, none of it for strangers. The production path compiles once into static files and lets a server that does nothing but serve files handle concurrency and caching. Same application, two completely different programs running it.",
+      "new_visual_element": "The two commands, side by side in one file",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the dev invocation reveals, with what it implies"
+          },
+          {
+            "at": 0.55,
+            "event": "the production invocation lands beneath it"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: never the first one, outward"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "two ways to run the same app",
+            "code": "# DEVELOPMENT\nvite --host          # file watcher\nuvicorn app:api --reload\n#   unminified · source maps\n#   single worker · restarts on save\n\n# PRODUCTION\nnpm run build        # -> dist/\nnginx -g 'daemon off;'\n#   minified · cached · many workers\n#   serves bytes, compiles nothing",
+            "sparkLine": "Convenience is not a deployment target."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-11T02:12:42.871794+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "The script's Scene 4 is a side-by-side comparison; rendered as one code card holding both invocations, because the point is that they are two commands over the same source tree, not two products.",
+      "actual_duration_s": 21.85,
+      "render_duration_s": 21.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 29,
+      "narration_text": "So where does this break? People put the proxy in and believe the services behind it are now hidden. The proxy did not hide them. The proxy added one more way in. If your compose file still publishes port eight thousand, then your A.P.I. is reachable on port eight thousand — by anyone, directly, going around every rule you just wrote in the proxy config. Last week I said C.O.R.S. is not a lock because the browser enforces it. This is the same mistake one layer down: the proxy only governs the traffic that chooses to come through it.",
+      "new_visual_element": "The route that skips the door",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "panel 01 PROXY IN FRONT lights; the token enters"
+          },
+          {
+            "at": 0.42,
+            "event": "connector draws; on 'the proxy did not hide them', panel 02 takes the terracotta wash and ✕"
+          },
+          {
+            "at": 0.6,
+            "event": "the token STOPS — it never needed the door"
+          },
+          {
+            "at": 0.72,
+            "event": "panel 03 shows what is actually exposed"
+          },
+          {
+            "at": 0.82,
+            "event": "mono line lands: unpublish the ports, then trust it"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Still published.",
+            "payloadLabel": "a stranger",
+            "failIndex": 1,
+            "failLine": "unpublish the ports · then trust it",
+            "readyLine": "internal ports published: none",
+            "stages": [
+              {
+                "index": "01",
+                "name": "PROXY IN FRONT",
+                "detail": "every rule you wrote lives here"
+              },
+              {
+                "index": "02",
+                "name": "SO IT IS HIDDEN",
+                "detail": "ports: \"8000:8000\" is still in the file"
+              },
+              {
+                "index": "03",
+                "name": "WHAT IS PUBLIC",
+                "detail": "the proxy — and the API, directly, on 8000"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-11T02:14:09.883423+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. The script's Scene 2 asserts that databases, caches and internal ports 'stay completely hidden inside a private network' — nginx does not do that; the compose file's port mappings do. The beat names the Week 14 reel so the two failures read as one category at two layers. The private-network setup itself was established in this project's Week 9 reel.",
+      "actual_duration_s": 30.33,
+      "render_duration_s": 30.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 19,
+      "narration_text": "So put one clean door in front of your stack — and then go and delete every port mapping that is not that door. The proxy config is the easy half; the compose file is where the exposure actually lives.",
+      "new_visual_element": "The compose file the viewer edits",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the struck-out mappings reveal first"
+          },
+          {
+            "at": 0.55,
+            "event": "the expose-only services land"
+          },
+          {
+            "at": 0.8,
+            "event": "the last note lands — the one-line check"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "docker-compose.yml",
+            "code": "services:\n  proxy:\n    ports: [\"80:80\", \"443:443\"]   # the door\n\n  gatekeeper:\n    # ports: [\"8000:8000\"]        <- delete\n    expose: [\"8000\"]              # peers only\n\n  redis:\n    expose: [\"6379\"]\n\n# TASK: put one clean door in front.\n# Check it:  docker compose ps --format\n#            '{{.Publishers}}'",
+            "sparkLine": "Exposure lives in this file."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-11T02:15:03.131018+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "`expose` documents a port for peers on the same network without publishing it to the host — the distinction the whole beat turns on.",
+      "actual_duration_s": 11.22,
+      "render_duration_s": 11.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 21,
+      "narration_text": "Here is the prompt worth running against your own deployment. Give a model your compose file and ask which services a stranger could reach without ever touching your proxy. If the answer is anything but the proxy itself, your architecture diagram and your running stack disagree.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "STEM & AI Architecture",
+            "segment": "No Front Door",
+            "command": "Here is my docker-compose.yml and my nginx config. Which services could a stranger reach directly, without going through the proxy at all?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-11T02:17:11.592538+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.1,
+      "render_duration_s": 15.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:34:46"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 11,
+      "narration_text": "Keep the images lean, put a proxy at the front — and then close everything that is not it. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "No Front Door",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · STEM & AI Architecture · Week 15",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-11T02:18:03.929559+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 8.06,
+      "render_duration_s": 8.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-10T21:34:46"
+      }
+    }
+  ]
+}
