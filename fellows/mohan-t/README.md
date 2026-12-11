@@ -28,6 +28,7 @@
 | 22 Nov | Timesheet redesign: up to date with main, and the staging kit | [2026-11-22-up-to-date-and-staging-kit](2026-11-22-up-to-date-and-staging-kit/) |
 | 29 Nov | Staging, part 1: setting up the safe way | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) |
 | 1 Dec | Staging, part 2: proving the backup restores | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) |
+| 6 Dec | Agents & Jobs: website review and testing (PM: Durga Sai Tanmay Sangam) | [2026-12-06-agents-and-jobs-site-review](2026-12-06-agents-and-jobs-site-review/) |
 
 **Videos** — direct links, anyone with the link can view:
 
