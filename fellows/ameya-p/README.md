@@ -183,6 +183,23 @@
   `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
   `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro
   `af_bella` (Bella). 16:9 master cut (2:57, 8 beats).
+- `2026-12-07-vla-native-appearance-emulator/` — Security & Exploitation in
+  Physical AI: Calibrated Native-Appearance Emulation for Attention-Magnet Render
+  Transfer. A Week 12 report (`work_report.md`) closing the `attention_magnet_run_001`
+  train-to-native appearance gap with a differentiable emulator:
+  `common/native_appearance.py` fits a patch-masked RGB affine color transform plus
+  a differentiable Gaussian blur (selected sigma `0.7`), and
+  `diagnose_attention_magnet_render_transfer.py` compares four matched views
+  (plain, native, raw `kornia`, emulator-adjusted). Held-out structured validation
+  showed residual error rising with spatial frequency; the spatial emulator is
+  attention-faithful for a frozen `run_001` patch (`0.2427` vs native `0.2336`, gap
+  `0.0091`; RGB MAE `58.32 -> 25.39`) but not for the learned `run_003` patch
+  (native `0.3647`, emulator gap `0.1568` vs raw `0.0124`), so no closed-loop
+  collection began. Explicitly a rendering diagnostic, not an attack result. Built
+  on the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro `af_bella`
+  (Bella). 16:9 master cut (3:25, 8 beats).
 
 ## Frictional log
 
