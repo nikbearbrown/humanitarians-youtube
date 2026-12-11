@@ -30,14 +30,13 @@
 | Nilay Raut | ✅ | ✅ (PR branch — no push access) | ✅ | ✅ |
 | Uday Sonawane | ✅ | ⚠️ Drive links — need public verification | ⚠️ | ⚠️ |
 | Muskan Khandelwal | ✅ | ✅ | ⚠️ | ⚠️ |
-| Keya Goswami | ✅ (joins Dec 14) | ✅ | ✅ | ✅ |
 | Mohan Krishna | ❌ | ❌ | ❌ | ❌ |
 | Tanmay V. Kulkarni | ❌ | ❌ | ❌ | ❌ |
-| Om Mali | ❌ | ❌ | ❌ | ❌ |
-| Asavari Shejwal | ❌ | ❌ | ❌ | ❌ |
+| Om Mali | ⚠️ Dec 1–6 submitted | ⚠️ Dec 7–10 folder missing | ⚠️ | ⚠️ |
+| Asavari Shejwal | — | — | — | Resigned Dec 6 — uploaded final work, leaving org |
 | Abisha | ❌ | ❌ | ❌ | ❌ |
 
-**7/12 submitted.** Critical gaps: Asavari (6 weeks silent post-hard deadline) and Abisha (23+ days, unreachable).
+**Active team (11, excl. Keya joining Dec 14):** 6 submitted (3 fully verified: Anjana, Sanjana, Simba; 3 with open items: Nilay, Uday, Muskan). 4 missing: Mohan, Tanmay K., Om Mali (Dec 7–10 only), Abisha. Asavari resigned.
 
 ---
 
@@ -45,7 +44,7 @@
 
 - **PR #93** (Sanjana's Job Liveness scoring) — ready to merge, Sanjana has followed up twice
 - **Nilay Raut collaborator access** — nikbearbrown/humanitarians-youtube — he has work to push but no access
-- **Guidance on Asavari** — 6-week gap, did not respond to Dec 6 hard deadline. Issue termination warning now or wait until January?
+- **Asavari Shejwal resigned Dec 6** — uploaded final deliverables, asking HR for relieving letter; handling privately
 
 ---
 
