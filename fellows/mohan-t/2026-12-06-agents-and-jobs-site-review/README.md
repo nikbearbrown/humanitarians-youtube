@@ -16,7 +16,7 @@ A page that loads is not the same as a page that works.
 | **Report** | [REPORT.md](REPORT.md) — results, findings F1–F6, roadmap status |
 | **Slides** | [slides.html](slides.html) |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Video** | _Drive links to be added_ — `AgentsJobsSiteReview_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1o60e2sPDQfe850A8TPRcNu5YzgG9ovpb/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1DHM5YsRDMcPi2WfwzbpDaEC6zodhn-c6/view) — `AgentsJobsSiteReview_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 
