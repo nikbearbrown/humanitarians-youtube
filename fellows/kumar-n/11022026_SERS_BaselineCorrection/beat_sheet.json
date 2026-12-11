@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "title": "How Baseline Correction Finds the Background",
+    "slug": "baseline-correction",
+    "topic": "SPECTRA · BASELINE CORRECTION",
+    "register": "Explainer",
+    "brand": "claude",
+    "engine": "kokoro",
+    "voice_kokoro": "am_liam",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect": "16:9",
+    "greeting": "Hei, Liam",
+    "greeting_note": "hello lexicon: Norwegian/Finnish.",
+    "build": {
+      "at": "2026-12-10T19:24:08",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hei. I'm Liam, in for Kumar Karthik. Most Raman spectra sit on a sloping background, and software removes it with one click. But how does an algorithm know which part is background, and which part is peak?",
+      "new_visual_element": "Composer: how does it know?",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hei, Liam",
+            "topic": "SPECTRA · BASELINE CORRECTION",
+            "segment": "Baseline Correction",
+            "command": "/explain how does baseline correction know what's background?",
+            "runningText": "fitting under the peaks…",
+            "folderLabel": "@KumarKarthik",
+            "output": [
+              "1. A plain fit gets pulled into peaks",
+              "2. ALS distrusts points above the curve",
+              "3. Two knobs: stiffness and asymmetry"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T00:17:02.097142+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 11.14,
+      "render_duration_s": 11.166666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "narration_text": "It's tempting to treat baseline correction as an automatic step. It isn't. Every baseline is a choice, set by parameters you pick.",
+      "new_visual_element": "automatic → a choice",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Baseline\ncorrection\nis\nautomatic.",
+            "triggerWords": "automatic",
+            "replacementWords": "a choice",
+            "face": "mono",
+            "fontSize": 235,
+            "lineSpacing": 0.9,
+            "seed": "baseline-bluf",
+            "lead_silence_s": 0.4,
+            "mistakeRate": 3,
+            "hesitateWithin": 1,
+            "hesitateBetween": 5,
+            "charMs": 30
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-11T00:17:42.293006+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 7.38,
+      "render_duration_s": 7.416666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "PROBLEM",
+      "narration_text": "Here's the problem. Your peaks sit on a broad, sloping background, from fluorescence or the substrate. Fit an ordinary smooth curve through the data, and the peaks pull it upward. Subtract that, and you've cut into the peaks you wanted to keep.",
+      "new_visual_element": "Symmetric fit",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "synthetic spectrum"
+          },
+          {
+            "at": 2.5,
+            "event": "background caption"
+          },
+          {
+            "at": 4.9,
+            "event": "symmetric smooth fit, pulled up"
+          },
+          {
+            "at": 9.0,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_TheProblem",
+        "production_viz": {
+          "label": "The problem",
+          "mechanic": "Spectrum, then a grey symmetric fit that rises into the peaks",
+          "note": "SYNTHETIC spectrum. Grey curve = one symmetric penalized least-squares fit (λ=1e5, p=0.5), rising ~0.26 into peaks."
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 11.88,
+      "render_duration_s": 11.916666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "ASYMMETRY",
+      "narration_text": "Asymmetric least squares fixes this with one trick. Fit a smooth curve, then give points above it a tiny weight, because they're probably peaks, and points below it full weight. Refit, and repeat. In a few rounds, the curve settles underneath the peaks and hugs the background. Two knobs control it: lambda, the stiffness, and p, the asymmetry.",
+      "new_visual_element": "ALS iterations",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "spectrum"
+          },
+          {
+            "at": 2.1,
+            "event": "round 1 fit + weighted dots"
+          },
+          {
+            "at": 6.4,
+            "event": "rounds 2, 3, 5"
+          },
+          {
+            "at": 13.6,
+            "event": "settled; λ and p; kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_Asymmetry",
+        "production_viz": {
+          "label": "The asymmetry trick",
+          "mechanic": "Baseline transforms over ALS iterations; dots above dim, below bright",
+          "note": "Genuine ALS iterations (Eilers & Boelens 2005), λ=1e3, p=0.01, on a SYNTHETIC spectrum. p range 0.001–0.1 per Baek et al. 2015."
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 16.58,
+      "render_duration_s": 16.583333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "KNOB",
+      "narration_text": "Those knobs matter. With lambda too small, the baseline bends up into the peaks and eats them. Too large, and it can't follow the real curve of the background. The right value sits in between, and it depends on your data. That's why a paper should report the method and its settings.",
+      "new_visual_element": "λ too small / large / right",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "spectrum"
+          },
+          {
+            "at": 2.1,
+            "event": "λ too small"
+          },
+          {
+            "at": 5.6,
+            "event": "λ too large"
+          },
+          {
+            "at": 8.9,
+            "event": "λ in between"
+          },
+          {
+            "at": 12.2,
+            "event": "same p note; kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_TheKnob",
+        "production_viz": {
+          "label": "The knob that matters",
+          "mechanic": "One baseline transforms through three λ values",
+          "note": "Genuine ALS, p=0.01: λ=1e1 (rises ~0.31 into peaks), λ=1e8 (max error ~0.49), λ=1e3 (max error ~0.04). SYNTHETIC spectrum. Reporting: Sheehy et al. 2023."
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 14.36,
+      "render_duration_s": 14.375,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "VERDICT",
+      "narration_text": "Here's the verdict. Asymmetric least squares finds the background by trusting points below the curve and distrusting points above it. Refinements like arPLS set those weights from the noise itself. But every version has knobs, so choose them deliberately and report them.",
+      "new_visual_element": "Verdict card",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Baseline Correction",
+            "artifactHeading": "Every baseline is a choice",
+            "artifactLines": [
+              "A plain smooth fit gets pulled up into the peaks.",
+              "ALS gives points above the curve a tiny weight, below it full weight.",
+              "Refit and repeat: the curve settles under the peaks.",
+              "λ sets stiffness; p sets asymmetry (typically 0.001–0.1).",
+              "arPLS sets the weights from the noise, with less tuning.",
+              "Report the baseline method and its settings."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-11T00:18:52.417504+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 14.12,
+      "render_duration_s": 14.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HANDOFF",
+      "narration_text": "Your turn. Open your last analysis and find the baseline settings. If you can't find them, neither can your reader.",
+      "new_visual_element": "Your turn",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "SPECTRA · BASELINE CORRECTION",
+            "segment": "Find Your Settings",
+            "command": "/check what baseline settings did I actually use?",
+            "runningText": "searching the analysis log…",
+            "folderLabel": "@KumarKarthik"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-11T00:19:47.714350+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 6.04,
+      "render_duration_s": 6.041666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T19:24:08"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "How baseline correction finds the background. I'm Liam, in for Kumar Karthik.",
+      "new_visual_element": "Title outro",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "How Baseline Correction Finds the Background",
+            "slug": "baseline-correction"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-11T00:20:03.363529+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 4.72,
+      "render_duration_s": 4.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-10T19:24:08"
+      }
+    }
+  ]
+}

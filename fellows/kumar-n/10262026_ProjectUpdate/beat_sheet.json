@@ -1,0 +1,364 @@
+{
+  "metadata": {
+    "title": "Week of Oct 26: Continuous Monitoring",
+    "slug": "week-2026-10-26",
+    "topic": "SERS-ML · WEEK OF OCT 26 · §5.1",
+    "register": "Explainer",
+    "brand": "claude",
+    "engine": "kokoro",
+    "voice_kokoro": "am_liam",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect": "16:9",
+    "greeting": "Hej, Liam",
+    "greeting_note": "hello lexicon: Swedish.",
+    "build": {
+      "at": "2026-12-10T16:25:23",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hej. I'm Liam, in for Kumar Karthik. This week, Kumar worked on section five point one: what changes when a SERS model runs nonstop instead of once. Three recommendations, and this week each one got checked. Here's what changed.",
+      "new_visual_element": "Composer: what changed in 5.1?",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hej, Liam",
+            "topic": "SERS-ML · WEEK OF OCT 26 · §5.1",
+            "segment": "Continuous Monitoring",
+            "command": "/review what changed in section 5.1 this week?",
+            "runningText": "diffing draft against final…",
+            "folderLabel": "@KumarKarthik",
+            "output": [
+              "1. Temporal models: the missing why",
+              "2. Drift: now measured, for days",
+              "3. Edge computing: now demonstrated"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-10T21:16:44.688721+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 12.52,
+      "render_duration_s": 12.541666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "narration_text": "The old draft treated sensor drift as a known problem nobody had measured. That's no longer true. For a SERS-equipped monitor, drift has now been measured, though only over days.",
+      "new_visual_element": "unmeasured → measured",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "SERS\ndrift\nis\nunmeasured.",
+            "triggerWords": "unmeasured",
+            "replacementWords": "measured",
+            "face": "mono",
+            "fontSize": 225,
+            "lineSpacing": 0.95,
+            "seed": "week1026-bluf",
+            "lead_silence_s": 0.4,
+            "mistakeRate": 3,
+            "hesitateWithin": 1,
+            "hesitateBetween": 5,
+            "charMs": 30
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-10T21:17:25.009213+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 9.56,
+      "render_duration_s": 9.583333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "MEMORY",
+      "narration_text": "First, the missing why. Wastewater measurements arrive as a sequence, and a model that judges each spectrum alone has no memory. A one-off noise spike and a real contamination event can look the same to it. A temporal model, like a CNN-LSTM, sees the history, so it can tell a blip from a trend.",
+      "new_visual_element": "Blip vs trend",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "noise spike + sustained rise"
+          },
+          {
+            "at": 5.6,
+            "event": "per-spectrum model flags both"
+          },
+          {
+            "at": 8.6,
+            "event": "temporal model keeps only the trend"
+          },
+          {
+            "at": 13.1,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_NeedsMemory",
+        "production_viz": {
+          "label": "Why monitoring needs memory",
+          "mechanic": "Two time series; a dot on each, then only the sustained one is boxed",
+          "note": "ILLUSTRATIVE series. Reasoning paraphrases revised §5.1."
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 15.7,
+      "render_duration_s": 15.708333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "DRIFT",
+      "narration_text": "Next, drift. The draft said drift fixes had little validation. Kumar found a 2025 study by Xi, Nicolas, and Wei: a sensor array with a SERS channel. In a seventy-two hour lab test, its SERS signal changed by less than one point six percent, and the system then ran for twenty-four hours in a real river. But SERS is one of three channels, and wastewater needs weeks.",
+      "new_visual_element": "72 h lab · 24 h river · weeks untested",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 1.2,
+            "event": "three sensor channels, SERS highlighted"
+          },
+          {
+            "at": 4.1,
+            "event": "72 h lab: SERS < 1.6%"
+          },
+          {
+            "at": 7.9,
+            "event": "24 h river"
+          },
+          {
+            "at": 11.1,
+            "event": "weeks: untested"
+          },
+          {
+            "at": 15.0,
+            "event": "one-of-three caveat; kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_DriftMeasured",
+        "production_viz": {
+          "label": "Drift: now measured",
+          "mechanic": "Three chip cards; timeline grows lab → river → untested weeks",
+          "note": "Xi, Nicolas & Wei 2025, Water 17:2065: 72 h LAB flow-through, standard buffers, SERS peak intensity change <1.6% (ISO 15839); separate 24 h Cherwell River deployment, field R² ≥ 0.92. Timeline NOT to scale."
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 19.67,
+      "render_duration_s": 19.708333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "EDGE",
+      "narration_text": "Finally, data volume. One spectrum a minute is fourteen hundred and forty a day, per site. The draft recommended processing that locally and sending only alerts. Now there's a demonstration: the same system ran its model on a small onboard computer, in thirty-one milliseconds, on battery power.",
+      "new_visual_element": "Edge processing",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "1,440 spectra/day"
+          },
+          {
+            "at": 3.0,
+            "event": "edge computer (31 ms, <12 W)"
+          },
+          {
+            "at": 6.2,
+            "event": "spectra absorbed locally"
+          },
+          {
+            "at": 8.0,
+            "event": "alerts only to central system"
+          },
+          {
+            "at": 12.9,
+            "event": "source caption; kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_EdgeProcess",
+        "production_viz": {
+          "label": "Process at the edge",
+          "mechanic": "Many squares flow into an edge card; two dots leave for the central card",
+          "note": "1,440/day = 1 spectrum/min (paper §5.1). 31 ms inference, <12 W, Jetson Nano, battery: Xi et al. 2025."
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 16.32,
+      "render_duration_s": 16.333333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "VERDICT",
+      "narration_text": "Here's the verdict. Section five point one now explains why monitoring needs temporal models, and backs its drift and edge advice with a real system. The honest limits stay: drift was measured for days in the lab, the field run was one day, and SERS was one sensor among three.",
+      "new_visual_element": "Verdict card",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Week of Oct 26 · §5.1",
+            "artifactHeading": "Measured for days, not yet for weeks",
+            "artifactLines": [
+              "Temporal models: memory separates real events from one-off noise.",
+              "Drift: 72 h lab test, SERS signal changed by under 1.6%.",
+              "Field: the same system ran 24 hours in a real river.",
+              "Edge: on-device inference in 31 ms, on battery.",
+              "Caveat: SERS was one of three sensor channels.",
+              "Still open: multi-week drift for wastewater monitoring."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-10T21:18:38.809551+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 14.78,
+      "render_duration_s": 14.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HANDOFF",
+      "narration_text": "Your turn. How long has your sensor been validated for, and was that in the lab or in the field?",
+      "new_visual_element": "Your turn",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "SERS-ML · WEEK OF OCT 26 · §5.1",
+            "segment": "Check Your Window",
+            "command": "/check how long has my sensor been validated for?",
+            "runningText": "reading the validation log…",
+            "folderLabel": "@KumarKarthik"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-10T21:19:34.705153+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 4.89,
+      "render_duration_s": 4.916666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T16:25:23"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "Week of October twenty-sixth: continuous monitoring. I'm Liam, in for Kumar Karthik.",
+      "new_visual_element": "Title outro",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Week of Oct 26: Continuous Monitoring",
+            "slug": "week-2026-10-26"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-10T21:19:50.161602+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 5.08,
+      "render_duration_s": 5.083333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-10T16:25:23"
+      }
+    }
+  ]
+}
