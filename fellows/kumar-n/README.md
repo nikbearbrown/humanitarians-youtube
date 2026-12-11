@@ -1,132 +1,101 @@
-# Kumar N. — Humanitarians AI Fellow
+# Kumar Karthik Ankasandra Naveen
+
+**AI/ML Engineer · Humanitarians AI Fellow**
+
+Work records for *Machine Learning for Surface-Enhanced Raman Spectroscopy:
+From Preprocessing to Deployment*, Paper 2 of the RAMAN Effect series.
 
 | | |
 |---|---|
-| **Name** | Kumar Karthik Ankasandra Naveen |
-| **Role** | AI/ML Engineer |
-| **Project** | The RAMAN Effect — *Machine Learning for Surface-Enhanced Raman Spectroscopy: From Preprocessing to Deployment* (Paper 2 of 3) |
+| **Project** | The RAMAN Effect, Paper 2 |
 | **Supervisor** | Edward Olano |
-| **Co-author** | Kunal |
+| **Current agreement** | 1 November 2026 – 31 January 2027 |
+| **Manuscript** | [Overleaf (submission draft)](https://www.overleaf.com/project/6afb959e39f607819b8eee47) · [Google Doc (working draft)](https://docs.google.com/document/d/1yMAE0CghIcEXnI67sW6jCQ1tVSY3qqnLF1kgoWTtlKo/edit) |
 | **GitHub** | [@kumarkarthik23](https://github.com/kumarkarthik23) |
-| **Paper draft** | [Google Doc](https://docs.google.com/document/d/1yMAE0CghIcEXnI67sW6jCQ1tVSY3qqnLF1kgoWTtlKo/edit) |
-| **Agreements** | 19 June – 31 July 2026 (previous) · 1 August – 31 October 2026 (current) |
 
-## Overview
+## About the Project
 
-This folder documents my work on Paper 2 of the RAMAN Effect series, a review
-of machine learning methods for surface-enhanced Raman spectroscopy (SERS).
+Paper 2 reviews machine learning methods for surface-enhanced Raman
+spectroscopy (SERS), from spectral preprocessing to field deployment. The
+paper began as an AI-generated draft. I have rebuilt it section by section:
+each claim is verified against its source, unsupported figures are removed
+or sourced, and each section states what has been done, why it works or
+fails, and what the evidence supports recommending.
 
-The paper's first draft was AI-generated. It covered every relevant method but
-only defined each one, and several of its references either did not exist or
-did not support the claims attached to them. The work recorded here rebuilds
-the paper section by section. Every claim is checked against its source,
-unsupported figures are removed or properly sourced, and every section is
-rewritten to answer the three questions set out in the team's guidelines:
-what has been done, why it works or fails, and what the evidence supports
-recommending.
+The central argument is that the main obstacle to deploying SERS machine
+learning is the quality of validation evidence, not the choice of algorithm.
 
-**Research question.** Can a review of machine learning for SERS separate
-what the literature has demonstrated from what it only claims, and state
-clearly which methods are ready for deployment and which are not?
+## Project Updates
 
-## Contents
+| Period | Scope | Summary | Video | Log |
+|---|---|---|---|---|
+| 2–29 Aug | [Sections 2.4–2.6, 3.3–3.5](./08312026-5weeks-update/) | Preprocessing and classical ML sections rebuilt; unsourced performance-gap figure removed; data-leakage rule added | [Video](https://drive.google.com/file/d/19nsmO86GMq5KFVTzu0dVtudDOF0Gy6Nx/view) | [Log](./08312026-5weeks-update/FRICTIONAL.md) |
+| 30 Aug – 12 Sep | [Section 4.2](./09132026-2weeks-update/) | Transformer section given a recommendation; accuracy claims scoped to their test conditions | [Video](https://drive.google.com/file/d/1kEl2exl4Ir8VLZ_uphFgBxbwqUb0xIfP/view) | [Log](./09132026-2weeks-update/FRICTIONAL.md) |
+| 13–26 Sep | [Section 4.4](./09272026_ProjectUpdate/) | Uncited multi-task claim replaced with a controlled comparison; reference attribution corrected | [Video](https://drive.google.com/file/d/1PrcdTqEzoUHAYqTdwhzb7Wx5dqrQTFne/view) | [Log](./09272026_ProjectUpdate/FRICTIONAL.md) |
+| 27 Sep – 10 Oct | [Section 4.5](./10102026_ProjectUpdate/) | Training strategies matched to the data bottleneck; new evidence scoped to conventional Raman | [Video](https://drive.google.com/file/d/1IC8uWNKcDZ4Jg6oQ6XFIkkvC-ZqOvPHy/view) | [Log](./10102026_ProjectUpdate/FRICTIONAL.md) |
+| 11–24 Oct | [Section 4.6](./10182026_ProjectUpdate/) | Compression, interpretability and generalization revised; early SERS cross-device work added | [Video](https://drive.google.com/file/d/1Y8sDrNScZtMCfVsPoFP1K1vd1Iab8vYz/view) | [Log](./10182026_ProjectUpdate/FRICTIONAL.md) |
+| 25–31 Oct | [Section 5.1](./10262026_ProjectUpdate/) | Continuous-monitoring recommendations backed by a deployed multi-sensor system | [Video](https://drive.google.com/file/d/1yMdN5XiOobqkjfaGF-cyyDFTi2NEx1f2/view) | [Log](./10262026_ProjectUpdate/FRICTIONAL.md) |
+| 1–7 Nov | [Section 5.2](./11022026_ProjectUpdate/) | Ensemble and anomaly-detection claims matched to the evidence behind them | [Video](https://drive.google.com/file/d/1pyolUrg2nrINzD8jB5RwUesq8NBwQUzG/view) | [Log](./11022026_ProjectUpdate/FRICTIONAL.md) |
+| 8–14 Nov | [Section 5.3](./11092026_ProjectUpdate/) | Evidence-gap summary updated to match Sections 5.1–5.2 | [Video](https://drive.google.com/file/d/1kG82dreb0yyAu8N2hurwfR5zEMAR5jqb/view) | [Log](./11092026_ProjectUpdate/FRICTIONAL.md) |
+| 15–21 Nov | [Section 6](./11162026_ProjectUpdate/) | Conclusion rebuilt around one thesis and six recommended practices | [Video](https://drive.google.com/file/d/1VgQSdMrLPI6K5faxSVIIzN2WaYy7D1aF/view) | [Log](./11162026_ProjectUpdate/FRICTIONAL.md) |
+| 22–28 Nov | [Full paper](./11232026_ProjectUpdate/) | Reference audit, consistent evidence tiers, conversion to Overleaf; draft sent to Professor Brown | [Video](https://drive.google.com/file/d/1Xe0Hc_ZWNPN7BQspyqsduYa561WXX8kl/view) | [Log](./11232026_ProjectUpdate/FRICTIONAL.md) |
+| 29 Nov – 5 Dec | [Feedback](./11302026_ProjectUpdate/) | Feedback received on the submission draft; next-version options identified | [Video](https://drive.google.com/file/d/1PCXDQTJICIWrelL6K8gcqinwKKd-NwzH/view) | [Log](./11302026_ProjectUpdate/FRICTIONAL.md) |
 
-Each work folder contains its own `FRICTIONAL.md`, alongside the video
-source files and, for Section 4, a fact-check and a record of AI use.
+Updates were biweekly through October and weekly from 26 October.
 
-| Type | Folder | Subject |
+## STEM Topics
+
+| Period | Topic | Video |
 |---|---|---|
-| Project update | `08312026-5weeks-update/` | Sections 2.4–2.6 and 3.3–3.5 |
-| Project update | `09132026-2weeks-update/` | Section 4.2 |
-| Project update | `09272026_ProjectUpdate/` | Section 4.4 |
-| Project update | `10102026_ProjectUpdate/` | Section 4.5 |
-| Project update | `10182026_ProjectUpdate/` | Section 4.6 |
-| STEM topic | `08312026-sers-ai-topic/` | SERS |
-| STEM topic | `09132026-sers-ml-ai-topic/` | SERS and machine learning |
-| STEM topic | `09272026_SERS_Hotspots/` | SERS hot spots |
-| STEM topic | `10102026_SERS_Quantitative/` | Quantitative SERS |
-| STEM topic | `10182026_SERS_GoldVsSilver/` | Gold vs. silver substrates |
-| Previous agreement | `07312026-the-tier-that-grades-papers/` | The paper's three-tier validation framework |
+| 16–29 Aug | [SERS](./08312026-sers-ai-topic/) | [Video](https://drive.google.com/file/d/180PHlgNXd90HQq9GJuo-wJcf8qXuWlKy/view) |
+| 30 Aug – 12 Sep | [SERS and machine learning](./09132026-sers-ml-ai-topic/) | [Video](https://drive.google.com/file/d/1nbLBLm234VWkuisV_x03jWOTD3TinQv8/view) |
+| 13–26 Sep | [SERS hot spots](./09272026_SERS_Hotspots/) | [Video](https://drive.google.com/file/d/10A_QiL5l9JpY2qAMQzCPBMKTcZWNeg5q/view) |
+| 27 Sep – 10 Oct | [Quantitative SERS](./10102026_SERS_Quantitative/) | [Video](https://drive.google.com/file/d/1pRcUTaUBYhUdcPrXyAtZbyAL4MVrQjoW/view) |
+| 11–24 Oct | [Gold vs. silver substrates](./10182026_SERS_GoldVsSilver/) | [Video](https://drive.google.com/file/d/1D0d2GzZ723jzOL4jCZhWTYuTfFDFoOGl/view) |
+| 25–31 Oct | [Why accuracy is not enough](./10262026_SERS_AccuracyNotEnough/) | [Video](https://drive.google.com/file/d/1LlEkAivUryW-wQIuReuk544g_spIies3/view) |
+| 1–7 Nov | [Baseline correction](./11022026_SERS_BaselineCorrection/) | [Video](https://drive.google.com/file/d/1dhhZr_txC20QMPs3rKpqWWgfJ21yf2_0/view) |
+| 8–14 Nov | [Cross-validation](./11092026_SERS_CrossValidation/) | [Video](https://drive.google.com/file/d/1lfmalssTzRXWUbu4XL7RoybKH-Yl7vCz/view) |
+| 15–21 Nov | [Enhancement factor](./11162026_SERS_EnhancementFactor/) | [Video](https://drive.google.com/file/d/1g34NIE0E6uG4nVxdXt--bV0C0ylPFH1M/view) |
+| 22–28 Nov | [PCA on spectra](./11232026_SERS_PCASpectra/) | [Video](https://drive.google.com/file/d/1bZKmBTZnBElfYLsITCfRTjH_CERurAkW/view) |
+| 29 Nov – 5 Dec | [Choosing a Raman laser](./11302026_SERS_RamanLaserChoice/) | [Video](https://drive.google.com/file/d/1Fj4UH8-afG10O_kQ2zIMOMjP0epggwjs/view) |
 
-## 1. Project Work
+## Earlier Work
 
-Sections were divided at random between my co-author Kunal and me. Each
-section followed a two-week cycle: one week of research and reference
-verification, followed by one week of rewriting.
+| Date | Item | Description |
+|---|---|---|
+| 31 Jul 2026 | [The Tier That Grades the Papers](./07312026-the-tier-that-grades-papers/) | Explainer on the paper's three-tier validation framework |
 
-| Period | Sections | Key results | Video | Folder | Log |
-|---|---|---|---|---|---|
-| 2–29 Aug | 2.4–2.6, 3.3–3.5 | Unsourced 10–30 point performance-gap figure removed; PCA data-leakage rule added; mismatched summary-table citation removed; PLSR citation gap closed | [watch](https://drive.google.com/file/d/19nsmO86GMq5KFVTzu0dVtudDOF0Gy6Nx/view?usp=share_link) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/08312026-5weeks-update) | [log](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/08312026-5weeks-update/FRICTIONAL.md) |
-| 30 Aug – 12 Sep | 4.2 Transformer architectures | Closing recommendation added; Wang et al.'s 100% figure scoped to its test conditions; transformer–CNN comparison gap closed with a peer-reviewed benchmark | [watch](https://drive.google.com/file/d/1kEl2exl4Ir8VLZ_uphFgBxbwqUb0xIfP/view?usp=share_link) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/09132026-2weeks-update) | [log](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/09132026-2weeks-update/FRICTIONAL.md) |
-| 13–26 Sep | 4.4 Hybrid and multi-task architectures | Uncited "often helps" claim replaced with a leakage-audited comparison; two-model default established; U-55 author attribution corrected | [watch](https://drive.google.com/file/d/1PrcdTqEzoUHAYqTdwhzb7Wx5dqrQTFne/view?usp=share_link) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/09272026_ProjectUpdate) | [log](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/09272026_ProjectUpdate/FRICTIONAL.md) |
-| 27 Sep – 10 Oct | 4.5 Training with limited data | Strategy matched to the bottleneck (spectra vs. labels); uncited gap claim replaced with SMAE and SemiRaman results, scoped to conventional Raman | [watch](https://drive.google.com/file/d/1IC8uWNKcDZ4Jg6oQ6XFIkkvC-ZqOvPHy/view?usp=share_link) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/10102026_ProjectUpdate) | [log](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/10102026_ProjectUpdate/FRICTIONAL.md) |
-| 11–24 Oct | 4.6 Deployment considerations | Compression reframed with an expected accuracy cost; interpretability updated with CRIME and GRASS; generalization claim corrected following early SERS cross-device work | [watch](https://drive.google.com/file/d/1Y8sDrNScZtMCfVsPoFP1K1vd1Iab8vYz/view?usp=share_link) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/10182026_ProjectUpdate) | [log](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/10182026_ProjectUpdate/FRICTIONAL.md) |
+## Folder Structure
 
-**Finding across Section 4.** In Sections 4.2, 4.4, 4.5 and 4.6, the
-strongest available evidence came from conventional Raman spectroscopy or
-from outside spectroscopy altogether. Each revision states that scope beside
-the result rather than presenting it as SERS evidence, which identifies the
-missing SERS-specific studies as open research gaps.
+| File | Contents | Found in |
+|---|---|---|
+| `FRICTIONAL.md` | Dated process log: what was attempted, what resisted, what was learned | Project-update folders |
+| `README.md` | Summary of the video and its sources | Project-update folders |
+| `beat_sheet.json`, `scenes.py` | Video script and animation source | Project-update folders |
+| `FACTCHECK.md` | Claim-by-claim verification of the video | Project updates from September |
+| `PROMPTS.md` | Record of how AI was used to make the video | Project updates from September |
 
-## 2. STEM Topics
+## Current Status
 
-One explainer topic was produced per two-week period. Research and topic
-selection were my own; beat sheets and scene files were produced with Claude
-from my material.
+The full manuscript was sent to Professor Brown in the week of 23 November.
+His feedback identifies two options for the next version: a sharper narrative
+review positioned against existing reviews, or a systematic audit that
+applies the paper's evidence-tier framework to a random sample of published
+studies. The choice will be made with my supervisor at our next meeting.
 
-| Period | Topic | Video | Folder |
-|---|---|---|---|
-| 16–29 Aug | SERS | [watch](https://drive.google.com/file/d/180PHlgNXd90HQq9GJuo-wJcf8qXuWlKy/view?usp=sharing) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/08312026-sers-ai-topic) |
-| 30 Aug – 12 Sep | SERS and machine learning | [watch](https://drive.google.com/file/d/1nbLBLm234VWkuisV_x03jWOTD3TinQv8/view?usp=sharing) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/09132026-sers-ml-ai-topic) |
-| 13–26 Sep | SERS hot spots | [watch](https://drive.google.com/file/d/10A_QiL5l9JpY2qAMQzCPBMKTcZWNeg5q/view?usp=sharing) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/09272026_SERS_Hotspots) |
-| 27 Sep – 10 Oct | Quantitative SERS | [watch](https://drive.google.com/file/d/1pRcUTaUBYhUdcPrXyAtZbyAL4MVrQjoW/view?usp=sharing) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/10102026_SERS_Quantitative) |
-| 11–24 Oct | Gold vs. silver substrates | [watch](https://drive.google.com/file/d/1D0d2GzZ723jzOL4jCZhWTYuTfFDFoOGl/view?usp=sharing) | [open](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/kumar-n/10182026_SERS_GoldVsSilver) |
+## Use of AI
 
-## 3. Previous Agreement
-
-*The Tier That Grades the Papers* (`07312026-the-tier-that-grades-papers/`)
-was produced on 31 July 2026, at the close of the previous agreement. It
-explains the paper's three-tier validation framework, places published
-studies within it, and describes how the problems in the first draft were
-identified. It is not counted in the current period's hours.
-
-## 4. Use of AI
-
-- **Paper:** the first draft was AI-generated. During the rewrite, AI was
-  used mainly to locate relevant papers. I read each paper myself, used AI to
-  test whether my reading was sound, and rewrote each section against the
-  team's guidelines.
-- **Videos:** beat sheets, scene files and fact-checks were written by Claude
-  from information I provided, and reviewed by me.
-- **Documentation:** the frictional logs were drafted with Claude from my
+- **Research:** AI tools were used to locate relevant papers and to check my
+  reading of them. All sources were read and assessed by me.
+- **Videos:** beat sheets, animation scenes and fact-checks were produced
+  with Claude from material I provided, and reviewed by me.
+- **Documentation:** frictional logs were drafted with Claude from my
   materials, and reviewed and corrected by me.
 
-## 5. Next Steps
+## Frictional Logs
 
-Renewal is requested from 1 November 2026. The full plan is set out in
-[RENEWAL.md](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/RENEWAL.md).
-
-| Dates | Stage |
-|---|---|
-| 1–14 Nov | Section 5, Continuous Monitoring Systems: research, then rewrite |
-| 15–28 Nov | Section 6, Conclusion: rewrite to reflect the revised sections |
-| 29 Nov – 5 Dec | Reference audit: verify every citation and author list against its source and DOI |
-| 6–12 Dec | Convert the paper to LaTeX in Overleaf; number citations; add figures |
-| 31 Dec | Submit the full draft to Professor Brown |
-
-## 6. Frictional Logs
-
-Every work subfolder here carries its own `FRICTIONAL.md` — a dated record of the process
-behind that specific piece of work, kept beside the evidence it describes: what was tried
-and expected, where it resisted and what was done next, what Claude or another person
-contributed and what was accepted, changed or rejected, and what is now understood or
-still open. Append as you go; never rewrite an earlier entry. It is not graded and not a
-performance review. See <https://www.humanitarians.ai/fellows> for what an entry contains.
-
-The logs for the current agreement period were written after the work, from the
-videos, fact-checks and paper drafts, and each is labelled as backfilled.
-
-## 7. Hours and Renewal
-
-- [Hours report](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/HOURS.md)
-- [Renewal request](https://github.com/nikbearbrown/humanitarians-youtube/blob/main/fellows/kumar-n/RENEWAL.md)
+Each project-update folder contains a `FRICTIONAL.md`, a dated record of the
+process behind that piece of work. See
+[humanitarians.ai/fellows](https://www.humanitarians.ai/fellows) for the
+format. Logs for August to November were written after the work, from the
+videos, fact-checks and drafts, and are labelled as backfilled.
