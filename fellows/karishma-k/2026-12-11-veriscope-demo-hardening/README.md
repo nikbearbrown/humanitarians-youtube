@@ -37,6 +37,13 @@ This verifies the current health, scoring, and model-information paths. It does 
 
 No formal slide presentation was delivered this reporting week. I prepared and ran the local client-demo workflow using the documented walkthrough. The weekly video deliverables are being prepared separately under the Humanitarians AI review workflow.
 
+## Video-production evidence
+
+- [Project-update video package](videos/project-update/) — *From Prototype to a Repeatable VeriScope Demo*
+- [AI/STEM explainer video package](videos/ai-explainer/) — *What Is a Smoke Test?*
+
+These folders contain the current Brutalist plan, narration, beat sheet, and sources. Large video, audio, and render-cache files are intentionally excluded from Git.
+
 ## Current limitations
 
 - No approved live Instagram/Meta data connection is configured.

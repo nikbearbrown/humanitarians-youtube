@@ -26,14 +26,16 @@ Created the engineering foundation for the Instagram engagement-authenticity ext
 - [Dataset preparation script](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/882f87a)
 - [Local-data safeguards](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/341e7a2)
 
-## Local supporting artifacts
+## Video-production evidence
 
-- `Downloads/youtube/2026-10-30-building-the-instagram-authenticity-dataset-for-madison/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
-- `Downloads/youtube/2026-10-30-why-accuracy-can-mislead-on-imbalanced-data/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
+- [Project-update video package](videos/project-update/) — sourced from Karishma's original `2026-10-30-building-the-instagram-authenticity-dataset-for-madison` Brutalist package.
+- [AI/STEM explainer video package](videos/ai-explainer/) — sourced from Karishma's original `2026-10-30-why-accuracy-can-mislead-on-imbalanced-data` Brutalist package.
+
+The repository package includes the plan, approved narration, beat sheet, machine-readable beat sheet when available, and sources. Large MP4, audio, and render-cache files are intentionally excluded from Git.
 
 ## Presentation
 
-No formal slide presentation is recorded for this period. Weekly Humanitarians AI video materials were prepared where listed above. Public Drive or YouTube URLs should be added if they are required as review evidence.
+No formal slide presentation is recorded for this period. The linked Humanitarians AI video-production packages document the presentation materials prepared that week. Public Drive or YouTube URLs can be added separately if a reviewer requires access to the rendered videos.
 
 ## Limitations and accuracy boundary
 

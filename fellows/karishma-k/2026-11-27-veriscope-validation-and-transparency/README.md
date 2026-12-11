@@ -28,14 +28,16 @@ Connected the dashboard to the API, strengthened model transparency, added cross
 - [Five-fold cross-validation](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/f86af0f)
 - [Independent external validation](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/94ee842)
 
-## Local supporting artifacts
+## Video-production evidence
 
-- `Downloads/youtube/2026-11-27-from-signalguard-to-veriscope/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
-- `Downloads/youtube/2026-11-27-cross-validation-vs-external-validation/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
+- [Project-update video package](videos/project-update/) — sourced from Karishma's original `2026-11-27-from-signalguard-to-veriscope` Brutalist package.
+- [AI/STEM explainer video package](videos/ai-explainer/) — sourced from Karishma's original `2026-11-27-cross-validation-vs-external-validation` Brutalist package.
+
+The repository package includes the plan, approved narration, beat sheet, machine-readable beat sheet when available, and sources. Large MP4, audio, and render-cache files are intentionally excluded from Git.
 
 ## Presentation
 
-No formal slide presentation is recorded for this period. Weekly Humanitarians AI video materials were prepared where listed above. Public Drive or YouTube URLs should be added if they are required as review evidence.
+No formal slide presentation is recorded for this period. The linked Humanitarians AI video-production packages document the presentation materials prepared that week. Public Drive or YouTube URLs can be added separately if a reviewer requires access to the rendered videos.
 
 ## Limitations and accuracy boundary
 

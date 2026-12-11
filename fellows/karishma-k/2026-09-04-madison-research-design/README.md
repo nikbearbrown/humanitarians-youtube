@@ -24,7 +24,7 @@ Developed the initial Madison research proposal and converted the idea of person
 
 ## Presentation
 
-No formal slide presentation is recorded for this period. Weekly Humanitarians AI video materials were prepared where listed above. Public Drive or YouTube URLs should be added if they are required as review evidence.
+No formal slide presentation is recorded for this period. The linked Humanitarians AI video-production packages document the presentation materials prepared that week. Public Drive or YouTube URLs can be added separately if a reviewer requires access to the rendered videos.
 
 ## Limitations and accuracy boundary
 

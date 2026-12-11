@@ -25,14 +25,16 @@ Extended the prototype from single-account review to batch audits and added a Fa
 - [FastAPI scoring service](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/d2680fb)
 - [Compatible API dependencies](https://github.com/SKKarishma20/instagram-authenticity-tool/commit/f07d1bf)
 
-## Local supporting artifacts
+## Video-production evidence
 
-- `Downloads/youtube/2026-11-20-from-single-accounts-to-batch-audits-and-an-api/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
-- `Downloads/youtube/2026-11-20-what-is-an-api-and-how-does-a-model-become-a-service/` — local planning and rendered-video package; add the exact Drive or YouTube URL if a reviewer requires remote access.
+- [Project-update video package](videos/project-update/) — sourced from Karishma's original `2026-11-20-from-single-accounts-to-batch-audits-and-an-api` Brutalist package.
+- [AI/STEM explainer video package](videos/ai-explainer/) — sourced from Karishma's original `2026-11-20-what-is-an-api-and-how-does-a-model-become-a-service` Brutalist package.
+
+The repository package includes the plan, approved narration, beat sheet, machine-readable beat sheet when available, and sources. Large MP4, audio, and render-cache files are intentionally excluded from Git.
 
 ## Presentation
 
-No formal slide presentation is recorded for this period. Weekly Humanitarians AI video materials were prepared where listed above. Public Drive or YouTube URLs should be added if they are required as review evidence.
+No formal slide presentation is recorded for this period. The linked Humanitarians AI video-production packages document the presentation materials prepared that week. Public Drive or YouTube URLs can be added separately if a reviewer requires access to the rendered videos.
 
 ## Limitations and accuracy boundary
 
