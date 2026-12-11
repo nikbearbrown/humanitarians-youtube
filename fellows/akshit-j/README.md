@@ -4,11 +4,14 @@
 **Project:** _to be filled in_  
 **GitHub:** [@Akshit-H-Jain](https://github.com/Akshit-H-Jain)
 
+**Status:** Fellowship concluded.  
+**Last day with Humanitarians AI:** November 11, 2026 (reported by Akshit).
+
 ## What's in this folder
 
-No work in this folder yet. Each piece of work gets its own dated,
-lowercase-kebab subfolder — `YYYY-MM-DD-short-slug/` — holding its
-`beat_sheet.json`, README, sources and build assets.
+- [August 25: Medas Dev backend crash](./2026-08-25-medas-dev-backend-crash/)
+- [August 30: Two-week progress review and Medas Dev fix](./2026-08-30-two-week-progress-review-medas-dev-fix/)
+- [September 4: Migration and lost index names](./2026-09-04-migration-lost-index-names/)
 
 ## Frictional log
 
