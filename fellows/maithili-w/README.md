@@ -21,7 +21,6 @@ Fact-checking the Medhavi cancer textbook for Humanitarians AI: first the chapte
 
 * `2026-11-30-figure-factcheck/` — Figure fact-check for Chapter 19, built directly in the one-row-per-figure workbook layout.
 
-* `2026-12-07-figure-factcheck/` — Figure fact-check for Chapter 26 (more chapters added through the week).
 
 * `2026-12-07-figure-factcheck/` — Figure fact-check for Chapters 26, 23, 30 and 31.
 
