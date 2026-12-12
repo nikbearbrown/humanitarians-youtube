@@ -1,5 +1,7 @@
 # Swara J.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI/ML Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@Swara-Joshi](https://github.com/Swara-Joshi)

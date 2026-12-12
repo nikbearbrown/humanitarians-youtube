@@ -1,5 +1,7 @@
 # Shubham G.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Digital Media & Content Specialist  
 **Project:** _to be filled in_  
 **GitHub:** [@shubhamdghadi9](https://github.com/shubhamdghadi9)

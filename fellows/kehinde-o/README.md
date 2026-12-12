@@ -1,5 +1,7 @@
 # Kehinde O.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Textbook Auditor
 **Project:** Medhavy Cancer Textbook Fact-Checking
 **Group:** Brutalist team

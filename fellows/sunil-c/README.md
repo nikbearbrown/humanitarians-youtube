@@ -1,5 +1,7 @@
 # Sunil C.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer
 **Project:** Walkable Cities / RL_Environment
 **GitHub:** [@sunil8446](https://github.com/sunil8446)

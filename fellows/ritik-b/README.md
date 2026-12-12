@@ -1,5 +1,7 @@
 # Ritik B.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** AI Engineer  
 **Project:** Brutalist  
 **GitHub:** [@RITIK-12](https://github.com/RITIK-12)

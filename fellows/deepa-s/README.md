@@ -1,5 +1,7 @@
 # Deepa S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Data Analyst
 **Project:** Brutalist Videos
 **GitHub:** [@ds2204](https://github.com/ds2204)

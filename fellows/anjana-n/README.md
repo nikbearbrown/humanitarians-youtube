@@ -1,5 +1,7 @@
 # Anjana S N.
 
+**Agreement end date (per Fellows roster):** February 17, 2027
+
 **Role:** AI Engineer  
 **Project:** Mycroft  
 **Project Repo:** [Mycroft — ECIS](https://github.com/nikbearbrown/mycroft/tree/main/projects/ecis)    

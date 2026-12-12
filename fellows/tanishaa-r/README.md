@@ -1,5 +1,7 @@
 # Tanishaa R.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Fellow
 **Project:** Lyrical Literacy
 **GitHub:** [@tanishaarao](https://github.com/tanishaarao)

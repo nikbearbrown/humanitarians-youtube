@@ -1,5 +1,7 @@
 # Akshit J.
 
+**Agreement end date (per Fellows roster):** January 26, 2027
+
 **Role:** AI Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@Akshit-H-Jain](https://github.com/Akshit-H-Jain)

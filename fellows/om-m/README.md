@@ -1,5 +1,7 @@
 # Om Mali
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer
 
 **Project:** Mycroft

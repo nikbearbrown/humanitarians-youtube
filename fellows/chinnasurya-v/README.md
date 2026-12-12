@@ -1,5 +1,7 @@
 # Chinnasurya V.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer
 **Project:** Medhavy Canvas LTI 1.3 integration
 **GitHub:** [@surya16122114](https://github.com/surya16122114)

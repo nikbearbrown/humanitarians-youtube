@@ -1,5 +1,7 @@
 # Rithwik B.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer
 **Project:** AI Fluency × Brutalist — explainer series, and the Medhavy bio-art figure audit
 **GitHub:** [@rithwikbanala](https://github.com/rithwikbanala)

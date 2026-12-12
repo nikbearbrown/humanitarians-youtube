@@ -1,5 +1,7 @@
 # Rushali M.
 
+**Agreement end date (per Fellows roster):** September 30, 2026
+
 **Role:** Software Engineer  
 **Status:** Former contributor  
 **Last day:** September 7, 2026  

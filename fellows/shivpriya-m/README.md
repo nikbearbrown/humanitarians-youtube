@@ -1,5 +1,7 @@
 # Shivpriya M.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** AI Engineer  
 **Status:** Former contributor  
 **Last day:** October 5, 2026  

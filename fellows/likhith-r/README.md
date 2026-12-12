@@ -1,5 +1,7 @@
 # Likhith R.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Brutalist  
 **GitHub:** [@LIKHITHREDDY](https://github.com/LIKHITHREDDY)

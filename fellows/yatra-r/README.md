@@ -1,5 +1,7 @@
 # Yatra R.
 
+**Agreement end date (per Fellows roster):** February 15, 2027
+
 **Role:** Social Media Volunteer  
 **Project:** _to be filled in_  
 **GitHub:** _not on file_

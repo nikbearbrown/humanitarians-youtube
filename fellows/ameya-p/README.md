@@ -1,5 +1,7 @@
 # Ameya P.
 
+**Agreement end date (per Fellows roster):** February 15, 2027
+
 **Role:** ML Engineer  
 **Project:** RL Environment  
 **GitHub:** [@AmeyaPadwad](https://github.com/AmeyaPadwad/)  

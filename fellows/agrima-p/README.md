@@ -1,5 +1,7 @@
 # Agrima Parmar — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** Social Media Marketing Manager
 - **Project:** Loon Project / Homes of Hope
 - **GitHub:** @AGRIMAPARMAR4-SUDO

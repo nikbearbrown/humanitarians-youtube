@@ -1,5 +1,7 @@
 # Sai Pranavi J.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Fellow — Project 29 (`mycroft`) engineering + weekly AI/STEM explainer series
 **Project:** Financial Regulatory Intelligence System (`mycroft`) + general AI/STEM video series
 **GitHub:** [@SaiPranaviJ](https://github.com/SaiPranaviJ)

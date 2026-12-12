@@ -1,5 +1,7 @@
 # Nidhi Grover — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Project:** Iacon Autonomics (RL Environment project)<br>
 **Project Managers:** Dhruv Patel, Shilpa<br>
 **Current agreement:** 2026-09-14 – 2026-10-31<br>

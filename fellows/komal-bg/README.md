@@ -1,5 +1,7 @@
 # Komal BG — Humanitarians AI fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 Claude-branded explainers and weekly research / build reports.
 
 ## Voice choice

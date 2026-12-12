@@ -1,5 +1,7 @@
 # Adwait Mahendra Changan
 
+**Agreement end date (per Fellows roster):** February 1, 2027
+
 **Role:** Software Developer  
 **Project:** Mycroft Finance Investigator  
 **GitHub:** [@adwait02](https://github.com/adwait02)

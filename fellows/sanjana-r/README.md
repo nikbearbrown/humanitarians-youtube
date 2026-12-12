@@ -1,5 +1,7 @@
 # Sanjana R.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** YouTube Content Project Manager  
 **Project:** Fellows YouTube pipeline, content review and video essays  
 **Group:** Marketing  

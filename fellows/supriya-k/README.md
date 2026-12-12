@@ -1,5 +1,7 @@
 # Supriya K.
 
+**Agreement end date (per Fellows roster):** February 15, 2027
+
 **Role:** Analyst  
 **Project:** _to be filled in_  
 **GitHub:** [@SUPRIYAK21](https://github.com/SUPRIYAK21)

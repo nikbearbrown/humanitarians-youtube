@@ -1,5 +1,7 @@
 # Asavari S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Data Engineer  
 **Project:** Mycroft — SEC Filings Financial Metrics Agent  
 **GitHub:** [@Asavari24](https://github.com/Asavari24)

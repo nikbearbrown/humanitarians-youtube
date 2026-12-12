@@ -1,5 +1,7 @@
 # Heet K.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Medhavy  
 **Project Manager:** [Jash S.](../jash-s/)  

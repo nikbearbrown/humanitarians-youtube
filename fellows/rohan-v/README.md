@@ -1,5 +1,7 @@
 # Rohan V.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Project Manager  
 **Project:** Lyrical Literacy  
 **GitHub:** [@rohanvijaykumar](https://github.com/rohanvijaykumar)  

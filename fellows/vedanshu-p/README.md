@@ -1,5 +1,7 @@
 # Vedanshu Daxesh Patel.
 
+**Agreement end date (per Fellows roster):** November 30, 2026
+
 **Role:** Software Engineer, Humanitarians AI
 **Project:** AI+1
 **Project Manager:** Shourya Verma

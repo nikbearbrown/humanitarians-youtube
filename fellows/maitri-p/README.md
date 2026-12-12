@@ -1,5 +1,7 @@
 # Maitri Pasale. — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** AI Software Engineer
 - **Project:** RL_Environment — Pi agent memory, then Policy Decompilation for Optimus
 - **Repository:** https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/maitri-p

@@ -1,5 +1,7 @@
 # Sachin B.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** Software Developer  
 **Project:** _to be filled in_  
 **GitHub:** [@SachinVishaul007](https://github.com/SachinVishaul007)

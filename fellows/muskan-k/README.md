@@ -1,5 +1,7 @@
 # Muskan K.
 
+**Agreement end date (per Fellows roster):** February 14, 2027
+
 **Role:** AI Engineer  
 **Project:** Mycroft  
 **GitHub:** [@MuskanKhandelwal](https://github.com/MuskanKhandelwal)

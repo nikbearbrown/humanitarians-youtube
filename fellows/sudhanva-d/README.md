@@ -1,5 +1,7 @@
 # Sudhanva D.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Software Engineer
 **Project:** RL Environments
 **GitHub:** [@sdevanathan96](https://github.com/sdevanathan96)

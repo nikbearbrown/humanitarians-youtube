@@ -1,5 +1,7 @@
 # Saurabh K.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Iacon Optimus Program — from 2026-11-01  
 **Previous project:** Brutalist — explainer and progress videos (trial month, complete)  

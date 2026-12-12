@@ -1,5 +1,7 @@
 # Boopesh M.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Humanitarians AI Fellow — weekly STEM/AI explainer and progress videos; video and code review
 **Project:** Brutalist ([brutalist.art](https://github.com/nikbearbrown/brutalist.art)) — fellow videos made with the Brutalist toolkit
 **GitHub:** [@BoopeshMohanraj](https://github.com/BoopeshMohanraj)

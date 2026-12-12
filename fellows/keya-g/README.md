@@ -1,5 +1,7 @@
 # Keya G.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** SWE
 
 **Project:** Humanitarians AI / Brutalist Videos

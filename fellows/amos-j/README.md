@@ -1,5 +1,7 @@
 # Amos J.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** ML Engineer  
 **Project:** RAMAN EFFECT  
 **GitHub:** [@amosjames334](https://github.com/amosjames334)

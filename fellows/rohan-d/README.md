@@ -1,5 +1,7 @@
 # Rohan D.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** AI Engineer
 **Project:** Brutalist film as code — STEM and AI explainer videos
 **GitHub:** [@your-handle](https://github.com/your-handle)

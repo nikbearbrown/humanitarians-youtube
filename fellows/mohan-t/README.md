@@ -1,5 +1,7 @@
 # Mohan T.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Full Stack Developer  
 **Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign  
 **PM:** Nina Harris (to 14 Nov 2026) · Durga Sai Tanmay Sangam (from 15 Nov 2026)  

@@ -1,5 +1,7 @@
 # Yeshwanth B.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer  
 **Project:** Walker  
 **GitHub:** [@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412)

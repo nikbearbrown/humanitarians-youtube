@@ -1,5 +1,7 @@
 # Akshay C.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Software Engineer  
 **Project:** Humanitarians AI — YouTube Content & Automation  
 **GitHub:** [@aks2161989](https://github.com/aks2161989)

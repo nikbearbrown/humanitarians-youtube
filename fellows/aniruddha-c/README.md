@@ -1,4 +1,7 @@
 # Aniruddha C.
+
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** AI Software Engineer
 **Project:** Intervene to Debug (RL Environments)
 **GitHub:** [@Aniruddhachitte26](https://github.com/Aniruddhachitte26)

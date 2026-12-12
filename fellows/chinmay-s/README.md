@@ -1,5 +1,7 @@
 # Chinmay S.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Developer
 **Project:** Brutalist explainers — technical teardowns and kid-friendly cuts of
 from-scratch ML notebooks, built with Claude on a free-only local toolkit (Kokoro TTS,

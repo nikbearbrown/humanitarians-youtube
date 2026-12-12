@@ -1,5 +1,7 @@
 # Uday S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Developer  
 **Project:** Mycroft  
 **Project Manager:** Durga Sai Tanmay Sangam  

@@ -1,5 +1,7 @@
 # Vikhyat R.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer  
 **Project:** Youtube   
 **GitHub:** [@Vikhyat-2001](https://github.com/Vikhyat-2001)

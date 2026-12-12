@@ -1,5 +1,7 @@
 # Kriti S. — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** AI Engineer
 - **Current Project:** Carry The Couch
 - **Group:** RL Environment

@@ -1,5 +1,7 @@
 # Kumar Karthik Ankasandra Naveen
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **AI/ML Engineer · Humanitarians AI Fellow**
 
 Work records for *Machine Learning for Surface-Enhanced Raman Spectroscopy:
