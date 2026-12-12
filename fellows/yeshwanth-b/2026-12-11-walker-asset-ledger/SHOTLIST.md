@@ -1,0 +1,22 @@
+# SHOTLIST — Walker: The Asset Ledger, Built and Tested
+
+16:9 master 3840×2160 and a native 9:16 companion 2160×3840, 30 fps, 303.1 s each. Every beat is a Remotion composition rendered at 4K from verbatim evidence lines; no stock footage, screenshots or generated images. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth.
+
+| Beat | Tag | Start | Length | Composition (16:9 / 9:16) | What the viewer sees |
+|---|---|---|---|---|---|
+| B00 | ASK |    0.0 s | 11.73 s | `ClaudeComposerAsk` / `ClaudeComposerAsk916` | Claude composer: "Ciao, Yeshwanth"; the question typed; answer lines "Built." "Tested." "Here's the proof." |
+| B01 | BLUF |   11.7 s | 16.53 s | `BrutalistHesitantWriter` / `BrutalistHesitantWriter916` | the writer types three lines cleanly: "Every asset → a receipt." "1 command → credits + spend." "Tested offline · 0 paid credits used." |
+| B02 | OBSERVED |   28.3 s | 29.23 s | `WalkerBoard` / `WalkerBoard916` | asset-gen/SKILL.md:92 (the costs line) beside gdd/commands/w4.md:27-29 (the sources-and-licenses columns); "asset-gen has the details → now saved." |
+| B03 | BUILT |   57.5 s | 21.97 s | `WalkerBoard` / `WalkerBoard916` | asset_gen.py:75-76 (the result_json hook) and ledger.py:14 (LEDGER_PATH); line 1 of the real ledger, one field per row, each key lit as it is named; then lines 1-6 typed in |
+| B04 | BUILT |   79.5 s | 16.77 s | `WalkerBoard` / `WalkerBoard916` | $ python3 asset_gen.py ledger; the 4 real table rows (Asset · Tool or model · Provider · License · Cost); then "Total spend: 51¢ across 5 paid calls" with 51¢ large, and the deleted-file line |
+| B05 | BUILT |   96.2 s | 24.50 s | `WalkerBoard` / `WalkerBoard916` | w4.md:31-34 (rows come from asset_gen.py ledger), g1.md:12-16 (a ledger file with no row; total spend from the ledger in the version block); SKILL.md:113 (License reads UNKNOWN until a person confirms); "License: confirmed by a person." |
+| B06 | BUILT |  120.7 s | 14.20 s | `WalkerBoard` / `WalkerBoard916` | three numbers: 1 new file (ledger.py, 106 lines), 6 files edited (+80 −9), 0 new dependencies; diffstat.txt:8-9; RECORD.md:78 (unchanged: every existing command's stdout JSON … requirements.txt) |
+| B07 | TESTED |  134.9 s | 20.50 s | `WalkerBoard` / `WalkerBoard916` | edge_cases.txt scrolls (line numbers kept), the named cases lit; it lands on "19 checks passed (with rig-timeout cases)"; then 19 and 60 with "60 lines, all valid JSON" |
+| B08 | TESTED |  155.4 s | 19.30 s | `WalkerBoard` / `WalkerBoard916` | publish.sh: Godot / Bevy / Babylon × Claude / Codex, each cell "published, unrendered-tokens=0, files-referencing-ledger=4, ledger.py-intact=yes"; 6 / 6; then mac_install.txt lines 3, 9, 10, 11 and rembg_in.png → rembg_out.png on a checkerboard |
+| B09 | TESTED |  174.7 s | 24.17 s | `WalkerBoard` / `WalkerBoard916` | flow: published test game → /gdd w4 silent (fresh agent, Walker's instructions only) → the section it wrote; 11b-art.md:101-104 (Asset · Tool or model · Provider · License · Cost) and line 106's 51¢ total; decisions.md:9-11 (D-02, D-03, D-04); "4 rows · 51¢ · 3 license decisions logged" |
+| B10 | TESTED |  198.9 s | 20.97 s | `WalkerBoard` / `WalkerBoard916` | asset_gen.py:417 (charged = total_cost if "animate_rig_task_id" in sidecar else preset["cost_cents"]); the AFTER block: the JSON line with "cost_cents": 55 and the table row with tripo3d v3.1-20260211 + animate_rig biped at 55¢; "Rig timeout → cost + model recorded · same as glb" |
+| B11 | NEXT |  219.9 s | 19.40 s | `WalkerBoard` / `WalkerBoard916` | "Tests ran offline · 0 paid credits used"; the two commands of the 2¢ live check, RECORD.md:159-160 |
+| B12 | NEXT |  239.3 s | 14.07 s | `WalkerBoard` / `WalkerBoard916` | Record → Test → PR; Issue #3 with the GitHub mark; the evidence folder: RECORD.md, script.md, slides.html, the test scripts, their saved outputs, the patch |
+| B13 | VERDICT |  253.3 s | 19.20 s | `ClaudeVerdictArtifact` / `ClaudeVerdictArtifact916` | recap page: receipt per asset; credits + spend in one command; 19/19 · 6/6 · end-to-end ✓; 1 improvement (rig cost); next: 2¢ live check + PR |
+| B14 | HANDOFF |  272.5 s | 24.03 s | `ClaudeComposerAsk` / `ClaudeComposerAsk916` | Your Turn composer types the ledger prompt; two "look for" lines |
+| B15 | OUTRO |  296.6 s | 6.50 s | `ChannelTitleOutro` / `ChannelTitleOutro916` | title-restate outro with @HumanitariansAI in the Claude serif |
