@@ -169,7 +169,6 @@ Beginning later in the fellowship period, the weekly video structure expanded to
 * 16:9 horizontal versions;
 * 9:16 vertical versions where applicable.
 <<<<<<< HEAD
-=======
 Direct individual video links will be added to the weekly evidence index before submission where available.
 >>>>>>> origin/main
 
