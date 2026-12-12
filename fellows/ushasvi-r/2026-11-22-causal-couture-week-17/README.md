@@ -1,5 +1,12 @@
 # Causal Couture — Week 17 Technical Progress Report
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** November 16–22, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/3987f076259355793d584b9d3ce081d7649cf7dc
+
 **Organization:** Humanitarians.ai  
 **Reporting window:** November 16–22, 2026  
 **Phase:** 5 — Causal Intelligence / Analytical Governance  

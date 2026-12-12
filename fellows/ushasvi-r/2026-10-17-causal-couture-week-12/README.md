@@ -1,5 +1,12 @@
 # Causal Couture Week 12 — Reproducible Causal Evidence Review and Validation
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** October 12–18, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/6717464afb760e5ae9e179cbf0af73817b804765
+
 - **Presenter:** Ushasvi Rachel
 - **Organization:** Humanitarians.ai
 - **Type:** Causal Couture project progress
