@@ -83,6 +83,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 - Created the backdated Week 3 STEM/AI video: [Stuff It or Search It?](2026-10-22-stuff-or-search/)
 - Created the Week 5 progress video: [Myelin: Teaching Agents Habits](2026-10-24-myelin-habits/)
+- Created the Week 5 STEM/AI concept video: [Checking AI-Written Code](2026-10-27-sandbox-checks/)
 - Decided on and explored the tau-bench dataset for Myelin: agent traces from GPT-4o and Claude 3.5 Sonnet in the airline and retail domains, analyzed for frequently repeated decisions.
 - Completed the initial research and [technical specification](https://github.com/nidhi-humanitarians/myelin/blob/main/docs/DESIGN_SPECIFICATION.md) for Myelin, and scaffolded the repository ([myelin](https://github.com/nidhi-humanitarians/myelin)).
 - Wrote initial unit tests: trace mining and clustering on the tau-bench airline traces (including the chronological train/test split), the code-safety validator that blocks banned modules, and two example compiled habits (correct extraction, and "unsure" on ambiguous input).

@@ -29,7 +29,7 @@ Full version with more detail: [README: Completed Results](README.md#completed-r
 | 2 · 09-30 – 10-06 | 20 | — (setup failed) | [Hours](HOURS.md#week-2-2026-09-30-to-2026-10-06) · [Setup test 1](2026-10-02-binary-search-test/FRICTIONAL.md) · [Setup test 2](2026-10-02-claude-liam-ribosomes-read-mrna/FRICTIONAL.md) |
 | 3 · 10-07 – 10-13 | 20.2 | [Progress](https://www.youtube.com/watch?v=t2tT4li77jM) · [STEM (late)](https://www.youtube.com/watch?v=bgagiyyImeI) | [Hours](HOURS.md#week-3-2026-10-07-to-2026-10-13) · [Progress log](2026-10-12-brutalist-installed/FRICTIONAL.md) · [STEM log](2026-10-22-stuff-or-search/FRICTIONAL.md) |
 | 4 · 10-14 – 10-20 | 20 | [Progress](https://www.youtube.com/watch?v=q5kbQpRghHs) · [STEM (late)](https://www.youtube.com/watch?v=rZhI6hPbIOs) | [Hours](HOURS.md#week-4-2026-10-14-to-2026-10-20) · [Progress log](2026-10-20-search-dont-read/FRICTIONAL.md) · [STEM log](2026-10-22-multi-hop-search/FRICTIONAL.md) |
-| 5 · 10-21 – 10-25 | 20 | [Progress](https://www.youtube.com/watch?v=uJVnuI_coE8) | [Hours](HOURS.md#week-5-2026-10-21-to-2026-10-27) · [Progress log](2026-10-24-myelin-habits/FRICTIONAL.md) |
+| 5 · 10-21 – 10-25 | 20 | [Progress](https://www.youtube.com/watch?v=uJVnuI_coE8) · [STEM](https://www.youtube.com/watch?v=WDqDvIFZDIQ) | [Hours](HOURS.md#week-5-2026-10-21-to-2026-10-27) · [Progress log](2026-10-24-myelin-habits/FRICTIONAL.md) · [STEM log](2026-10-27-sandbox-checks/FRICTIONAL.md) |
 | 6 · 10-28 – 11-03 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 7 · 11-04 – 11-10 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 8 · 11-11 – 11-17 | 20 | | |
