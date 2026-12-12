@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "title": "How Write-Ahead Logs Guarantee Database Durability",
+    "slug": "how-write-ahead-logs-guarantee-database-durability-vertical",
+    "topic": "Irreducibly Human",
+    "register": "Teardown-warm",
+    "audience": "backend engineers, software engineers, technical learners",
+    "brand": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "creator": "Akshay Chavan",
+    "engine": "kokoro",
+    "palette": "claude",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "voice_kokoro": "am_onyx",
+    "voice_policy": "fellow-selected",
+    "voice_approval": "PENDING_REVIEW",
+    "aspect_ratio": "9:16",
+    "source_resolution": "2160x3840",
+    "delivery_resolution": "2160x3840",
+    "youtube_required_min_height": 3840,
+    "fps": 24,
+    "total_estimated_duration_seconds": 80,
+    "build": {
+      "at": "2026-12-04T10:38:27",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'un-annotated' Ã¢â‚¬â€ COLD OPEN LAW wants ClaudeComposerAsk",
+        "B08: palette=claude but the outro is 'ClaudeTitleOutro916' Ã¢â‚¬â€ OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "PROBLEM",
+      "narration_text": "Updating B-tree pages directly on disk forces slow random writes, so databases buffer changes in RAM first. But if power fails before those dirty pages flush, committed transactions vanish instantly.",
+      "visual_intent": "Volatile memory crash: dirty pages in RAM lost on power failure before reaching disk.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B00_VolatileMemoryCrash",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Single database write flow showing volatile RAM data loss during crash."
+      },
+      "actual_duration_s": 12.95,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 12.958333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CONCEPT",
+      "narration_text": "A Write-Ahead Log solves this by recording every mutation to an append-only log on disk before touching data pages. Sequential disk appends are orders of magnitude faster than random page writes.",
+      "visual_intent": "Write-Ahead Log concept: sequential append-only log written before modifying in-memory pages.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B01_WriteAheadLogConcept",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Architectural comparison of sequential WAL append versus async page writes."
+      },
+      "actual_duration_s": 12.35,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 12.375,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "LOG_RECORD",
+      "narration_text": "Each WAL record carries a monotonic Log Sequence Number, transaction ID, and the before-and-after byte delta. Every record is checksummed so partial writes after a crash are immediately detected.",
+      "visual_intent": "WAL record anatomy: LSN, transaction ID, page delta, and CRC32 checksum fields.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B02_LogSequenceNumber",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Structured binary record layout showing LSN, TXN ID, delta, and checksum."
+      },
+      "actual_duration_s": 12.35,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 12.375,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "DURABILITY",
+      "narration_text": "Writing to the OS page cache is not yet durable. Only after calling fsync to flush the WAL buffer onto non-volatile disk sectors does the database return a commit acknowledgement to the client.",
+      "visual_intent": "fsync durability boundary: flushing WAL buffer past OS cache to physical disk before ACK.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B03_FsyncDurabilityBoundary",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Durability boundary pipeline from WAL buffer through fsync to client ACK."
+      },
+      "actual_duration_s": 12.48,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 12.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "CRASH_RECOVERY",
+      "narration_text": "When a database restarts after a crash, it scans the WAL forward from the last known checkpoint. Committed changes missing from data pages are replayed idempotently, while uncommitted transactions are rolled back.",
+      "visual_intent": "Redo crash recovery: scanning WAL forward from checkpoint to replay committed records and skip uncommitted ones.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B04_RedoCrashRecovery",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Crash recovery replay diagram showing REDO vs UNDO paths."
+      },
+      "actual_duration_s": 12.95,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 12.958333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "CHECKPOINTING",
+      "narration_text": "Without pruning, the log would grow forever and slow down recovery. Periodically, a background checkpoint flushes dirty pages to disk and advances the recovery pointer, allowing old WAL segments to be recycled.",
+      "visual_intent": "Checkpointing and truncation: flushing dirty pages to advance checkpoint LSN and recycle old WAL segments.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B05_CheckpointTruncation",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Checkpoint lifecycle flushing dirty pages and reclaiming old WAL segments."
+      },
+      "actual_duration_s": 13.25,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 13.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "GROUP_COMMIT",
+      "narration_text": "Calling fsync for every single transaction limits throughput to disk latency. Group commit batches multiple concurrent transactions into a single sequential write and one shared fsync call.",
+      "visual_intent": "Group commit batching: coalescing concurrent transactions into one sequential write and single fsync.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B06_GroupCommitBatching",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Batching pipeline coalescing concurrent commits into one shared fsync."
+      },
+      "actual_duration_s": 11.61,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 11.625,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PRODUCTION_WAL",
+      "narration_text": "Production engines like PostgreSQL, SQLite, and RocksDB rely on Write-Ahead Logging for ACID durability. The same append-only stream also powers streaming replication to standby replicas in real time.",
+      "visual_intent": "Production WAL architecture: primary engine durability plus real-time WAL streaming to standby replicas.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B07_ProductionDatabaseWAL",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Production database topology showing primary WAL and standby replication."
+      },
+      "actual_duration_s": 13.5,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 13.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-04T10:38:27"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "For more deep dives into high-performance distributed systems, subscribe to Humanitarians AI.",
+      "visual_intent": "Branded Humanitarians AI closing card.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "How Write-Ahead Logs Guarantee Database Durability",
+            "handle": "@HumanitariansAI",
+            "subline": "with Akshay Chavan | Distributed Systems"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-04T18:27:30.767876+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "full_bleed": true
+      },
+      "actual_duration_s": 6.14,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 6.166666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro916",
+        "at": "2026-12-04T10:38:27"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Onkar Bhujbal — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** AI Software Engineer
 - **Project:** Mycroft — Provenance Gatekeeper
 - **Repository:** (https://github.com/nikbearbrown/mycroft/tree/main/provenance-gatekeeper)

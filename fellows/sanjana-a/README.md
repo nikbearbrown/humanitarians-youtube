@@ -1,5 +1,7 @@
 # Sanjana A.
 
+**Agreement end date (per Fellows roster):** February 18, 2027
+
 **Role:** AI Analytics Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@sanjanaalapati02](https://github.com/sanjanaalapati02)

@@ -1,5 +1,7 @@
 # Param M.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Software Developer  
 **Project:** _to be filled in_  
 **GitHub:** [@PARAMMADAN](https://github.com/PARAMMADAN)

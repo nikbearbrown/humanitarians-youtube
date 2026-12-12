@@ -1,0 +1,659 @@
+{
+  "metadata": {
+    "slug": "ai-harness-vs-model",
+    "title": "Why Two AI Apps Using the Same Model Feel Completely Different",
+    "topic": "The model only generates responses — everything a user actually feels (trust, control, predictability) comes from the harness wrapped around it: what it's allowed to do, what it remembers, how much it shows, and whether it asks first or just acts. Illustrated with a food-delivery assistant run two ways on the identical model.",
+    "purpose": "ai-explainer — standalone topic, not sourced from a specific document (see notes: requires FACTCHECK.md pass before build)",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Liam",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Bonjour, Liam",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "practitioners and makers following the channel's Claude workflows",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — original topic, no source document. Requires a FACTCHECK.md pass before build (the food-delivery example is illustrative/hypothetical, not a real named product — flag this explicitly on screen, never imply it's a real app).",
+    "total_estimated_duration_seconds": 135,
+    "sections": [
+      "OPEN — cold open + BLUF",
+      "HOOK — two apps, same model, different feel",
+      "REVEAL — the model doesn't decide any of that",
+      "HARNESS — the four levers (permission, memory, transparency, autonomy)",
+      "MAPPING — App A vs App B against the four levers",
+      "TAKEAWAY — model = capability, harness = trust",
+      "CLOSE — your turn + title outro"
+    ],
+    "lane_histogram_plan": {
+      "manim_new": 2,
+      "remotion_new": 2,
+      "remotion_reused_library": 3,
+      "bookend": 4,
+      "vox": 0,
+      "note": "Gate L run 2026-09-13: FormACard (B09) and FormBCard (B06, B08) are REAL, DESIGN-PRINCIPLES-approved generic library components, reused as-is — no new code needed for 3 of the 8 middle beats. Only B02/B05 (Manim) and B03/B04 (one shared HarnessAppCard, variant prop) and B07 (HarnessComparisonTable) are genuinely new reel-local components."
+    },
+    "notes": "PLAN-STAGE DRAFT, Gate L complete (2026-09-13). Audio generated (af_bella). Gate L search against the 750+ component library found: FormACard and FormBCard (runtime/remotion/src/scenes/) are REAL, generic, DESIGN-PRINCIPLES.md-approved components — 'the two accepted card forms, nothing else.' B06 and B08 (enumerated concepts + icon/label) now use FormBCard directly; B09 (plain two-line takeaway) now uses FormACard directly — all three need ZERO new component code. This also corrected a real compliance problem in the original draft: my planned custom components used several patterns DESIGN-PRINCIPLES.md §1 explicitly BANS (gray kicker/eyebrow labels, underline/rule accents, decorative rings) — B03/B04's shot.show was revised to drop the eyebrow-label caption treatment accordingly. FlowDiagram is referenced in DESIGN-PRINCIPLES.md but does not actually exist in the codebase yet (genuine miss) — B02/B05 stay Manim scenes, the established pattern for diagram-heavy beats. Still genuinely new (not in the library): B02_HarnessTwoApps + B05_HarnessRevealDiagram (Manim, scenes.py not yet written), HarnessAppCard (Remotion, shared by B03/B04 via a 'variant' prop, not yet built), HarnessComparisonTable (Remotion, B07, not yet built). form-b-icons/ is EMPTY — no icon library populated yet, so FormBCard items use icon:'BOX' (the sanctioned placeholder), never an invented icon name, per DESIGN-PRINCIPLES.md's icon-resolution rule. Still open: FACTCHECK.md not yet written (the food-delivery example must be framed as illustrative, not a real product — flagged and accepted at PEDAGOGY sign-off). Next: write scenes.py (B02, B05) + a new Harness.tsx (HarnessAppCard, HarnessComparisonTable) + register in Root.tsx, following the AiUxEvolution.tsx precedent.",
+    "build": {
+      "at": "2026-09-23T16:40:40",
+      "cut": "master",
+      "filled": 12,
+      "of": 12,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 14,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Today's ask: why do two apps, running the exact same AI model, feel completely different to use? Here's the shape of it. The model isn't what you're feeling. Something else is.",
+      "new_visual_element": "Cold open — composer ask, answered",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why do two apps running the exact same AI model feel completely different to use?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Harness vs. Model",
+            "runningText": "tracing the difference…",
+            "output": [
+              "Same model, two products —",
+              "one confident, one cautious.",
+              "The model didn't change."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-09-23T21:44:42.323063+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 13.95,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-09-23T16:40:40"
+      },
+      "lane": "BOOKEND",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "render_duration_s": 13.958333333333334
+    },
+    {
+      "beat_id": "B01",
+      "act": "OPEN",
+      "estimated_duration_s": 10,
+      "narration_text": "Two food-delivery apps. Same model underneath. One orders with total confidence. One asks first, and remembers what you like. The model didn't change. The wrapping around it did.",
+      "new_visual_element": "Hesitant-writer overview (BLUF), typed and corrected",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Two food delivery apps\nsame model underneath\nOne orders with total confidence\nOne asks first\nand remembers what you like\nThe model didn't change\nthe wrapping around it did",
+            "charMs": 9,
+            "mistakeRate": 0,
+            "hesitateWithin": 0,
+            "hesitateBetween": 0,
+            "fontSize": 104,
+            "maxWidthFrac": 0.9
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-09-23T23:23:19.919874+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 11.52,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-09-23T16:40:40"
+      },
+      "lane": "BOOKEND",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "render_duration_s": 11.541666666666666
+    },
+    {
+      "beat_id": "B02",
+      "act": "HOOK",
+      "estimated_duration_s": 9,
+      "narration_text": "Meet two food-delivery assistants. Same brain underneath — same model, same weights, same training. Now watch what happens when you ask either one to order dinner.",
+      "new_visual_element": "Two apps, one shared model underneath",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "two generic phone-card silhouettes draw in, labeled 'APP A' and 'APP B'"
+          },
+          {
+            "at": 0.5,
+            "event": "a single 'MODEL' box draws below, with a line rising to each phone — same box, both apps"
+          },
+          {
+            "at": 0.85,
+            "event": "'order dinner' prompt types into both phones simultaneously"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_HarnessTwoApps",
+        "production_viz": {
+          "label": "one model, two apps",
+          "mechanic": "two phone cards both wired to the same MODEL box beneath them",
+          "note": "PLACEHOLDER — component not yet built; run ./art scenes first (GATE L)"
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 10.33,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 10.333333333333334
+    },
+    {
+      "beat_id": "B03",
+      "act": "HOOK",
+      "estimated_duration_s": 10,
+      "narration_text": "App A just places the order. Pepperoni, your usual, charged to your card — no confirmation, no explanation, done in two seconds. Fast. Also, if we're honest, a little unsettling.",
+      "new_visual_element": "App A — confident, no confirmation",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "generic phone mockup, order confirmation appears instantly: 'Pepperoni — charged to card ending 4471'"
+          },
+          {
+            "at": 0.6,
+            "event": "no confirm/cancel buttons appear — the screen just moves on to a receipt state"
+          }
+        ],
+        "remotion": {
+          "pattern": "HarnessAppCard",
+          "props": {
+            "variant": "confident",
+            "headline": "Order placed",
+            "detail": "Pepperoni — charged to card ending 4471",
+            "note": "No confirmation, no explanation"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-09-23T22:48:52.735545+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 12.29,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:HarnessAppCard",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 12.291666666666666
+    },
+    {
+      "beat_id": "B04",
+      "act": "HOOK",
+      "estimated_duration_s": 10,
+      "narration_text": "App B asks first: 'Your usual pepperoni — or want to try the new place down the street?' It remembers you skipped mushrooms last time. Slower. But you trust it.",
+      "new_visual_element": "App B — asks first, remembers preferences",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "generic phone mockup, a question bubble types in: 'Your usual pepperoni — or try the new place?'"
+          },
+          {
+            "at": 0.6,
+            "event": "a small on-screen note appears inline (not a separate label): 'no mushrooms, like last time'"
+          }
+        ],
+        "remotion": {
+          "pattern": "HarnessAppCard",
+          "props": {
+            "variant": "cautious",
+            "headline": "Your usual pepperoni — or try the new place?",
+            "detail": "no mushrooms, like last time",
+            "note": "It remembers what you skipped"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-09-23T22:49:49.392862+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 10.15,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:HarnessAppCard",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 10.166666666666666
+    },
+    {
+      "beat_id": "B05",
+      "act": "REVEAL",
+      "estimated_duration_s": 13,
+      "narration_text": "Here's the part that surprises people: the model itself never decided any of that. It doesn't know what 'ask first' means. It just generates the most likely next response. Everything you just felt came from somewhere else.",
+      "new_visual_element": "The model only generates — it doesn't decide policy",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "input → MODEL → output arrow diagram draws, clean and simple"
+          },
+          {
+            "at": 0.5,
+            "event": "ghost labels 'ask first?' 'remember?' 'show reasoning?' fade in ABOVE the model box, each with a question mark — then fade OUT, unanswered by the model"
+          },
+          {
+            "at": 0.85,
+            "event": "'came from somewhere else' — terracotta, an arrow points off-frame"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_HarnessRevealDiagram",
+        "production_viz": {
+          "label": "the model just generates",
+          "mechanic": "input/model/output diagram; policy questions hover unanswered then fade, pointing elsewhere",
+          "note": "PLACEHOLDER — component not yet built; run ./art scenes first (GATE L)"
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 13.33,
+      "render_duration_s": 13.333333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-09-23T16:40:40"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HARNESS",
+      "estimated_duration_s": 14,
+      "narration_text": "That somewhere else is the harness — the code wrapped around the model. It decides four things: what the model is allowed to do, what it's allowed to remember, how much it shows you, and whether it asks first, or just acts.",
+      "new_visual_element": "The harness — four controllable levers (FormBCard, four-up)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title types in: 'The Harness Decides Four Things'"
+          },
+          {
+            "at": 0.25,
+            "event": "item 1 lands on its cue: PERMISSION — what it's allowed to do"
+          },
+          {
+            "at": 0.45,
+            "event": "item 2 lands: MEMORY — what it's allowed to remember"
+          },
+          {
+            "at": 0.65,
+            "event": "item 3 lands: TRANSPARENCY — how much it shows you"
+          },
+          {
+            "at": 0.85,
+            "event": "item 4 lands: AUTONOMY — asks first, or just acts"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "The Harness Decides Four Things",
+            "items": [
+              {
+                "label": "Permission",
+                "sub": "what it's allowed to do",
+                "icon": "BOX",
+                "cueFrame": 30
+              },
+              {
+                "label": "Memory",
+                "sub": "what it's allowed to remember",
+                "icon": "BOX",
+                "cueFrame": 55
+              },
+              {
+                "label": "Transparency",
+                "sub": "how much it shows you",
+                "icon": "BOX",
+                "cueFrame": 80
+              },
+              {
+                "label": "Autonomy",
+                "sub": "asks first, or just acts",
+                "icon": "BOX",
+                "cueFrame": 105
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-09-23T23:28:48.087080+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 13.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormBCard",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 13.416666666666666
+    },
+    {
+      "beat_id": "B07",
+      "act": "MAPPING",
+      "estimated_duration_s": 10,
+      "narration_text": "App A: full permission to spend, no memory, no explanation, acts alone. App B: asks before spending, remembers your preferences, shows its reasoning. Same model. Four different settings.",
+      "new_visual_element": "App A vs App B, mapped onto the four levers",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a 4-row table draws: PERMISSION / MEMORY / TRANSPARENCY / AUTONOMY, two columns App A | App B"
+          },
+          {
+            "at": 0.5,
+            "event": "App A's column fills: 'full spend' · 'none' · 'none' · 'acts alone'"
+          },
+          {
+            "at": 0.7,
+            "event": "App B's column fills: 'asks first' · 'remembers prefs' · 'shows reasoning' · 'asks first'"
+          },
+          {
+            "at": 0.9,
+            "event": "'same model. four different settings.' lands, terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "HarnessComparisonTable",
+          "props": {
+            "rows": [
+              {
+                "label": "Permission",
+                "a": "full spend",
+                "b": "asks first"
+              },
+              {
+                "label": "Memory",
+                "a": "none",
+                "b": "remembers prefs"
+              },
+              {
+                "label": "Transparency",
+                "a": "none",
+                "b": "shows reasoning"
+              },
+              {
+                "label": "Autonomy",
+                "a": "acts alone",
+                "b": "asks first"
+              }
+            ],
+            "note": "same model. four different settings"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-09-23T22:54:56.887894+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 12.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:HarnessComparisonTable",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 12.25
+    },
+    {
+      "beat_id": "B08",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 12,
+      "narration_text": "This is true of every AI product you've ever used — the chatbot, the coding assistant, the email drafter. The model is the engine. The harness is the steering wheel, the brakes, and the dashboard.",
+      "new_visual_element": "It generalizes — every AI product has this split (FormBCard, three-up)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title types in: 'This Is True Of Every AI Product'"
+          },
+          {
+            "at": 0.3,
+            "event": "item 1 lands: the chatbot"
+          },
+          {
+            "at": 0.55,
+            "event": "item 2 lands: the coding assistant"
+          },
+          {
+            "at": 0.8,
+            "event": "item 3 lands: the email drafter"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "This Is True Of Every AI Product",
+            "items": [
+              {
+                "label": "The chatbot",
+                "sub": "",
+                "icon": "BOX",
+                "cueFrame": 35
+              },
+              {
+                "label": "The coding assistant",
+                "sub": "",
+                "icon": "BOX",
+                "cueFrame": 65
+              },
+              {
+                "label": "The email drafter",
+                "sub": "",
+                "icon": "BOX",
+                "cueFrame": 95
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-09-23T23:33:01.234138+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 12.31,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:FormBCard",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 12.333333333333334
+    },
+    {
+      "beat_id": "B09",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 8,
+      "narration_text": "The model is raw capability. The harness is what people actually trust — and that's the part almost nobody designs on purpose.",
+      "new_visual_element": "Kicker — the takeaway line (FormACard, text-only)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'The model is raw capability.'"
+          },
+          {
+            "at": 0.5,
+            "event": "line 2 types in: 'The harness is what people actually trust —'"
+          },
+          {
+            "at": 0.8,
+            "event": "line 3 types in: 'and that's the part almost nobody designs on purpose.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "The model is raw capability.",
+              "The harness is what people actually trust —",
+              "and that's the part almost nobody designs on purpose."
+            ]
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-09-23T22:12:06.767896+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 8.04,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-09-23T16:40:40"
+      },
+      "render_duration_s": 8.041666666666666
+    },
+    {
+      "beat_id": "B10",
+      "act": "CLOSE",
+      "estimated_duration_s": 20,
+      "narration_text": "Your turn. Pick one AI product you use every day, and ask Claude: what is it allowed to do without asking me first? What does it remember about me? And how much of its reasoning does it actually show? Then ask what would change if the exact same model sat inside a stricter harness.",
+      "new_visual_element": "YOUR TURN",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "command": "Pick one AI product I use every day. Tell me: (1) what it's allowed to do without asking me first, (2) what it remembers about me, and (3) how much of its reasoning it actually shows. Then tell me what would change if the exact same model sat inside a stricter harness.",
+            "topic": "YOUR TURN",
+            "segment": "Harness vs. Model",
+            "runningText": "paste this into Claude…",
+            "output": [],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-09-23T21:46:58.970184+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 17.34,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-09-23T16:40:40"
+      },
+      "lane": "BOOKEND",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "render_duration_s": 17.375
+    },
+    {
+      "beat_id": "B11",
+      "act": "CLOSE",
+      "estimated_duration_s": 6,
+      "narration_text": "Why Two AI Apps Using the Same Model Feel Completely Different. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why Two AI Apps Using the Same Model Feel Completely Different",
+            "slug": "ai-harness-vs-model"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-09-23T21:47:34.444908+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 5.48,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-09-23T16:40:40"
+      },
+      "lane": "BOOKEND",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "render_duration_s": 5.5
+    }
+  ]
+}

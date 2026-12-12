@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Autoscaler Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --ink: #14213D; --paper: #F6F5F1; --card: #FBFAF6; --line: #DDD9CF; --body: #3D4A5C;
+    --accent: #B8541F; --accent-bg: #E8915B; --blue: #2F5F98; --green: #2E7D5B; --soft: #BFD0E0;
+    --scale: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1222; overflow: hidden; }
+  body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); }
+
+  .stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale)); }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; gap: 48px;
+    padding: 128px; background: var(--paper); color: var(--ink); }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+  .slide.statement { background: var(--accent-bg); justify-content: center; }
+  aside { display: none; }
+
+  h1 { font-size: 96px; font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+  h3 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-bg); }
+  .lead { font-size: 40px; line-height: 1.35; color: var(--body); }
+  .dark .lead { color: var(--soft); }
+  .text { font-size: 34px; line-height: 1.4; color: var(--body); }
+  .small { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .dark .small { color: var(--soft); }
+  .big-statement { font-size: 72px; font-weight: 600; line-height: 1.2; }
+
+  .cards { display: flex; gap: 32px; }
+  .card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .card-text { font-size: 32px; line-height: 1.4; color: var(--body); }
+  .num { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 88px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+  .huge { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 160px; font-weight: 700; line-height: 1; }
+  .blue { color: var(--blue); } .green { color: var(--green); }
+
+  .steps { display: flex; flex-direction: column; gap: 40px; }
+  .step { display: flex; gap: 32px; align-items: flex-start; }
+  .step-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 48px; font-weight: 700; color: var(--accent); width: 64px; flex: none; }
+  .step-text { font-size: 44px; line-height: 1.35; }
+
+  .flow { display: flex; align-items: center; gap: 20px; }
+  .box { width: 270px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .box.key { background: var(--ink); border-color: var(--ink); }
+  .box-title { font-size: 34px; font-weight: 600; line-height: 1.25; }
+  .box-text { font-size: 26px; line-height: 1.35; color: var(--body); }
+  .box.key .box-title { color: var(--paper); }
+  .box.key .box-text { color: var(--soft); }
+  .arrow { flex: none; width: 0; height: 0; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 30px solid var(--accent); }
+
+  .list { font-size: 32px; line-height: 1.55; color: var(--body); margin: 0; padding-left: 36px; }
+  .formula { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; font-weight: 500; line-height: 1.4; background: #ECEAE3; border-radius: 12px; padding: 20px 24px; }
+
+  table.data { font-size: 28px; border-collapse: collapse; width: 100%; }
+  .data th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 3px solid var(--ink); }
+  .data td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--body); }
+  .data td:first-child { color: var(--ink); font-weight: 600; }
+  .data tr.weak td { background: #F3E6DC; }
+
+  .split { display: flex; gap: 48px; align-items: flex-start; }
+  .col-text { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+  .chart { width: 960px; height: 720px; flex: none; object-fit: contain; background: #FFFFFF; border-radius: 12px; }
+  .key-line { display: flex; align-items: center; gap: 14px; font-size: 30px; color: var(--body); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+
+  .stats { display: flex; gap: 32px; }
+  .stat { flex: 1; border-top: 4px solid var(--accent); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .link { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; color: var(--accent-bg); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .slide.active .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+  .hud { position: fixed; right: 20px; bottom: 14px; font: 14px 'JetBrains Mono', monospace; color: #8A94A6; }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; display: none;
+    background: rgba(11, 18, 34, 0.94); color: #E7ECF3; font: 18px/1.5 'IBM Plex Sans', Arial, sans-serif; padding: 18px 28px 40px; }
+  .notes.show { display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section class="slide dark">
+  <p class="eyebrow">HUMANITARIANS AI · RL ENVIRONMENTS</p>
+  <h1>Teaching the Kubernetes autoscaler when to keep spare servers</h1>
+  <p class="lead">Predictive Autoscaling with Reinforcement Learning</p>
+  <p class="small">Laksh D. · 26 November 2026</p>
+  <aside>This talk shows the results of the PPO agent. First, I show the problem. Then I show what the agent does and how we trained it. Then I show the results, the limits and the next steps.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE RESULT IN ONE SENTENCE</p>
+  <p class="big-statement">A reinforcement learning agent sets the HPA target each minute. At the same cost, it has fewer late requests than HPA on 3 of 4 test sets.</p>
+  <aside>HPA is the Kubernetes Horizontal Pod Autoscaler. It is the industry norm, and we know exactly how it operates. Our agent does not replace HPA. It only changes the HPA target each minute. We compare the agent with HPA at the same cost.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE PROBLEM</p>
+  <h2>Why one fixed target is a problem</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><p class="num">1 min</p><p class="card-text">Most traffic bursts start in one minute.</p></div>
+    <div class="card rise" style="--i:1"><p class="num">3 min</p><p class="card-text">A new server needs 3 minutes before it can serve requests.</p></div>
+    <div class="card rise" style="--i:2"><p class="num">1 target</p><p class="card-text">HPA keeps the same share of spare servers all day, for example at a 70% target.</p></div>
+  </div>
+  <p class="lead">Only servers that are already ready can serve a burst. Our question: can an RL agent find the times when spare servers are necessary?</p>
+  <aside>HPA keeps one fixed target utilization, for example 70%. Most traffic bursts start in one minute. A new server needs 3 minutes before it can serve requests. Thus, only spare servers that are already ready can serve a burst. A fixed target keeps the same share of spare servers all day. Our question: can an RL agent find the times when spare servers are necessary?</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE METHOD</p>
+  <h2>What PPO is</h2>
+  <div class="steps">
+    <div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-text">Proximal Policy Optimization (PPO) is a reinforcement learning (RL) algorithm.</p></div>
+    <div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-text">The agent tries actions in a simulator and gets a reward for each minute.</p></div>
+    <div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-text">PPO changes the decision rule (the policy) to get more reward.</p></div>
+    <div class="step rise" style="--i:3"><p class="step-n">4</p><p class="step-text">"Proximal": each change stays near the last policy. This keeps the training stable.</p></div>
+  </div>
+  <p class="small">Library: Stable-Baselines3</p>
+  <aside>PPO is a reinforcement learning algorithm. The agent tries actions in a simulator and gets a reward for each minute. PPO changes the decision rule, the policy, to get more reward. Proximal means that each change stays near the last policy. This keeps the training stable. We use the Stable-Baselines3 library.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE METHOD</p>
+  <h2>What the agent does each minute</h2>
+  <div class="flow">
+    <div class="box rise" style="--i:0"><p class="box-title">What it sees</p><p class="box-text">35 numbers about traffic, servers and time</p></div>
+    <div class="arrow"></div>
+    <div class="box key rise" style="--i:1"><p class="box-title">PPO agent</p><p class="box-text">the learned policy</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:2"><p class="box-title">HPA target</p><p class="box-text">40%, 50%, 60%, 70%, 80% or 90%</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:3"><p class="box-title">HPA rule</p><p class="box-text">calculates servers, as Kubernetes does</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:4"><p class="box-title">Servers</p><p class="box-text">start or stop</p></div>
+  </div>
+  <p class="lead">A low target keeps more spare servers. A high target keeps fewer. The agent decides when to keep spare servers; HPA does the remaining work.</p>
+  <aside>Each minute, the agent selects one HPA target from 6 values: 40, 50, 60, 70, 80 or 90 percent. The HPA rule then calculates the number of servers, as Kubernetes does. A low target gives more spare servers. A high target gives fewer spare servers. Thus, the agent decides when to keep spare servers. HPA does the remaining work.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE METHOD</p>
+  <h2>What the agent sees, and its reward</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>What it sees (35 numbers)</h3>
+      <ul class="list">
+        <li>Traffic of the last 10 minutes</li>
+        <li>Yesterday’s traffic, next 10 minutes from now</li>
+        <li>Last week’s traffic, next 10 minutes from now</li>
+        <li>Servers that serve, servers that start</li>
+        <li>Requests that wait in the queue</li>
+        <li>The time of day</li>
+      </ul>
+      <p class="card-text">Nobody tells the agent how to use these numbers. The agent learns this.</p>
+    </div>
+    <div class="card">
+      <h3>The reward</h3>
+      <p class="formula">reward = −(server cost + penalty × late requests)</p>
+      <p class="card-text">One server for one minute costs 1 unit. A late request is a request that the servers cannot serve in the minute it arrives.</p>
+      <p class="card-text">5 penalties: 0.01, 0.03, 0.1, 0.3, 1.0. A low penalty teaches the agent to save servers. A high penalty teaches it to prevent late requests.</p>
+    </div>
+  </div>
+  <aside>The agent sees 35 numbers each minute: the traffic of the last 10 minutes, yesterday's and last week's traffic for the next 10 minutes from this time, the servers that serve and start, the queue, and the time of day. Nobody tells the agent how to use these numbers. The reward is minus the server cost plus the penalty times the late requests. We trained with 5 penalties. A low penalty teaches the agent to save servers. A high penalty teaches the agent to prevent late requests.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE DATA AND THE TRAINING</p>
+  <h2>Real traffic, and 30 trained agents</h2>
+  <table class="data">
+    <tr><th>Real traffic (requests per minute)</th><th>Apps</th><th>Days</th><th>Held out for tests</th></tr>
+    <tr><td>Azure Functions 2019</td><td>19</td><td>14</td><td>5 apps, last 4 days</td></tr>
+    <tr><td>Huawei Cloud 2023, public</td><td>8</td><td>26</td><td>2 functions, last 7 days</td></tr>
+    <tr><td>Huawei Cloud 2023, private</td><td>26</td><td>33</td><td>8 functions, last 7 days</td></tr>
+  </table>
+  <div class="stats">
+    <div class="stat"><p class="num" style="font-size:56px;">456 days</p><p class="card-text">of training traffic: 42 from Azure, 414 from Huawei</p></div>
+    <div class="stat"><p class="num" style="font-size:56px;">30 agents</p><p class="card-text">5 penalties × 3 seeds × 2 types of training</p></div>
+    <div class="stat"><p class="num" style="font-size:56px;">3 million</p><p class="card-text">steps each (1 step = 1 minute), on Modal cloud computers</p></div>
+  </div>
+  <p class="text">Type 1 trains on normal history. Type 2 changes yesterday or last week in 30% of training days, so the agent learns that history can be wrong.</p>
+  <aside>All traffic is real. Each data point is the number of requests in one minute. We hold out 30 percent of the apps: the agent does not see them in training. We also hold out the last days of each trace. The training data has 456 days: 42 from Azure and 414 from Huawei. We trained 30 agents on Modal, a cloud computing service: 5 penalties, 3 random seeds and 2 types of training. Type 2 changes yesterday or last week in 30 percent of the training days.</aside>
+</section>
+
+<section class="slide" style="gap: 32px;">
+  <h2>Each agent against HPA, at the same cost</h2>
+  <div class="split">
+    <img class="chart" src="frontier-hpa.png" alt="Four charts of cost against late requests. On three test sets every PPO point is below the HPA line.">
+    <div class="col-text">
+      <p class="text">1. HPA operates at 6 fixed targets, 40% to 90%. This gives a line of cost against late requests.</p>
+      <p class="text">2. Each agent gives one point: its cost and its late requests.</p>
+      <p class="text">3. A point below the line has fewer late requests at the same cost.</p>
+      <div class="key-line"><span class="dot" style="background:#1f77b4;"></span>HPA at fixed targets</div>
+      <div class="key-line"><span class="dot" style="background:#ff7f0e;"></span>PPO, normal history</div>
+      <div class="key-line"><span class="dot" style="background:#2ca02c;"></span>PPO, trained with wrong history</div>
+    </div>
+  </div>
+  <aside>The horizontal axis is the cost, in server-minutes for each day. The vertical axis is the late requests in percent. The blue line is HPA at fixed targets. The orange and green points are the agents, with bars for the 3 seeds. Points below the blue line are better: fewer late requests at the same cost. On the Azure held-out apps, at the top right, some points are above the line.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE RESULTS</p>
+  <h2>Fewer late requests at the same cost</h2>
+  <table class="data">
+    <tr><th>Test set</th><th>Trained on normal history</th><th>Trained with wrong history</th></tr>
+    <tr><td>Huawei, held-out functions</td><td>15 of 15 better, 15% to 57% fewer</td><td>15 of 15 better, 5% to 60% fewer</td></tr>
+    <tr><td>Huawei, unseen days</td><td>15 of 15 better, 15% to 36% fewer</td><td>15 of 15 better, 8% to 40% fewer</td></tr>
+    <tr><td>Azure, unseen days</td><td>15 of 15 better, 7% to 29% fewer</td><td>15 of 15 better, 2% to 29% fewer</td></tr>
+    <tr class="weak"><td>Azure, held-out apps</td><td>8 of 15 better</td><td>10 of 15 better</td></tr>
+  </table>
+  <p class="lead">On 3 of 4 test sets, every agent is better than HPA. On the Azure held-out apps, it is not yet.</p>
+  <aside>On the Huawei held-out functions, the Huawei unseen days and the Azure unseen days, all 15 agents of each type are better than HPA at the same cost. On the Huawei held-out functions, they have 15 to 57 percent fewer late requests. On the Azure held-out apps, only 8 of 15 agents are better.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE RESULTS</p>
+  <h2>When history is wrong</h2>
+  <p class="text">We replayed each test day with a wrong yesterday or last week: a holiday (20% of traffic), a launch (3 times the traffic), or a metrics stop (zero). This gives 360 tests for each type of agent.</p>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><p class="huge blue">58%</p><p class="card-text">Trained on normal history: better than HPA in 208 of 360 tests</p></div>
+    <div class="card rise" style="--i:1"><p class="huge green">76%</p><p class="card-text">Trained with wrong history: better than HPA in 273 of 360 tests</p></div>
+  </div>
+  <p class="text">Worst case: 93% more late requests than HPA, reduced to 64%. On normal history, no loss: 55 of 60 agents better than HPA, against 53.</p>
+  <aside>HPA does not read history, so wrong history cannot fool it. The agent reads yesterday and last week, so wrong history can fool it. The agent trained on normal history is better than HPA in 58 percent of the tests. The agent trained with wrong history is better in 76 percent. This training method is called domain randomization.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE LIMITS</p>
+  <h2>What these results do not show yet</h2>
+  <div class="cards">
+    <div class="card"><h3>Bursty new apps</h3><p class="card-text">4 of 5 Azure held-out apps have 2 to 4 times more burst than a typical Azure training app. There, the agent does not always win.</p></div>
+    <div class="card"><h3>Simulated servers</h3><p class="card-text">Each server serves 600 requests per minute and needs 3 minutes to start. We selected these values. We did not measure them.</p></div>
+    <div class="card"><h3>Same kinds of change</h3><p class="card-text">The wrong-history tests use the same kinds of change as the training. Real irregular days are a stronger test.</p></div>
+  </div>
+  <aside>First, 4 of the 5 Azure held-out apps have 2 to 4 times more burst than a typical Azure training app. There, agents with few spare servers lose, and agents with more spare servers win. Second, the servers are simulated: we selected the capacity and the start time. Third, the wrong-history tests use the same kinds of change as the training.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">NEXT STEPS</p>
+  <h2>What we do next</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><p class="num" style="font-size:56px;">1</p><h3>More data</h3><p class="card-text">Web server logs (NASA, ClarkNet, Saskatchewan) and AI model serving (BurstGPT). The same quantity from each dataset. More held-out apps, and one full dataset for tests.</p></div>
+    <div class="card rise" style="--i:1"><p class="num" style="font-size:56px;">2</p><h3>A better simulator</h3><p class="card-text">Use Huawei’s real instance counts and CPU use to set the server capacity and the cost of each request. Then HPA can use CPU, as in production.</p></div>
+    <div class="card rise" style="--i:2"><p class="num" style="font-size:56px;">3</p><h3>Other techniques</h3><p class="card-text">Compare history inputs: none, short parts, a long window, or a model with memory (recurrent PPO). Train with different server capacities and start times.</p></div>
+  </div>
+  <aside>First, more data from other types of systems: web servers and AI model serving. These datasets are already downloaded. Second, a better simulator: the Huawei data also has the real number of server copies and the central processing unit use for each minute. We will use them to set the server capacity and the request cost. Third, other techniques: we compare which history inputs help, and we train with different server capacities and start times.</aside>
+</section>
+
+<section class="slide dark">
+  <p class="eyebrow">THANK YOU</p>
+  <h1>Questions?</h1>
+  <p class="link">github.com/lakshdhamija/rl-autoscaler</p>
+  <p class="small">Videos: “When to Keep Spare Servers” and “When History Misleads”</p>
+  <aside>The code, the data and all results are in the repository.</aside>
+</section>
+
+</div>
+<div class="hud" id="hud"></div>
+<div class="notes" id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const hud = document.getElementById('hud');
+  const notes = document.getElementById('notes');
+  let i = 0;
+  function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    hud.textContent = `${i + 1} / ${slides.length}  ·  arrows to move, N for notes, F for full screen`;
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.querySelector('.stage').addEventListener('click', () => show(i + 1));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+Real local demo -- duplicated_gates_demo.py
+Total toy items: 20 (14 ordinary + 6 constructed edge-case)
+
+==============================================================================
+  PART 1 -- TWO INDEPENDENT COPIES OF 'IS THIS ALERT-WORTHY?'
+==============================================================================
+id   score     level  alert_gate  review_gate_stale  text
+----------------------------------------------------------------------------------------------------
+o01      5       Low       False              False  Routine quarterly filing update, no action requi
+o02      5       Low       False              False  CFTC margin rule update affecting clearing membe
+o03      5       Low       False              False  Standard advisory bulletin on reporting deadline
+o04     10  Critical        True               True  Broker charged with fraud and manipulation in a 
+o05      5       Low       False              False  Minor compliance reminder, administrative notice
+o06      5       Low       False              False  FINRA routine exam notice, no violations found.
+o07     10  Critical        True               True  Company charged with fraud; lawsuit filed in fed
+o08      5       Low       False              False  Scheduled maintenance notice for filing portal.
+o09     10  Critical        True               True  Advisor charged with manipulation and fraud, law
+o10      5       Low       False              False  Public comment period opened on a proposed techn
+o11      5       Low       False              False  Routine license renewal notice, no issues identi
+o12     10  Critical        True               True  Firm charged with fraud; manipulation lawsuit al
+o13      5       Low       False              False  Non-substantive correction to a previously filed
+o14      5       Low       False              False  Standard annual disclosure reminder, no deficien
+e01      5  Critical        True              False  Regulator charges 21 individuals in a wide-reach
+e02      5  Critical        True              False  Investment advisor indicted in a multi-million d
+e03      5  Critical        True              False  Firm accused of embezzlement in an elaborate Pon
+e04      5  Critical        True              False  Unregistered advisor implicated in an insider tr
+e05      5  Critical        True              False  Executives indicted for embezzlement and an insi
+e06      5  Critical        True              False  Advisor indicted: Ponzi scheme and insider tradi
+
+Items that ALERT but are NEVER REVIEWED (alert_gate=YES, review_gate_stale=NO): 6
+  - [e01] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Regulator charges 21 individuals in a wide-reaching insider trading scheme.
+  - [e02] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Investment advisor indicted in a multi-million dollar Ponzi scheme.
+  - [e03] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Firm accused of embezzlement in an elaborate Ponzi scheme.
+  - [e04] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Unregistered advisor implicated in an insider trading and Ponzi scheme.
+  - [e05] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Executives indicted for embezzlement and an insider trading scheme.
+  - [e06] score=5 (review_gate_stale: NO) level=Critical (alert_gate: YES) -- Advisor indicted: Ponzi scheme and insider trading scheme alleged.
+Items where both gates agree YES: 4
+Items where both gates agree NO: 10
+Items reviewed but never alerted (review_gate_stale=YES, alert_gate=NO): 0
+
+On the 14 ordinary items, the two gates agree 100% of the time -- which is exactly why the duplication looked fine for as long as it did. The drift only shows up on the 6 edge-case items, and nothing anywhere raises an error when it does: 6 of 6 edge-case items pass the alert gate with ZERO chance of ever reaching the review gate.
+
+==============================================================================
+  PART 2 -- SINGLE SOURCE OF TRUTH: ONE SHARED PREDICATE, BOTH GATES CALL IT
+==============================================================================
+alert_gate_fixed() and review_gate_fixed() both call is_alert_worthy() directly -- there is exactly one function body defining the rule, not two literals that happen to currently agree.
+Items that alert but are never reviewed, under the fixed gates: 0 / 20
+
+All assertions passed: Part 1's duplicated copies drift on exactly the edge cases that matter (0 errors raised); Part 2's single shared predicate cannot drift at all, because there is no second copy of the condition left to fall out of sync -- both gates are, by construction, the same question asked twice, not two questions that happen to agree today.

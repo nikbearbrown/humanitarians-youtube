@@ -1,0 +1,19 @@
+Passwords run, 2026-12-04 · a made-up site: 1,000 made-up accounts, nothing real
+speed on this laptop (one core, Python hashlib): MD5 887,976 guesses/s · SHA-256 870,589/s · PBKDF2-HMAC-SHA256 x600,000 2.24/s · scrypt (N=2^17, r=8, 128 MiB) 2.15/s
+   the slow hash is 389,341 times slower than SHA-256, 397,117 times slower than MD5
+accounts: 1000 (877 chose a word + number pattern, 123 use 16 random characters)
+unsalted SHA-256: 516 distinct fingerprints for 1000 accounts; 611 accounts (61.1%) share a fingerprint with someone; the biggest group is 82 accounts with one fingerprint
+salted SHA-256 (16 random bytes per account): 1000 distinct fingerprints; accounts sharing one: 0
+a stored record: user0000 · pbkdf2_sha256$600000 · salt 891dd249b203c1a6… · hash 7be14197a9fad228…
+logging in hashes what you type with the stored salt and compares: right password -> True, one letter off -> False
+one character changed (maple2019 -> maple2018): 127 of 256 fingerprint bits flip
+attack: a guessing list of 1296 common patterns (word + number), tried in order
+   unsalted SHA-256: 877/1000 accounts cracked in 2 ms (1296 hashes: one pass covers everybody)
+   salted SHA-256:   877/1000 cracked in 705 ms (681,480 hashes: every account needs its own pass)
+   salted PBKDF2 x600,000: the same 681,480 guesses at 2.24/s would take 3.5 days on this laptop
+   never cracked by the list: the 123 random 16-character passwords
+length: random passwords, time to try every possibility on this laptop at the speeds above
+   8 lowercase     2.09e+11 possibilities · SHA-256 2.8 days · PBKDF2 2,959 years
+   8 any keyboard  6.63e+15 possibilities · SHA-256 241 years · PBKDF2 94,008,854 years
+   12 lowercase    9.54e+16 possibilities · SHA-256 3,473 years · PBKDF2 1,352,259,662 years
+   16 lowercase    4.36e+22 possibilities · SHA-256 1,587,169,031 years · PBKDF2 617,950,211,260,199 years

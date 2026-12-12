@@ -1,0 +1,29 @@
+# FACTCHECK — The Fellows YouTube Publishing Script
+
+Status: Claude Code checked each claim against Likhith's Apps Script sources (copied into `evidence/`) and the node runs saved there. Signed off by Likhith: I watched both the 16:9 and 9:16 cuts, went through each claim below against my Apps Script code and the runs in evidence/, and I'm satisfied the video is accurate and looks good. Claims about the project's status come from Likhith's brief and are marked as such.
+
+Sources: `evidence/Main.source.js`, `Config.source.js`, `Log.source.js`, `Folders.source.js`, `Rules.js` (verbatim copies of part-2-files), and the runs `rules_run.out.txt`, `title_run.out.txt`, `sim.out.txt`, `master_sizes.out.txt`.
+
+| # | Beat | Claim (as spoken / shown) | Verdict | Source / derivation | Note |
+|---|---|---|---|---|---|
+| 1 | B02 | Videos that pass the 4K check land as shortcuts in Pass, one folder per Fellow | PASS | `consider_` keeps only shortcuts whose folder chain reaches PASS_FOLDER_ID through a Fellow folder (Main.js 130–143, Folders.js 20–33) | Part 1 (4K check) is not Likhith's work; it appears only as the input chip "Part 1 · 4K check (input)" |
+| 2 | B02 | Uploading was manual. Not anymore | PASS (per brief) | Likhith's brief | — |
+| 3 | B03 | Every ten minutes it reads Drive's changes | PASS | `setup()` creates `everyMinutes(c.intervalMin)`; INTERVAL_MIN defaults to 10 (Config.js); `collectChanges_` calls `Drive.Changes.list` (Main.js 68–94) | Interval is configurable (1, 5, 10, 15, 30) |
+| 4 | B03 | Logs new shortcuts as pending, skipping its own output and older files | PASS | `consider_` (Main.js 131–143); sim.out.txt §0: new shortcut → PENDING; own output, created before setup, directly in Pass, inside TooLargeForUpload → null (ignored) | On-screen verdicts copied from §0 |
+| 5 | B04 | Apps Script hands YouTube about fifty megabytes | PASS (soft) | Config.js comment: "stays under Apps Script's ~50MB fetch/blob ceiling" | Shown as "Apps Script ≈ 50 MB" |
+| 6 | B04 | Anything over forty-five is flagged too large; nothing uploads | PASS | `classifySize` uses `>` (Rules.js); rules_run.out.txt: 6, 44.9, 45 → OK; 60 → TOO_LARGE. sim.out.txt §2: TooLargeForUpload / Fellow B / shortcut created, upload calls 0 | Exactly 45 MB is OK; the limit is "over 45" |
+| 7 | B04 | My 4K masters: 5.3–10.3 MB | PASS | master_sizes.out.txt (ls -l of renders/H-*_LikhithR.mp4, 23 files) | Brief said "5 to 10 MB"; screen shows the measured 5.3–10.3 |
+| 8 | B05 | Uploads privately, titled from the file name, in Education, then adds it to the playlist | PASS | Main.js 247–263: privacyStatus 'private', `titleFrom_`, categoryId '27' (Education), then `addToPlaylist_`. sim.out.txt §1 upload request: title "Rag Pipelines", description "Submitted by Fellow A via the Brutalist Fellows pipeline.", categoryId 27, private | — |
+| 9 | B05 | Title rules: 113 chars → 100; "Rag Pipelines <Draft>_FellowB.mp4" → "Rag Pipelines Draft" | PASS | title_run.out.txt | **Not shown, by Likhith's choice:** `MCPProtocol_LikhithR.mp4` → "MCPProtocol" (a run of capitals is not split, so the Main.js comment's "MCP Protocol" is not what the code returns), and `RagPipelines<v2>_FellowB.mp4` → "Rag Pipelinesv2" (the camelCase split runs before < > are removed) |
+| 10 | B06 | The video ID is saved first; when the playlist failed once, the retry skipped the upload | PASS | Main.js 259–263 (id + UPLOADED set before `addToPlaylist_`), 176–187 (UPLOADED → playlist only). sim.out.txt §1: run 1 UPLOADED + "error, will retry: mock playlist error"; run 2 PLAYLISTED "live on the private playlist"; `YouTube.Videos.insert called 1 time(s)` | The mocked video id is the placeholder VIDEO_ID |
+| 11 | B07 | Deleted files become gone | PASS | Main.js 189–227; sim.out.txt §3: "shortcut deleted before it was processed", "source video permanently deleted" | — |
+| 12 | B07 | Five failures flag a person | PASS | MAX_ATTEMPTS = 5 (Config.js); sim.out.txt §4: run 6 → UPLOAD_FAILED "gave up after 5 attempts" (5 upload calls); §5: run 6 → PLAYLIST_FAILED, 1 upload call, 5 playlist calls | The state is set on the 6th run, after 5 failed attempts |
+| 13 | B07 | Runs stop at four and a half minutes | PASS (precise wording) | RUN_BUDGET_MS = 4.5 min (Config.js); `processPending_` checks the deadline before each row (Main.js 154–157); sim.out.txt §6 Logger "Time budget used; the rest wait for the next run." | A row already in progress finishes; no new row starts after 4.5 min. Apps Script's limit is 6 min |
+| 14 | B07 | Locked against overlap | PASS | `LockService.getScriptLock().tryLock(5000)`; on failure logs "The previous run is still going; skipping this one." (Main.js 46–50) | Code path read, not simulated |
+| 15 | B08 | It was tested end to end on a test folder built like the real one | PASS (per brief) | Likhith's brief | Not verifiable from the code |
+| 16 | B08 | Same code runs on the real folder; settings in Script properties | PASS | Config.js header: "settings live in Project Settings -> Script properties, so the same code runs unchanged in a test project and in the real HAI publish project" | No ids shown: values drawn as "test Pass folder" → "real Pass folder" |
+| 17 | B08 | Next: the real Pass folder and playlist, shared HAI account | PASS (per brief) | Likhith's brief; README step 4 (same shared account as Part 1 and the channel) | — |
+| 18 | B09 | People step in only when the Sheet asks | PASS (framing) | Final states TOO_LARGE / UPLOAD_FAILED / PLAYLIST_FAILED carry human-facing reasons (Main.js, Log.js) | Rows on screen are from the simulation runs, labelled so |
+| 19 | B10 | Viewer prompt | EXEMPT | Handoff | — |
+
+Privacy: no Drive folder ids, playlist ids, sheet ids, video ids, emails or real Fellows' names on screen. Fellows appear as "Fellow A" / "Fellow B". No other local files were opened.

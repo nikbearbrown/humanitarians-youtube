@@ -14,6 +14,14 @@ One file per week, in the structure of the [example fellow](../../example-f/week
 | 2026-09-28 – 2026-10-02 | 20 | [2026-09-28-weekly-hours.md](2026-09-28-weekly-hours.md) |
 | 2026-10-05 – 2026-10-09 | 20 | [2026-10-05-weekly-hours.md](2026-10-05-weekly-hours.md) |
 | 2026-10-12 – 2026-10-16 | 20 | [2026-10-12-weekly-hours.md](2026-10-12-weekly-hours.md) |
-| **Total** | **214** | |
+| 2026-10-19 – 2026-10-23 | 20 | [2026-10-19-weekly-hours.md](2026-10-19-weekly-hours.md) |
+| 2026-10-26 – 2026-10-30 | 20 | [2026-10-26-weekly-hours.md](2026-10-26-weekly-hours.md) |
+| 2026-11-02 – 2026-11-06 | 20 | [2026-11-02-weekly-hours.md](2026-11-02-weekly-hours.md) |
+| 2026-11-09 – 2026-11-13 | 20 | [2026-11-09-weekly-hours.md](2026-11-09-weekly-hours.md) |
+| 2026-11-16 – 2026-11-20 | 20 | [2026-11-16-weekly-hours.md](2026-11-16-weekly-hours.md) |
+| 2026-11-23 – 2026-11-27 (late) | 20 | [2026-11-23-weekly-hours.md](2026-11-23-weekly-hours.md) |
+| 2026-11-30 – 2026-12-04 | 20 | [2026-11-30-weekly-hours.md](2026-11-30-weekly-hours.md) |
+| 2026-12-07 – 2026-12-11 | 20 | [2026-12-07-weekly-hours.md](2026-12-07-weekly-hours.md) |
+| **Total** | **374** | |
 
 Every week is at or above 20 hours. The summary table for the renewal is [HOURS.md](../HOURS.md).

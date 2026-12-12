@@ -1,0 +1,27 @@
+MEASUREMENTS — How MIDI Works
+Every figure shown or spoken comes from this run. Re-run: python midi.py
+(recorded on Windows-11-10.0.26300-SP0, python 3.12.10)
+
+evidence/run.log (verbatim):
+  MIDI run, 2026-12-03 · an original 8-bar tune in C major at 120 BPM: melody, bass, chords, drums
+  file: 1348 bytes (format 1, 5 tracks, 480 ticks per quarter note), 313 channel messages, 155 notes, 15.99 s at 120 BPM; without running status it would be 1444 bytes
+  parser round trip (melody: start tick, note, velocity): identical
+  first Note On in the melody track: 90 40 60  (status 0x90 = Note On, channel 1; note 64; velocity 96)
+  header bytes: 4D 54 68 64 00 00 00 06 00 01 00 05 01 E0
+  melody track starts: 4D 54 72 6B 00 00 00 FA 00 C0 04 00 90 40 60 83 56 80 40 40 0A 90 43 4E
+  the same 15.99 s as CD-quality audio (44.1 kHz, 16-bit, stereo WAV): 2,820,608 bytes, 2,092 times the MIDI file
+  wire: 320 us per byte (10 bits at 31.25 kbit/s); a Note On = 3 bytes = 960 us
+  a 4-note chord pressed at once arrives note by note: [960, 1920, 2880, 3840] us; with running status [960, 1600, 2240, 2880] us (last note 2.88 ms after the press)
+  the whole song on one cable (one running-status stream for simplicity): note-on arrival delay median 1.6 ms, worst 7.68 ms (a downbeat: 4 tracks start notes at once)
+  edit: tempo 120 -> 160 BPM changes 3 bytes of the file (song 15.99 s -> 11.99 s); a different melody instrument number changes 1 byte
+  rendered the same file twice with my own instruments: piano.wav and pluck.wav (17.19 s each)
+  velocity: in my piano the same C at velocity 110 is 14.1 dB louder than at velocity 40 (my instrument decides that)
+
+files (SHA-256):
+  midi.py  1686f58b9adf59e9f6fee66d8abdf5aaad21775a2ed43a9cca3c0c020465d7d2
+  evidence/piano.wav  9670f977cdf368e9e698785fb2502d9c2765ce1ee9385466a34df97311760fa1
+  evidence/pluck.wav  476160e6a0d8a31b4eaeac08364e9e6611748370b28ecf576ffaa97b7f3b84ee
+  evidence/results.json  a2bee6e95d2e82602ce2499cab0d1bc1aec8b72b93782ac4c569c4ab1076a395
+  evidence/run.log  e8afdd646b4d476ddcbe48ec6355ea92603d0605e7bf52e0bc971ffb53207542
+  evidence/scene.json  7c7e89ad53cf3c05bee52e7cd36295be2e7e55ad0ce27ec945b2415d8ec84c34
+  evidence/tune.mid  ffc752679978d7d6a6e7936162b68f8a1daa5f599b0df8bbeb5d818d2ec47a85

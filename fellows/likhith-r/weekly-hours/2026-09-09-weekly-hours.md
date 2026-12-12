@@ -1,4 +1,4 @@
-# Weekly Hours — 2026-09-09 to 2026-09-15
+# Weekly Hours — 2026-09-09 to 2026-09-13
 
 | Activity | Hours | Record / artifact |
 |---|---:|---|
@@ -16,3 +16,5 @@
 | **Total** | **22** | **12 toolkit + 5 Why MCP Exists + 5 RAG Pipelines** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-09-09-weekly-report-backfill/REPORT.md)

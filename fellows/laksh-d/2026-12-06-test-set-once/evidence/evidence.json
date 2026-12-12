@@ -1,0 +1,218 @@
+{
+ "source": "rl-autoscaler @ c1b4565 (clean checkout); Azure Functions Trace 2019 (CC-BY 4.0); Huawei Cloud traces 2023 (CC BY 4.0)",
+ "splits": {
+  "azure": {
+   "apps": 67,
+   "train": 35,
+   "val": 12,
+   "test": 20,
+   "train_days": [
+    1,
+    10
+   ],
+   "test_days": [
+    11,
+    14
+   ]
+  },
+  "huawei": {
+   "functions": 49,
+   "train": 26,
+   "val": 8,
+   "test": 15,
+   "unseen_days": 7
+  }
+ },
+ "leak": {
+  "code": {
+   "azure_old": "x = series.to_numpy()",
+   "azure_new": "x = series.to_numpy()[:, :TRAIN_DAYS * 1440]",
+   "huawei_old": "days = x.shape[1] // 1440",
+   "huawei_new": [
+    "days = x.shape[1] // 1440 - TEST_DAYS",
+    "x = x[:, :days * 1440]"
+   ]
+  },
+  "selection_old": {
+   "azure": "HTTP traffic on all 14 days, mean >= 500 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, exact duplicates removed",
+   "huawei_public": "traffic on all 26 days, mean >= 500 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed",
+   "huawei_private": "traffic on all 33 days, mean >= 500 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed"
+  },
+  "selection_new": {
+   "azure": "measured on the training days only: HTTP traffic on every one, mean >= 100 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, near-duplicate apps (correlation > 0.95) removed",
+   "huawei_public": "measured on the training days only: traffic on every one, mean >= 100 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed",
+   "huawei_private": "measured on the training days only: traffic on every one, mean >= 100 requests/minute, coefficient of variation >= 0.15, < 5% zero minutes, every day's 99th percentile within 0.05x-5x of the function's median day, near-duplicate functions (correlation > 0.95) removed"
+  },
+  "readme_limit": "The Huawei steadiness check looked at every day, including the unseen days, and dropped one function only for a spike on those days.",
+  "readme_fix": "judged on the training days only",
+  "dropped_for_test_spike": 1,
+  "steadiness": "every day's 99th percentile within 0.05x-5x of the function's median day"
+ },
+ "guard": {
+  "final": "modal_train.py --final",
+  "test": "evaluate.py --test",
+  "log": "results/test-log.tsv",
+  "log_exists": false,
+  "looks": 0,
+  "test_json_files": 0
+ },
+ "ranges": {
+  "samples": 1000,
+  "runs": 9,
+  "penalties": [
+   0.03,
+   0.1,
+   0.3
+  ],
+  "boot": 0,
+  "first_draws_azure": [
+   [
+    3,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    2,
+    2,
+    1,
+    0,
+    2
+   ],
+   [
+    2,
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    1,
+    3,
+    0
+   ]
+  ],
+  "reference": "HPA with one target for every app (shared)",
+  "huawei": {
+   "iqm": -12.7,
+   "ci95": [
+    -20.4,
+    -7.5
+   ],
+   "apps": 8,
+   "runs_better": 9
+  },
+  "azure": {
+   "iqm": -0.3,
+   "ci95": [
+    -1.7,
+    10.4
+   ],
+   "apps": 12,
+   "runs_better": 6
+  },
+  "per_app_same_panels": {
+   "huawei": {
+    "iqm": 0.1,
+    "ci95": [
+     -14.7,
+     13.9
+    ]
+   },
+   "azure": {
+    "iqm": -1.6,
+    "ci95": [
+     -8.0,
+     13.0
+    ]
+   }
+  }
+ },
+ "source_state": {
+  "commit": "c1b4565",
+  "commit_full": "c1b45654bff7abe2c562bbf3e1ca71a541072e01",
+  "clean": true,
+  "before_fix_commit": "67df2c1"
+ },
+ "inputs_sha256": {
+  "README.md": "d409114883309d9ee97d98080faf667de98c5e2a4c7ba85f95c8f15ff3ad4a92",
+  "scripts/prepare_azure.py": "2a639c564e5960a13747f6022a57133c04c58734b00c1dc215b5bf7671186a65",
+  "scripts/prepare_huawei.py": "04e70615f34f1744c4564d868672d0094df76e4cbe3bd524b0ebe8817571151b",
+  "scripts/modal_train.py": "3d60544da70d2fb463dca914d9538129f4b1fe310425c67702d8e413905c1cb7",
+  "scripts/evaluate.py": "8d34a5ae53f8337d1ebe30f95bf454ff88fe01a3a9e6873c5ffef158001c2938",
+  "scripts/frontier.py": "10542152c1f952a7313e49e5001f8eda4c1826004d0111f00bac8f8a1a4af42f",
+  "src/rl_autoscaler/data.py": "8145fbca52967858bb80bd5fc3936dcd4cd64e9f73bb1081ca77f9fe19341900",
+  "src/rl_autoscaler/train.py": "37ed9db762411f490fd0c19671d2c5f97a63429db23ed89a59bfa2a5c95c68ab",
+  "src/rl_autoscaler/env.py": "37c1b4814adf884e3045e5ac8c9f85019db7ec296cfb9d915ad961e8bb3269c6",
+  "src/rl_autoscaler/policies.py": "add95983a54c1afed577a0a1a12baaaebf01226c47fccafe11130a6ec702ef18",
+  "results/evaluate-val.json": "adc8e543c811bdd1bf4226d056e7ed5e4693431bdbbef4e594bcb052243d7a5e",
+  "data/azure2019_http_apps.json": "962ef39c4f3b990c69d9c4db8eaa732d1a00f7039a3c8a40df2f2fcf4c1f6fd6",
+  "data/azure2019_http_apps.csv.gz": "7a0f71314d7cf8b70b43ef153e606610ef93ac3285c28f46c0bdad91e3110141",
+  "data/huawei2023_public.json": "a5aa10e7074f26484054839547593d8c7d19262c7e92bdf2089ea110eefe9cc7",
+  "data/huawei2023_public.csv.gz": "b7c5069fb93b19dde3dafa7759042d14d909533abd7cfe692979081b960843c4",
+  "data/huawei2023_private.json": "61ae41de984a19ce27772ee5f258e79895635f39ea1c2a4719314f7b8e4a005b",
+  "data/huawei2023_private.csv.gz": "f7b3a0512407550bacc908013520f43c5951762fa1951b5310da15e1d422a106",
+  "data/huawei2023_private_cost.json": "ffd50bd48d98a37c9670c9bc37bf163dccebd0669a9d623b3fbaab7d5c1a663e",
+  "data/huawei2023_private_cost.csv.gz": "bc5488565682346fa98c0bca3bcb47ebdadc11dd0ee7cc5882bca3c9554379e3",
+  "data/huawei2025.json": "e796a1bc6b76101ceb8d04f21b339f70d15f9bfda3eced732e438322cd24ae04",
+  "data/huawei2025.csv.gz": "641e8d1a572c5c960e1b6a3307cc065b2b69807ac10fe338a4ec44634dbbad93",
+  "data/huawei2025_cost.json": "2b256dfea190a9944c1b9dd879f6db5eff82b32f550702a821cdb369047aa98e",
+  "data/huawei2025_cost.csv.gz": "b56a78ba13ae108a8f60f993c910462c13b6cf7bf9a42e98374d3a5fa58896b8",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-0.json": "0d2af2b81d7b3e72a47863440590c8926d209ca6767300159b793e3c0effe11e",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-0.more.json": "b3dd1d77f3f6a86ef4aa3f38348ec58a95bdbce6619c9867b6f138a10ad2c2f4",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-1.json": "3347be0d239f4a43ff23cf1ccdff38908148bb940e223d2ec42bde5133f467e2",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-1.more.json": "78019ac89f31be33f0f81a47392f53f7969c4520fbaf9c993c9f8fd3cb608fd1",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-2.json": "ba43ff002757e6e9c353d6860bb37a818c681bde548802c570c92578dbeb1388",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.01_seed-2.more.json": "97236fcc7c115d500b621b6cbdeb2d7116dc703d1c518df87c7fac8966b162e5",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-0.json": "baae8227ec643733a6a8d26608d291e47a9b2a394cd18a0bed9486ad9a50bb69",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-0.more.json": "455793811df78bffb7010f062c8fb3dbb2719dcac1e9b5fdae54a3d4c19875a4",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-1.json": "d08ef442b5561c946cc631aa53b1c59b9242d981d9e93cb0ef6f498a64de17e3",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-1.more.json": "b1a0a4596ef8044992692ae45145830739640ffd9c900a0bedddcfdb3fb35522",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-2.json": "52a7047afd6e613bafbf98e8e083f9ece2fca7915841b866e37397c26532fdce",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.03_seed-2.more.json": "66151865f060a69698d7a7186b288aa47eb4f0d26eeac4d2ad681513c39c637a",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-0.json": "9d916add1dafd68400bd9c7799d9e54cd7be04c686d27c1aa438aeaac04abddc",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-0.more.json": "23d6477e4ba695de8dbaae665f40ec002ec8b7d53785fc01956e3b52d8f5d25a",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-1.json": "3b80311c81573223b859ae6ca85b87a2fe0ce2672bda71b79227bcb07bcb5319",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-1.more.json": "9a65750760e6bbfa342ad04b450111fdd88ab0f332abc4e87e18f20633801e99",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-2.json": "46bd7d7c04ae5785cb3b11f7fbad583091f906079d81e47de40c2bddadcb03fc",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.1_seed-2.more.json": "2dd14a65ae67c94bc2df7221cbc7077b01ff330edc5576cb271d57a8b1062e83",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-0.json": "84d1034480ae35b438e2df3c3b96ba8edccea0579314e537f6b0b65e97ceb13f",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-0.more.json": "af80702984aff7936975764d8c4defee3ccd06811c2c25cd15edc4b738e2292c",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-1.json": "04318c5da2c36ef97f35eb2de34b037ea132f5e7c9b0a1ea9fd9ae1f1e3aff33",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-1.more.json": "6955f1d79f8f89ba96245bb07811760bca81bf34003ba1b66ba8504a57112a39",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-2.json": "56045ce71d79e97595b89975c0eae5e88e0a787edba9a617e061d14c676249d7",
+  "results/ppo-rebuild-all/hpa-3M_penalty-0.3_seed-2.more.json": "86ee07801f95a56459b6111a117c348b53a13c0e49d1e2cf1547f2e0c66e3789",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-0.json": "1151950846cc338f2b044c38f018b176af95c4bae0a187f83893bdcac94c6b49",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-0.more.json": "56fb65f0df949d475c1c267c689ee38f7453ae2e2e42d9dde7a87be3d95ea8a6",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-1.json": "d444bbe1e093e6c753c569b3b29867e269f26c5eebd5a3884a0a168cca157cc4",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-1.more.json": "902f97d715a82f184c87a006a97f923a6f2093c01440ba5809831b2fea1cfef1",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-2.json": "f34f41ad7d35078f46e3b8408e9e1d6947723c31c0e4f76e68b21fa849564a59",
+  "results/ppo-rebuild-all/hpa-3M_penalty-1.0_seed-2.more.json": "23b8c9c741d080e88eadfdb66f884177f3fb680adf4b77324f7dd18eac64f7f9",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.03_seed-0.json": "86486b22233124a077d17e9a37e58d4e4475985952b0de378b4ad42206266cdb",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.03_seed-1.json": "7c20266193d3bfc9009702fc81bf074d3472569303b48e245c0077e13551dc39",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.03_seed-2.json": "fd5adbb99678f91b786a473fc90b5ecde23763577c937126931e05b7dee612a0",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.1_seed-0.json": "2976b1748d34a1c9322e40df42d553aea22c2844b2c2d59e0b35a5e81d499f2a",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.1_seed-1.json": "9a2af1cfd44d77c98ee07c5274c7edf7d1fffe4bc2165f9781040bd3153f820e",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.1_seed-2.json": "ecda9c1a70ceb3488d89af3c878735673a16bb3c505e62c0b0f88502f0e85a03",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.3_seed-0.json": "f827970843ee629b2dce05ba804f5f97b7ee8a272f5a323cff1c76d427eadbe3",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.3_seed-1.json": "68305969ee4c5243fded9304bb9ce9516515fc4b87aa55ddff3c1519de1fd95e",
+  "results/rppo-rebuild-all/hpa-3M_penalty-0.3_seed-2.json": "3903962ddbebf3c2a8357f4e3ca414dfac1e88e7f797b0d0926c4a718b5e25f5"
+ }
+}

@@ -1,5 +1,7 @@
 # Sai Varun N.
 
+**Agreement end date (per Fellows roster):** February 1, 2027
+
 **Role:** Data Scientist  
 **Project:** _to be filled in_  
 **GitHub:** [@Saivarun2611](https://github.com/Saivarun2611)

@@ -1,7 +1,8 @@
 # Why Classical Physics Failed — QM Vol. 1, Chapter 1
 
 - **Week:** 31 Aug – 6 Sep 2026 · built 2 Sep
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Clafacio L.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Clafacio L.](../../clafacio-l/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Skill:** [`sri-explainer`](../2026-08-24-sri-explainer-skill/) — **first real test build**
 - **Source chapter:** `quantum-mechanics-vol1/chapters/01-why-classical-physics-failed.md`
 - **Drive (renders):** https://drive.google.com/drive/folders/15BtMVhwD9_A7J0Pt2pc2DHLcuF9RWxl7

@@ -1,0 +1,492 @@
+{
+  "metadata": {
+    "title": "From Rules to RAG",
+    "slug": "from-rules-to-rag",
+    "topic": "RULES → RAG · A SHORT HISTORY · PYTHON",
+    "skill": "cli-explainer",
+    "tool": "claude",
+    "persona": "none",
+    "narrator_identity": "Supriya",
+    "channel": null,
+    "channel_title": "",
+    "register": "plain language, no unexplained jargon; each era's real mechanism + its specific failure",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "typography": {
+      "serif": "EB Garamond",
+      "sans": "Montserrat",
+      "mono": "PT Mono"
+    },
+    "source": [
+      "py/eliza_rule.py (Weizenbaum 1966 rule, rebuilt), py/bigram.py (NLTK Penn Treebank sample), py/vectors.py (GloVe twitter-50), py/attention.py (bert-base-uncased, offline) — outputs in py/*.out, byte-identical on re-run.",
+      "Papers: Weizenbaum 1966; Brown et al. 1990; Mikolov et al. 2013; Bahdanau et al. 2014; Vaswani et al. 2017; Devlin et al. 2018; Kaplan et al. 2020; Brown et al. 2020; Lewis et al. 2020 — see FACTCHECK.md."
+    ],
+    "description": "How machines learned to choose the next word: hand-written rules, counting, word vectors, attention, scale and lookup — each era's real mechanism and the failure that led to the next, with four real runnable demos.",
+    "aspect_ratio": "16:9",
+    "resolution": "3840x2160",
+    "resolution_note": "4K target. compile.py --height 2160 (16:9) / --height 3840 (9:16), opt-in --vbitrate on both final encodes. ffprobe each master; if bitrate undershoots on flat frames, STOP and flag to Supriya — no padding without approval.",
+    "date": "2026-12-05",
+    "gate_p": "PASS",
+    "gate_p_note": "Signed by Supriya Kushwaha 2026-12-05 (PEDAGOGY.md, given in session chat). Flags D, E: on-screen lines added; H and A, B, C, F, G, K: no change.",
+    "no_paid_services": true,
+    "note": "CLI-explainer, 14-beat spine (two build cycles + three era beats). Branding (PM): exact intro; visible 'Supriya' on every beat. Narration spells 'rag', 'bert', 'word to vec', 'Eliza' for the voice; on-screen keeps the usual spelling. Every demo number is parsed from py/*.out; paper numbers/quotes per FACTCHECK.md.",
+    "final_filenames": {
+      "16:9": "2026-11-02-from-rules-to-rag.mp4",
+      "9:16": "2026-11-02-from-rules-to-rag-vertical.mp4"
+    },
+    "shorts_length_flag": "NO shortened 9:16. ./art shorts must report 'under the cap → full reformat, no beats cut'. If measured audio exceeds ~170s, STOP and re-tighten — never drop a beat.",
+    "code_layout_note": "On-screen py/ excerpts ≤35-char lines, ≤17 lines (ClaudeCodeBeat fit floor), double blank lines collapsed.",
+    "composer_scale_note": "16:9 composer beats use ClaudeComposerAsk scale 1.5. ClaudeComposerAsk916 ignores it.",
+    "total_estimated_duration_seconds": 177.0,
+    "build": {
+      "at": "2026-12-05T11:02:07",
+      "cut": "master",
+      "filled": 14,
+      "of": 14,
+      "slates": [],
+      "skin_warnings": [
+        "B13: palette=claude but the outro is 'ClaudeTitleOutroFilled' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    },
+    "outro_scale_note": "16:9 B13 scale 2.13 passes Gate V.",
+    "portrait_overrides": {
+      "B13": {
+        "scale": 1.8
+      },
+      "_note": "1.8 passes Gate V (title wraps to three lines)."
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW — exact required intro (PM).",
+      "narration_text": "Hi, I am Supriya and this video is about how machines learned to choose the next word, from hand-written rules to rag.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"how did AI get from hand-written rules to RAG?\"",
+            "topic": "RULES → RAG · A SHORT HISTORY · PYTHON",
+            "segment": "From Rules to RAG",
+            "greeting": "Hi, I am Supriya",
+            "runningText": "tracing the history…",
+            "output": [
+              "1966 rules → 1990 counts → 2013 vectors",
+              "2017 attention → 2020 scale → 2020 RAG"
+            ],
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "estimated_duration_s": 8.6,
+      "actual_duration_s": 7.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "PROBLEM",
+      "role_note": "Manim — the one question; six dated stops",
+      "narration_text": "Every system in this story answers one question: what should the machine say next? Each answer failed in a specific way, and the next one fixed it.",
+      "visual_intent": "The question 'what should the machine say next?' builds. A timeline lays out six dated stops (1966 · 1990 · 2013 · 2017 · 2020 · 2020) with one-word mechanisms (rules · counts · vectors · attention · scale · lookup). Corner handle 'Supriya'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B01_SixAnswers",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "estimated_duration_s": 10.4,
+      "actual_duration_s": 8.9,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_SixAnswers",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "CLI",
+      "role_note": "ClaudeComposerAsk — cycle 1, the ask (one ELIZA rule)",
+      "narration_text": "The ask. Rebuild one rule from Eliza, Joseph Weizenbaum's 1966 program.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"rebuild one ELIZA rule exactly as Weizenbaum published it: (0 YOU 0 ME)\"",
+            "topic": "RULES → RAG · A SHORT HISTORY · PYTHON",
+            "segment": "Hand-Written Rules",
+            "greeting": "The ask,",
+            "runningText": "rebuilding the rule…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "estimated_duration_s": 4.5,
+      "actual_duration_s": 6.63,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 1, the actual code: py/eliza_rule.py lines 1–17 verbatim (double blank lines collapsed).",
+      "narration_text": "A person writes the pattern: anything, \"you\", anything, \"me\". The program finds those keywords, cuts the sentence there, and pastes the middle into a fixed reply. Find, cut, paste.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "eliza_rule.py",
+            "code": "# One ELIZA-style rule, rebuilt\n# from Weizenbaum (1966):\n# (0 YOU 0 ME) ->\n# (WHAT MAKES YOU THINK I 3 YOU)\n\ndef eliza(s):\n    w = s.upper().strip(\".?!\")\n    w = w.split()\n    try:\n        i = w.index(\"YOU\")\n        j = w.index(\"ME\", i)\n    except ValueError:\n        return \"(no rule matches)\"\n    part = \" \".join(w[i+1:j])\n    return (\"WHAT MAKES YOU THINK\"\n            f\" I {part} YOU\")",
+            "sparkLine": "Find, cut, paste.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "estimated_duration_s": 11.2,
+      "actual_duration_s": 11.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "OUTPUT",
+      "role_note": "Manim — era 1: the three real eliza_rule.out lines; works, no grammar, no meaning",
+      "narration_text": "On his own example, \"It seems that you hate me,\" it answers: what makes you think I hate you? But \"You are not like me\" becomes \"I are not like you.\" And \"I feel hated by you\" matches nothing. It never knew what a word meant.",
+      "visual_intent": "Each real input is cut into pieces (YOU · middle · ME); the middle slides into the reply. First ✓; 'I ARE' stamped 'no grammar'; third '(no rule matches)' stamped 'no meaning'. Chip 'Weizenbaum, Comm. ACM, Jan 1966'. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B04_RuleBreaks",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "estimated_duration_s": 17.4,
+      "actual_duration_s": 13.35,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_RuleBreaks",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "CLI",
+      "role_note": "ClaudeComposerAsk — cycle 2, the change (count real text)",
+      "narration_text": "The change. Stop writing rules. Count which word follows which in real text, and predict the most common.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"stop writing rules: count which word follows which in real text\"",
+            "topic": "RULES → RAG · A SHORT HISTORY · PYTHON",
+            "segment": "Count Real Text",
+            "greeting": "The change,",
+            "runningText": "updating…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "estimated_duration_s": 7.1,
+      "actual_duration_s": 6.85,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "CODE",
+      "role_note": "ClaudeCodeBeat — cycle 2, the actual code: py/bigram.py lines 1–17 verbatim (double blank lines collapsed).",
+      "narration_text": "IBM's translation team built on this in 1990. Here, a real Wall Street Journal sample, every next word counted.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "bigram.py",
+            "code": "# Count which word follows which.\n# Text: Penn Treebank sample (WSJ)\nfrom collections import Counter\nfrom collections import defaultdict\nfrom nltk.corpus import treebank\n\nwords = [w.lower() for w in\n         treebank.words()\n         if w[0] != \"*\"\n         and w != \"0\"]\nnxt = defaultdict(Counter)\nfor a, b in zip(words, words[1:]):\n    nxt[a][b] += 1\n\ndef predict(w):\n    return nxt[w].most_common(1)[0]",
+            "sparkLine": "Biggest count wins.",
+            "handle": "Supriya",
+            "fit": true,
+            "lang": "python"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "estimated_duration_s": 9.0,
+      "actual_duration_s": 9.13,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTPUT",
+      "role_note": "Manim — era 2: real bigram.out; new→york, 50.2% unseen, stock/shares",
+      "narration_text": "After \"new\", it predicts \"york\", 107 times out of 328. But about half the word pairs in fresh text never appeared once. It saw \"stock fell\", never \"shares fell\". To a counter, they're unrelated.",
+      "visual_intent": "'new →' with york 107/328; a 50.2% 'never seen' bar; 'stock fell: 1' vs 'shares fell: 0' — to a counter, unrelated. Quote chip Brown et al. 1990 'n-gram models are linguistically simpleminded'. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B07_CountsBreak",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "estimated_duration_s": 14.1,
+      "actual_duration_s": 14.68,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B07.mp4",
+        "filled_by": "manim:B07_CountsBreak",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "ERA 3",
+      "role_note": "Manim — word vectors: real GloVe numbers (vectors.out)",
+      "narration_text": "2013, word to vec. Every word gets a list of numbers, tuned over billions of words to predict its neighbors. Words in similar company get similar lists. In real vectors, stock and shares score point six six; stock and banana, point three six. The catch: one fixed list per word, in every sentence.",
+      "visual_intent": "'word2vec · Mikolov et al. 2013'. 'stock' unfolds into its first 5 real numbers '…50 numbers'. Bars: stock–shares 0.656, stock–banana 0.358 (+ cat–dog 0.943, cat–car 0.653). Label 'real vectors: GloVe (2014), a close follow-up'. The catch: one list per word. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B08_WordVectors",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "estimated_duration_s": 21.5,
+      "actual_duration_s": 20.63,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B08.mp4",
+        "filled_by": "manim:B08_WordVectors",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "ERA 4",
+      "role_note": "Manim — attention: one running memory vs all-at-once; real BERT row (attention.out)",
+      "narration_text": "2017, the Transformer. Older models read one word at a time, squeezing everything into one running memory. A Transformer sees every word at once. For each word, it scores how relevant every other word is, then rebuilds it as a weighted mix of them. That's attention. In a real one, bert, \"it\" here draws most from \"animal\".",
+      "visual_intent": "Words read one by one into one box ('one running memory'); then all at once: lines from 'it' to each word, thickness = real all-layer-average weight; 'animal' 0.091 largest. On screen: 'attention: 2014 · attention-only: 2017' and 'BERT base (2018) · average of 12 layers · not proof it understands'. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B09_Attention",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "estimated_duration_s": 21.5,
+      "actual_duration_s": 21.72,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B09.mp4",
+        "filled_by": "manim:B09_Attention",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "ERA 5",
+      "role_note": "Manim — scale: GPT-3 175B, Kaplan power law (shape only), few-shot quote, frozen knowledge",
+      "narration_text": "2020, GPT-3. Same task, predict the next word, but with 175 billion adjustable numbers. Error falls on a smooth, predictable curve as size, data and computing grow. And it learned new tasks from a few typed examples, with no retraining. But its knowledge freezes when training ends.",
+      "visual_intent": "'GPT-3 · Brown et al. 2020 · 175B'. A smooth falling curve 'error vs size, data, compute — Kaplan et al. 2020', shape only, no invented points. Few-shot card quoting the paper. 'knowledge frozen at training'. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B10_Scale",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "estimated_duration_s": 20.4,
+      "actual_duration_s": 21.29,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B10.mp4",
+        "filled_by": "manim:B10_Scale",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "SUMMARY",
+      "role_note": "Manim — RAG callback (last reel's real outputs) + the six-link chain",
+      "narration_text": "Rag adds the last step: look things up when the question arrives. In my last video, one page moved the same model from López Obrador to Claudia Sheinbaum. Rules, counts, vectors, attention, scale, lookup: each fixed the last one's failure.",
+      "visual_intent": "'RAG · Lewis et al. 2020'; recall memory → López Obrador, with a page → Claudia Sheinbaum. Then the chain: each link with the failure it fixed. Corner handle.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B11_TheChain",
+          "file": "scenes.py"
+        }
+      },
+      "audio_file": "mp3/beat-B11.mp3",
+      "estimated_duration_s": 15.6,
+      "actual_duration_s": 16.51,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B11.mp4",
+        "filled_by": "manim:B11_TheChain",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "NEXT STEPS",
+      "role_note": "HANDOFF LAW — 'Your turn.' prompt, read aloud and discussed",
+      "narration_text": "Your turn. Paste this into Claude: build a tiny next-word predictor that counts word pairs in my text, then test it on a sentence it's never seen. Watch where counting breaks.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"build a tiny next-word predictor that counts word pairs in my text, then test it on a sentence it's never seen\"",
+            "topic": "RULES → RAG · A SHORT HISTORY · PYTHON",
+            "segment": "Your Own Counter",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "Supriya",
+            "modelLabel": "Claude",
+            "scale": 1.5
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B12.mp3",
+      "estimated_duration_s": 12.6,
+      "actual_duration_s": 11.52,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "OUTRO",
+      "role_note": "title-restate outro — LAST beat. Full-size visible handle 'Supriya'.",
+      "narration_text": "From rules to rag. I am Supriya.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutroFilled",
+          "props": {
+            "title": "From Rules to RAG",
+            "handle": "Supriya",
+            "subline": "Built with Claude.",
+            "scale": 2.13
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": ""
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B13.mp3",
+      "estimated_duration_s": 3.1,
+      "actual_duration_s": 2.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-05T11:02:07"
+      }
+    }
+  ]
+}

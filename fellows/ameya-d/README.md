@@ -1,5 +1,7 @@
 # Ameya D.
 
+**Agreement end date (per Fellows roster):** February 1, 2027
+
 **Role:** Quantitative Research Contributor  
 **Project:** _to be filled in_  
 **GitHub:** [@Ameya-Deshmukh26](https://github.com/Ameya-Deshmukh26)

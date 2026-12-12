@@ -1,5 +1,7 @@
 # Simbaremuteuro Chinombe — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** AI engineer
 - **Project:** Mycroft — Adaptive Model Routing
 - **Repository:** https://github.com/nikbearbrown/mycroft

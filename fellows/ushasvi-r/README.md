@@ -1,5 +1,7 @@
 # Ushasvi R.
 
+**Agreement end date (per Fellows roster):** February 17, 2027
+
 **Role:** Data Analyst, Project Manager  
 **Project:** Causal Couture 
 **GitHub:** [@ushasvirachelp](https://github.com/ushasvirachelp)

@@ -1,0 +1,35 @@
+rsa_toy.py  python 3.12.13  numpy 2.5.3  seed 1977  Darwin arm64 arm
+
+[1] tiny key
+  p = 83, q = 67  (drawn from 10 primes between 50 and 99)
+  n = p*q = 5561   (13 bits)
+  phi = (p-1)(q-1) = 82*66 = 5412
+  e = 13   (smallest of 11..23 coprime with phi)
+  d = e^-1 mod phi = 1249    check: e*d = 16237 = 3*5412 + 1
+  message 'R' -> m = 82
+  encrypt c = m^e mod n = 82^13 mod 5561 = 4647
+  decrypt m = c^d mod n = 4647^1249 mod 5561 = 82   -> 'R'
+  square-and-multiply for 82^13 mod 5561: [1]82 [1]829 [0]3238 [1]4647
+
+[2] key generation / encryption / decryption timings (median of reps, seconds)
+    512-bit n (154 digits): keygen median 0.0102 s (min 0.0072, max 0.0144, 9 keys) | encrypt 12.8 us | decrypt 0.473 ms
+   1024-bit n (309 digits): keygen median 0.0978 s (min 0.0465, max 0.1327, 7 keys) | encrypt 31.2 us | decrypt 2.317 ms
+   2048-bit n (617 digits): keygen median 0.5042 s (min 0.3557, max 0.7172, 5 keys) | encrypt 107.8 us | decrypt 15.608 ms
+
+[3] naive factoring of balanced semiprimes n = p*q (median of 5 n per size)
+  20 bits (e.g. n = 755219): rho     0.004 ms,       21 iters | trial division 0.00001 s
+  24 bits (e.g. n = 10767299): rho     0.005 ms,       24 iters | trial division 0.00004 s
+  28 bits (e.g. n = 235107823): rho     0.011 ms,       62 iters | trial division 0.00014 s
+  32 bits (e.g. n = 3151583609): rho     0.042 ms,      128 iters | trial division 0.00058 s
+  36 bits (e.g. n = 40542826741): rho     0.090 ms,      289 iters | trial division 0.00222 s
+  40 bits (e.g. n = 891320074241): rho     0.129 ms,      470 iters | trial division 0.00914 s
+  44 bits (e.g. n = 11953045431427): rho     0.510 ms,     1575 iters | trial division 0.03710 s
+  48 bits (e.g. n = 231395479886827): rho     0.936 ms,     2908 iters | trial division 0.16221 s
+  52 bits (e.g. n = 3414959427919421): rho     1.097 ms,     3432 iters | trial division    (skipped)
+  56 bits (e.g. n = 57771822362701451): rho     3.863 ms,    11763 iters | trial division    (skipped)
+  60 bits (e.g. n = 744665537305522013): rho     5.854 ms,    17649 iters | trial division    (skipped)
+  rho fit: time x4.68 per +8 bits, iterations x4.16 per +8 bits (theory ~ n^(1/4): x4 per +8 bits); 60-bit / 20-bit time = x1449
+  trial division 20 -> 48 bits: x19662
+  multiplying p*q for the 60-bit example: median 83 ns
+
+wrote <toolkit>/youtube/brutalist/claude-hai-rsa/evidence/rsa_toy.json

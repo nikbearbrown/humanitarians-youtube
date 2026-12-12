@@ -1,0 +1,348 @@
+{
+  "metadata": {
+    "slug": "2026-11-24-shared-state-in-singletons",
+    "title": "Shared Mutable State in Singletons: Reused Isn't Reset",
+    "date": "November 24, 2026",
+    "report_type": "general-ai-topic-explainer",
+    "fellow": "Sai Pranavi J.",
+    "fellow_folder": "pranavi-j",
+    "series": "Humanitarians AI Fellows — Weekly STEM Video",
+    "channel": "@HumanitariansAI",
+    "audience": "Engineers building AI/data systems",
+    "persona": "hai",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "voice_policy": "Bella (af_bella) — persistent voice for this fellow's whole series. Unchanged for this episode.",
+    "voice_selection_basis": "Fellow-confirmed: matches @HumanitariansAI channel and hai/Pragmatist persona.",
+    "voice_approval": "CONFIRMED (carried over from prior episodes)",
+    "register": "Pragmatist",
+    "aspect": "16:9",
+    "builder": "ai-explainer",
+    "runtime_target_s": 200,
+    "source_status": "General AI/ML/software-reliability topic explainer, not a report of a live incident. Describes a well-documented, generic fact about singleton lifecycle/state-boundary hazards qualitatively, backed by one real, reproducible local demo using the real chromadb library. Names one real, already-fixed bug (G1) from a reference project as an honest, historical illustration. See SOURCES.md and FACTCHECK.md.",
+    "render_state": "final-masters-built-pending-publish-review",
+    "gates": {
+      "plan": "APPROVED — 2026-11-24 (Gate P)",
+      "factcheck": "RESOLVED — 2026-11-24 (see FACTCHECK.md; real demo captured, mycroft rag.py read directly and confirmed already-fixed, no live bug claimed)",
+      "narration": "APPROVED — 2026-11-24, cleared for audio generation",
+      "audio_lock": "LOCKED — 2026-11-24, Kokoro af_bella, 9 spoken beats + B00 real silent mp3 (ffmpeg anullsrc), durations measured via ffprobe and written to actual_duration_s",
+      "shopping_list": "N/A — all beats are self-contained Manim scenes (scenes.py); no pantry stills or Remotion assets needed",
+      "previz": "COMPLETE — 10/10 beats real Manim (scenes.py landscape + vertical/scenes.py portrait), no slates, GATE B clean on both (real pixel-true manim_layout_audit.py), GATE V clean on both true final masters",
+      "publish": "READY FOR REVIEW — not authorized; landscape + vertical 4K masters built and GATE V clean (0 BLOCKER/0 MAJOR each, frame-exact duration parity, 6853 frames/285.541667s each), awaiting fellow/PM sign-off per FELLOWS-SUBMISSION.md"
+    },
+    "submission_format": "NEW toolkit spec (brutalist/docs/FELLOWS-SUBMISSION.md, effective 2026-09-07): deliverable naming ProjectName_VolunteerName.mp4 (no date/aspect suffix), separate landscape/vertical deliverable folders, full-length 4K 2160x3840 vertical companion via ./art vertical (not a Shorts-style cut).",
+    "lane_histogram": {
+      "body_beats": 10,
+      "vox": 0,
+      "vox_share": 0.0,
+      "manim": 10,
+      "remotion": 0,
+      "card": 0
+    },
+    "build": {
+      "at": "2026-11-24T13:25:13",
+      "cut": "master",
+      "filled": 10,
+      "of": 10,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "TITLE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "",
+      "new_visual_element": "Opening title card: the video title and @HumanitariansAI, silent (no narration), before the executive summary",
+      "estimated_duration_s": 4,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B00_TitleCard",
+          "module": "scenes.py"
+        },
+        "note": "Silent beat, real silent mp3 via ffmpeg anullsrc. audio_policy: silence set explicitly per build_safety.py's silent-required-audio gate.",
+        "duration_source": "silent-beat: fixed target, not measured narration"
+      },
+      "audio_policy": "silence",
+      "actual_duration_s": 4.152,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 4.166666666666667,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "EXEC-SUMMARY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Hi, I'm Sai Pranavi J. This video is about shared mutable state in singletons, why a single object built once and reused across every request a process handles can silently carry state from one call into the next, even when every call looks like it got something fresh, and three checks for catching it before it corrupts someone else's request.",
+      "new_visual_element": "Personal-intro card: name + role + one-line plain-language summary, spoken",
+      "estimated_duration_s": 18,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B01_ExecSummary",
+          "module": "scenes.py"
+        },
+        "note": "Opens with the required FELLOWS-SUBMISSION.md intro line."
+      },
+      "actual_duration_s": 21.74,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 21.75,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "HOOK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "A singleton is one instance of some expensive-to-build object, shared across every request a process handles, a model wrapper, a database connection manager, a vector store engine. That sharing is the entire point, you build it once. But reused and reset are two different things, and code quietly assumes the second happens whenever the first does. A method that looks like it rebuilds fresh state can still sit on top of a resource that caches itself by some key that has nothing to do with your own object's identity.",
+      "new_visual_element": "A generic 'ONE SINGLETON. MANY REQUESTS.' panel -- one instance box, multiple request arrows feeding in -- then an overlay posing the real question: reused, or actually reset?",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B02_LooksFreshHook",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 32.52,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 32.541666666666664,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "FRAMEWORK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's the test, before any example, three questions. One, trace the constructor: when a method looks like it builds something brand new, does the object it returns actually come from an independent resource, or does a library underneath cache by some key you don't control, and hand back the same shared thing no matter how fresh your own wrapper looks? Two, name the boundary: decide explicitly, is this particular piece of state scoped to one request, or to the whole process's lifetime? Don't let a method name like build, or a constructor call, imply the answer for you. Three, watch for silence: when state from one call leaks into the next, does anything error anywhere, or does it just keep handing back plausible-looking answers while quietly getting worse?",
+      "new_visual_element": "All 3 tests shown together, before any example (Trace the Constructor / Name the Boundary / Watch for Silence)",
+      "estimated_duration_s": 30,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B03_ThreeQuestionsFramework",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 45.24,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 45.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "WORKED-EXAMPLE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Picture a singleton wrapping a vector store, built once when the process starts, reused for every request after. Its rebuild method constructs a brand-new client object every single call, that part really is fresh. Request one indexes one document, and the collection count comes back one, exactly as expected. Request two swaps in a completely different, unrelated document. The count comes back two, not one. The old document never left. A query about the first document's topic, run during the second, unrelated request, still finds it, sitting right there next to the new one. Nothing crashed. Nothing warned. The method name said rebuild, the object looked brand new, and the answer was contaminated anyway.",
+      "new_visual_element": "The singleton, two requests, the collection count ticking from 1 to 2, and the stale document surfacing in request 2's query result, tagged LOOKS FRESH -- ISN'T",
+      "estimated_duration_s": 32,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B04_SilentContamination",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 44.42,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 44.458333333333336,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FALSIFIABILITY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Now the case that would break this test if it were sloppy: the identical two requests, the identical underlying library, the identical constructor call shape. The only difference, before rebuilding, the singleton explicitly deletes the collection it owns from the previous request. Request one still comes back with a count of one. Request two comes back with a count of one again, not two. The same query, run during request two, finds only the current request's document. Same singleton, same reused instance. The difference is the boundary was named and enforced explicitly, instead of assumed.",
+      "new_visual_element": "The identical two-request scenario as B04, with one explicit reset step added, tagged EXPLICIT RESET -- NOTHING LEAKS",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B05_ExplicitResetHolds",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 35.5,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 35.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "REAL-WORLD-NOTE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's a real, already-fixed example from this week, not a live bug. A reference project's own retrieval backend holds a single RAG engine, built once, reused across every chat request. Its rebuild method looked like it created an isolated, from-scratch vector store every call, persist directory set to none, a brand new local variable. It didn't. The vector database library underneath caches its in-memory system by settings, independent of the Python object's own identity, so the same collection name kept coming back every time, and documents from earlier, unrelated chat turns stayed in it indefinitely. The fix was one explicit step: before rebuilding, delete the collection you own from the previous call.",
+      "new_visual_element": "Verbatim-quoted lines from mycroft's real rag.py, framed as an already-fixed example from this week, not a live bug report",
+      "estimated_duration_s": 32,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B06_MycroftRealWorldNote",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 45.65,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 45.666666666666664,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "SCAFFOLDED-TASK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's something to check today. Find every singleton in your own code, the model wrapper, the connection manager, the engine built once at start-up. For each one, ask, does any method that looks like it builds something fresh actually get it from a resource that caches by its own key? Is each piece of state inside it explicitly scoped to one request, or just implicitly left for the whole process? And if two calls' state did get mixed, would anything actually error, or would it just quietly answer worse? If you can't answer that second question with a name, not a guess, that's the one to fix first.",
+      "new_visual_element": "The 3-question rubric restated as a concrete, actionable checklist, distinct from B03's framework card",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B07_AuditChecklist",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 33.79,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 33.791666666666664,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "TAKEAWAY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "A singleton being reused and a singleton being reset are two different properties. Identity doesn't imply independence, especially when a library underneath does its own caching you don't control. Code that assumes the second because it got the first stays wrong until someone compares what a call should see against what it actually returns.",
+      "new_visual_element": "Statement card: a singleton being reused and a singleton being reset are two different properties",
+      "estimated_duration_s": 14,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B08_Statement",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 20.86,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 20.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B08.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "SIGN-OFF",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Explained with Claude Code.",
+      "new_visual_element": "@HumanitariansAI brand card, 'explained with Claude Code', 'in for Sai Pranavi J.'",
+      "estimated_duration_s": 2,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B09_BrandOutro",
+          "module": "scenes.py"
+        }
+      },
+      "actual_duration_s": 1.51,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 1.5416666666666667,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B09.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-24T13:25:13"
+      }
+    }
+  ]
+}
