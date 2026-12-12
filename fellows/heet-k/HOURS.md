@@ -19,11 +19,13 @@ weekly reports generated via Addams (Frictional Learning Journal).
 | 25 | 16–22 Nov | Segregated the 200+ video catalogue into sections (8) · created 5 new videos (8) — **both professor-confirmed** · planned the prompt-to-video automation skill (3) · self-review (1) | 20.0 | 2.0 | **22.0** |
 | 26 | 23–29 Nov | Built the physics-topic automation skill — input topic details, get a video (10) · created ~7 QC&I videos (8) — **skill and videos both professor-confirmed** · self-review (1) | 19.0 | 2.0 | **21.0** |
 | 27 | 30 Nov – 6 Dec | Created ~7 more videos **through** the automation skill, completing a 14-video batch (12) — **professor-confirmed** · uploaded them as Shorts to the channel (7) · self-review (1) | 20.0 | 2.0 | **22.0** |
-| **Total** | | | **272.0** | **31.0** | **303.0** |
+| 28 | 7–13 Dec | Spin & Angular Momentum videos created through the automation skill (9) · analysed and uploaded to the channel (6) · improved the automation skill — in progress (4) · self-review (1) | 20.0 | 2.0 | **22.0** |
+| **Total** | | | **292.0** | **33.0** | **325.0** |
 
 Each week meets the 20-hour requirement at the stated split.
 
-Week 27 is recorded on 3 Dec from that week's report; the week runs to 6 Dec.
+Weeks 27 and 28 are each recorded before the week closed, from that week's
+report. Week 28 is self-reviewed only — no external confirmation is claimed.
 
 Professor confirmations (intros Week 14; intro+outro and the explainer Week 15;
 final outro Week 16; the Brutalist-skill intro/outro Week 19; the catalogue
