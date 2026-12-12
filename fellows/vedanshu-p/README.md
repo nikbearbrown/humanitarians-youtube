@@ -4,6 +4,8 @@
 **Project:** AI+1
 **Project Manager:** Shourya Verma
 **Tenure:** 2026-07-22 to 2026-10-02 (two contracts, Weeks 1–11)
+**Status:** Fellowship concluded.
+**Last day with Humanitarians AI:** October 2, 2026 (confirmed by Vedanshu).
 **Kokoro voice:** `am_onyx` (used for the whole series)
 **Last updated:** 2026-09-30
 
