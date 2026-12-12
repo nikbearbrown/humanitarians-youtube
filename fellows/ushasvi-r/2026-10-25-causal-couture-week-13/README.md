@@ -1,5 +1,12 @@
 # Causal Couture — Week 13: Dataset Readiness and Validation Planning
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** October 19–25, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/6d7f783665da2ccbe224d8939dc563a5cee6c552
+
 **Organization:** Humanitarians.ai  
 **Project:** Causal Couture  
 **Phase:** 5 — Causal Intelligence and Evidence Reliability  

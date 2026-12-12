@@ -1,5 +1,12 @@
 # Causal Couture — Week 9: Unobserved-Confounding Sensitivity and Causal Reliability
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** September 21–27, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/a4a184c32dc336f615ccae3eb27775cb9fbc3240
+
 - **Presenter:** Ushasvi Rachel
 - **Organization:** Humanitarians.ai
 - **Type:** Causal Couture project progress

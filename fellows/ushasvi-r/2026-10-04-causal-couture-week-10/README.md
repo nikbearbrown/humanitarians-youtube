@@ -1,5 +1,12 @@
 # Causal Couture Week 10 — Reliability Reconciliation
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** September 28–October 4, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/b26dc5fc150a7c00309f0ddbfff54ccd01f33587
+
 - **Presenter:** Ushasvi Rachel
 - **Organization:** Humanitarians.ai
 - **Type:** Causal Couture project progress

@@ -1,5 +1,12 @@
 # Causal Couture Week 11 — Causal Evidence Interpretation and Decision Readiness
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** October 5–11, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/ushasvirachelp/Causal-Couture-S/commit/f91fbbf23df8bd1bac47139881e64d8a887affb9
+
 - **Presenter:** Ushasvi Rachel
 - **Organization:** Humanitarians.ai
 - **Type:** Causal Couture project progress

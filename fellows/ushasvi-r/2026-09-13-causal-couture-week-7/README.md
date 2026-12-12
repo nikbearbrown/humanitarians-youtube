@@ -1,5 +1,12 @@
 # Causal Couture — Week 7: Causal Reliability and Uncertainty Refinement
 
+**BACKFILL:** Added to the Fellows folder on `main` on December 12, 2026. This report documents work originally completed during the reporting period below.
+
+**Reporting period:** September 7–13, 2026  
+**Project:** Causal Couture  
+**Project Manager:** Ushasvi Rachel  
+**Primary evidence:** https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/ushasvi-r/2026-09-13-causal-couture-week-7
+
 - **Presenter:** Ushasvi Rachel
 - **Organization:** Humanitarians.ai
 - **Type:** Causal Couture project progress
