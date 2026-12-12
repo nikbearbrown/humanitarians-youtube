@@ -33,9 +33,9 @@ Full version with more detail: [README: Completed Results](README.md#completed-r
 | 6 · 10-28 – 11-03 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 7 · 11-04 – 11-10 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 8 · 11-11 – 11-17 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
-| 9 · 11-18 – 11-24 | 20 | | |
-| 10 · 11-25 – 12-01 | 20 | | |
-| 11 · 12-02 – 12-08 | 20 | | |
+| 9 · 11-18 – 11-24 | 20 | [Progress (late)](2026-12-05-agent-rework/) · [STEM (late)](2026-12-05-rlm-repl/) | [Progress log](2026-12-05-agent-rework/FRICTIONAL.md) · [STEM log](2026-12-05-rlm-repl/FRICTIONAL.md) |
+| 10 · 11-25 – 12-01 | 20 | [Progress (late)](2026-12-06-inside-agent/) · [STEM (late)](2026-12-06-bm25-search/) | [Progress log](2026-12-06-inside-agent/FRICTIONAL.md) · [STEM log](2026-12-06-bm25-search/FRICTIONAL.md) |
+| 11 · 12-02 – 12-08 | 20 | [Progress](2026-12-06-agent-results/) · [STEM](2026-12-06-grade-answers/) | [Progress log](2026-12-06-agent-results/FRICTIONAL.md) · [STEM log](2026-12-06-grade-answers/FRICTIONAL.md) |
 
 ## Next Period
 - **Multi-hop RAG: iterative benchmarking and debugging.** Run the agent against the complete BABILong benchmark (QA1–QA20; the repo currently covers QA1–QA10 at the 1M-token tier), including its extended longer-context versions, and add other long-document and multi-hop datasets. Work in rounds: run, diagnose the failures, apply fixes from the proposed four-layer harness design, rerun, and compare each round against the current 20-book baseline.

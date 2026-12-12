@@ -40,9 +40,9 @@ Each **Hours** figure links to that week in [HOURS.md](HOURS.md). **Process logs
 | 6 | 2026-10-28 | 2026-11-03 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
 | 7 | 2026-11-04 | 2026-11-10 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
 | 8 | 2026-11-11 | 2026-11-17 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 9 | 2026-11-18 | 2026-11-24 | 20 | | | | |
-| 10 | 2026-11-25 | 2026-12-01 | 20 | | | | |
-| 11 | 2026-12-02 | 2026-12-08 | 20 | | | | |
+| 9 | 2026-11-18 | 2026-11-24 | 20 | [Recursive Language Models](2026-12-05-rlm-repl/) | [When the Score Lies](2026-12-05-agent-rework/) | [STEM](2026-12-05-rlm-repl/FRICTIONAL.md)<br>[Progress](2026-12-05-agent-rework/FRICTIONAL.md) | Videos intended for Week 9, completed late on 2026-12-06; not yet on YouTube<br>[agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl) |
+| 10 | 2026-11-25 | 2026-12-01 | 20 | [How Keyword Search Works](2026-12-06-bm25-search/) | [Inside My Agent](2026-12-06-inside-agent/) | [STEM](2026-12-06-bm25-search/FRICTIONAL.md)<br>[Progress](2026-12-06-inside-agent/FRICTIONAL.md) | Videos intended for Week 10, completed late on 2026-12-06; not yet on YouTube<br>[agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl) |
+| 11 | 2026-12-02 | 2026-12-08 | 20 | [How Do You Grade an AI's Answer?](2026-12-06-grade-answers/) | [Did My Agent Work?](2026-12-06-agent-results/) | [STEM](2026-12-06-grade-answers/FRICTIONAL.md)<br>[Progress](2026-12-06-agent-results/FRICTIONAL.md) | Videos not yet on YouTube<br>[agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl) |
 
 ## Completed Results
 
