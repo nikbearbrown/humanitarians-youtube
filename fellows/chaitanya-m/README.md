@@ -1,5 +1,7 @@
 # Chaitanya M.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Medhavi Hub — subsystem research reels  
 **GitHub:** [@malepatic](https://github.com/malepatic)

@@ -1,7 +1,8 @@
 # Twenty Shorts — created and uploaded
 
 - **Week:** 19–25 Oct 2026 (Week 21)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Collaborator:** created and uploaded jointly with [Varun N.](../../varun-n/)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI/shorts) — all twenty are in the Shorts feed
 - **Status:** **published** — all twenty live on the channel.

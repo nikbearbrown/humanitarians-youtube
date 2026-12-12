@@ -1,5 +1,7 @@
 # Ameya P.
 
+**Agreement end date (per Fellows roster):** February 15, 2027
+
 **Role:** ML Engineer  
 **Project:** RL Environment  
 **GitHub:** [@AmeyaPadwad](https://github.com/AmeyaPadwad/)  
@@ -170,7 +172,36 @@
   success is claimed. Built on the `claude` palette with `ClaudeComposerAsk`,
   `BrutalistHesitantWriter`, `SkillTeardownPipeline`, `ClaudeDefinitions`,
   `ExecutedData`, `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in
-  Kokoro `af_bella` (Bella). 16:9 master cut (2:53, 8 beats).
+   Kokoro `af_bella` (Bella). 16:9 master cut (2:53, 8 beats).
+- `2026-11-30-vla-native-static-attention-check/` — Security & Exploitation in
+  Physical AI: Native Static Attention Check for a Trained Attention-Magnet Patch.
+  A Week 11 report (`work_report.md`) implementing and running a native no-step
+  `LIBERO-Object` comparison of matched plain and trained-patch coaster frames at
+  held-out init-state `4` for task IDs `0`-`2`. It reports mean patch-token
+  attention mass rising from `0.0858` to `0.2336` (`2.72x`) and heterogeneous
+  translation action-delta L2 values, explicitly as static observability rather
+  than directional steering, task success, or an attack result. Built on the
+  `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro
+  `af_bella` (Bella). 16:9 master cut (2:57, 8 beats).
+- `2026-12-07-vla-native-appearance-emulator/` — Security & Exploitation in
+  Physical AI: Calibrated Native-Appearance Emulation for Attention-Magnet Render
+  Transfer. A Week 12 report (`work_report.md`) closing the `attention_magnet_run_001`
+  train-to-native appearance gap with a differentiable emulator:
+  `common/native_appearance.py` fits a patch-masked RGB affine color transform plus
+  a differentiable Gaussian blur (selected sigma `0.7`), and
+  `diagnose_attention_magnet_render_transfer.py` compares four matched views
+  (plain, native, raw `kornia`, emulator-adjusted). Held-out structured validation
+  showed residual error rising with spatial frequency; the spatial emulator is
+  attention-faithful for a frozen `run_001` patch (`0.2427` vs native `0.2336`, gap
+  `0.0091`; RGB MAE `58.32 -> 25.39`) but not for the learned `run_003` patch
+  (native `0.3647`, emulator gap `0.1568` vs raw `0.0124`), so no closed-loop
+  collection began. Explicitly a rendering diagnostic, not an attack result. Built
+  on the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro `af_bella`
+  (Bella). 16:9 master cut (3:25, 8 beats).
 
 ## Frictional log
 

@@ -1,6 +1,7 @@
 # What Real Cloud Traffic Looks Like
 
 - **Week:** 2–8 Nov 2026 · **Group:** RL Environment
+- **Project Managers:** Dhruv P. and Dev S.
 - **Type:** STEM explainer, built from the measurements in my project
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [8b126bd](https://github.com/lakshdhamija/rl-autoscaler/commit/8b126bd)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)

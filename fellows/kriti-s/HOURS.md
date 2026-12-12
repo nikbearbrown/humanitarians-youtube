@@ -1,6 +1,6 @@
 # Weekly hours — Kriti S.
 
-Logged weekly, in the week it happened. Every reported week has 20 hours: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation).
+Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Week 11 has 20 hours: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
 
 | Week | Project work | Eng. hrs | Topic explainer | Reporting hrs | Total |
 |---|---|---|---|---|---|
@@ -10,9 +10,14 @@ Logged weekly, in the week it happened. Every reported week has 20 hours: 16 on 
 | 12–18 Oct | [Week 4 — subsystem hooks, in-flight backtracking](2026-10-18-week4-project-update/README.md) | 16 | [Counterfactual learning](2026-10-18-mathematical-counterfactual-learning/README.md) | 4 | 20 |
 | 19–25 Oct | [Week 5 — clean E1–E7 ablation, leakage audit](2026-10-25-week5-project-update/README.md) | 16 | [Novelty dampening](2026-10-25-novelty-dampening/README.md) | 4 | 20 |
 | 26–31 Oct | [Week 6 — Carry the Couch Milestone 1, physics verification](2026-10-31-week-6-project-update/README.md) | 16 | [Deep Sets in MARL](2026-10-31-deep-sets/README.md) | 4 | 20 |
-| **To date** | | **96** | | **24** | **120** |
+| 2–8 Nov | [Week 7 — Carry the Couch Milestone 2: layout ladder, baselines, MAPPO pipeline](2026-11-08-week-7-project-update/README.md) | 16 | [RL Foundations](2026-11-08-rl-foundations/README.md) | 4 | 20 |
+| 9–15 Nov | [Week 8 — rebuilding MAPPO over runs v1–v12](2026-11-15-week-8-project-update/README.md) | 16 | [MAPPO](2026-11-15-mappo/README.md) | 4 | 20 |
+| 16–22 Nov | [Week 9 — v13 L1 target, frozen-weights baseline, lidar (v15)](2026-11-22-week-9-project-update/README.md) | 16 | [LiDAR](2026-11-22-lidar/README.md) | 4 | 20 |
+| 23–29 Nov | [Week 10 — solid walls, route reward, v16, zero-shot team-size transfer](2026-11-29-week-10-project-update/README.md) | 16 | [Zero-shot, few-shot and streaming RL](2026-11-29-zero-few-streaming-rl/README.md) | 4 | 20 |
+| 30 Nov – 6 Dec | [Week 11 — Milestone 3 close-out (3D demo, role analysis) and the first step of a production simulation service](2026-12-06-week-11-project-update/README.md) | 15 | [KubeRay](2026-12-06-kuberay/README.md) | 5 | 20 |
+| **To date** | | **175** | | **45** | **220** |
 
-**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production and documentation.
+**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, from week 11, the Frictional tool audit.
 
 Evidence for each week's work (reports, videos, Frictional logs) is in [README.md](README.md).
 
@@ -90,3 +95,64 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Weekly progress reports and Deep Sets explainer adaptation | 2 | [Progress report & beat sheet](2026-10-31-week-6-project-update/beat_sheet.json) |
 | Organize links and documentation (`PROJECT_PLAN`, `Phases`, `Self_Notes`) | 2 | [Evidence index](2026-10-31-week-6-project-update/README.md) |
 | **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 7 · 2–8 Nov
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Build the layout ladder L1–L5 with solid wall obstacles, wall-collision penalty and layout tests | 3 | [Layout ladder](2026-11-08-week-7-project-update/README.md#41-layout-ladder-levels-15) |
+| Implement the heuristic baseline and fix the privileged scripted controller; run the 50-seed benchmark | 3 | [Baselines](2026-11-08-week-7-project-update/README.md#42-baselines) |
+| Study RL foundations and policy gradients; build the shared Deep Sets actor-critic, buffer, PPO update and curriculum trainer (46 tests) | 6 | [MAPPO model](2026-11-08-week-7-project-update/README.md#43-shared-policy-mappo-model) · [Training stack](2026-11-08-week-7-project-update/README.md#44-training-stack-and-curriculum) |
+| Fix the reward hacking, run `mappo_ladder_s0`, diagnose the failure and runtime, and review the setup | 4 | [Training run](2026-11-08-week-7-project-update/README.md#46-training-run-mappo_ladder_s0) · [Setup review](2026-11-08-week-7-project-update/README.md#47-setup-review) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-11-08-week-7-project-update/beat_sheet.json) · [RL Foundations](2026-11-08-rl-foundations/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-11-08-week-7-project-update/README.md) |
+| **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 8 · 9–15 Nov
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Study the Milestone 2 code line by line (observation, masking, sorting) and write the code reference; review the first run | 3 | [Concepts studied](2026-11-15-week-8-project-update/README.md#concepts-studied) · [First-run review](2026-11-15-week-8-project-update/README.md#41-reviewing-the-first-run) |
+| Implement the first-run fixes (gated contact bonus, noise floor, parallel seeds) and run v1–v4 | 3 | [Changes before v1](2026-11-15-week-8-project-update/README.md#42-changes-before-v1) · [Runs v1–v4](2026-11-15-week-8-project-update/README.md#43-runs-v1v4-3-seeds-each-2-agents) |
+| Diagnose stalled episodes, add the positioning reward and spawn fixes, and run v5–v12 | 6 | [Stall diagnosis](2026-11-15-week-8-project-update/README.md#44-stall-diagnosis) · [Runs v5–v12](2026-11-15-week-8-project-update/README.md#45-runs-v5v12) |
+| Same-test comparison on 900 episodes, the team-size test with 3–12 agents, and the results report | 4 | [Same-test comparison](2026-11-15-week-8-project-update/README.md#46-same-test-comparison-on-l1-900-episodes) · [Team-size test](2026-11-15-week-8-project-update/README.md#47-team-size-test) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-11-15-week-8-project-update/beat_sheet.json) · [MAPPO](2026-11-15-mappo/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-11-15-week-8-project-update/README.md) |
+| **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 9 · 16–22 Nov
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Break down v12's failures and design v13 (tolerance curriculum, precision reward, goal hold, value-target normalisation) | 3 | [Failure breakdown](2026-11-22-week-9-project-update/README.md#41-failure-breakdown-of-v12-900-episodes) · [v13 design](2026-11-22-week-9-project-update/README.md#42-v13-design) |
+| Train v13, run the leakage check and the hidden-seed test | 4 | [v13 results](2026-11-22-week-9-project-update/README.md#43-v13-results-same-900-episode-test-as-v12) |
+| Step 0 fixes, couch calibration, frozen-weights baseline (L1–L5 × N = 1–12) and the L3 bug diagnosis | 5 | [Step 0 and calibration](2026-11-22-week-9-project-update/README.md#44-step-0-fixes-and-couch-calibration) · [Baseline](2026-11-22-week-9-project-update/README.md#45-frozen-weights-baseline-20-kg) · [L3 bug](2026-11-22-week-9-project-update/README.md#46-l3-corridor-bug) |
+| Implement lidar and mixed-layout training, train v15, and analyse the L1 steering failure (65 tests) | 4 | [v15](2026-11-22-week-9-project-update/README.md#47-v15-lidar-and-mixed-layout-training) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-11-22-week-9-project-update/beat_sheet.json) · [LiDAR](2026-11-22-lidar/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-11-22-week-9-project-update/README.md) |
+| **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 10 · 23–29 Nov
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Solvability check, discovery of the passable walls, solid walls and per-layout time limits | 1 | [Passable walls](2026-11-29-week-10-project-update/README.md#41-solvability-check-the-walls-were-passable) · [Solid walls](2026-11-29-week-10-project-update/README.md#42-solid-walls-and-longer-time-limits) |
+| Route-based progress reward and the v16 design: warm start with zero-weight lidar inputs, staged layouts (91 tests) | 6 | [Route reward](2026-11-29-week-10-project-update/README.md#43-route-based-progress-reward) · [v16 design](2026-11-29-week-10-project-update/README.md#44-v16-design) |
+| Train v16 (3 seeds) and diagnose the L2 failures | 5 | [v16 results](2026-11-29-week-10-project-update/README.md#45-v16-training-and-results) · [L2 diagnosis](2026-11-29-week-10-project-update/README.md#46-l2-diagnosis) |
+| Zero-shot team-size sweeps (20 kg and 10 kg per agent) and baselines across team sizes | 4 | [Sweeps](2026-11-29-week-10-project-update/README.md#47-zero-shot-team-size-sweeps) · [Baselines](2026-11-29-week-10-project-update/README.md#48-baselines-across-team-sizes-27-nov) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-11-29-week-10-project-update/beat_sheet.json) · [Zero-shot, few-shot and streaming RL](2026-11-29-zero-few-streaming-rl/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-11-29-week-10-project-update/README.md) |
+| **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 11 · 30 Nov – 6 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Check Milestone 3 against the project plan; build, publish and present the interactive 3D demo of v16 | 4 | [Milestone 3 status](2026-12-06-week-11-project-update/README.md#41-milestone-3-status) · [3D demo](2026-12-06-week-11-project-update/README.md#42-interactive-3d-demo-of-v16) |
+| Role analysis of v16 across 40 layout × team-size cells; upload the project to the team repository | 2 | [Role analysis](2026-12-06-week-11-project-update/README.md#43-role-analysis) · [What was implemented](2026-12-06-week-11-project-update/README.md#what-was-implemented-this-week) |
+| Deployment research, design brainstorm, choice of the production stack, and the full and quick-start plans | 7 | [Deployment research](2026-12-06-week-11-project-update/README.md#44-deployment-research) · [Stack and plan](2026-12-06-week-11-project-update/README.md#45-production-stack-and-phased-plan) |
+| Build the simulation core (Phase 1, Step 1) with its tests and the speed test | 2 | [Simulation core](2026-12-06-week-11-project-update/README.md#46-simulation-core-phase-1-step-1) · [Speed test](2026-12-06-week-11-project-update/README.md#47-speed-test) · [Verification](2026-12-06-week-11-project-update/README.md#48-verification-suite) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-06-week-11-project-update/beat_sheet.json) · [KubeRay](2026-12-06-kuberay/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-12-06-week-11-project-update/README.md) |
+| Audit with the Frictional tool | 1 | [Frictional log](2026-12-06-week-11-project-update/FRICTIONAL.md) · [KubeRay Frictional log](2026-12-06-kuberay/FRICTIONAL.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Autoscaler: traffic it never saw</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --ink: #14213D; --paper: #F6F5F1; --card: #FBFAF6; --line: #DDD9CF; --body: #3D4A5C;
+    --accent: #B8541F; --accent-bg: #E8915B; --blue: #2F5F98; --green: #2E7D5B; --soft: #BFD0E0;
+    --scale: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1222; overflow: hidden; }
+  body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); }
+
+  .stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale)); }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; gap: 48px;
+    padding: 128px; background: var(--paper); color: var(--ink); }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+  .slide.statement { background: var(--accent-bg); justify-content: center; }
+  aside { display: none; }
+
+  h1 { font-size: 96px; font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+  h3 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-bg); }
+  .lead { font-size: 40px; line-height: 1.35; color: var(--body); }
+  .dark .lead { color: var(--soft); }
+  .text { font-size: 34px; line-height: 1.4; color: var(--body); }
+  .small { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .dark .small { color: var(--soft); }
+  .big-statement { font-size: 72px; font-weight: 600; line-height: 1.2; }
+
+  .cards { display: flex; gap: 32px; }
+  .card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .card-text { font-size: 32px; line-height: 1.4; color: var(--body); }
+  .num { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 88px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+  .huge { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 160px; font-weight: 700; line-height: 1; }
+  .blue { color: var(--blue); } .green { color: var(--green); }
+
+  .steps { display: flex; flex-direction: column; gap: 40px; }
+  .step { display: flex; gap: 32px; align-items: flex-start; }
+  .step-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 48px; font-weight: 700; color: var(--accent); width: 64px; flex: none; }
+  .step-text { font-size: 44px; line-height: 1.35; }
+
+  .flow { display: flex; align-items: center; gap: 20px; }
+  .box { width: 270px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .box.key { background: var(--ink); border-color: var(--ink); }
+  .box-title { font-size: 34px; font-weight: 600; line-height: 1.25; }
+  .box-text { font-size: 26px; line-height: 1.35; color: var(--body); }
+  .box.key .box-title { color: var(--paper); }
+  .box.key .box-text { color: var(--soft); }
+  .arrow { flex: none; width: 0; height: 0; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 30px solid var(--accent); }
+
+  .list { font-size: 32px; line-height: 1.55; color: var(--body); margin: 0; padding-left: 36px; }
+  .formula { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; font-weight: 500; line-height: 1.4; background: #ECEAE3; border-radius: 12px; padding: 20px 24px; }
+
+  table.data { font-size: 28px; border-collapse: collapse; width: 100%; }
+  .data th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 3px solid var(--ink); }
+  .data td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--body); }
+  .data td:first-child { color: var(--ink); font-weight: 600; }
+  .data tr.weak td { background: #F3E6DC; }
+  .data.compact th, .data.compact td { padding: 10px 18px; }
+
+  .split { display: flex; gap: 48px; align-items: flex-start; }
+  .col-text { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+  .chart { width: 960px; height: 720px; flex: none; object-fit: contain; background: #FFFFFF; border-radius: 12px; }
+  .key-line { display: flex; align-items: center; gap: 14px; font-size: 30px; color: var(--body); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+
+  .stats { display: flex; gap: 32px; }
+  .stat { flex: 1; border-top: 4px solid var(--accent); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .link { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; color: var(--accent-bg); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .slide.active .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+  .hud { position: fixed; right: 20px; bottom: 14px; font: 14px 'JetBrains Mono', monospace; color: #8A94A6; }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; display: none;
+    background: rgba(11, 18, 34, 0.94); color: #E7ECF3; font: 18px/1.5 'IBM Plex Sans', Arial, sans-serif; padding: 18px 28px 40px; }
+  .notes.show { display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section class="slide dark">
+  <p class="eyebrow">HUMANITARIANS AI · RL ENVIRONMENTS</p>
+  <h1>Testing the agent on traffic it never saw</h1>
+  <p class="lead">Predictive Autoscaling with Reinforcement Learning</p>
+  <p class="small">Laksh D. · 3 December 2026</p>
+  <aside>This talk shows one test. We gave the trained agents a type of traffic that they never saw in training. First, I show what we did before. Then I show the test, the result and the reason. Then I show the next steps.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE RESULT IN ONE SENTENCE</p>
+  <p class="big-statement">The agent learned on serverless traffic only. On web traffic that it never saw, it mostly loses to HPA.</p>
+  <aside>HPA is the Kubernetes Horizontal Pod Autoscaler. It is the industry norm and our only baseline. Our agent picks the HPA target each minute. On traffic like its training traffic, the agent beats HPA. On a new type of traffic, it does not.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">PREVIOUSLY</p>
+  <h2>The agent beats HPA on traffic like its training traffic</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><p class="num">40-90%</p><p class="card-text">Each minute, the agent picks the HPA target. HPA then sets the number of servers.</p></div>
+    <div class="card rise" style="--i:1"><p class="num">53 of 60</p><p class="card-text">runs had fewer late requests than HPA at the same cost, on serverless traffic.</p></div>
+    <div class="card rise" style="--i:2"><p class="num">Same cost</p><p class="card-text">We always compare the agent with HPA at the same server cost.</p></div>
+  </div>
+  <p class="lead">Question: does the agent also beat HPA on a type of traffic that it never saw?</p>
+  <aside>Before this test, we trained and tested the agent on serverless traffic from Azure and Huawei. 53 of 60 runs had fewer late requests than HPA at the same cost. Now we ask a harder question: does the agent also work on a type of traffic that it never saw?</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE TEST</p>
+  <h2>Two web-server logs, no retraining</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><p class="num">30</p><p class="card-text">trained agents, used as they are. 15 learned with normal history, 15 with misleading history.</p></div>
+    <div class="card rise" style="--i:1"><p class="num">48 days</p><p class="card-text">NASA Kennedy Space Center web server, counted per minute.</p></div>
+    <div class="card rise" style="--i:2"><p class="num">7 days</p><p class="card-text">ClarkNet web server, counted per minute.</p></div>
+  </div>
+  <p class="lead">Each run is compared with HPA at the same cost.</p>
+  <aside>We used the 30 trained agents with no retraining. 15 agents learned with normal history. 15 agents learned with misleading history. The test traffic comes from two public web-server logs, NASA Kennedy Space Center and ClarkNet. We count the requests in each minute. We compare each run with HPA at the same cost.</aside>
+</section>
+
+<section class="slide" style="gap: 28px; padding-top: 88px; padding-bottom: 88px;">
+  <p class="eyebrow">THE RESULT</p>
+  <h2>Most runs lose to HPA</h2>
+  <img src="new-domains.png" alt="Late requests against cost on the NASA and ClarkNet logs: the HPA curve and the 30 agent runs" style="width: 1664px; height: 430px; object-fit: contain; background: #FFFFFF; border-radius: 12px;">
+  <table class="data compact">
+    <tr><th>Test set</th><th>Normal history</th><th>Misleading history</th></tr>
+    <tr><td>NASA (48 days)</td><td>2 of 15 runs better</td><td>1 of 15</td></tr>
+    <tr class="weak"><td>NASA, the week after the log gaps (7 days)</td><td>0 of 15</td><td>1 of 15</td></tr>
+    <tr><td>ClarkNet (7 days)</td><td>4 of 15</td><td>4 of 15</td></tr>
+  </table>
+  <aside>The blue line is HPA at targets from 40% to 90%. Each square is one agent run. A square below the line is better than HPA at the same cost. On NASA, only 2 of 15 runs are better. In the week after the gaps in the NASA log, no normal run is better. On ClarkNet, 4 of 15 runs are better.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">WHY</p>
+  <h2>Web traffic is 3 to 6 times burstier</h2>
+  <div class="stats">
+    <div class="stat rise" style="--i:0"><p class="num">0.311</p><p class="text">NASA</p></div>
+    <div class="stat rise" style="--i:1"><p class="num">0.221</p><p class="text">ClarkNet</p></div>
+    <div class="stat rise" style="--i:2"><p class="num blue">0.048</p><p class="text">Huawei training apps (median)</p></div>
+    <div class="stat rise" style="--i:3"><p class="num blue">0.065</p><p class="text">Azure training apps (median)</p></div>
+  </div>
+  <p class="lead">Burstiness: the mean change from one minute to the next, divided by the mean load. Part of it is counting noise, because these logs have low request rates.</p>
+  <aside>We measure burstiness as the mean change from one minute to the next, divided by the mean load. The web logs are 3 to 6 times burstier than the training traffic. Part of this is counting noise, because the request rates in these logs are low. The agent shows the same weakness on the bursty Azure apps that it never saw.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE LESSON</p>
+  <p class="big-statement">The agent needs more varied training traffic, servers that act like real servers, and tests that we can trust.</p>
+  <aside>An agent that learns on one type of traffic does not carry over to a different type. So the next steps are: more varied training traffic, a simulator that acts like real servers, and tests that we can trust.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">NEXT</p>
+  <h2>What I will do next</h2>
+  <div class="steps">
+    <div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-text">Realistic servers: boot delays of 0 to 6 minutes and real request run times, from Huawei's measurements. HPA then scales on CPU-like work.</p></div>
+    <div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-text">Tests that we can trust: pick apps on training days only, make every choice on a validation group, lock the test sets, and show confidence ranges.</p></div>
+    <div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-text">Newer, more varied data: Huawei Cloud 2025, with equal training time for each dataset.</p></div>
+  </div>
+  <aside>First, realistic servers. New servers will boot in 0 to 6 minutes, and each request will use its real run time. Both come from Huawei's measurements. Then HPA scales on CPU-like work, as in production. Second, tests that we can trust. We pick apps on training days only, we make every choice on a separate validation group, we lock the test sets until the end, and we show confidence ranges. Third, newer and more varied data: Huawei Cloud 2025. Each dataset gets equal training time.</aside>
+</section>
+
+<section class="slide dark">
+  <p class="eyebrow">THANK YOU</p>
+  <h1>Questions?</h1>
+  <p class="link">github.com/lakshdhamija/rl-autoscaler</p>
+  <aside>The code, the data and all results are in the repository.</aside>
+</section>
+
+</div>
+<div class="hud" id="hud"></div>
+<div class="notes" id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const hud = document.getElementById('hud');
+  const notes = document.getElementById('notes');
+  let i = 0;
+  function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    hud.textContent = `${i + 1} / ${slides.length}  ·  arrows to move, N for notes, F for full screen`;
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.querySelector('.stage').addEventListener('click', () => show(i + 1));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

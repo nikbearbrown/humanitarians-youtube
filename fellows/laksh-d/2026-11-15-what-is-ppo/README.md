@@ -1,6 +1,7 @@
 # What PPO Is, In Plain Words
 
 - **Week:** 9–15 Nov 2026 · **Group:** RL Environment
+- **Project Managers:** Dhruv P. and Dev S.
 - **Type:** STEM explainer, told on my project's environment
 - **Code:** [lakshdhamija/rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler), commit [8b126bd](https://github.com/lakshdhamija/rl-autoscaler/commit/8b126bd); Stable-Baselines3 2.9.2
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)

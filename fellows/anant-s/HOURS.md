@@ -53,6 +53,17 @@ Five working weeks, Wednesday to Tuesday. Review work runs from week 3; STEM vid
 - **Videos review:** 12
 - **Hours: 23**
 
+## December 2026
+
+| Week | Dates | RL videos reviewed | STEM AI videos | Hours |
+|---|---|---|---|---|
+| 1 (Dec) | Dec 6 – Dec 12 | — | 2 | 25 |
+
+### Week of Dec 6 – Dec 12
+
+- **STEM AI videos (2):** [Cross-Entropy Loss, How a Model Gets Graded](./2026-12-11-cross-entropy-loss/) (3:14) and [Dropout, Training With Missing Pieces](./2026-12-11-dropout/) (3:24), both 4K, in the ai-explainer format, in the [Drive folder](https://drive.google.com/drive/folders/1Ne1QYLsgF9siv0El9qsvbvSiFzPDqNR1).
+- **Hours: 25**
+
 ## STEM AI videos
 
 Eight 4K explainer videos, 30 min 46 s in total. Each was built with the brutalist.art toolkit: script, narration, Manim and Remotion scenes, and every validator gate. All are in the [Drive folder](https://drive.google.com/drive/folders/1PerrGTGjHR81PJK7wCQWOuo1UbLw-vji).

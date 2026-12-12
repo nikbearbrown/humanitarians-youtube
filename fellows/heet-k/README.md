@@ -1,5 +1,7 @@
 # Heet K.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Medhavy  
 **Project Manager:** [Jash S.](../jash-s/)  
@@ -7,10 +9,13 @@
 
 - **Group:** Medhavy. PM [Jash S.](../jash-s/) from Week 16; [Clafacio L.](../clafacio-l/) Weeks 4–15.
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
+- **Weeks 26–27 batch:** [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) — the 14 QC&I videos
+- **Week 28 batch:** [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0)
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1f7r-1Iq3WEzqcWCu6B8TVNQvqt6fBLGo)
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared in every `claude-sri` beat sheet as `voice_kokoro`.
   See [voice note](#voice) below.
-- **Reporting period covered here:** 17 Aug – 22 Nov 2026
+- **Reporting period covered here:** 17 Aug – 13 Dec 2026
 
 ## What this folder is
 
@@ -43,6 +48,9 @@ live in Drive and are linked per week below, per the repo's
 | [2–8 Nov](./2026-11-05-topic-videos-and-skill/) | First QC&I videos, and a skill to generate more | Output and capability in one week, 10 hrs each. **Both held — not shared, not confirmed.** | [folder](./2026-11-05-topic-videos-and-skill/) | [log](./2026-11-05-topic-videos-and-skill/FRICTIONAL.md) |
 | [9–15 Nov](./2026-11-12-qci-videos-refined/) | 5 QC&I videos refined; skill continued | **Still in refinement and still held.** Refinement cost more than creation did — 11 hrs against 10. | [folder](./2026-11-12-qci-videos-refined/) | [log](./2026-11-12-qci-videos-refined/FRICTIONAL.md) |
 | [16–22 Nov](./2026-11-19-catalogue-segregated-and-videos/) | Catalogue segregated into sections; 5 new videos; automation skill planned | **Segregation and videos professor-confirmed.** The prompt-to-video skill is planned, not built. | [folder](./2026-11-19-catalogue-segregated-and-videos/) | [log](./2026-11-19-catalogue-segregated-and-videos/FRICTIONAL.md) |
+| [23–29 Nov](./2026-11-26-automation-skill-built/) | **Physics-topic automation skill built** — input the topic, get a video — plus ~7 QC&I videos | Skill and videos confirmed by the professor, verbally in the team sync. The Week 25 plan built in one week. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-11-26-automation-skill-built/) | [log](./2026-11-26-automation-skill-built/FRICTIONAL.md) |
+| [30 Nov – 6 Dec](./2026-12-03-fourteen-shorts-published/) | ~7 more videos made using the skill; the 14-video batch uploaded | **Published.** Confirmed by the professor, verbally in the team sync. First production run of the new capability. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-12-03-fourteen-shorts-published/) | [log](./2026-12-03-fourteen-shorts-published/FRICTIONAL.md) |
+| [7–13 Dec](./2026-12-10-spin-angular-momentum/) | **Spin & Angular Momentum** — a second topic through the automation skill; videos analysed, uploaded, and the skill refined on what the run showed | **Published and self-reviewed. No external confirmation claimed.** First week where output fed back into the tool. | [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) · [folder](./2026-12-10-spin-angular-momentum/) | [log](./2026-12-10-spin-angular-momentum/FRICTIONAL.md) |
 
 ## `sri-explainer` — chapter-to-video skill
 
@@ -74,6 +82,27 @@ Honest exception: the Medhavy logo-reel beat sheet carries an ElevenLabs
 `voice_id`, not a Kokoro voice — the brand stings predate the Kokoro-only rule.
 Recorded as-is rather than retro-edited.
 
+## Weekly submission format (from Week 27, 30 Nov 2026)
+
+From the week of 30 Nov – 6 Dec 2026 onward, each week's folder README is the
+dated weekly report and carries all of the following at the top:
+
+1. A **dated report** under my name — Heet K.
+2. **Project** (Medhavy) and **Project Manager** ([Jash S.](../jash-s/)).
+3. **What I did that week**, with **links to the actual work** — a pull request
+   diff, a file, a deliverable, or a published video — not descriptions alone.
+4. **Presentation slides**, or an explicit note on presentation. My work is
+   published YouTube video rather than slide material, so I do not present it
+   to the group — it is reviewed with the professor in the weekly team meeting,
+   and the videos themselves are the deliverable. Each week states this rather
+   than leaving the field blank.
+5. The Shorts link, [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts),
+   where all published video is uploaded.
+
+[Week 27](./2026-12-03-fourteen-shorts-published/) is the first week in this
+format. Earlier folders carry items 2, 3 and 5; items 1 and 4 begin at Week 27
+and are not backdated onto weeks they did not apply to.
+
 ## Hours and renewal
 
 - [Weekly hours](HOURS.md)
@@ -81,8 +110,8 @@ Recorded as-is rather than retro-edited.
 
 ## Scope and notes
 
-- **Period.** This package covers 17 Aug – 18 Oct 2026. Weeks 4–11 are referenced in the
-  weekly reports but predate it.
+- **Period.** This package covers 17 Aug – 13 Dec 2026 (Weeks 14–28). Weeks 4–11 are
+  referenced in the weekly reports but predate it.
 - **Attribution.** The Week 18–20 reports credit "the skill I created" for the branding.
   The skill is [`logo-motion`](./2026-10-01-intro-outro-brutalist-pass/#attribution--correcting-the-weekly-reports),
   an existing brutalist.art skill. The one skill authored here is
@@ -94,6 +123,13 @@ Recorded as-is rather than retro-edited.
 - **Dating.** Frictional entries written later than the week they describe say so at the top,
   per the [fellows standard](https://www.humanitarians.ai/fellows). Entries are appended, never
   rewritten; where a later entry corrects an earlier one, both stand.
+- **The physics-topic automation skill is still in progress.** Built in
+  [Week 26](./2026-11-26-automation-skill-built/), used in
+  [Week 27](./2026-12-03-fourteen-shorts-published/), refined in
+  [Week 28](./2026-12-10-spin-angular-momentum/) and still being worked on. It
+  is described across those folders rather than committed as a `SKILL.md`,
+  because it has not settled yet; it goes into the tree as a file, the way
+  [`sri-explainer`](./2026-08-24-sri-explainer-skill/SKILL.md) did, once it has.
 - **Confirmations** are as reported by the volunteer.
 
 Each work folder states what it holds and what it does not.

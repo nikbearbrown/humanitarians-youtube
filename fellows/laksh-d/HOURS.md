@@ -9,7 +9,8 @@ Reconstructed after each week from dated work records (commits, documents, messa
 | 9–15 Nov | [Project week 2: PPO agents, weekly pattern](2026-11-15-can-ppo-beat-yesterday/README.md) | 16.5 | [What PPO is, in plain words](2026-11-15-what-is-ppo/README.md) | 3.5 | 20.0 |
 | 16–22 Nov | [Project week 3: multi-week traffic, RL against HPA](2026-11-22-when-to-keep-spare-servers/README.md) | 16.0 | [When history misleads](2026-11-22-when-history-misleads/README.md) | 4.0 | 20.0 |
 | 23–29 Nov | [Project week 4: web traffic the agents never saw](2026-11-29-tested-on-web-traffic/README.md) | 16.0 | [When test data looks different](2026-11-29-when-test-data-looks-different/README.md) | 4.0 | 20.0 |
-| **To date** | | **82.0** | | **16.0** | **98.0** |
+| 30 Nov – 6 Dec | [Project week 5: calibrated servers, honest tests](2026-12-06-real-servers-honest-tests/README.md) | 16.0 | [Look at the test set only once](2026-12-06-test-set-once/README.md) | 4.0 | 20.0 |
+| **To date** | | **98.0** | | **20.0** | **118.0** |
 
 **Eng. hrs** is engineering, research and onboarding for the predictive autoscaling project. **Reporting hrs** is the weekly progress video, explainer production and documentation.
 
@@ -76,4 +77,16 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Research and planning: what makes a fair generalization test; next steps | 2.0 | rl-autoscaler README Plan |
 | PM communication | 1.0 | |
 | Progress video and topic explainer | 4.0 | week folders |
+| **Total** | **20.0** | |
+
+### 30 Nov – 6 Dec (project week 5)
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Calibrated servers: request cost from Huawei run times, boot delays of 0 to 6 minutes from cold-start data, retraining on Modal | 5.0 | [rl-autoscaler commit c1b4565](https://github.com/lakshdhamija/rl-autoscaler/commit/c1b4565) |
+| Rebuilt data: apps picked on training days only, a validation group, Huawei Cloud 2025 dataset | 4.0 | `scripts/prepare_huawei2025.py` |
+| Evaluation with confidence ranges, and a locked test that is logged | 2.0 | `scripts/evaluate.py` |
+| Experiments to improve the agent, and a check of where it does not win | 3.5 | `results/` |
+| Weekly RL meeting and preparation | 1.5 | [slides](2026-12-03-weekly-presentation/slides.html) |
+| Progress video and topic explainer, weekly report | 4.0 | week folders |
 | **Total** | **20.0** | |

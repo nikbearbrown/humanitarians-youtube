@@ -1,0 +1,607 @@
+{
+  "metadata": {
+    "slug": "claude-stem-cross-origin",
+    "title": "Cross-Origin Blocked",
+    "topic": "STEM & AI Architecture",
+    "purpose": "STEM & AI Architecture, Week 14 — what the Same-Origin Policy actually protects, what CORS is and is not, how it stacks with token auth and guardrails as defence in depth, and the misconception that gets endpoints breached: CORS is enforced by the browser, not by your server.",
+    "skill": "ai-explainer",
+    "channel": "claude-stem",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows and practitioners wiring a frontend to an AI backend",
+    "playlist": "STEM & AI Architecture",
+    "source": "Week 14: CORS, JWT & Securing Full-Stack AI Systems — 5-scene script, supplied 2026-12-09.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. The script asks for a 'massive red browser wall'; rendered as the terracotta accent on a labelled panel, never a browser's chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "OVERLAP: Week 8 (claude-stem-stateless-auth, 'The Stateful Bottleneck') already covered JWTs in depth — structure, stateless verification, no database lookup. The script's Scene 3 repeats that. It is compressed here into one short beat framed as an explicit callback, and the reel spends its length on CORS, which is new, and on the CORS-is-not-access-control failure, which is the one that actually gets endpoints breached.",
+    "authoring_note": "ThreeStageBand spark lines ≤18 chars HARD (Week 13 shipped two at 21-22 and the payload chip overlapped them in portrait). readyLine/failLine ≤40. Pattern order: Ask, Writer, Compare, Code, Band, Compare, Code, Ask, Outro — no consecutive repeats.",
+    "tags": [
+      "CORS",
+      "same-origin policy",
+      "JWT",
+      "web security",
+      "defense in depth",
+      "full-stack",
+      "AI security",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-09T19:59:12",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 24,
+      "narration_text": "Hi, I am Onkar Bhujbal. Every full-stack developer meets the red C.O.R.S. error about four minutes after connecting a frontend to a backend. It reads like the browser is obstructing you. It is actually protecting somebody — and understanding who, and from what, is the difference between configuring it and disabling it. Today: cross-origin rules, tokens, and what each layer is genuinely responsible for.",
+      "new_visual_element": "Cold open — the error everyone disables",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'reading the policy…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — who the block was for"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: CROSS-ORIGIN BLOCKED"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "STEM & AI Architecture",
+            "segment": "Cross-Origin Blocked",
+            "command": "My dashboard can't reach my API. Stack Overflow says set allow_origins to star. Should I?",
+            "runningText": "reading the policy…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "the block is not about your server",
+              "it is about every other tab your user has open",
+              "CROSS-ORIGIN BLOCKED."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-10T00:41:39.388142+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 21.14,
+      "render_duration_s": 21.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "C.O.R.S. is not a lock on your server. It is a rule your user's browser agrees to follow — which means it defends your users, and does nothing whatsoever about an attacker who is not using a browser.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'CORS protects the server.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'server' goes terracotta, deletes, retypes as 'browser'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "CORS protects the server.\nIt is enforced somewhere else.",
+            "triggerWords": "server",
+            "replacementWords": "browser",
+            "seed": "cross-origin-2026-12-09",
+            "fontSize": 88,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-10T00:42:59.187899+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are true sentences: 'CORS protects the server.' (the belief) and, corrected, 'CORS protects the browser.' (the mechanism). Line 2 holds for either and points at B05.",
+      "actual_duration_s": 11.8,
+      "render_duration_s": 11.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — WHAT IT PROTECTS",
+      "lane": "remotion",
+      "estimated_duration_s": 26,
+      "narration_text": "By default a browser enforces the Same-Origin Policy: a page served from one origin cannot read the response from another. Picture what you lose without it. You are signed in to an internal tool, you open an unrelated tab, and that page quietly issues a request to your internal A.P.I. — with your cookies attached, because the browser sends them. It reads the response and ships it somewhere. The Same-Origin Policy is what stops it reading that reply.",
+      "new_visual_element": "The tab you did not open on purpose",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: the hostile page's request"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'with your cookies attached', the credentialed request highlights terracotta IN PLACE"
+          },
+          {
+            "at": 0.38,
+            "event": "note lands beneath: the browser attaches them; the user did nothing"
+          },
+          {
+            "at": 0.52,
+            "event": "right panel reveals the policy that stops the read"
+          },
+          {
+            "at": 0.74,
+            "event": "ink stamp lands: RESPONSE WITHHELD"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "A tab you forgot was open.",
+            "leftLabel": "evil-site.example",
+            "leftText": "fetch(\"https://bank-ai.internal/accounts\",\n      { credentials: \"include\" })\n  .then(r => r.json())\n  .then(send_to_attacker)",
+            "leftHot": "{ credentials: \"include\" }",
+            "hotNote": "your session cookie rides along — the browser attaches it",
+            "rightLabel": "SAME-ORIGIN POLICY",
+            "code": "# the request may still be SENT.\n# the response is not readable.\n\nBlocked by CORS policy:\n  No 'Access-Control-Allow-Origin'\n  header is present.\n\n# the script never sees the data.",
+            "stampText": "RESPONSE WITHHELD",
+            "stampBlocked": false,
+            "stampSub": "the policy governs who may READ the reply, not who may send"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-10T00:44:34.616510+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "Precision added over the script: the Same-Origin Policy restricts READING the response. A simple cross-origin request is often still dispatched and can still cause a side effect on the server — which is why CSRF protection is a separate concern from CORS. Stated in the VO and on the right panel.",
+      "actual_duration_s": 23.1,
+      "render_duration_s": 23.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — WHO IS ASKING (callback)",
+      "lane": "remotion",
+      "estimated_duration_s": 21,
+      "narration_text": "Once the browser permits the connection, the server still has to know who is calling. That is the token layer — and I gave it a whole video in Week eight, so the short version: a signed badge the frontend sends on every request, which any service can verify on its own, with no database lookup. The important part for today is that this is a different job from C.O.R.S., done by a different layer, defending against a different attacker.",
+      "new_visual_element": "The header that answers 'who'",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the request header reveals — the Bearer token"
+          },
+          {
+            "at": 0.55,
+            "event": "the three segments decode beneath it"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: verified locally, no lookup"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "the token layer — see Week 8",
+            "code": "GET /dashboard/summary\nAuthorization: Bearer eyJhbGci...OTk.c2ln\n\n  header    { \"alg\": \"HS256\" }\n  payload   { \"sub\": \"onkar\",\n              \"exp\": 1796... }\n  signature verified with the key\n\n# no session table. no lookup.\n# CORS said WHICH PAGE may read.\n# this says WHO is asking.",
+            "sparkLine": "A different question entirely."
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-10T00:45:28.426326+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Deliberately compressed. Week 8's reel (claude-stem-stateless-auth) is the long version and is named out loud so the overlap reads as continuity rather than repetition.",
+      "actual_duration_s": 21.38,
+      "render_duration_s": 21.416666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — DEFENCE IN DEPTH",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Stack them and each layer has one job it alone can do. The origin check decides which page is allowed to read your responses. The token check decides which caller is allowed to reach the endpoint at all. And the guardrail decides whether what the model just produced is fit to leave the building. Three different attackers, three different defences. None of them substitutes for another.",
+      "new_visual_element": "Three rings, each with one job",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the request token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 ORIGIN CHECK lights"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 TOKEN CHECK lights"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 THE GUARDRAIL lights"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: three attackers, three defences"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "One job each.",
+            "payloadLabel": "a request",
+            "readyLine": "three attackers, three defences",
+            "stages": [
+              {
+                "index": "01",
+                "name": "ORIGIN CHECK",
+                "detail": "which page may read the response"
+              },
+              {
+                "index": "02",
+                "name": "TOKEN CHECK",
+                "detail": "which caller may reach the endpoint"
+              },
+              {
+                "index": "03",
+                "name": "THE GUARDRAIL",
+                "detail": "whether the output is fit to leave"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-10T00:46:52.480912+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.26,
+      "render_duration_s": 19.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 29,
+      "narration_text": "So here is the misunderstanding that gets endpoints breached. People configure C.O.R.S. and believe the A.P.I. is now locked down. It is not. The Same-Origin Policy is enforced by the browser, voluntarily, because browsers implement the spec. Curl does not. A Python script does not. Another server does not. Every one of them ignores your allow-list entirely and gets a perfectly normal two hundred. Your origin list protects your users from a hostile tab. The only thing protecting the endpoint itself is the token check — so if that is missing, a tight C.O.R.S. policy has changed nothing at all.",
+      "new_visual_element": "The same endpoint, two clients",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: the browser, refused"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'curl does not', the shell response highlights terracotta IN PLACE"
+          },
+          {
+            "at": 0.4,
+            "event": "note lands beneath: same endpoint, same allow-list, 200 OK"
+          },
+          {
+            "at": 0.54,
+            "event": "right panel reveals the layer that actually refuses it"
+          },
+          {
+            "at": 0.74,
+            "event": "terracotta stamp lands: NOT A LOCK"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "Same server. Two callers.",
+            "leftLabel": "FROM A BROWSER TAB",
+            "leftText": "fetch(\"/api/claims\")\n  -> Blocked by CORS policy\n\n$ curl https://api/claims\n  -> 200 OK  [ full payload ]",
+            "leftHot": "-> 200 OK  [ full payload ]",
+            "hotNote": "same endpoint, same allow-list — curl never asked the browser",
+            "rightLabel": "WHAT ACTUALLY REFUSES",
+            "code": "$ curl https://api/claims\n  -> 401 Unauthorized\n\n# because of THIS, not CORS:\n@app.get(\"/api/claims\")\ndef claims(user = Depends(verify_token)):\n    ...\n\n# CORS is advice to browsers.\n# auth is a decision by you.",
+            "stampText": "NOT A LOCK",
+            "stampBlocked": true,
+            "stampSub": "an allow-list no non-browser client has ever consulted"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-10T00:48:29.544989+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. The script's Scene 2 says whitelisting the origin keeps the API 'locked down against unauthorized cross-site traffic', which is the exact misconception. CORS is enforced client-side by conforming browsers; any non-browser client ignores it. This is the single most consequential thing in the reel, so it gets the longest beat.",
+      "actual_duration_s": 34.06,
+      "render_duration_s": 34.083333333333336,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 19,
+      "narration_text": "So name your origins explicitly, sign your tokens, and never leave a wildcard in production. And remember which of those two lines is actually holding the door — because only one of them is being enforced on your side of the wire.",
+      "new_visual_element": "The config the viewer writes",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the wildcard reveals first, struck out"
+          },
+          {
+            "at": 0.5,
+            "event": "the explicit origin list lands"
+          },
+          {
+            "at": 0.78,
+            "event": "the last note lands — which line is load-bearing"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "main.py",
+            "code": "# allow_origins=[\"*\"]      <- never\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.DASHBOARD_ORIGIN],\n    allow_credentials=True,\n    allow_methods=[\"GET\", \"POST\"],\n)\n\n# TASK: never wildcard your security.\n\n# This protects your USERS.\n# Depends(verify_token) protects the API.",
+            "sparkLine": "Two lines. Two different jobs."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-10T00:49:21.643917+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "`allow_origins=[\"*\"]` with `allow_credentials=True` is additionally rejected by the spec — browsers refuse the combination outright. The beat shows the wildcard commented out rather than teaching it.",
+      "actual_duration_s": 12.67,
+      "render_duration_s": 12.708333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 21,
+      "narration_text": "Here is the prompt worth running against your own A.P.I. Ask a model which of your endpoints would return real data to a plain curl request with no token and no origin header at all. Everything it lists is an endpoint you believed C.O.R.S. was guarding.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "STEM & AI Architecture",
+            "segment": "Cross-Origin Blocked",
+            "command": "Here are my routes and my CORS config. Which endpoints would return real data to a plain curl request with no token and no Origin header — and which are genuinely refused server-side?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-10T00:51:21.290049+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 14.7,
+      "render_duration_s": 14.708333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-09T19:59:12"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 11,
+      "narration_text": "Respect the browser's rules, sign your tokens — and never mistake advice to a browser for a lock on a door. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Cross-Origin Blocked",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · STEM & AI Architecture · Week 14",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-10T00:52:00.673760+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 9.17,
+      "render_duration_s": 9.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-09T19:59:12"
+      }
+    }
+  ]
+}

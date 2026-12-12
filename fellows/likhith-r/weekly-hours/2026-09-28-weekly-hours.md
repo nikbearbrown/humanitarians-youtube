@@ -16,3 +16,5 @@
 | **Total** | **23** | **12 Graph Databases + 9 AWS Bedrock + 2 final masters** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-09-28-weekly-report-backfill/REPORT.md)

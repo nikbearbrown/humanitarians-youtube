@@ -1,5 +1,7 @@
 # Anjana S N.
 
+**Agreement end date (per Fellows roster):** February 17, 2027
+
 **Role:** AI Engineer  
 **Project:** Mycroft  
 **Project Repo:** [Mycroft — ECIS](https://github.com/nikbearbrown/mycroft/tree/main/projects/ecis)    
@@ -85,7 +87,13 @@ ECIS turns that language into structured intelligence, not by trusting a single 
 * `2026-11-27-ecis-explained/` — ecis explained (2026-11-27)
 * `2026-11-27-finetuning-explainer/` — finetuning explainer (2026-11-27)
 * `2026-11-27-weekly-work-progress/` — weekly work progress (2026-11-27)
-
+* `2026-12-04-ecis-explained/` — ecis explained (2026-12-04)
+* `2026-12-04-encoder-decoder-explainer/` — encoder decoder explainer (2026-12-04)
+* `2026-12-04-weekly-work-progress/` — weekly work progress (2026-12-04)
+* `2026-12-11-ecis-explained/` — ecis explained (2026-12-11)
+* `2026-12-11-rl-explainer/` — rl explainer (2026-12-11)
+* `2026-12-11-weekly-work-progress/` — weekly work progress (2026-12-11)
+  
 ## Frictional log
 
 Every work subfolder here carries its own `FRICTIONAL.md` — a dated record of the process

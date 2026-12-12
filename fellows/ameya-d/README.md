@@ -1,5 +1,7 @@
 # Ameya Deshmukh, Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** February 1, 2027
+
 **Role:** Quantitative Research Contributor / AI Engineer
 **Project:** Charity Navigator Donor Assistant (Measured RAG), plus the explainer-film series that teaches it
 **Project Manager:** Sanjana Rao

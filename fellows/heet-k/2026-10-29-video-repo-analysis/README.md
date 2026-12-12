@@ -1,7 +1,8 @@
 # Analysing the 200+ video repository
 
 - **Week:** 26 Oct – 1 Nov 2026 (Week 22)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** [Jash S.](../../jash-s/)
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Status:** analysis complete; it fed directly into the
   [following week's videos and skill](../2026-11-05-topic-videos-and-skill/).

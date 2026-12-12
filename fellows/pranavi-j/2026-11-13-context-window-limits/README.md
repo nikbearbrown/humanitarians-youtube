@@ -13,8 +13,8 @@ fully generic/hypothetical illustrations. See `FACTCHECK.md` and `SOURCES.md`.
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/ContextWindowLimits_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/ContextWindowLimits_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/ContextWindowLimits_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1zIPUiysMke3qQD92xd71ZpKLnA6rS-G6)
+- Vertical (4K 9:16): `deliverables/vertical/ContextWindowLimits_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1o72io5TTJ6knbLI0DO1bBAF0BGWJBBQI)
 
 This video teaches a reusable 3-question test — **Count the Tokens / Share the Pool / Watch the
 Edge** — for reasoning about a model's context window: a fixed token budget (not a character or

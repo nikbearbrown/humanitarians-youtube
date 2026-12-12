@@ -1,7 +1,8 @@
 # First videos built on the confirmed branding
 
 - **Week:** 12–18 Oct 2026 (Week 20)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Collaborator:** the two new videos were made jointly with [Varun N.](../../varun-n/). The intro/outro they use are my own solo work.
 - **Status:** **published to YouTube.** Shared with the team and the professor — not reviewed, not approved.
 - **Evidence:** four published Shorts, linked below.

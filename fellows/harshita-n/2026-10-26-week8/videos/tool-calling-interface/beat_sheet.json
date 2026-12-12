@@ -1,0 +1,491 @@
+{
+  "metadata": {
+    "slug": "tool-calling-interface",
+    "title": "Tool-Calling: Why Agents Need a Different Interface Than Chatbots",
+    "topic": "Tool-calling means a model doesn't just generate text — it can call real functions (search the web, run code, check a calendar, query a database) and use the real result to keep going, sometimes across several steps before ever replying. A plain chat bubble can't clearly represent multiple real steps, each with its own input and result, so agent interfaces need a different structure: visibility into which tool was called, what parameters were used, what came back, and whether it worked. Not every action deserves equal scrutiny — low-stakes actions (search, read) can proceed automatically, while consequential actions (send, delete, purchase) need an explicit approval gate. This is why an agent isn't a chatbot with extra steps: it needs action logs, status indicators, and sometimes parallel/branching displays — a different information architecture than a linear conversation.",
+    "purpose": "ai-explainer — ~3min cut (8 beats), 16:9 landscape. Technical topic (tool-calling / function-calling as a real model capability) — accuracy checked against standard, stable, well-established agent/tool-use practice. See FACTCHECK.md. Per explicit user request, prioritizes visual polish and Gate V density: 5 of 8 beats are new, richly-detailed Manim diagrams built big and 2D (not thin rows), learning the sizing/pacing lesson from this channel's rag-honest-answers reel.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — tool-calling explained accurately as a real model capability, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (tool-calling / function-calling is standard, well-established terminology across every major model provider's documentation and the agent-design literature). No specific product, vendor, or API is named. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 landscape — matches rag-honest-answers and temperature-and-ux's landscape base."
+    },
+    "total_estimated_duration_seconds": 165,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 2:45 against the ~3min ask.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk cold open: the framing question",
+      "WHAT TOOL-CALLING ACTUALLY IS — model-fans-out-to-tools diagram",
+      "WHY A CHAT BUBBLE BREAKS DOWN — the crammed-bubble diagram",
+      "WHAT AGENT INTERFACES NEED TO SHOW — the structured action-card diagram",
+      "THE APPROVAL PROBLEM — the two-lane approval-gate diagram",
+      "WHY THIS ISN'T JUST EXTRA STEPS — chatbot vs. job-log contrast diagram",
+      "TAKEAWAY — 'a chatbot has a conversation, an agent has a job to do'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 2,
+      "remotion_new": 0,
+      "manim_new": 5,
+      "body_total": 8,
+      "note": "Gate L run before drafting (2026-11-20): searched 'tool calling function call diagram', 'agent action log status indicator UI', 'approval gate consequential action low stakes high stakes', 'chat bubble breaks down multi-step', 'parallel branching agent steps diagram'. Also checked 'human-in-the-loop' (same persona/channel) directly — it uses real, already-registered SkillTeardownMechanism/FormACard/FormBCard/MedhavyTwoColumnCard for argumentative beats, plus one reel-local Manim scene (B04_HumanInLoopDiagram) for its own 3-step checkpoint flow. None of these is a generic, reusable tool-calling/agent-interface component — the SkillTeardownMechanism leads and all other hits (CwcFanOutFlow, CwcSkillCallMechanism, ThemeFactoryConsentGate, etc.) are reel-local bespoke diagrams built for unrelated prior content. Genuine miss, not reuse. Per the user's explicit request ('pay extra attention to visual polish and Gate V density... widen/enhance any new component layouts'), 5 of 7 body beats (B01-B05) are new, intentionally rich Manim diagrams: a tool-calling fan-out/fan-in mechanism, a crammed chat-bubble failure mode, a structured 4-field action card, a two-lane approval-gate diagram, and a chatbot-vs-job-log information-architecture contrast. Learned from rag-honest-answers' own underfill defects: all 5 scenes here use BIG 2D-spread node layouts (chip scale ~2.5-2.9 wide, 0.7-1.4 tall, matching human-in-the-loop's own benchmark) and front-loaded builds (full diagram assembled in the first few seconds, then a long static hold) rather than a thin single row that assembles slowly. Only B06 (takeaway) uses FormACard text. B00 is ClaudeComposerAsk (cold open), B07 is ClaudeTitleOutro (close)."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 5 new Manim scenes live in scenes.py (B01_ToolCallingMechanism, B02_ChatBubbleOverflow, B03_AgentActionCard, B04_ApprovalGateDiagram, B05_InfoArchitectureContrast) — all pass Gate A static pre-flight clean on first check. All tool names, parameters, and results are generic schematic placeholders (search_web(), 'query: ...', '3 matches returned', 'step A/B/C') — no invented real file names, real retrieved content, or real product names anywhere. The 'graphic' key is deliberately a TOP-LEVEL sibling of 'shot' on every GRAPHIC beat (not nested inside shot) — nesting it inside shot was a real bug caught and fixed on rag-honest-answers that silently skipped the whole Manim render stage. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-20T16:00:37",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 12,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: why do agents need a different interface than chatbots? It comes down to what the model is actually doing while it works.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the 'what the model is doing' reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why do agents need a different interface than chatbots?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Tool-Calling: Why Agents Need a Different Interface Than Chatbots",
+            "runningText": "checking what the model is actually doing…",
+            "output": [
+              "It comes down to one thing —",
+              "the model isn't just replying,",
+              "it's calling real tools mid-task."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-20T23:40:23.477077+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 12.16,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-20T16:00:37"
+      },
+      "render_duration_s": 12.166666666666666
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT TOOL-CALLING ACTUALLY IS",
+      "estimated_duration_s": 31,
+      "narration_text": "Tool-calling means the model doesn't just generate text. It can call a real function — search the web, run a piece of code, check a calendar, query a database — and then use whatever comes back to keep going. It isn't guessing what a search result might plausibly say. It's actually making the call, reading the real result, and continuing the task with that real information sitting in front of it, sometimes for several steps in a row before it ever replies to you.",
+      "new_visual_element": "Bowtie diagram: MODEL fans out to 3 real tool calls, each returns a result, converging into a CONTINUES chip",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "MODEL chip fades in on the left"
+          },
+          {
+            "at": 0.2,
+            "event": "three arrows fan out to SEARCH THE WEB / RUN CODE / CHECK CALENDAR chips"
+          },
+          {
+            "at": 0.4,
+            "event": "three arrows converge back from the tools into a CONTINUES WITH REAL DATA chip on the right, labeled 'call' / 'result'"
+          },
+          {
+            "at": 0.6,
+            "event": "captions: 'not guessing what a result might say — actually making the call'"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'sometimes several real steps before it ever replies'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 26.03,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:00:37"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_ToolCallingMechanism",
+        "production_viz": {
+          "label": "it's not just generating text",
+          "mechanic": "MODEL fans out to 3 schematic tool chips and back into a CONTINUES chip — a bowtie shape, wide and tall",
+          "note": "Gate L confirmed no generic reusable tool-calling component — built new, schematic only (no invented tool names, parameters, or results). Deliberately built big/2D per the user's visual-polish request and the underfill lesson from rag-honest-answers."
+        }
+      },
+      "render_duration_s": 26.041666666666668
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY A CHAT BUBBLE BREAKS DOWN",
+      "estimated_duration_s": 28,
+      "narration_text": "Here's where a plain chat bubble starts to break down. A paragraph can't clearly show, 'I searched for this, found that, then calculated something else, then checked one more thing before answering.' Multiple real steps, each with its own input and its own separate result, don't fit cleanly inside one block of prose read top to bottom. They need a different visual structure than a sentence — something closer to a log than a reply.",
+      "new_visual_element": "A single speech bubble, cramped with jammed text lines, with 3 separate real steps trying to converge into it from different angles — a strain badge pops",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a big speech bubble shape draws in, with 5 tightly-packed generic text-line strokes crammed inside it"
+          },
+          {
+            "at": 0.3,
+            "event": "three small step chips ('searched for this', 'found that', 'calculated something else') fade in around the bubble, each with an arrow pointing into it"
+          },
+          {
+            "at": 0.55,
+            "event": "a terracotta strain badge ('!') pops near the bubble's edge"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'one block of prose can't hold three separate real steps'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 25.15,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:00:37"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_ChatBubbleOverflow",
+        "production_viz": {
+          "label": "a chat bubble wasn't built for this",
+          "mechanic": "one crammed speech-bubble shape with 3 schematic step-chips converging into it and a strain/warning badge",
+          "note": "Gate L confirmed no reusable component — built new, deliberately visual (not literal UI) per ILLUSTRATE LAW."
+        }
+      },
+      "render_duration_s": 25.166666666666668
+    },
+    {
+      "beat_id": "B03",
+      "act": "WHAT AGENT INTERFACES NEED TO SHOW",
+      "estimated_duration_s": 23,
+      "narration_text": "What an agent interface actually has to show is specific: which tool got called, what parameters it was called with, what came back from that call, and whether it actually worked or quietly failed. That's visibility into the process itself, not just a tidy final answer at the end with every real step that got it there hidden behind the curtain.",
+      "new_visual_element": "One big structured card with 4 labeled rows: TOOL CALLED / PARAMETERS / RESULT / STATUS — the resolved opposite of B02's crammed bubble",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a large bordered card draws in"
+          },
+          {
+            "at": 0.15,
+            "event": "row 1 fades in: 'TOOL CALLED' → 'search_web( )'"
+          },
+          {
+            "at": 0.3,
+            "event": "row 2 fades in: 'PARAMETERS' → 'query: \"…\"'"
+          },
+          {
+            "at": 0.45,
+            "event": "row 3 fades in: 'RESULT' → '3 matches returned'"
+          },
+          {
+            "at": 0.6,
+            "event": "row 4 fades in: 'STATUS' → a terracotta checkmark badge, 'SUCCESS'"
+          },
+          {
+            "at": 0.85,
+            "event": "caption: 'visibility into the process, not just the final answer'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 21.01,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:00:37"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_AgentActionCard",
+        "production_viz": {
+          "label": "four things an agent interface must show",
+          "mechanic": "one large 4-row structured card, each row a label + schematic value chip",
+          "note": "Gate L confirmed no reusable component — built new. Generic placeholder values only (search_web(), '3 matches returned') — no real product or invented statistic."
+        }
+      },
+      "render_duration_s": 21.041666666666668
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE APPROVAL PROBLEM",
+      "estimated_duration_s": 29,
+      "narration_text": "And not every action deserves the same amount of scrutiny. Running a search, reading a calendar, checking a file — that's low-stakes, let it happen without asking. Sending a message, deleting something, making a purchase on your behalf — that's genuinely consequential, and it needs a real pause before it goes through. The interface has to clearly tell those two kinds apart, and gate the second kind every single time, not just when it happens to remember to.",
+      "new_visual_element": "Two stacked lanes: low-stakes actions flow straight through to a checkmark; high-stakes actions hit a dashed 'pause — approve?' gate",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "top lane: 'LOW-STAKES' label, three action chips (search / read calendar / check a file) flow through arrows to a terracotta checkmark — 'proceeds automatically'"
+          },
+          {
+            "at": 0.35,
+            "event": "bottom lane: 'HIGH-STAKES' label, three action chips (send / delete / purchase) flow through arrows into a dashed 'PAUSE — APPROVE?' gate"
+          },
+          {
+            "at": 0.65,
+            "event": "a dashed divider draws between the two lanes"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'the interface has to tell those two kinds apart, every time'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 26.43,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:00:37"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_ApprovalGateDiagram",
+        "production_viz": {
+          "label": "not every action gets the same gate",
+          "mechanic": "two horizontal lanes, low-stakes flowing through vs. high-stakes hitting a dashed approval gate",
+          "note": "Gate L confirmed no reusable component — built new, visually distinct from (not copied from) human-in-the-loop's own single 3-step checkpoint diagram."
+        }
+      },
+      "render_duration_s": 26.458333333333332
+    },
+    {
+      "beat_id": "B05",
+      "act": "WHY THIS ISN'T JUST EXTRA STEPS",
+      "estimated_duration_s": 24,
+      "narration_text": "This is why an agent isn't just a chatbot with a few extra steps bolted onto it. It needs an actual action log the user can scan, status indicators for every single step along the way, and sometimes parallel or branching displays when more than one thing is genuinely happening at once. That's a fundamentally different information architecture than one simple back-and-forth conversation thread.",
+      "new_visual_element": "Side-by-side contrast: a linear stacked chatbot conversation vs. an agent's branching, status-tracked job log",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a vertical divider draws down the middle"
+          },
+          {
+            "at": 0.15,
+            "event": "left side: 'CHATBOT' label, a single column of stacked message chips — 'a conversation'"
+          },
+          {
+            "at": 0.45,
+            "event": "right side: 'AGENT' label, one 'task starts' chip branching into 3 parallel tracked steps — 'a job, tracked step by step'"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'a fundamentally different information architecture'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.17,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:00:37"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_InfoArchitectureContrast",
+        "production_viz": {
+          "label": "not a conversation, a job log",
+          "mechanic": "left: linear stacked chat column. right: one root branching into 3 parallel tracked steps",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "render_duration_s": 24.208333333333332
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 16,
+      "narration_text": "A chatbot has a conversation. An agent has a job to do. And showing how it's actually doing that job — not just handing you the finished result at the very end — is the real interface design problem underneath all of this.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'A chatbot has a conversation.'"
+          },
+          {
+            "at": 0.2,
+            "event": "line 2 types in: 'An agent has a job to do.'"
+          },
+          {
+            "at": 0.4,
+            "event": "line 3 types in: 'And showing how it's actually'"
+          },
+          {
+            "at": 0.58,
+            "event": "line 4 types in: 'doing that job —'"
+          },
+          {
+            "at": 0.74,
+            "event": "line 5 types in: 'not just the finished result —'"
+          },
+          {
+            "at": 0.9,
+            "event": "line 6 types in: 'is the real interface design problem.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "A chatbot has a conversation.",
+              "An agent has a job to do.",
+              "And showing how it's actually",
+              "doing that job —",
+              "not just the finished result —",
+              "is the real interface design problem."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-20T23:44:07.094164+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 13.93,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T16:00:37"
+      },
+      "render_duration_s": 13.958333333333334
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 5,
+      "narration_text": "Tool-Calling: Why Agents Need a Different Interface Than Chatbots. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Tool-Calling: Why Agents Need a Different Interface Than Chatbots",
+            "slug": "tool-calling-interface"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-20T23:44:39.650165+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 5.42,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-20T16:00:37"
+      },
+      "render_duration_s": 5.458333333333333
+    }
+  ]
+}

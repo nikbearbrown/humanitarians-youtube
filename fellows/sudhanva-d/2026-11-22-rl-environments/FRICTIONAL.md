@@ -3,7 +3,8 @@
 ## 1. RL Environments project update: "Why QMIX Collapsed, and Why Sample over Greedy?"
 
 Week-5 update on the ant-foraging code, now in
-[Nenyax-AI/team-work](https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments/ant-foraging):
+[Nenyax-AI/team-work](https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments/ant-foraging)
+(public mirror: [sdevanathan96/ant-head-rl-research](https://github.com/sdevanathan96/ant-head-rl-research)):
 why QMIX collapsed and how two settings fixed it, why final scores are now sampled, and how the
 retuned value-based learners compare with PPO.
 
@@ -31,12 +32,12 @@ ant-foraging code, and what our logs show when the copy is synced too often.
 
 # Work Done This Week: RL Environments
 
-**New home** (`384d0c9`, `f46147a`). The project moved to `Nenyax-AI/team-work`
+**New home** (`384d0c9`, `f46147a`; mirror [`a5f0789`](https://github.com/sdevanathan96/ant-head-rl-research/commit/a5f078953057e63b525e45819bb3e1a0c78db59f), [`50625c1`](https://github.com/sdevanathan96/ant-head-rl-research/commit/50625c1b162936ca28c60190a40125a26a4e7b8d)). The project moved to `Nenyax-AI/team-work`
 (`projects/learning-environments/ant-foraging`, branch `ant-head-research`). `WORK_PROGRESS.md`
 maps the old commit IDs to the new ones. The evaluation files of every run, plus ten models, are
 committed under `results/fix-compare/`.
 
-**Why QMIX collapsed** (`8d85f5f`). The value-based learners now log the TD prediction and
+**Why QMIX collapsed** (`8d85f5f`; mirror [`2258ac9`](https://github.com/sdevanathan96/ant-head-rl-research/commit/2258ac9a4f30e264029ad6233646318588557a5b)). The value-based learners now log the TD prediction and
 target, the gradient norm and QMIX's mixer weights. With the target network synced every 500
 updates, the team value estimate overshoots early: about 40 on the grid while the team scores
 0, and 865,716 in one free-world seed by 500k steps. Syncing every 2,000 updates and halving
@@ -44,7 +45,7 @@ the learning rate (2.5e-4) fixed it; in 11 screen runs with the slower sync, the
 never passed 10.5. The
 defaults are unchanged; the tuned runs pass these settings with `--set`.
 
-**Sampled scores** (`c9369a8`). Final models are now scored with every ant sampling its action
+**Sampled scores** (`c9369a8`; mirror [`ff348a7`](https://github.com/sdevanathan96/ant-head-rl-research/commit/ff348a7cac4ecb33d57d3e513b53079e012e9623)). Final models are now scored with every ant sampling its action
 as in training, with greedy scores alongside. Greedy play can deadlock when two holders split,
 and it understated free-world IPPO (9.59 sampled, 8.49 greedy). No ranking changed.
 

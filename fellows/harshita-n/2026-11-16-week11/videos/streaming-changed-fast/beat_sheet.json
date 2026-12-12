@@ -1,0 +1,488 @@
+{
+  "metadata": {
+    "slug": "streaming-changed-fast",
+    "title": "Why Streaming Responses Changed What 'Fast' Means",
+    "topic": "Streaming means a model sends each piece of its answer the moment it's generated, instead of sending the whole thing at once. This changed PERCEPTION of speed, not necessarily actual speed — the total generation time can be identical, but watching text appear continuously feels dramatically faster than a blank wait. This shifted expectations across products: a wait that used to feel normal now feels broken without visible progress. There's a real technical tradeoff — interfaces must render partial, incomplete data gracefully. And streaming isn't always the right call: structured output like JSON is hard to stream safely, since a half-received object isn't valid data.",
+    "purpose": "ai-explainer — ~2:32-3min cut (8 beats), 16:9 landscape. Technical topic (streaming generation as a real model/product mechanism) — accuracy checked against standard, stable, well-established practice. See FACTCHECK.md. Per explicit user request, prioritizes visual polish and Gate V density: 4 of 8 beats are new, richly-detailed Manim diagrams, and one beat (B02) directly reuses a real, already-registered component instead of building new, applying every layout lesson learned across this channel's seven most recent technical reels.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — streaming explained accurately as a real model/product mechanism, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (streamed/incremental generation is standard, well-established terminology across every major model provider's documentation). No specific product, vendor, or numeric latency figure is named (beat B02's reused component uses a generic, schematic elapsed time, not a real benchmark). See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 landscape — matches this channel's other recent technical reels, and matches the landscape LatencyStateCompare composition reused in B02."
+    },
+    "total_estimated_duration_seconds": 152,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 2:32 against the ~3min ask.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk cold open: the framing question",
+      "WHAT STREAMING ACTUALLY IS — token-by-token reveal diagram",
+      "WHY THIS CHANGED PERCEPTION, NOT SPEED — reused LatencyStateCompare (real component)",
+      "THE EXPECTATION SHIFT — before/now wait-tolerance contrast",
+      "THE TECHNICAL TRADEOFF — partial-data-looks-broken-or-not contrast",
+      "WHY SOME PRODUCTS SHOULDN'T STREAM — invalid half-JSON vs. wait-for-whole-object",
+      "TAKEAWAY — 'fast used to mean arrived, now it means I can see it arriving'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 3,
+      "remotion_new": 0,
+      "manim_new": 4,
+      "body_total": 8,
+      "note": "Gate L run before drafting (2026-11-21): searched for streaming/perceived-latency/partial-data diagram components. Also checked 'latency-is-design' and 'structured-output-ui' directly (both named by the user). GENUINE HIT, actually reused this time: 'LatencyStateCompare' (runtime/remotion/src/LatencyIsDesign.tsx) is a REAL, already-registered 16:9 (1920x1080) Remotion composition with a real zod schema and defaultProps (latencyStateCompareSchema: aLabel, aState['blank'|'stream'], bLabel, bState, bStreamWords[], elapsedLabel, note?) — built specifically to show two phones with a SYNCED elapsed clock, proving real latency is identical while on-screen experience (blank spinner vs. streaming words) diverges completely. That is EXACTLY this reel's B02 content ('why this changed perception, not actual speed'), so B02 reuses it directly via shot.remotion.pattern='LatencyStateCompare' rather than building a new Manim scene — the first beat across this channel's last seven reels to genuinely reuse a prior real component instead of building new. 'structured-output-ui' has no directly reusable streaming/JSON-validity component, but its B02 'guaranteed shape' theme informed B05's framing conceptually (not reused). 4 of 7 body beats (B01, B03, B04, B05) are new, intentionally rich Manim diagrams: a token-by-token reveal mechanism, a before/now expectation-tolerance contrast, a partial-data-looks-broken-or-not contrast, and an invalid-half-JSON vs. wait-for-whole-object contrast. Every new scene applies the layout lessons learned from this channel's seven most recent reels up front: single (never stacked) captions, to_edge(DOWN, buff=0.7)+ for bottom text, tags placed DOWN rather than RIGHT/LEFT off a node, no oversized decorative shapes near the title, decorative lines stopping at chip edges rather than passing through chip text, big 2D-spread node layouts sized generously from the start, and a fast front-loaded build followed by a long static hold. Only B06 (takeaway) uses FormACard text. B00 is ClaudeComposerAsk (cold open), B07 is ClaudeTitleOutro (close)."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 4 new Manim scenes live in scenes.py (B01_TokenByTokenReveal, B03_ExpectationShiftTimeline, B04_PartialDataHandling, B05_WhyNotToStreamJSON) — all pass Gate A static pre-flight clean on first check. B02 reuses the real LatencyStateCompare Remotion composition (NOT a Manim scene — shot.type REMOTION, lane 'remotion', shot.remotion.pattern='LatencyStateCompare') with reel-specific props: aLabel/bLabel describing the no-streaming vs. streaming apps, bStreamWords a short generic streamed phrase, elapsedLabel a schematic (not real-benchmark) shared time. All JSON fragments, table rows, and example words across the new Manim scenes are generic schematic illustrations, not claimed real data. This beat_sheet.json was generated via a Python script (not hand-typed JSON in the Write tool), continuing the fix for this session's own repeated 'graphic nested inside shot' bug — beat_plan.fill_plan was run immediately after writing and confirmed every B01/B03/B04/B05 beat prints method='manim' and B02 prints method='remotion' before proceeding to FACTCHECK.md. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-21T13:56:25",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 12,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: why did streaming responses change what 'fast' actually means? It comes down to the difference between being fast, and feeling fast.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the fast-vs-feels-fast reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why did streaming responses change what 'fast' actually means?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Why Streaming Responses Changed What 'Fast' Means",
+            "runningText": "checking the difference between fast and feeling fast…",
+            "output": [
+              "It comes down to one distinction —",
+              "being fast,",
+              "versus feeling fast."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-21T21:31:15.882400+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 13.06,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 13.083333333333334
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT STREAMING ACTUALLY IS",
+      "estimated_duration_s": 23,
+      "narration_text": "Streaming means the model doesn't generate the full answer and send it all at once. It sends each piece the moment it's actually generated — a few words, then a few more right behind them, displayed the instant they arrive — instead of making you wait for the entire thing to finish before any of it ever lands on your screen.",
+      "new_visual_element": "A MODEL chip emits word chips one at a time along a path into a SCREEN that accumulates them progressively",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a MODEL chip fades in on the left"
+          },
+          {
+            "at": 0.25,
+            "event": "small word chips ('Here's', 'what', 'I', 'found', '—') travel along an arrow toward a SCREEN"
+          },
+          {
+            "at": 0.5,
+            "event": "the SCREEN fills with accumulating text lines as the words arrive"
+          },
+          {
+            "at": 0.72,
+            "event": "caption: 'a few words, then a few more, shown the instant they arrive'"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict line: 'not one block landing all at once at the end'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_TokenByTokenReveal",
+        "production_viz": {
+          "label": "each piece, the moment it's made",
+          "mechanic": "MODEL chip feeding word chips progressively into an accumulating SCREEN — the core streaming mechanism",
+          "note": "Gate L confirmed no reusable component fits this specific mechanism beat — built new, schematic only."
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 19.01,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 19.041666666666668
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY THIS CHANGED PERCEPTION, NOT SPEED",
+      "estimated_duration_s": 27,
+      "narration_text": "Here's the part that actually matters: this changed perception, not real speed. The total time it takes the model to finish generating doesn't necessarily change at all — it can be the exact same number of seconds, start to finish. But watching text appear immediately, continuously, feels dramatically faster than staring at a blank screen for that same stretch of time, waiting for a single block of text to show up all at once.",
+      "new_visual_element": "Two phones side by side with a synced elapsed clock: one shows a blank spinner the whole wait, the other streams words in — both reach the identical elapsed time",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "both phone frames fade in, labeled 'WITHOUT STREAMING' and 'WITH STREAMING'"
+          },
+          {
+            "at": 0.15,
+            "event": "a synced elapsed-time clock starts ticking up identically on both"
+          },
+          {
+            "at": 0.3,
+            "event": "the left phone just shows a spinner the entire time; the right phone's words arrive progressively with a filling progress bar"
+          },
+          {
+            "at": 0.85,
+            "event": "both clocks land on the same final elapsed time, held"
+          }
+        ],
+        "remotion": {
+          "pattern": "LatencyStateCompare",
+          "props": {
+            "aLabel": "WITHOUT STREAMING",
+            "aState": "blank",
+            "bLabel": "WITH STREAMING",
+            "bState": "stream",
+            "bStreamWords": [
+              "Here's",
+              "what",
+              "I",
+              "found",
+              "for",
+              "you",
+              "—"
+            ],
+            "elapsedLabel": "0:05",
+            "note": "same total time — one feels instant, one feels stuck"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-11-21T21:48:19.535512+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.73,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:LatencyStateCompare",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 24.75
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE EXPECTATION SHIFT",
+      "estimated_duration_s": 24,
+      "narration_text": "This shifted expectations across every product that touched it, not just one. Before streaming existed, a five-second wait was completely normal — nobody blinked, nobody complained, that was just how it worked. Now, a blank loading screen for even two seconds feels broken, feels like something's actually wrong, because users have quietly been trained, product by product, to expect visible progress the entire time they're waiting.",
+      "new_visual_element": "Before/now contrast: a 5-second wait marked 'completely normal' vs. a 2-second blank wait marked 'feels broken'",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "left: 'BEFORE STREAMING' card shows '5s wait' with a calm checkmark, tagged 'completely normal'"
+          },
+          {
+            "at": 0.35,
+            "event": "right: 'NOW' card shows '2s blank' with a terracotta warning badge, tagged 'feels broken'"
+          },
+          {
+            "at": 0.65,
+            "event": "caption: 'trained, product by product, to expect visible progress'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'shorter wait — and it still feels worse'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_ExpectationShiftTimeline",
+        "production_viz": {
+          "label": "the same wait, judged differently",
+          "mechanic": "two schematic era-cards contrasting wait-duration and tolerance",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 26.01,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 26.041666666666668
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE TECHNICAL TRADEOFF",
+      "estimated_duration_s": 23,
+      "narration_text": "There's a real technical tradeoff underneath this. Streaming means the interface itself has to gracefully handle partial, incomplete data arriving in real time, piece by piece — rendering a half-finished sentence, or a half-built table with empty cells still waiting to fill in, in a way that reads clearly as 'still working, give it a second' instead of 'something just broke.'",
+      "new_visual_element": "The same half-finished table rendered two ways: jagged/abrupt with an X mark (reads as an error) vs. smooth with a pulsing cursor (reads as still working)",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "left: a half-filled table card cuts off abruptly with an X mark, tagged 'an abrupt cutoff, mid-row'"
+          },
+          {
+            "at": 0.35,
+            "event": "right: the same half-filled table ends with a pulsing cursor instead, tagged 'a cursor still mid-sentence'"
+          },
+          {
+            "at": 0.75,
+            "event": "verdict line: 'the same incomplete data, read two different ways'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_PartialDataHandling",
+        "production_viz": {
+          "label": "half-finished shouldn't look broken",
+          "mechanic": "two schematic partial-render cards, same content, different cutoff treatment (X mark vs. cursor)",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 23.15,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 23.166666666666668
+    },
+    {
+      "beat_id": "B05",
+      "act": "WHY SOME PRODUCTS SHOULDN'T STREAM",
+      "estimated_duration_s": 25,
+      "narration_text": "This is also exactly why some products genuinely shouldn't stream their output. Structured output, like JSON, is much harder to stream safely, because a half-received object isn't valid data yet — it's not almost-finished, it's just broken data sitting mid-arrival, and trying to use it early can cause real errors. Streaming isn't automatically the right call everywhere, even though it usually feels like the obviously better choice by default.",
+      "new_visual_element": "A JSON fragment cut off mid-stream, marked invalid, vs. waiting for the full object before rendering anything",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "left: a dashed, cut-off JSON fragment chip, tagged 'INVALID — still arriving'"
+          },
+          {
+            "at": 0.3,
+            "event": "right: a solid, complete JSON object chip, tagged 'safer — wait for the whole object'"
+          },
+          {
+            "at": 0.55,
+            "event": "a vertical divider draws between them"
+          },
+          {
+            "at": 0.72,
+            "event": "caption: 'streaming isn't automatically the right call everywhere'"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict line: 'broken data mid-arrival, not almost-finished data'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_WhyNotToStreamJSON",
+        "production_viz": {
+          "label": "a half-received object isn't valid yet",
+          "mechanic": "a cut-off JSON fragment contrasted with a complete object, schematic only",
+          "note": "Gate L confirmed no reusable component — built new. Conceptually echoes structured-output-ui's 'guaranteed shape' theme (named by the user) without reusing that reel-local component."
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 26.52,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 26.541666666666668
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 14,
+      "narration_text": "Fast used to simply mean the answer arrived. Now it means you can actually watch it arriving, in real time. That's a genuine UX shift that streaming itself created — not a hardware one, not a faster model underneath.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'Fast used to simply mean the answer arrived.'"
+          },
+          {
+            "at": 0.25,
+            "event": "line 2 types in: 'Now it means you can watch it arriving, in real time.'"
+          },
+          {
+            "at": 0.62,
+            "event": "line 3 types in: \"That's a UX shift streaming itself created —\""
+          },
+          {
+            "at": 0.88,
+            "event": "line 4 types in: 'not a hardware one.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Fast used to simply mean the answer arrived.",
+              "Now it means you can watch it arriving, in real time.",
+              "That's a UX shift streaming itself created —",
+              "not a hardware one."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-21T21:50:16.068343+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 14.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 14.25
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 4,
+      "narration_text": "Why Streaming Responses Changed What 'Fast' Means. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why Streaming Responses Changed What 'Fast' Means",
+            "slug": "streaming-changed-fast"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-21T21:37:28.748743+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 4.44,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-21T13:56:25"
+      },
+      "render_duration_s": 4.458333333333333
+    }
+  ]
+}
