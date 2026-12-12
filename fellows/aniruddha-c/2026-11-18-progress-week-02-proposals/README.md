@@ -1,5 +1,7 @@
 # Week 2 Progress Update: Proposals
 
+**Backfilled** (written 12/05/2026)
+
 - **Week:** Week 2, 11/12/2026 – 11/18/2026
 - **Project:** Intervene to Debug (RL Environments), Causal Science vertical (Nenyax-AI team-work)
 - **Project Manager:** Shilpa V.

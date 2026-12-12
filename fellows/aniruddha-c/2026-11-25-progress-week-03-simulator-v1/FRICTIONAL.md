@@ -2,6 +2,8 @@
 
 ## 12/05/2026, retrospective entry, written 12/05/2026 about Week 3 (11/19/2026–11/25/2026)
 
+**Backfilled** (written 12/05/2026)
+
 > Retrospective entry: written on 12/05/2026, not during the week. Cross-checked against HOURS.md, the renewal report and the team-work records.
 
 **What I tried and expected.** On Nov 19 I proposed Intervene to Debug, a causal debugging question: do AI agents find the root cause of a system failure faster by intervening than by reading logs? Dhruv approved it on 11/21. I set up the ArkenOS workspace and the project folder on Nov 22 (PR #29) and built simulator v1 on Nov 23 (PR #30). I expected v1 to show a gap between log-reading and experimenting.

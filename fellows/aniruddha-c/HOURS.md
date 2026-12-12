@@ -11,10 +11,10 @@
 
 | Week | Dates | Actual hours | Focus | Evidence |
 |---|---|---|---|---|
-| Week 1 | Nov 4 – Nov 11, 2026 | 21 | Onboarding, program guidelines and background research | [Week 1 details](#week-1--nov-4--nov-11-2026)|
-| Week 2 | Nov 12 – Nov 18, 2026 | 23 | Research exploration and first two proposals | [Work log](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md) |
-| Week 3 | Nov 19 – Nov 25, 2026 | 26 | Project approval, setup, simulator and first hypothesis test | [PR #29](https://github.com/Nenyax-AI/team-work/pull/29) · [PR #30](https://github.com/Nenyax-AI/team-work/pull/30) · [PR #33](https://github.com/Nenyax-AI/team-work/pull/33) |
-| Week 4 | Nov 26 – Dec 2, 2026 | 20 | Noisy interventions | [Week 4 details](#week-4--nov-26--dec-2-2026) · [PR #40](https://github.com/Nenyax-AI/team-work/pull/40) |
+| Week 1 **Backfilled** (written 12/05/2026) | Nov 4 – Nov 11, 2026 | 21 | Onboarding, program guidelines and background research | [Week 1 details](#week-1--nov-4--nov-11-2026)|
+| Week 2 **Backfilled** (written 12/05/2026) | Nov 12 – Nov 18, 2026 | 23 | Research exploration and first two proposals | [Work log](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md) |
+| Week 3 **Backfilled** (written 12/05/2026) | Nov 19 – Nov 25, 2026 | 26 | Project approval, setup, simulator and first hypothesis test | [PR #29](https://github.com/Nenyax-AI/team-work/pull/29) · [PR #30](https://github.com/Nenyax-AI/team-work/pull/30) · [PR #33](https://github.com/Nenyax-AI/team-work/pull/33) |
+| Week 4 **Backfilled** (written 12/05/2026) | Nov 26 – Dec 2, 2026 | 20 | Noisy interventions | [Week 4 details](#week-4--nov-26--dec-2-2026) · [PR #40](https://github.com/Nenyax-AI/team-work/pull/40) |
 | Week 5 | Dec 3 – Dec 9, 2026 | 23 | Time budget and accuracy-vs-budget study | [Week 5 details](#week-5--dec-3--dec-9-2026) · [PR #41](https://github.com/Nenyax-AI/team-work/pull/41) |
 | **Total** | | **113** | | |
 

@@ -2,6 +2,8 @@
 
 ## 12/05/2026, retrospective entry, written 12/05/2026 about Week 4 (11/26/2026–12/02/2026)
 
+**Backfilled** (written 12/05/2026)
+
 > Retrospective entry: written on 12/05/2026, not during the week. Cross-checked against HOURS.md, the renewal report and the team-work records.
 
 **What I tried and expected.** I added noisy interventions to make the environment realistic. A restart of the true root cause works with probability p=0.8, recovery can be partial, and restarting the wrong service causes a brief false improvement with probability q=0.1. I expected the experimenter's accuracy to drop, but to stay ahead of the log-readers.
