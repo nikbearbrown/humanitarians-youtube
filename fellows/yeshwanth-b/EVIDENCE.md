@@ -4,7 +4,7 @@
 **Project:** Walker
 **GitHub:** [@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412)
 **Reporting To:** Professor Nik Bear Brown
-**Period:** 2026-09-14 to 2026-12-13 · **Last updated:** 2026-12-08
+**Period:** 2026-09-14 to 2026-12-20 · **Last updated:** 2026-12-11
 
 One page with the evidence for every week: the work folders, the videos and game builds on Google Drive, the code and pull requests, the slides, and the hours. Each week links to its dated work folder, whose README has the full record: method, checks, file hashes and what was not verified.
 
@@ -31,7 +31,8 @@ One page with the evidence for every week: the work folders, the videos and game
 | 10 · Nov 16–22 | 22 | [Delta](2026-11-17-delta/) | [videos](https://drive.google.com/drive/folders/1lU_3Bod4WCJ5E8H9JTuzIznD0VNzYa4K?usp=drive_link) | [game](https://drive.google.com/drive/folders/1Q6dd-mQpX1_ZitQZfgAG6t8f-cfQtnEN?usp=drive_link) | — | — |
 | 11 · Nov 23–29 | 32 | [LLM Trust](2026-11-22-llm-trust/) · [Night Yard](2026-11-22-night-yard/) | [trust](https://drive.google.com/drive/folders/1XhU4MUKToZgao9dtdw6Yh1uxFcJD63n1?usp=drive_link) · [night yard](https://drive.google.com/drive/folders/1CkaEl8Rk8RBIMQMs8w6h9TdXL1yRku5J?usp=drive_link) | [night yard](https://drive.google.com/drive/folders/1YH59ttB2-Grx_mKU0d54hTXZa6tYFYYa?usp=drive_link) | — | — |
 | 12 · Nov 30–Dec 6 | 23 | [Walker, Reviewed](2026-12-01-walker-review/) | [videos](https://drive.google.com/drive/folders/1_4iAxs4oyW4CPnsfL5uYRmBuaT2fDVj8?usp=drive_link) | — | [Issue #1](https://github.com/nikbearbrown/walker/issues/1) | — |
-| 13 · Dec 7–13 | in progress | [Walker Weekly Update](2026-12-07-walker-weekly/) · [TrojanPony](2026-12-07-trojanpony/) | [weekly](https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link) · [trojanpony](https://drive.google.com/drive/folders/14BCwiJrH9-BzYE138TRlMEYvvPo1U9gE?usp=drive_link) | — | [PR #2](https://github.com/nikbearbrown/walker/pull/2) · [Issue #3](https://github.com/nikbearbrown/walker/issues/3) | [slides.html](2026-12-07-walker-weekly/slides.html) |
+| 13 · Dec 7–13 | 26 | [Walker Weekly Update](2026-12-07-walker-weekly/) · [TrojanPony](2026-12-07-trojanpony/) | [weekly](https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link) · [trojanpony](https://drive.google.com/drive/folders/14BCwiJrH9-BzYE138TRlMEYvvPo1U9gE?usp=drive_link) | — | [PR #2](https://github.com/nikbearbrown/walker/pull/2) · [Issue #3](https://github.com/nikbearbrown/walker/issues/3) | [slides.html](2026-12-07-walker-weekly/slides.html) |
+| 14 · Dec 14–20 | in progress | [Asset Ledger](2026-12-11-walker-asset-ledger/) | [videos](https://drive.google.com/drive/folders/1Vdo0DjYjFp8l5egp1oh2kdwgkQV5vnf8?usp=drive_link) | — | [PR #4](https://github.com/nikbearbrown/walker/pull/4) · [Issue #3](https://github.com/nikbearbrown/walker/issues/3) | [slides.html](2026-12-11-walker-asset-ledger/slides.html) |
 
 
 ---
@@ -240,12 +241,12 @@ A contribution review of Walker. Three problems found and reproduced: the GDD te
 |---|---|---|
 | PR #2: install CPU onnxruntime on macOS (Fixes #1) | https://github.com/nikbearbrown/walker/pull/2 · [diff](https://github.com/nikbearbrown/walker/pull/2/files) | open, not merged; 2 files, +5 −2 |
 | Commit `687356c` | https://github.com/YeshwanthBalaji0412/walker/commit/687356cd22bb96718238e4161dbe98c77f161044 | on `fix/macos-requirements` |
-| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | open, waiting for approval |
+| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | open; PR #4 (week 14) closes it when merged |
 
 The macOS fix was tested end to end on an Apple Silicon Mac in a fresh venv: install exit 0, imports OK, CoreML available, and a real background-removal cut-out. Recorded in [evidence/mac-test.txt](2026-12-07-walker-weekly/evidence/mac-test.txt). TrojanPony covers fake "improved" coding-agent skills that hide a Windows stealer, with a read-only check of my own skills folders.
 
-**Hours:** in progress
-**Work dates on record:** Dec 7, 8 (so far)
+**Hours:** 26
+**Work dates on record:** Dec 7, 8
 
 **What the time covered:**
 
@@ -253,3 +254,29 @@ The macOS fix was tested end to end on an Apple Silicon Mac in a fresh venv: ins
 - Gap analysis and ledger proposal, Issue #3 · [Issue #3](https://github.com/nikbearbrown/walker/issues/3)
 - Weekly update video, slides, report · [folder](2026-12-07-walker-weekly/)
 - TrojanPony: research, evidence check, video · [README](2026-12-07-trojanpony/README.md)
+
+## Week 14 · 2026-12-14 to 12-20
+
+**Work:** [Walker: The Asset Ledger, Built and Tested](2026-12-11-walker-asset-ledger/) (progress update)
+**Videos:** [Drive folder](https://drive.google.com/drive/folders/1Vdo0DjYjFp8l5egp1oh2kdwgkQV5vnf8?usp=drive_link) · 5:03 · 16:9 and native 9:16
+**Report and slides:** [weekly report](2026-12-11-walker-asset-ledger/REPORT.md) · [slides.html](2026-12-11-walker-asset-ledger/slides.html) · [full record](2026-12-11-walker-asset-ledger/RECORD.md)
+
+**Code:**
+
+| Item | Link | Status |
+|---|---|---|
+| PR #4: record every generation in `design/asset-ledger.jsonl` (Fixes #3) | https://github.com/nikbearbrown/walker/pull/4 · [diff](https://github.com/nikbearbrown/walker/pull/4/files) | open, not merged; 7 files, +186 −9; opened 2026-12-11 |
+| Commit `2c7ee8b` | https://github.com/YeshwanthBalaji0412/walker/commit/2c7ee8b5b6463570bc7d2bb9b881fc0c5180ffae | on `feat/asset-ledger` |
+| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | open; PR #4 closes it when merged |
+
+The asset ledger (PR #4) makes every `asset_gen.py` call that saves a file or spends money append one JSON line to `design/asset-ledger.jsonl`, and `asset_gen.py ledger` turns it into the GDD sources table plus the total spend. Tested on a branch combining it with the Mac fix, with provider calls simulated offline: 19/19 edge cases, 60/60 parallel writes, 6/6 publish targets, and an end-to-end `/gdd w4` run. Testing also led to one fix: a timed-out rig job now records the 55¢ already charged. Full record in [RECORD.md](2026-12-11-walker-asset-ledger/RECORD.md).
+
+**Hours:** in progress
+**Work dates on record:** Dec 9, 10, 11 (so far). The ledger was built, tested and opened as PR #4 in the days before this week began, and is reported here as the week 14 update.
+
+**What the time covered:**
+
+- Ledger design finalised from Issue #3 and the 2026-12-08 meeting · [Issue #3](https://github.com/nikbearbrown/walker/issues/3)
+- Build on `feat/asset-ledger`: `ledger.py`, the `ledger` command, the w4, g1 and reverse reads, and the rig-timeout cost fix · [PR #4](https://github.com/nikbearbrown/walker/pull/4)
+- Tests on a combined branch with the Mac fix, plus an end-to-end `/gdd w4` run · [evidence/](2026-12-11-walker-asset-ledger/evidence/) · [RECORD.md](2026-12-11-walker-asset-ledger/RECORD.md)
+- Video, slides and report · [folder](2026-12-11-walker-asset-ledger/)
