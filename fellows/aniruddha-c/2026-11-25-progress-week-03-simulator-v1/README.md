@@ -1,5 +1,7 @@
 # Week 3 Progress Update: Simulator v1
 
+**Backfilled** (written 12/05/2026)
+
 - **Week:** Week 3, 11/19/2026 – 11/25/2026
 - **Project:** Intervene to Debug (RL Environments), Causal Science vertical (Nenyax-AI team-work)
 - **Project Manager:** Shilpa V.

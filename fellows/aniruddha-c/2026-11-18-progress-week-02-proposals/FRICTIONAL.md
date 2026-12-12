@@ -2,6 +2,8 @@
 
 ## 12/05/2026, retrospective entry, written 12/05/2026 about Week 2 (11/12/2026–11/18/2026)
 
+**Backfilled** (written 12/05/2026)
+
 > Retrospective entry: written on 12/05/2026, not during the week. Cross-checked against HOURS.md, the renewal report and the team-work records.
 
 **What I tried and expected.** I reviewed all 12 verticals and every existing project, then proposed two ideas: a RAG / document-retrieval project on Nov 17, and prompt-cache reuse for agent workloads (Compute & Execution) on Nov 18. I expected one of them to be approved.

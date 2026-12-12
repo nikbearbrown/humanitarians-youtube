@@ -2,6 +2,8 @@
 
 ## 12/05/2026, retrospective entry, written 12/05/2026 about Week 1 (11/04/2026–11/11/2026)
 
+**Backfilled** (written 12/05/2026)
+
 > Retrospective entry: written on 12/05/2026, not during the week. Cross-checked against HOURS.md, the renewal report and the team-work records.
 
 **What I tried and expected.** I signed the fellowship agreement, completed onboarding, learned the Fellows guidelines and studied the Nenyax-AI Research Frontiers program. I expected onboarding to be mostly reading.
