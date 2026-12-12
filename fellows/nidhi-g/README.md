@@ -39,7 +39,7 @@ Each **Hours** figure links to that week in [HOURS.md](HOURS.md). **Process logs
 | 5 | 2026-10-21 | 2026-10-27 | [20](HOURS.md#week-5-2026-10-21-to-2026-10-27) | [Sandbox Checks (LLM Habit Compiler)](https://www.youtube.com/watch?v=WDqDvIFZDIQ) | [Myelin Project Update](https://www.youtube.com/watch?v=uJVnuI_coE8) | [STEM](2026-10-27-sandbox-checks/FRICTIONAL.md)<br>[Progress](2026-10-24-myelin-habits/FRICTIONAL.md) | [myelin](https://github.com/nidhi-humanitarians/myelin) |
 | 6 | 2026-10-28 | 2026-11-03 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
 | 7 | 2026-11-04 | 2026-11-10 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 8 | 2026-11-11 | 2026-11-17 | 20 | | | | |
+| 8 | 2026-11-11 | 2026-11-17 | 20 | | | | Very limited access to Claude; could not generate Brutalist videos. |
 | 9 | 2026-11-18 | 2026-11-24 | 20 | | | | |
 | 10 | 2026-11-25 | 2026-12-01 | 20 | | | | |
 | 11 | 2026-12-02 | 2026-12-08 | 20 | | | | |

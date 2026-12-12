@@ -32,7 +32,7 @@ Full version with more detail: [README: Completed Results](README.md#completed-r
 | 5 · 10-21 – 10-25 | 20 | [Progress](https://www.youtube.com/watch?v=uJVnuI_coE8) · [STEM](https://www.youtube.com/watch?v=WDqDvIFZDIQ) | [Hours](HOURS.md#week-5-2026-10-21-to-2026-10-27) · [Progress log](2026-10-24-myelin-habits/FRICTIONAL.md) · [STEM log](2026-10-27-sandbox-checks/FRICTIONAL.md) |
 | 6 · 10-28 – 11-03 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 7 · 11-04 – 11-10 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
-| 8 · 11-11 – 11-17 | 20 | | |
+| 8 · 11-11 – 11-17 | 20 | — (very limited access to Claude; could not generate Brutalist videos) | |
 | 9 · 11-18 – 11-24 | 20 | | |
 | 10 · 11-25 – 12-01 | 20 | | |
 | 11 · 12-02 – 12-08 | 20 | | |
