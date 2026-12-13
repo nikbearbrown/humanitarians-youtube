@@ -29,10 +29,10 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   - [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) ([PDF](../2026-12-05-weekly-report-backfill/slides.pdf)).
 - **Corrections (7 Dec evening, New York time).** At my request, the week 8 record and the progress video were
   corrected to say there was no meeting with my PM in 29 Nov – 5 Dec (commits b18295ef and eb34ae81 in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545)).
-- **Started this week's two videos (7 Dec).** Code, script and narration for *The 1/N Surprise* (DeMiguel, Garlappi &
-  Uppal 2009) and *Five Papers, One Lesson* (a review of my AI-in-finance series). They were paused before rendering
-  and are being finished on 13 Dec, so they are reported in the week of 13–19 Dec, with both dates stated in their
-  folders.
+- **This week's two videos: started 7 Dec, finished 13 Dec.** Code, script and narration were done on 7 Dec, within
+  the week; the renders were finished on 13 Dec, the day after the week ended. Both dates are stated in their folders:
+  - *The 1/N Surprise* (STEM / AI in finance; DeMiguel, Garlappi & Uppal 2009): `2026-12-13-the-1-n-surprise/`;
+  - *Five Papers, One Lesson* (progress: a review of my AI-in-finance series): `2026-12-13-five-papers-one-lesson/`.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
 - **Met my Project Manager and presented.** I met Sanjana R. and presented my work, using the
   [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) *(stated by me)*.
@@ -40,7 +40,7 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
 ## Video masters
 
 The backfill videos are in this [Google Drive folder](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link).
-No new video was finished during 6–12 Dec.
+No video was finished within 6–12 Dec itself; this week's two videos were finished on 13 Dec (Drive link to follow).
 
 ## Slides
 
