@@ -12,7 +12,7 @@
   [SOURCES.md](SOURCES.md).
 - **Build issue:** the authored silence on the hero beat was flattened when
   audio was regenerated, because the short's audio files are symlinks to the
-  master's. Re-padded and verified in both cuts. See [_qc/REPORT.md](_qc/REPORT.md).
+  master's. Re-padded and verified in both cuts. See [QC-REPORT.md](QC-REPORT.md).
 - **Claude's part:** Claude built the video from my script and notes, re-ran
   the trace, ran visual QC, and ported the source into this repository.
   I decided to drop the Memory API scene and to keep both cuts.

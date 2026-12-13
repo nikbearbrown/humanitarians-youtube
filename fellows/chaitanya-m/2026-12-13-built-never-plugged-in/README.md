@@ -33,7 +33,7 @@ dropped, so this is a one-finding video. Evidence: [SOURCES.md](SOURCES.md).
 
 - [beat_sheet.json](beat_sheet.json) · [PEDAGOGY.md](PEDAGOGY.md) · [SOURCES.md](SOURCES.md) · [BUILD-PROMPT.md](BUILD-PROMPT.md)
 - Subtitles: [claude-hai-built-never-plugged-in.srt](claude-hai-built-never-plugged-in.srt) · short: [short/](short/)
-- Visual QC: [_qc/REPORT.md](_qc/REPORT.md)
+- Visual QC: [QC-REPORT.md](QC-REPORT.md) · [contact sheet](qc-sheet-mid.png)
 - Process log: [FRICTIONAL.md](FRICTIONAL.md)
 
 Renders (master, short, narration audio, clips) are on Drive, per `fellows/README.md`.
