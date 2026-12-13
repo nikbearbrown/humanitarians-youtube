@@ -1,5 +1,6 @@
+### Week 4 - November 14 to November 20
 
-## Week 4 — Machine Learning Implementation and Statistical Validation
+## Machine Learning Implementation and Statistical Validation
 
 ### Overview
 
