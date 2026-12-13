@@ -27,7 +27,8 @@ period and did not submit my weekly report on time *(stated by me)*. Items with 
   [weekly hours index](../weekly-hours/README.md). I sent the renewal request to HR and Professor Bear
   *(stated by me)*.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
-- **Team meeting.** Attended and presented my work to my Project Manager and group *(stated by me)*.
+- **No meeting with my Project Manager.** No meeting was held with Sanjana R. this week, so I did not present
+  *(stated by me)*.
 - **Backfill videos for this week (made on 7 Dec 2026, labelled as backfill):**
   - [Catching the Odd Trade](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/README.md): anomaly detection with an
     Isolation Forest on synthetic trades (2:13 + Short 0:47);
@@ -42,7 +43,7 @@ period and did not submit my weekly report on time *(stated by me)*. Items with 
 
 ## Slides
 
-None saved for this week. Weekly presentation decks are required from 1 Dec 2026.
+None: there was no PM meeting this week, and weekly presentation decks were required only from 1 Dec 2026.
 
 ## Hours
 
