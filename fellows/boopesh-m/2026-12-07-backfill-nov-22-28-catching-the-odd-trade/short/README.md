@@ -1,6 +1,8 @@
 # Catching the Odd Trade — Short (native 9:16, 2160×3840)
 
-**Backfill for the week of 22–28 Nov 2026, made on 7 Dec 2026.**
+**Backfill.**
+**Week covered:** 22–28 Nov 2026
+**Built:** 7 Dec 2026, New York time (commit 9a285261 at 8 Dec 01:41 UTC = 7 Dec 20:41 EST); merged to main on 10 Dec in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545)
 
 Boopesh M. · Humanitarians AI Fellow · Brutalist team · AI voice (Kokoro `am_onyx`)
 
