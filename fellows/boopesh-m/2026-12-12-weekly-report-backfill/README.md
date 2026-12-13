@@ -34,7 +34,8 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   and are being finished on 13 Dec, so they are reported in the week of 13–19 Dec, with both dates stated in their
   folders.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
-- **Met my Project Manager and presented.** I met Sanjana R. and presented my work *(stated by me)*.
+- **Met my Project Manager and presented.** I met Sanjana R. and presented my work, using the
+  [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) *(stated by me)*.
 
 ## Video masters
 
@@ -44,7 +45,8 @@ No new video was finished during 6–12 Dec.
 ## Slides
 
 The only deck made this week is the [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html), prepared on 7 Dec
-as a backfill for 29 Nov – 5 Dec. No separate deck was made for 6–12 Dec.
+as a backfill for 29 Nov – 5 Dec, and presented to Sanjana R. in this week's meeting *(stated by me)*. No separate deck
+was made for 6–12 Dec.
 
 ## Hours
 
