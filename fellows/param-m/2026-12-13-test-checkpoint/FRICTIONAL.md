@@ -28,3 +28,17 @@
 ## Your own notes
 
 _Add what you remember: what surprised you, what you rejected, what you would do differently._
+
+---
+
+**Later on 2026-12-13.**
+
+- Built the three rules named above, tested on DEV and the battery only:
+  - a parsed value the card doesn't use;
+  - a question asking for a different kind of quantity than the one solved;
+  - stated ratios treated as given values.
+  Each catches its failure shape on synthetic problems. None moves a correct DEV answer
+  out of Verified, and none fires on the 23 battery parses.
+- I wanted to replay the saved TEST parses through the new rules, as an after-the-fact
+  check. It was blocked, and I let that stand: TEST keeps the one score it gave, and the
+  rules still need a new held-out set to show they work on unseen problems.
