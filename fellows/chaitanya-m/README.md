@@ -23,6 +23,7 @@ One dated report per week. Reports for weeks ending before December 12, 2026 wer
 
 | Week ending | Report | Status |
 |---|---|---|
+| 2026-12-13 | [December 7–13, 2026](2026-12-13-weekly-report/) | Current |
 | 2026-12-06 | [November 30 – December 6, 2026](2026-12-06-weekly-report/) | Backfilled |
 | 2026-11-29 | [November 23–29, 2026](2026-11-29-weekly-report/) | Backfilled |
 | 2026-11-22 | [November 16–22, 2026](2026-11-22-weekly-report/) | Backfilled |
