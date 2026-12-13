@@ -34,7 +34,7 @@ to log each week in the week itself; from the week of 6 Dec I do.
 ## Slides
 
 [slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill. These slides were **not presented in this
-week**: there was no PM meeting this week. They were presented later, to Sanjana R. during 6–12 Dec *(stated by me)*; and no deck was saved during the week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
+week**: there was no PM meeting this week. They were presented later, to Sanjana R. on Fri 11 Dec *(stated by me)*; and no deck was saved during the week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
 my research, the STEM video, and the week 9 plan.
 
 ## Hours

@@ -34,8 +34,9 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   - *The 1/N Surprise* (STEM / AI in finance; DeMiguel, Garlappi & Uppal 2009): `2026-12-13-the-1-n-surprise/`;
   - *Five Papers, One Lesson* (progress: a review of my AI-in-finance series): `2026-12-13-five-papers-one-lesson/`.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
-- **Met my Project Manager and presented.** I met Sanjana R. and presented my work, using the
-  [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) *(stated by me)*.
+- **Met my Project Manager and presented (Fri 11 Dec).** I met Sanjana R. and presented my week 8 and week 9 work
+  *(stated by me)*. Decks: [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) and the
+  [week 9 slides](slides.html) below.
 
 ## Video masters
 
@@ -44,9 +45,11 @@ No video was finished within 6–12 Dec itself; this week's two videos were fini
 
 ## Slides
 
-The only deck made this week is the [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html), prepared on 7 Dec
-as a backfill for 29 Nov – 5 Dec, and presented to Sanjana R. in this week's meeting *(stated by me)*. No separate deck
-was made for 6–12 Dec.
+- **Week 9:** [slides.html](slides.html) · [slides.pdf](slides.pdf). Five slides: the week and hours, the literature review
+  (DeMiguel, Garlappi & Uppal 2009), what it means for my research, the STEM video, and the week 10 plan. The deck file
+  was prepared on 13 Dec, after the meeting, to record the week 9 work I presented on Fri 11 Dec.
+- **Week 8:** [slides.html](../2026-12-05-weekly-report-backfill/slides.html), prepared on 7 Dec as a backfill for
+  29 Nov – 5 Dec, and also presented on Fri 11 Dec *(stated by me)*.
 
 ## Hours
 
