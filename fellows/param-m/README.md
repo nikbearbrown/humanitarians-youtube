@@ -12,6 +12,7 @@
 
 | Date | Folder | What |
 |---|---|---|
+| 2026-12-13 | [DEV measurement](2026-12-13-dev-measurement/) | First run of the engine against a plain model on the 83 DEV problems: engine Verified 16/17 right (the 1 is a dataset key error), plain model 53/70 right with 17 wrong and unflagged; new unused-value safety rule caught 2 of the 3 wrong engine answers |
 | 2026-12-10 | [Engine cards and fixes](2026-12-10-engine-cards-and-fixes/) | 22 formula cards (33 → 55), fixes for the live dropped-minus-sign bug, 13°/37° angles, "5 A" read as unitless and too-easy Verified on tiny answers; symbolic answer scoring running; battery replayed offline 23/23; DEV-split gap analysis; README restored |
 | 2026-12-10 | [Series corrections](2026-12-10-series-corrections/) | Every narration line in the 12 videos checked against the engine as it is now |
 
