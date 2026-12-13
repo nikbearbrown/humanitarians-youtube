@@ -33,8 +33,8 @@
 | 08 | [Check It Another Way](./2026-10-31-physics-08-check-it-another-way/) | [watch](https://youtu.be/U85rHzcQcqk) | [log](./2026-10-31-physics-08-check-it-another-way/BUILD-LOG.md) |
 | 09 | [Same Problem, Same Answer](./2026-10-31-physics-09-same-problem-same-answer/) | [watch](https://youtu.be/PSwBRdJ461M) | [log](./2026-10-31-physics-09-same-problem-same-answer/BUILD-LOG.md) |
 | 10 | [Where It Went Wrong](./2026-10-31-physics-10-where-it-went-wrong/) | [watch](https://youtu.be/0yUerAc84_8) | [log](./2026-10-31-physics-10-where-it-went-wrong/BUILD-LOG.md) |
-| 11 | [Hints, Not Answers](./2026-10-31-physics-11-hints-not-answers/) | upload pending | [log](./2026-10-31-physics-11-hints-not-answers/BUILD-LOG.md) |
-| 12 | [Measure First](./2026-10-31-physics-12-measure-first/) | upload pending | [log](./2026-10-31-physics-12-measure-first/BUILD-LOG.md) |
+| 11 | [Hints, Not Answers](./2026-10-31-physics-11-hints-not-answers/) | [GitHub](./2026-10-31-physics-11-hints-not-answers/) | [log](./2026-10-31-physics-11-hints-not-answers/BUILD-LOG.md) |
+| 12 | [Measure First](./2026-10-31-physics-12-measure-first/) | [GitHub](./2026-10-31-physics-12-measure-first/) | [log](./2026-10-31-physics-12-measure-first/BUILD-LOG.md) |
 
 ## Plan for the requested period
 
