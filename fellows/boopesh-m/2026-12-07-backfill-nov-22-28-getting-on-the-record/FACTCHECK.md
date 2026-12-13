@@ -5,6 +5,11 @@
 Boopesh M. · checked 2026-12-07 (New York time). No video was submitted for this week at the time; this progress
 update was made on 7 Dec 2026 and is labelled as a backfill. Nothing in this folder was made during 22–28 Nov.
 
+**13 Dec: corrected at Boopesh's request: no PM meeting that week.** The first version said (from his weekly report)
+that he presented his work at the team meeting. Boopesh corrected this himself on 13 Dec: there was no meeting with
+his Project Manager in 22–28 Nov and nothing was presented. B40 was re-voiced and re-rendered; row 9 below is the
+corrected claim, and row 9a records the withdrawn one.
+
 Every number in the narration and on screen comes from `code/results.json`, written by `code/week_stats.py`
 (log: `code/run.log`), and `make_sheet.py` asserts the story's claims against it before writing either beat sheet.
 Sources used, and nothing else:
@@ -31,7 +36,9 @@ Determinism: the script was run twice; `results.json` and `run.log` were byte-id
 | 6 | B30 | "It carried ten weekly folders, two a week from late October, plus my hours table" | ✓ | 10 dated folders under `fellows/boopesh-m` at `798f0961`, names dated 2026-10-24, 11-01, 11-08, 11-15, 11-22 (two each); `weekly-hours/README.md` arrived in the same PR. On screen: 6 commits, 360 files (`pr446.json`). The STEM / progress row split follows `weekly-hours/README.md` |
 | 7 | B40 | "Between the twenty-fourth and the twenty-fifth, I wrote my renewal report" | ✓ / ⚠️ | ✓ 24 Nov: the renewal request (`renewal-requests/2026-11-24-renewal-request.md`) was committed on 24 Nov between 05:40 and 06:29 UTC (all six PR commits, `f421600d` to `2322a9d1`, touch `renewal-requests/`) and is in PR #446. ⚠️ 25 Nov: no commit on 25 Nov touches the folder; the "24–25 Nov" span comes from Boopesh's own weekly report (`2026-11-28-weekly-report-backfill/README.md`, written 7 Dec) |
 | 8 | B40 | "with an hours table: twenty hours for each week, my own figures" | ✓ (his figures) | `weekly-hours/README.md`: 20 h for each week from Oct 13–17 to Nov 15–21, "entered by Boopesh on 2026-11-24"; the hours are his own report, not measured |
-| 9 | B40 | "my video and code reviews for Raman Effect and AI plus one, and presenting my work at the team meeting" — said and shown as "my own account, no file in the repository" | ⚠️ own account | `2026-11-28-weekly-report-backfill/README.md` marks both "(stated by me)". The Video Review Logs sheet it links was not opened in this build |
+| 9 | B40 | "My video and code reviews for Raman Effect and AI plus one rest on my own account, with no file in the repository" | ⚠️ own account | `2026-11-28-weekly-report-backfill/README.md` marks the reviews "(stated by me)". The Video Review Logs sheet it links was not opened in this build |
+| 9b | B40 | "there was no meeting with my project manager that week, so nothing was presented"; on screen "No meeting with my PM this week · nothing presented" | ⚠️ own account (13 Dec correction) | Boopesh's own correction, relayed by the coordinator on 13 Dec. No file records a meeting either way |
+| 9a | — | *Withdrawn 13 Dec:* "presenting my work at the team meeting" | ✗ withdrawn | Boopesh: no PM meeting that week, nothing presented. Removed from narration, screen and paperwork; the weekly report and hours page are the coordinator's to correct |
 | 10 | B50 | 28 pull requests merged into main, 2 as squash merges | ✓ | first-parent "Merge pull request #N" merges (26) plus squash commits "(#N)" (2: #444, #445) with committer time in the window; list in `run.log` and `this_week.pr_numbers`. No other merge commits on main that week (`excluded_merges: []`) |
 | 11 | B50 | 77 new dated work folders, from 21 fellows | ✓ | folders `fellows/<fellow>/<folder>/` present at the end snapshot `25809255` and absent at the start snapshot `5d7df2bb`, with a date in the name. 84 new folders in all; the 7 undated ones (renewal and hours folders, two undated video folders) are listed in `run.log` and not counted. 10 of the 77 are Boopesh's own (`without_my_folders`: 67 folders, 20 fellows, 58 logs) |
 | 12 | B50 | 68 of the 77 carry a frictional log | ✓ | any file whose name contains "frictional" (same rule as the 2026-11-22 progress video) |
@@ -46,7 +53,7 @@ No fellow other than Boopesh is named in the narration. Other fellows' folders a
 their names appear only in `code/results.json` / `run.log` as raw data.
 
 ## Unverified / limits
-- Row 7's "25 Nov" and row 9 rest on Boopesh's own account.
+- Row 7's "25 Nov", row 9 and row 9b rest on Boopesh's own account.
 - A folder name's date is a label chosen by its author, not a timestamp.
 - Snapshots are taken on main's first-parent line by committer time; work merged after Sat 28 Nov 23:59:59
   New York time counts in a later week even if it was finished earlier.

@@ -4,8 +4,9 @@
 
 Every number spoken or shown comes from code/results.json (code/week_stats.py over the
 git history, plus the saved pull request record code/pr446.json) and is asserted here.
-Facts about Boopesh's own week that have no file in a repository (his reviews and the team
-meeting) are spoken and shown as his own account.
+Facts about Boopesh's own week that have no file in a repository (his reviews) are spoken and
+shown as his own account. 13 Dec: corrected at Boopesh's request: no PM meeting that week, so the
+narration no longer says he presented at a team meeting.
 
 Re-running preserves metadata.approvals and metadata.build (never created here), and per
 beat (only while its narration is unchanged) the measured audio and render stamps.
@@ -80,8 +81,8 @@ META = {
         + R["ref"][:8] + ", window Sun 22 Nov 00:00 to Sat 28 Nov 23:59:59 2026, America/New_York; run twice, identical)",
         "code/pr446.json: gh api repos/nikbearbrown/humanitarians-youtube/pulls/446, saved 2026-12-07",
         "fellows/boopesh-m: BUILD-LOG.md of the two 2026-11-22 folders (built 2026-11-23), "
-        "renewal-requests/, weekly-hours/, 2026-11-28-weekly-report-backfill/ (reviews and team meeting: "
-        "Boopesh's own account)",
+        "renewal-requests/, weekly-hours/, 2026-11-28-weekly-report-backfill/ (reviews: "
+        "Boopesh's own account). 13 Dec: corrected at Boopesh's request: no PM meeting that week",
     ],
     "visual_policy": "Every number is drawn from code/results.json at render time. No fellow other than "
                      "Boopesh is named in the narration; folders are counted, not named. Items with no "
@@ -161,16 +162,16 @@ LANDSCAPE = [
          {"at": "It carried", "event": "ten folder chips fill"}]),
     man("B40", "RENEWAL AND MY OWN ACCOUNT",
         "Between the twenty-fourth and the twenty-fifth, I wrote my renewal report, with an hours table: "
-        "twenty hours for each week, my own figures. Two more things that week rest on my own account, "
-        "with no file in the repository: my video and code reviews for Raman Effect and AI plus one, and "
-        "presenting my work at the team meeting.",
+        "twenty hours for each week, my own figures. My video and code reviews for Raman Effect and AI plus "
+        "one rest on my own account, with no file in the repository. And there was no meeting with my "
+        "project manager that week, so nothing was presented.",
         "B40_Renewal",
         "Left: a solid card 'Renewal report, 24-25 Nov' with its file path and the hours line; right: a "
-        "dashed card 'my own account, no file in the repository' listing the reviews and the team meeting.",
+        "dashed card 'my own account, no file in the repository' with the reviews, then 'No meeting with my "
+        "PM this week · nothing presented' (13 Dec correction).",
         [{"at": "I wrote my renewal", "event": "the renewal card fills"},
-         {"at": "Two more things", "event": "the dashed card appears"},
-         {"at": "my video and code", "event": "review line lands"},
-         {"at": "presenting my work", "event": "meeting line lands"}]),
+         {"at": "My video and code", "event": "the dashed card appears with the review line"},
+         {"at": "no meeting with my", "event": "'No meeting with my PM this week · nothing presented' lands"}]),
     man("B50", "THE REPO THAT WEEK",
         f"Now the whole fellows repository that week, in New York time. {w(N['prs']).capitalize()} pull "
         f"requests merged into main, {w(N['squash'])} of them as squash merges. "

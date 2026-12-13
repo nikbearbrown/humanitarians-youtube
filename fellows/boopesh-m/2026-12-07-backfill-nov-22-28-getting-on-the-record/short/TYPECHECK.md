@@ -1,6 +1,6 @@
 # TYPECHECK.md — GATE T
 
-Reel: `getting-on-the-record-short`  |  Checked: 2026-12-08T01:36  |  Overall: PASS  |  Beats checked: 5  |  FAILs: 0
+Reel: `getting-on-the-record-short`  |  Checked: 2026-12-13T02:28  |  Overall: PASS  |  Beats checked: 5  |  FAILs: 0
 
 Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-height.  Contrast: 4.5:1 WCAG.  Kern threshold: 3.5× expected advance.  Wordy budget: 2 elements.
 
