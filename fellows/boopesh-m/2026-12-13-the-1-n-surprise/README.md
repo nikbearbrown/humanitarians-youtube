@@ -33,10 +33,10 @@ The experiment was run twice on 7 Dec and twice more on 13 Dec with byte-identic
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/the-1-n-surprise-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 141.21 s | `33059337f51862e003a825ae1839a60a8b2098ac4fb7a1888de4367d459ed53c` |
-| 16:9 delivery `landscape/OneOverNSurprise_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 141.30 s | `4c34a1b7ec33e852eba9994efd0ca89e33d101824334c40b4d0f13dbc4b0840c` |
-| 9:16 master `vertical/the-1-n-surprise-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 50.75 s | `ca532e85e00ed84817308e01672a42ad6f3958aa72f74c0d2a5935b5d1c6a1eb` |
-| 9:16 delivery `vertical/OneOverNSurprise_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 50.80 s | `230b0d949e3507c3e4a8b84d390768d02a3ea386d3e06297d29548027d793154` |
+| 16:9 master `landscape/the-1-n-surprise-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 141.21 s | `33059337f51862e003a825ae1839a60a8b2098ac4fb7a1888de4367d459ed53c` |
+| 16:9 delivery `landscape/OneOverNSurprise_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link) | 141.30 s | `4c34a1b7ec33e852eba9994efd0ca89e33d101824334c40b4d0f13dbc4b0840c` |
+| 9:16 master `vertical/the-1-n-surprise-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 50.75 s | `ca532e85e00ed84817308e01672a42ad6f3958aa72f74c0d2a5935b5d1c6a1eb` |
+| 9:16 delivery `vertical/OneOverNSurprise_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link) | 50.80 s | `230b0d949e3507c3e4a8b84d390768d02a3ea386d3e06297d29548027d793154` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy, identical stream MD5) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11), AAC 320k, faststart.

@@ -45,7 +45,8 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
 ## Video masters
 
 The backfill videos are in this [Google Drive folder](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link).
-No video was finished within 6–12 Dec itself; this week's two videos were finished on 13 Dec (Drive link to follow).
+No video was finished within 6–12 Dec itself. This week's two videos (finished on 13 Dec) are in this
+[Google Drive folder](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link).
 
 ## Slides
 

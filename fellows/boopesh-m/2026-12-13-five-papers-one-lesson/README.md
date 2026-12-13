@@ -87,10 +87,10 @@ for 22 Nov – 5 Dec were merged on 10 Dec 2026 in pull request #545 (GitHub: me
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/five-papers-one-lesson-master.mp4` (+ `.verified.json`), 3840×2160, 24 fps | (Drive link: TBD) | 153.38 s | `4688ee319b031865bc4eea5f6cd0fdcb9f29627ebed2a67aa0017dff28e51526` |
-| 16:9 delivery `landscape/FivePapersOneLesson_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 153.40 s | `40a4a15d626110e080cd89862875ff5da75bb67c5f5245e109e55f51955cd89f` |
-| 9:16 master `vertical/five-papers-one-lesson-short-master.mp4` (+ `.verified.json`), 2160×3840, 24 fps | (Drive link: TBD) | 56.13 s | `4898b08b9e8fa94a44779aa42a1157e50b7c06dc79691e71677bf44f7d6dbea2` |
-| 9:16 delivery `vertical/FivePapersOneLesson_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 56.20 s | `535cf3e7817d56537be23b9b1704669730a57665c768db45f071a405beacb5c2` |
+| 16:9 master `landscape/five-papers-one-lesson-master.mp4` (+ `.verified.json`), 3840×2160, 24 fps | not uploaded (the delivery file is on Drive) | 153.38 s | `4688ee319b031865bc4eea5f6cd0fdcb9f29627ebed2a67aa0017dff28e51526` |
+| 16:9 delivery `landscape/FivePapersOneLesson_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link) | 153.40 s | `40a4a15d626110e080cd89862875ff5da75bb67c5f5245e109e55f51955cd89f` |
+| 9:16 master `vertical/five-papers-one-lesson-short-master.mp4` (+ `.verified.json`), 2160×3840, 24 fps | not uploaded (the delivery file is on Drive) | 56.13 s | `4898b08b9e8fa94a44779aa42a1157e50b7c06dc79691e71677bf44f7d6dbea2` |
+| 9:16 delivery `vertical/FivePapersOneLesson_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link) | 56.20 s | `535cf3e7817d56537be23b9b1704669730a57665c768db45f071a405beacb5c2` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy; video MD5 identical) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11), AAC 320k, faststart.
