@@ -34,7 +34,7 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   and are being finished on 13 Dec, so they are reported in the week of 13–19 Dec, with both dates stated in their
   folders.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
-- **PM meeting and presentation:** not included yet; I will add them once I have confirmed them *(stated by me)*.
+- **Met my Project Manager and presented.** I met Sanjana R. and presented my work *(stated by me)*.
 
 ## Video masters
 

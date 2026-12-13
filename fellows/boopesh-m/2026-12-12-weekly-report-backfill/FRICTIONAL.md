@@ -20,3 +20,8 @@ day after the week ended. Boopesh to read, correct and add his own notes._
 - **Feedback received:** Nik Bear Brown asked (by email) to keep each backfill's build date separate from the week it
   covers, to add a dated report for 6–12 Dec, and to post future reports during the week. All three are addressed.
 - **Still open:** whether a PM meeting or presentation took place in 6–12 Dec (Boopesh to confirm).
+
+## 2026-12-13 — update
+
+- Boopesh confirmed that he met his Project Manager, Sanjana R., and presented his work during 6–12 Dec (his
+  account). The "still open" item above is resolved; the weekly report says so.
