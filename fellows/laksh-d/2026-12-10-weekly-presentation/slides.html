@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Autoscaler: what we tried and what we found</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --ink: #14213D; --paper: #F6F5F1; --card: #FBFAF6; --line: #DDD9CF; --body: #3D4A5C;
+    --accent: #B8541F; --accent-bg: #E8915B; --blue: #2F5F98; --green: #2E7D5B; --soft: #BFD0E0;
+    --scale: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1222; overflow: hidden; }
+  body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); }
+
+  .stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale)); }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; gap: 48px;
+    padding: 128px; background: var(--paper); color: var(--ink); }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+  .slide.statement { background: var(--accent-bg); justify-content: center; }
+  .slide.tight { gap: 28px; padding-top: 88px; padding-bottom: 88px; }
+  aside { display: none; }
+
+  h1 { font-size: 96px; font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+  h3 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-bg); }
+  .lead { font-size: 40px; line-height: 1.35; color: var(--body); }
+  .dark .lead { color: var(--soft); }
+  .text { font-size: 34px; line-height: 1.4; color: var(--body); }
+  .small { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .dark .small { color: var(--soft); }
+  .big-statement { font-size: 72px; font-weight: 600; line-height: 1.2; }
+
+  .cards { display: flex; gap: 32px; }
+  .card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .card-text { font-size: 30px; line-height: 1.4; color: var(--body); }
+  .num { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 80px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+  .num.mid { font-size: 56px; }
+  .blue { color: var(--blue); } .green { color: var(--green); }
+
+  .steps { display: flex; flex-direction: column; gap: 32px; }
+  .step { display: flex; gap: 32px; align-items: flex-start; }
+  .step-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 44px; font-weight: 700; color: var(--accent); width: 64px; flex: none; }
+  .step-text { font-size: 38px; line-height: 1.35; }
+  .step-text .small { display: block; margin-top: 6px; }
+
+  .flow { display: flex; align-items: stretch; gap: 20px; }
+  .box { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .box.key { background: var(--ink); border-color: var(--ink); }
+  .box-title { font-size: 34px; font-weight: 600; line-height: 1.25; }
+  .box-text { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .box.key .box-title { color: var(--paper); }
+  .box.key .box-text { color: var(--soft); }
+  .arrow { flex: none; align-self: center; width: 0; height: 0; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 30px solid var(--accent); }
+
+  .formula { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; font-weight: 500; line-height: 1.4; background: #ECEAE3; border-radius: 12px; padding: 20px 24px; }
+
+  table.data { font-size: 28px; border-collapse: collapse; width: 100%; }
+  .data th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 3px solid var(--ink); vertical-align: bottom; }
+  .data td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--body); vertical-align: top; }
+  .data td:first-child { color: var(--ink); font-weight: 600; }
+  .data tr.weak td { background: #F3E6DC; }
+  .data.compact th, .data.compact td { padding: 9px 16px; }
+  .data.results { font-size: 25px; }
+  .data.results td, .data.results th { padding-top: 6px; padding-bottom: 6px; }
+  .data.results td:not(:first-child) { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 23px; white-space: nowrap; }
+  .data .group td { background: #ECEAE3; color: var(--ink); font-weight: 600; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 22px; letter-spacing: 1px; padding: 6px 16px; }
+  .pass { color: var(--green); font-weight: 700; }
+  .sub { font-weight: 400; color: var(--body); font-size: 22px; }
+
+  .stats { display: flex; gap: 32px; }
+  .stat { flex: 1; border-top: 4px solid var(--accent); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .link { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; color: var(--accent-bg); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .slide.active .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+  .hud { position: fixed; right: 20px; bottom: 14px; font: 14px 'JetBrains Mono', monospace; color: #8A94A6; }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; display: none;
+    background: rgba(11, 18, 34, 0.94); color: #E7ECF3; font: 18px/1.5 'IBM Plex Sans', Arial, sans-serif; padding: 18px 28px 40px; }
+  .notes.show { display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section class="slide dark">
+  <p class="eyebrow">HUMANITARIANS AI · RL ENVIRONMENTS</p>
+  <h1>What we tried, and what we found</h1>
+  <p class="lead">Predictive Autoscaling with Reinforcement Learning</p>
+  <p class="small">Laksh D. · 10 December 2026</p>
+  <aside>This talk shows the data, how we score the agent, all the methods that we tried, and the results.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE RESULT IN ONE SENTENCE</p>
+  <p class="big-statement">The agent beats HPA only on traffic that repeats each day. On other traffic, it does not beat HPA.</p>
+  <aside>HPA is the Kubernetes Horizontal Pod Autoscaler. It is the industry norm and our only baseline. We tried 13 sets of agents. The result is the same for all of them. The agent beats HPA on Huawei 2023 traffic, which repeats each day. On Azure and Huawei 2025 traffic, it does not beat HPA.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE SETUP</p>
+  <h2>The agent picks the HPA target. HPA sets the servers.</h2>
+  <div class="flow">
+    <div class="box rise" style="--i:0"><p class="box-title">Real traffic</p><p class="box-text">Azure Functions 2019: 67 apps. Huawei Cloud 2023: 49 functions. Huawei Cloud 2025: 41 functions.</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:1"><p class="box-title">Simulator</p><p class="box-text">1 step = 1 minute. New servers boot in 0 to 6 minutes. Each request has its real run time.</p></div>
+    <div class="arrow"></div>
+    <div class="box key rise" style="--i:2"><p class="box-title">Agent</p><p class="box-text">Each minute, it picks the HPA target: 40%, 50%, 60%, 70%, 80% or 90%.</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:3"><p class="box-title">HPA rule</p><p class="box-text">Servers = load ÷ (capacity × target). A low target keeps more spare servers.</p></div>
+  </div>
+  <p class="lead">Reward: minus the server cost, minus a penalty for each late request.</p>
+  <aside>The traffic comes from three public traces: Azure Functions 2019, Huawei Cloud 2023 and Huawei Cloud 2025. The simulator moves one minute per step. A new server boots in 0 to 6 minutes, and each request uses its real run time. Each minute, the agent picks one of six HPA targets. Then the HPA rule sets the number of servers. A low target keeps more spare servers, so fewer requests are late, but the cost is higher. The reward is minus the server cost, minus a penalty for each late request.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE DATA</p>
+  <h2>Which apps and days the agent sees</h2>
+  <table class="data rise" style="--i:0">
+    <tr><th>Source</th><th>Training apps</th><th>Validation apps</th><th>Held-out apps</th><th>Training days</th><th>Held-out days</th></tr>
+    <tr><td>Azure Functions 2019</td><td>35</td><td>12</td><td>20</td><td>1 to 10</td><td>11 to 14</td></tr>
+    <tr><td>Huawei Cloud 2023</td><td>26</td><td>8</td><td>15</td><td>all but the last 7</td><td>last 7</td></tr>
+    <tr><td>Huawei Cloud 2025</td><td>22</td><td>7</td><td>12</td><td>1 to 24</td><td>25 to 31</td></tr>
+  </table>
+  <div class="cards">
+    <div class="card rise" style="--i:1"><h3>Training</h3><p class="card-text">Training apps, training days.</p></div>
+    <div class="card rise" style="--i:2"><h3>Validation: all results today</h3><p class="card-text">Apps that the agent never trained on, on the training days.</p></div>
+    <div class="card rise" style="--i:3"><h3>Test: still locked</h3><p class="card-text">Held-out apps and held-out days. We open it once, at the end.</p></div>
+  </div>
+  <aside>Each source is split by app and by day. The agent trains on the training apps, on the training days. All results today are on the validation apps. The agent never trained on these apps, but they use the same days. Each day that the agent acts on needs 7 days of history before it, so on Azure the agent acts on days 8 to 10. The test sets hold apps and days that the agent never saw. They stay locked until we finish all choices on validation, so we cannot tune on them. Plain PPO trained on Azure and Huawei 2023 only, so Huawei 2025 is a source that it never saw.</aside>
+</section>
+
+<section class="slide tight">
+  <p class="eyebrow">HOW WE SCORE THE AGENT</p>
+  <h2>Against HPA at the same cost, one app at a time</h2>
+  <div style="display: flex; gap: 56px; align-items: center;">
+    <div class="rise" style="--i:0; flex: none;"><!--GRAPH1--><svg viewBox="0 0 900 620" width="900" height="620" role="img" aria-label="One Huawei 2023 app: HPA cost against late requests, and the 15 agents">
+<line x1="96" x2="876" y1="536.0" y2="536.0" stroke="#DDD9CF" stroke-width="1"/>
+<text x="84.0" y="543.0" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">0%</text>
+<line x1="96" x2="876" y1="382.7" y2="382.7" stroke="#DDD9CF" stroke-width="1"/>
+<text x="84.0" y="389.7" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">5%</text>
+<line x1="96" x2="876" y1="229.5" y2="229.5" stroke="#DDD9CF" stroke-width="1"/>
+<text x="84.0" y="236.5" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">10%</text>
+<line x1="96" x2="876" y1="76.2" y2="76.2" stroke="#DDD9CF" stroke-width="1"/>
+<text x="84.0" y="83.2" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">15%</text>
+<text x="167.7" y="568.0" font-size="20" fill="#8A94A6" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">20,000</text>
+<text x="550.7" y="568.0" font-size="20" fill="#8A94A6" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">30,000</text>
+<text x="486.0" y="606.0" font-size="22" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">Cost: server-minutes per day</text>
+<text x="96.0" y="46.0" font-size="1" fill="#3D4A5C" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif"></text>
+<polyline points="96.0,92.4 111.2,92.4 117.3,111.8 123.8,133.0 130.4,147.0 137.7,162.7 145.6,178.9 153.2,193.3 160.6,208.6 168.8,221.7 176.3,235.0 184.1,245.0 192.2,254.9 201.5,267.3 210.3,277.4 219.1,287.5 227.8,297.4 236.6,305.2 246.8,314.2 256.6,322.2 266.4,331.1 277.0,337.4 287.9,344.6 299.0,351.8 310.3,358.8 321.5,365.3 332.5,370.9 345.6,378.2 357.5,384.0 370.4,389.4 384.2,394.2 396.5,399.4 411.0,404.5 425.8,409.8 440.7,414.3 455.0,418.3 471.5,422.8 488.4,427.1 504.3,431.0 522.4,435.4 540.0,438.7 558.2,443.1 577.8,446.0 598.1,449.2 618.1,452.6 640.0,455.4 663.3,458.9 686.4,461.4 709.9,464.0 735.0,466.9 760.8,469.3 789.7,471.8 816.8,474.4 847.5,476.9 876.0,478.8" fill="none" stroke="#14213D" stroke-width="3"/>
+<line x1="612.1" x2="612.1" y1="462.0" y2="451.6" stroke="#3D4A5C" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="177.3" cy="216.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.01, seed 0: +6.5% vs HPA</title></circle>
+<circle cx="242.9" cy="291.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.01, seed 1: +8.5% vs HPA</title></circle>
+<circle cx="173.2" cy="231.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.01, seed 2: -0.6% vs HPA</title></circle>
+<circle cx="258.1" cy="337.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.03, seed 0: -6.6% vs HPA</title></circle>
+<circle cx="331.9" cy="382.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.03, seed 1: -7.4% vs HPA</title></circle>
+<circle cx="304.7" cy="365.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.03, seed 2: -5.4% vs HPA</title></circle>
+<circle cx="397.5" cy="415.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.1, seed 0: -11.1% vs HPA</title></circle>
+<circle cx="335.5" cy="382.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.1, seed 1: -6.3% vs HPA</title></circle>
+<circle cx="451.9" cy="428.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.1, seed 2: -9.6% vs HPA</title></circle>
+<circle cx="531.9" cy="448.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.3, seed 0: -11.3% vs HPA</title></circle>
+<circle cx="655.9" cy="448.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.3, seed 1: +12.0% vs HPA</title></circle>
+<circle cx="703.7" cy="461.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 0.3, seed 2: +3.2% vs HPA</title></circle>
+<circle cx="612.1" cy="462.0" r="11" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 1.0, seed 0: -12.3% vs HPA</title></circle>
+<circle cx="727.5" cy="460.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 1.0, seed 1: +7.7% vs HPA</title></circle>
+<circle cx="742.0" cy="465.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Agent, late penalty 1.0, seed 2: +3.5% vs HPA</title></circle>
+<circle cx="612.1" cy="451.6" r="9" fill="#F6F5F1" stroke="#14213D" stroke-width="3"/>
+<text x="612.1" y="508.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="700" font-family="'IBM Plex Sans', Arial, sans-serif">-12% vs HPA</text>
+<text x="136.0" y="100.4" font-size="22" fill="#14213D" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">HPA at 76 targets</text>
+<text x="16.0" y="44.0" font-size="22" fill="#3D4A5C" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">Late requests</text>
+<text x="397.5" y="506.7" font-size="22" fill="#B8541F" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">15 agents</text>
+</svg><!--/GRAPH1--></div>
+    <div class="steps" style="gap: 28px;">
+      <div class="step rise" style="--i:1"><p class="step-n">1</p><p class="step-text">Run HPA at 76 targets on the app. Each target gives a cost and a share of late requests: HPA's curve.</p></div>
+      <div class="step rise" style="--i:2"><p class="step-n">2</p><p class="step-text">Read HPA's late requests at the agent's cost.</p></div>
+      <div class="step rise" style="--i:3"><p class="step-n">3</p><p class="step-text">Score: the agent's late requests compared with HPA's, in %. Below 0 is better than HPA.</p></div>
+      <p class="small rise" style="--i:4">One agent's score is the median over the apps. The number in the table is the mean of the middle half of the 15 agents.</p>
+    </div>
+  </div>
+  <aside>The graph shows one Huawei 2023 validation app at a boot delay of 3 minutes. Each orange dot is one of the 15 agents. The open circle is HPA at the same cost as one agent, which has 12% fewer late requests. We compare the agent with HPA on each app alone. First, we run HPA at 76 targets, from 20% to 95%, on the same app. Each target gives one cost and one share of late requests, so together they make HPA's curve. Second, we find how many requests HPA makes late at the same cost as the agent. Third, the score is the difference, in percent. A score below 0 means fewer late requests than HPA. One agent's score is the median over all the apps, so a few large apps cannot decide it. We train 15 agents, and the table shows the mean of the middle half, so one lucky or bad agent cannot decide the result. Our old scoring used only 6 HPA targets and added all apps together, which made the agent look better than it is.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE METHODS</p>
+  <h2>Three ways to learn</h2>
+  <table class="data rise" style="--i:0">
+    <tr><th>Method</th><th>What it learns</th><th>Memory</th><th>How it uses experience</th></tr>
+    <tr><td>PPO<br><span class="sub">Proximal Policy Optimization</span></td><td>The policy: a chance for each action. Each update is a small step only, so learning stays stable.</td><td>None: it sees only the numbers of this minute.</td><td>It learns from each new batch 10 times, then it discards the batch.</td></tr>
+    <tr><td>DQN<br><span class="sub">Deep Q-Network</span></td><td>A value for each action: the total future reward that it expects. It picks the action with the highest value.</td><td>None.</td><td>It keeps the last 300,000 steps and learns again and again from random samples.</td></tr>
+    <tr><td>RecurrentPPO</td><td>The policy, as PPO does.</td><td>An LSTM (Long Short-Term Memory) network remembers the day so far.</td><td>As PPO.</td></tr>
+  </table>
+  <aside>PPO learns the policy directly. The policy gives a chance for each of the six targets. Each update changes the policy by a small step only, so the learning stays stable. DQN learns a different thing: a value for each action, which is the total future reward that it expects after that action. It keeps a large memory of past steps and learns from them many times. RecurrentPPO is PPO with an LSTM network. The LSTM keeps a memory, so the agent can remember the day so far, not only the last 10 minutes. We used the library settings for all three.</aside>
+</section>
+
+<section class="slide tight">
+  <p class="eyebrow">EVERYTHING WE TRIED</p>
+  <h2>189 agents in 13 sets</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><h3>Learning method</h3><p class="card-text">PPO, DQN and RecurrentPPO.</p></div>
+    <div class="card rise" style="--i:1"><h3>Settings search</h3><p class="card-text">Optuna tried dozens of PPO settings: learning rate, network size and 7 more. We trained the best one again.</p></div>
+    <div class="card rise" style="--i:2"><h3>Training data</h3><p class="card-text">Azure and Huawei 2023; Azure only; Huawei 2023 only; all three with Huawei 2025.</p></div>
+  </div>
+  <table class="data compact rise" style="--i:3">
+    <tr><th style="white-space: nowrap;">Extra input</th><th>What the agent also sees</th><th>Trained on</th></tr>
+    <tr><td>Feedback</td><td>Its share of late requests and its spare capacity in the last 60 minutes</td><td>All three</td></tr>
+    <tr><td>Forecast</td><td>Yesterday's highest load in the next (boot delay + 1) minutes, × how busy today is compared with yesterday</td><td style="white-space: nowrap;">Azure, Huawei 2023</td></tr>
+    <tr><td>Rise</td><td>The forecast ÷ the load now: 2 means the load is about to double</td><td>All three</td></tr>
+    <tr><td>Match</td><td>How far today's last hour is from yesterday's same hour in shape: 0 means the same</td><td>All three</td></tr>
+  </table>
+  <p class="small rise" style="--i:4">12 sets × 15 agents (5 late penalties × 3 seeds) + RecurrentPPO, 9 agents = 189.</p>
+  <aside>We changed one thing at a time. We tried three learning methods. Optuna is a tool that searches training settings automatically: it trained one agent for each setting and scored it on the validation apps. We tried four groups of training data. We also gave the agent extra inputs. Feedback shows how well it did in the last hour. The forecast gives yesterday's next peak, scaled to today. The rise gives the forecast as a ratio to the load now, so it reads the same for a small app and a large app. The match tells the agent if today follows yesterday, so it can know when yesterday is a guide. The forecast agent also had a version that sees only yesterday, which gives three times more Azure training days. Every set is scored on the same validation apps. Each set has 15 agents: 5 late penalties times 3 seeds. RecurrentPPO is slow, so it has 9. 12 times 15 plus 9 gives 189.</aside>
+</section>
+
+<section class="slide tight">
+  <p class="eyebrow">THE RESULTS ON VALIDATION</p>
+  <h2>Late requests against HPA, boot 0 / 3 / 6 min</h2>
+  <table class="data results compact">
+    <tr><th>Set</th><th>Huawei 2023</th><th>Azure</th><th>Huawei 2025</th></tr>
+    <tr><td>Plain PPO</td><td><span class="pass">-8.6</span> / -5.8 / -1.9</td><td>+5.0 / +7.2 / +6.6</td><td>+26.6 / +23.3 / +15.9</td></tr>
+    <tr class="group"><td colspan="4">LEARNING METHOD AND SETTINGS</td></tr>
+    <tr><td>DQN</td><td>+2.5 / +0.7 / +6.4</td><td>+11.1 / +11.5 / +18.9</td><td>+26.7 / +42.9 / +44.8</td></tr>
+    <tr><td>RecurrentPPO <span class="sub">(9 runs)</span></td><td><span class="pass">-8.2</span> / -5.9 / -2.2</td><td>+2.9 / +6.6 / +8.2</td><td>+24.4 / +17.9 / +17.1</td></tr>
+    <tr><td>Tuned PPO</td><td>-4.6 / -1.0 / +4.1</td><td>+9.2 / +13.7 / +20.5</td><td>+38.1 / +61.5 / +54.5</td></tr>
+    <tr class="group"><td colspan="4">TRAINING DATA</td></tr>
+    <tr><td>Azure only</td><td>-7.0 / -5.3 / -1.9</td><td>+4.0 / +6.4 / +6.1</td><td>+27.6 / +16.9 / +9.6</td></tr>
+    <tr><td>Huawei 2023 only</td><td><span class="pass">-9.6</span> / -6.6 / -2.2</td><td>+1.0 / +5.7 / +9.2</td><td>+21.8 / +15.6 / +12.6</td></tr>
+    <tr><td>+ Huawei 2025</td><td>-4.3 / -3.5 / -0.7</td><td>+3.6 / +4.9 / +6.8</td><td>+21.3 / +15.5 / +12.2</td></tr>
+    <tr><td>Tuned + Huawei 2025</td><td>-5.8 / -1.7 / +4.7</td><td>+12.2 / +18.6 / +23.4</td><td>+49.8 / +45.0 / +39.6</td></tr>
+    <tr class="group"><td colspan="4">EXTRA INPUTS</td></tr>
+    <tr><td>Feedback + Huawei 2025</td><td>-5.1 / -1.4 / +0.8</td><td>+2.7 / +8.8 / +10.2</td><td>+16.2 / +9.4 / +6.0</td></tr>
+    <tr><td>Forecast, 7 days</td><td>-6.0 / -6.1 / -2.4</td><td>+5.3 / +7.9 / +6.9</td><td>+26.5 / +19.5 / +12.0</td></tr>
+    <tr><td>Forecast, 1 day</td><td>-8.7 / -5.6 / -3.5</td><td>+2.9 / +9.1 / +10.1</td><td>+21.3 / +29.2 / +13.7</td></tr>
+    <tr><td>Rise + Huawei 2025</td><td>-3.2 / -2.4 / -1.0</td><td>+7.4 / +9.2 / +11.3</td><td>+25.6 / +16.3 / +15.9</td></tr>
+    <tr><td>Rise + match + Huawei 2025</td><td>-3.6 / -3.4 / -1.9</td><td>+8.5 / +11.6 / +12.2</td><td>+33.6 / +26.4 / +4.4</td></tr>
+  </table>
+  <p class="small">In %, lower is better. <span class="pass">Green</span>: clearly better than HPA. RecurrentPPO ran at 3 of the 5 late penalties.</p>
+  <aside>Each cell shows three numbers, for boot delays of 0, 3 and 6 minutes. A number below 0 means fewer late requests than HPA at the same cost. Green means clearly better than HPA: at least 12 of 15 agents are better, and the gain holds when we resample the apps and agents. Only three cells are green, all on Huawei 2023 with instant boots. No set is better than HPA on Azure or Huawei 2025. DQN and the tuned settings are worse than plain PPO. The extra inputs and the extra data change the score by a few points only. RecurrentPPO is slow, so we trained it at 3 of the 5 late penalties.</aside>
+</section>
+
+<section class="slide tight">
+  <p class="eyebrow">THE RESULTS AS A GRAPH</p>
+  <h2>Each dot is one plain PPO agent</h2>
+  <div class="rise" style="--i:0"><!--GRAPH2--><svg viewBox="0 0 1664 640" width="1664" height="640" role="img" aria-label="Each plain PPO agent against HPA, by data set and boot delay">
+<text x="84.0" y="519.9" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">-20%</text>
+<text x="84.0" y="405.7" font-size="20" fill="#14213D" text-anchor="end" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">HPA</text>
+<text x="84.0" y="291.4" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+20%</text>
+<text x="84.0" y="177.2" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+40%</text>
+<text x="84.0" y="63.0" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+60%</text>
+<line x1="96.0" x2="586.6666666666667" y1="512.9" y2="512.9" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="586.6666666666667" y1="398.7" y2="398.7" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="586.6666666666667" y1="284.4" y2="284.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="586.6666666666667" y1="170.2" y2="170.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="586.6666666666667" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="586.6666666666667" y1="398.7" y2="398.7" stroke="#14213D" stroke-width="3"/>
+<text x="341.3" y="34.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Huawei 2023</text>
+<circle cx="178.5" cy="429.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: -5.4% vs HPA</title></circle>
+<circle cx="204.8" cy="487.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: -15.5% vs HPA</title></circle>
+<circle cx="156.4" cy="445.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: -8.2% vs HPA</title></circle>
+<circle cx="204.7" cy="447.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: -8.5% vs HPA</title></circle>
+<circle cx="166.5" cy="423.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: -4.4% vs HPA</title></circle>
+<circle cx="173.2" cy="440.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: -7.3% vs HPA</title></circle>
+<circle cx="197.4" cy="460.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: -10.8% vs HPA</title></circle>
+<circle cx="172.3" cy="427.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: -5.0% vs HPA</title></circle>
+<circle cx="180.8" cy="427.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: -5.0% vs HPA</title></circle>
+<circle cx="149.4" cy="474.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: -13.3% vs HPA</title></circle>
+<circle cx="193.0" cy="505.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: -18.8% vs HPA</title></circle>
+<circle cx="180.1" cy="473.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: -13.2% vs HPA</title></circle>
+<circle cx="167.6" cy="431.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: -5.8% vs HPA</title></circle>
+<circle cx="195.1" cy="375.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +4.0% vs HPA</title></circle>
+<circle cx="166.0" cy="477.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: -13.8% vs HPA</title></circle>
+<line x1="137.8" x2="217.8" y1="447.9" y2="447.9" stroke="#14213D" stroke-width="4"/>
+<text x="177.8" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="338.5" cy="409.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: -1.9% vs HPA</title></circle>
+<circle cx="319.4" cy="432.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: -6.0% vs HPA</title></circle>
+<circle cx="335.5" cy="411.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: -2.2% vs HPA</title></circle>
+<circle cx="323.5" cy="442.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: -7.7% vs HPA</title></circle>
+<circle cx="327.1" cy="445.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: -8.3% vs HPA</title></circle>
+<circle cx="356.4" cy="433.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: -6.1% vs HPA</title></circle>
+<circle cx="328.2" cy="444.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: -8.1% vs HPA</title></circle>
+<circle cx="340.4" cy="440.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: -7.3% vs HPA</title></circle>
+<circle cx="370.2" cy="454.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: -9.7% vs HPA</title></circle>
+<circle cx="369.0" cy="449.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: -8.9% vs HPA</title></circle>
+<circle cx="354.8" cy="421.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: -4.0% vs HPA</title></circle>
+<circle cx="343.8" cy="432.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: -5.9% vs HPA</title></circle>
+<circle cx="327.9" cy="427.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: -5.0% vs HPA</title></circle>
+<circle cx="321.0" cy="373.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +4.4% vs HPA</title></circle>
+<circle cx="369.5" cy="410.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: -2.0% vs HPA</title></circle>
+<line x1="301.3" x2="381.3" y1="431.8" y2="431.8" stroke="#14213D" stroke-width="4"/>
+<text x="341.3" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="505.9" cy="412.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: -2.4% vs HPA</title></circle>
+<circle cx="481.8" cy="429.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: -5.4% vs HPA</title></circle>
+<circle cx="512.3" cy="416.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: -3.1% vs HPA</title></circle>
+<circle cx="521.5" cy="391.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +1.2% vs HPA</title></circle>
+<circle cx="511.7" cy="425.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: -4.6% vs HPA</title></circle>
+<circle cx="529.9" cy="424.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: -4.5% vs HPA</title></circle>
+<circle cx="477.3" cy="445.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: -8.1% vs HPA</title></circle>
+<circle cx="506.6" cy="415.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: -3.0% vs HPA</title></circle>
+<circle cx="502.4" cy="404.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: -1.0% vs HPA</title></circle>
+<circle cx="478.6" cy="400.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: -0.3% vs HPA</title></circle>
+<circle cx="513.4" cy="369.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +5.0% vs HPA</title></circle>
+<circle cx="526.0" cy="391.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +1.2% vs HPA</title></circle>
+<circle cx="510.5" cy="431.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: -5.7% vs HPA</title></circle>
+<circle cx="490.5" cy="377.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +3.7% vs HPA</title></circle>
+<circle cx="525.3" cy="393.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +0.9% vs HPA</title></circle>
+<line x1="464.9" x2="544.9" y1="409.3" y2="409.3" stroke="#14213D" stroke-width="4"/>
+<text x="504.9" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="512.9" y2="512.9" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="398.7" y2="398.7" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="284.4" y2="284.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="170.2" y2="170.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="634.6666666666667" x2="1125.3333333333335" y1="398.7" y2="398.7" stroke="#14213D" stroke-width="3"/>
+<text x="880.0" y="34.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Azure</text>
+<circle cx="717.0" cy="359.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +6.8% vs HPA</title></circle>
+<circle cx="717.1" cy="406.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: -1.4% vs HPA</title></circle>
+<circle cx="731.6" cy="395.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +0.6% vs HPA</title></circle>
+<circle cx="695.3" cy="372.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +4.7% vs HPA</title></circle>
+<circle cx="735.6" cy="375.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: +4.0% vs HPA</title></circle>
+<circle cx="727.4" cy="344.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +9.6% vs HPA</title></circle>
+<circle cx="733.7" cy="373.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +4.5% vs HPA</title></circle>
+<circle cx="697.9" cy="374.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +4.2% vs HPA</title></circle>
+<circle cx="734.6" cy="382.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: +2.8% vs HPA</title></circle>
+<circle cx="697.9" cy="317.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +14.3% vs HPA</title></circle>
+<circle cx="691.3" cy="396.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +0.4% vs HPA</title></circle>
+<circle cx="737.8" cy="356.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +7.4% vs HPA</title></circle>
+<circle cx="738.1" cy="277.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +21.2% vs HPA</title></circle>
+<circle cx="739.0" cy="262.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +23.8% vs HPA</title></circle>
+<circle cx="714.8" cy="396.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +0.4% vs HPA</title></circle>
+<line x1="676.4" x2="756.4" y1="370.4" y2="370.4" stroke="#14213D" stroke-width="4"/>
+<text x="716.4" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="866.4" cy="297.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +17.8% vs HPA</title></circle>
+<circle cx="850.4" cy="377.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: +3.7% vs HPA</title></circle>
+<circle cx="888.7" cy="384.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +2.5% vs HPA</title></circle>
+<circle cx="893.2" cy="371.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +4.7% vs HPA</title></circle>
+<circle cx="900.1" cy="404.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: -1.0% vs HPA</title></circle>
+<circle cx="866.9" cy="313.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +15.0% vs HPA</title></circle>
+<circle cx="862.9" cy="331.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +11.7% vs HPA</title></circle>
+<circle cx="888.4" cy="372.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +4.5% vs HPA</title></circle>
+<circle cx="898.3" cy="405.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: -1.2% vs HPA</title></circle>
+<circle cx="907.8" cy="396.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +0.3% vs HPA</title></circle>
+<circle cx="859.0" cy="266.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +23.1% vs HPA</title></circle>
+<circle cx="878.9" cy="350.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +8.4% vs HPA</title></circle>
+<circle cx="903.7" cy="349.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +8.7% vs HPA</title></circle>
+<circle cx="875.4" cy="319.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +13.9% vs HPA</title></circle>
+<circle cx="885.4" cy="361.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +6.5% vs HPA</title></circle>
+<line x1="840.0" x2="920.0" y1="357.7" y2="357.7" stroke="#14213D" stroke-width="4"/>
+<text x="880.0" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="1015.0" cy="323.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +13.2% vs HPA</title></circle>
+<circle cx="1054.0" cy="395.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: +0.5% vs HPA</title></circle>
+<circle cx="1068.7" cy="367.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +5.5% vs HPA</title></circle>
+<circle cx="1063.2" cy="322.3" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +13.4% vs HPA</title></circle>
+<circle cx="1066.7" cy="382.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: +2.8% vs HPA</title></circle>
+<circle cx="1053.2" cy="277.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +21.2% vs HPA</title></circle>
+<circle cx="1028.3" cy="362.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +6.3% vs HPA</title></circle>
+<circle cx="1059.7" cy="352.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +8.1% vs HPA</title></circle>
+<circle cx="1026.3" cy="374.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: +4.2% vs HPA</title></circle>
+<circle cx="1063.4" cy="372.8" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +4.5% vs HPA</title></circle>
+<circle cx="1017.3" cy="206.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +33.7% vs HPA</title></circle>
+<circle cx="1063.1" cy="365.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +5.8% vs HPA</title></circle>
+<circle cx="1023.4" cy="370.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +4.9% vs HPA</title></circle>
+<circle cx="1036.1" cy="379.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +3.3% vs HPA</title></circle>
+<circle cx="1032.6" cy="362.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +6.3% vs HPA</title></circle>
+<line x1="1003.6" x2="1083.6" y1="361.2" y2="361.2" stroke="#14213D" stroke-width="4"/>
+<text x="1043.6" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="512.9" y2="512.9" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="398.7" y2="398.7" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="284.4" y2="284.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="170.2" y2="170.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1173.3333333333335" x2="1664.0000000000002" y1="398.7" y2="398.7" stroke="#14213D" stroke-width="3"/>
+<text x="1418.7" y="34.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Huawei 2025 (never trained on)</text>
+<circle cx="1266.6" cy="282.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +20.4% vs HPA</title></circle>
+<circle cx="1235.8" cy="252.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: +25.6% vs HPA</title></circle>
+<circle cx="1248.9" cy="299.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +17.4% vs HPA</title></circle>
+<circle cx="1225.5" cy="315.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +14.5% vs HPA</title></circle>
+<circle cx="1240.9" cy="292.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: +18.6% vs HPA</title></circle>
+<circle cx="1250.4" cy="56.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +62.8% vs HPA</title></circle>
+<circle cx="1231.5" cy="299.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +17.3% vs HPA</title></circle>
+<circle cx="1263.1" cy="144.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +44.4% vs HPA</title></circle>
+<circle cx="1247.9" cy="56.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: +66.5% vs HPA</title></circle>
+<circle cx="1268.6" cy="346.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +9.1% vs HPA</title></circle>
+<circle cx="1264.3" cy="304.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +16.5% vs HPA</title></circle>
+<circle cx="1251.0" cy="221.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +31.1% vs HPA</title></circle>
+<circle cx="1277.2" cy="306.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +16.1% vs HPA</title></circle>
+<circle cx="1263.0" cy="56.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +60.2% vs HPA</title></circle>
+<circle cx="1273.7" cy="125.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +47.9% vs HPA</title></circle>
+<line x1="1215.1" x2="1295.1" y1="246.9" y2="246.9" stroke="#14213D" stroke-width="4"/>
+<text x="1255.1" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="1409.2" cy="71.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +57.3% vs HPA</title></circle>
+<circle cx="1421.3" cy="441.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: -7.5% vs HPA</title></circle>
+<circle cx="1400.4" cy="188.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +36.9% vs HPA</title></circle>
+<circle cx="1448.4" cy="228.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +29.8% vs HPA</title></circle>
+<circle cx="1403.3" cy="281.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: +20.6% vs HPA</title></circle>
+<circle cx="1404.1" cy="56.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +87.2% vs HPA</title></circle>
+<circle cx="1393.1" cy="376.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +3.9% vs HPA</title></circle>
+<circle cx="1404.1" cy="300.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +17.2% vs HPA</title></circle>
+<circle cx="1434.5" cy="246.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: +26.7% vs HPA</title></circle>
+<circle cx="1430.5" cy="353.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +8.0% vs HPA</title></circle>
+<circle cx="1396.4" cy="197.6" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +35.2% vs HPA</title></circle>
+<circle cx="1411.2" cy="161.4" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +41.5% vs HPA</title></circle>
+<circle cx="1413.9" cy="328.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +12.3% vs HPA</title></circle>
+<circle cx="1428.6" cy="266.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +23.2% vs HPA</title></circle>
+<circle cx="1416.0" cy="380.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +3.2% vs HPA</title></circle>
+<line x1="1378.7" x2="1458.7" y1="265.5" y2="265.5" stroke="#14213D" stroke-width="4"/>
+<text x="1418.7" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="1587.4" cy="196.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 0: +35.4% vs HPA</title></circle>
+<circle cx="1602.6" cy="372.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 1: +4.5% vs HPA</title></circle>
+<circle cx="1595.8" cy="341.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.01, seed 2: +10.0% vs HPA</title></circle>
+<circle cx="1574.1" cy="168.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 0: +40.4% vs HPA</title></circle>
+<circle cx="1579.1" cy="377.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 1: +3.8% vs HPA</title></circle>
+<circle cx="1574.3" cy="56.0" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.03, seed 2: +81.2% vs HPA</title></circle>
+<circle cx="1558.8" cy="332.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 0: +11.6% vs HPA</title></circle>
+<circle cx="1564.4" cy="316.2" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 1: +14.4% vs HPA</title></circle>
+<circle cx="1569.3" cy="331.5" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.1, seed 2: +11.8% vs HPA</title></circle>
+<circle cx="1571.1" cy="299.1" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 0: +17.4% vs HPA</title></circle>
+<circle cx="1571.0" cy="258.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 1: +24.5% vs HPA</title></circle>
+<circle cx="1586.8" cy="358.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 0.3, seed 2: +7.0% vs HPA</title></circle>
+<circle cx="1610.5" cy="227.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 0: +29.9% vs HPA</title></circle>
+<circle cx="1598.7" cy="304.9" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 1: +16.4% vs HPA</title></circle>
+<circle cx="1599.7" cy="386.7" r="8" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"><title>Late penalty 1.0, seed 2: +2.1% vs HPA</title></circle>
+<line x1="1542.2" x2="1622.2" y1="307.8" y2="307.8" stroke="#14213D" stroke-width="4"/>
+<text x="1582.2" y="602.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<text x="96.0" y="632.0" font-size="20" fill="#3D4A5C" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">Below 0: fewer late requests than HPA at the same cost. Black bar: mean of the middle half. 5 dots above 60% drawn at the top.</text>
+</svg><!--/GRAPH2--></div>
+  <aside>Each dot is one of the 15 plain PPO agents, scored on the validation apps. The line at 0 is HPA. A dot below the line has fewer late requests than HPA at the same cost. On Huawei 2023, most dots are below the line. On Azure, most dots are above it. On Huawei 2025, all dots but one are above it: plain PPO never trained on Huawei 2025. A few Huawei 2025 dots are above 60%, so we draw them at the top.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE LESSON</p>
+  <p class="big-statement">The agent can only use what the traffic tells it. When traffic does not repeat, there is nothing to learn that HPA does not already do.</p>
+  <aside>The agent learns the useful part of yesterday's traffic. Where traffic repeats each day, that is a real gain. Where traffic does not repeat, the agent has no information that HPA lacks. No method, setting, input or data set can create information that the traffic does not contain.</aside>
+</section>
+
+</div>
+<div class="hud" id="hud"></div>
+<div class="notes" id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const hud = document.getElementById('hud');
+  const notes = document.getElementById('notes');
+  let i = 0;
+  function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    hud.textContent = `${i + 1} / ${slides.length}  ·  arrows to move, N for notes, F for full screen`;
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.querySelector('.stage').addEventListener('click', () => show(i + 1));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
