@@ -1,5 +1,6 @@
+### Week 1 - October 23 to October 30
 
-## Week 1 — Autoimmune Disease Research and Literature Review
+## Autoimmune Disease Research and Literature Review
 
 ### Overview
 
