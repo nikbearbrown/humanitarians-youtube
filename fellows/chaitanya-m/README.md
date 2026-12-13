@@ -17,6 +17,20 @@ folder per reel, `YYYY-MM-DD-slug/`.
 — masters, narration and beat clips. Source, beat sheets, scripts, subtitles,
 build inputs and checks stay here in git, per `fellows/README.md`.
 
+## Weekly reports
+
+One dated report per week. Reports for weeks ending before December 12, 2026 were backfilled on that date.
+
+| Week ending | Report | Status |
+|---|---|---|
+| 2026-12-06 | [November 30 – December 6, 2026](2026-12-06-weekly-report/) | Backfilled |
+| 2026-11-29 | [November 23–29, 2026](2026-11-29-weekly-report/) | Backfilled |
+| 2026-11-22 | [November 16–22, 2026](2026-11-22-weekly-report/) | Backfilled |
+| 2026-11-15 | [November 9–15, 2026](2026-11-15-weekly-report/) | Backfilled |
+| 2026-11-08 | [November 2–8, 2026](2026-11-08-weekly-report/) | Backfilled |
+
+Weekly hours from November 2026: [weekly-hours/](weekly-hours/).
+
 ## Voice choice
 
 **Series voice:** Bella (`af_bella`) — the `hai` persona.
