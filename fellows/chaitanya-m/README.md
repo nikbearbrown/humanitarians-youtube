@@ -17,6 +17,23 @@ folder per reel, `YYYY-MM-DD-slug/`.
 — masters, narration and beat clips. Source, beat sheets, scripts, subtitles,
 build inputs and checks stay here in git, per `fellows/README.md`.
 
+## Weekly reports
+
+One dated report per week, from October 19, 2026. Reports for weeks ending before December 12, 2026 were backfilled on that date.
+
+| Week ending | Report | Status |
+|---|---|---|
+| 2026-12-13 | [December 7–13, 2026](2026-12-13-weekly-report/) | Current |
+| 2026-12-06 | [November 30 – December 6, 2026](2026-12-06-weekly-report/) | Backfilled |
+| 2026-11-29 | [November 23–29, 2026](2026-11-29-weekly-report/) | Backfilled |
+| 2026-11-22 | [November 16–22, 2026](2026-11-22-weekly-report/) | Backfilled |
+| 2026-11-15 | [November 9–15, 2026](2026-11-15-weekly-report/) | Backfilled |
+| 2026-11-08 | [November 2–8, 2026](2026-11-08-weekly-report/) | Backfilled |
+| 2026-11-01 | [October 26 – November 1, 2026](2026-11-01-weekly-report/) | Backfilled (gap week) |
+| 2026-10-25 | [October 19–25, 2026](2026-10-25-weekly-report/) | Backfilled |
+
+Weekly hours from November 2026: [weekly-hours/](weekly-hours/).
+
 ## Voice choice
 
 **Series voice:** Bella (`af_bella`) — the `hai` persona.
@@ -83,20 +100,22 @@ cut reproducible rather than an accident.
 
 | Date | Title | Subject | Runtime | Status |
 |---|---|---|---|---|
+| 2026-12-13 | [Built, Finished, Never Plugged In](2026-12-13-built-never-plugged-in/) | Finding — the concept map review tool writes a verified file that nothing reads; re-traced at build time, and the Memory API claim dropped because the books now call it | 3:27 | Built · QC'd · not published |
+| 2026-12-13 | [Built, Finished, Never Plugged In — condensed](2026-12-13-never-plugged-in-condensed/) | The same finding in three scenes | 2:29 | Built · QC'd · not published |
 | 2026-10-15 | [The Logout That Didn't](2026-10-15-the-logout-that-didnt/) | Postmortem — the Logout button that logged nobody out in production, and the HttpOnly cookie on another domain that explains it | 3:53 | Built · QC'd · fact-checked · GATE P signed · not published |
 | 2026-10-01 | [Lookup, Not Training](2026-10-01-lookup-not-training/) | How the AI tutor knows the textbook — nothing is trained; it searches the book at question time and answers from the passages it was handed | 3:27 | Built · QC'd · fact-checked · GATE P signed · not published |
 | 2026-09-21 | [One Sign-In, Many Books](2026-09-21-one-sign-in-many-books/) | How a separate textbook site lets you in without knowing you — the signed ticket, the call back to the hub, and the one logout timestamp that retires every ticket | 3:28 | Built · QC'd · GATE P signed · not published |
 | 2026-09-17 | [Who Can Open What](2026-09-17-who-can-open-what/) | Hub access — the three kinds of permission, the two ways in, and what the model implies | 3:48 | Built · QC'd · GATE P signed · not published |
-| 2026-09-13 | [Memory API](2026-09-13-memory-api/) | Cross-book learner memory — two tables, the `memory_subject` convention, and the fact that no textbook calls it yet | 2:51 | Built · fact-checked · GATE P signed · not published |
+| 2026-09-13 | [Memory API](2026-09-13-memory-api/) | Cross-book learner memory — two tables, the `memory_subject` convention, and the claim that no textbook calls it, which no longer holds: the cancer and quantum textbooks call it (corrected 2026-12) | 2:51 | Built · fact-checked · GATE P signed · not published |
 | 2026-08-28 | [What Is a Concept Map](2026-08-28-what-is-a-concept-map/) | Concept Map subsystem audit — schema, S3 layer, review gate, and the verified output's zero consumers | 3:49 | Built · QC'd · fact-checked · GATE P signed · not published |
 
-GATE P is signed on all six reels. That signature covers the **narration** — it
+GATE P is signed on the six reels from August to October. That signature covers the **narration** — it
 is not a QC sign-off and not a fact-check sign-off; each reel's README lists what
 remains open.
 
 The first two reels landed the same finding from opposite ends of the hub: the
 machinery is built and correct, and nothing downstream consumes it. The Concept
-Map's verified output has zero readers; the Memory API has zero callers. The
+Map's verified output has zero readers. (I also reported that the Memory API has zero callers; that is wrong — the cancer and quantum textbooks call it.) The
 2026-09-17 and 2026-09-21 reels turn to access, which *is* wired — so the
 pattern is worth naming but is not universal.
 
