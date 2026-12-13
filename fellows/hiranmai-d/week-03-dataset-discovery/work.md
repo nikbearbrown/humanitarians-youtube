@@ -1,5 +1,6 @@
+### Week 3 - November 7 to November 13
 
-## Week 3 — Dataset Discovery and Feasibility Assessment
+## Dataset Discovery and Feasibility Assessment
 
 ### Overview
 
