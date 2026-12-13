@@ -50,10 +50,10 @@ No fellow is named in the narration or on screen. Folder paths appear only in FA
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/slides-became-required-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 126.92 s | `40b147b947814529ce6da5583cdd3fd3d40c507edb43d40e2b85f420072e15de` |
-| 16:9 delivery `landscape/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 127.00 s | `b9e48ee07ba9a75dea32a96ac2a13e683df774ea88efcf77d64030484dece1c4` |
-| 9:16 master `vertical/slides-became-required-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
-| 9:16 delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |
+| 16:9 master `landscape/slides-became-required-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 126.92 s | `40b147b947814529ce6da5583cdd3fd3d40c507edb43d40e2b85f420072e15de` |
+| 16:9 delivery `landscape/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 127.00 s | `b9e48ee07ba9a75dea32a96ac2a13e683df774ea88efcf77d64030484dece1c4` |
+| 9:16 master `vertical/slides-became-required-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
+| 9:16 delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11, linear requested), AAC 320k, faststart.

@@ -20,7 +20,7 @@ DeMiguel, Garlappi & Uppal (2009) on 1/N portfolios (no results shown). Narratio
 | master `vertical/five-papers-one-lesson-short-master.mp4` | 56.13 s | `4898b08b9e8fa94a44779aa42a1157e50b7c06dc79691e71677bf44f7d6dbea2` |
 | delivery `vertical/FivePapersOneLesson_BoopeshM.mp4` (−14.1 LUFS) | 56.20 s | `535cf3e7817d56537be23b9b1704669730a57665c768db45f071a405beacb5c2` |
 
-Drive link: TBD
+Drive: [Google Drive folder](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link)
 
 Rebuild: see `../README.md` (Reproduce) — `./art run <reel>/short`, then
 `./art final <reel>/short --height 3840 --out <vertical dir>`.

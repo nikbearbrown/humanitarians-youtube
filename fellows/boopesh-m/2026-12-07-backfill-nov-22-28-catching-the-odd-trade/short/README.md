@@ -16,5 +16,5 @@ Key numbers are the same as the 16:9, from `../code/results.json`. See ../README
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| master `vertical/catching-the-odd-trade-short-master.mp4` | (Drive link: TBD) | 47.13 s | `a196db6522f31215945ba2a1d68fadc7349dc9387d6d1544c5489ce0a0dc5906` |
-| delivery `vertical/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 47.20 s | `1c1e9393f9d07d1fb45589f924e3c8297488adfe1f2b267f771f95dafbfb24ac` |
+| master `vertical/catching-the-odd-trade-short-master.mp4` | not uploaded (the delivery file is on Drive) | 47.13 s | `a196db6522f31215945ba2a1d68fadc7349dc9387d6d1544c5489ce0a0dc5906` |
+| delivery `vertical/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 47.20 s | `1c1e9393f9d07d1fb45589f924e3c8297488adfe1f2b267f771f95dafbfb24ac` |

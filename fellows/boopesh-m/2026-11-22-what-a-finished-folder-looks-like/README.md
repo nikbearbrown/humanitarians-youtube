@@ -59,8 +59,8 @@ Example folders shown (by folder name): `rohan-v/2026-11-20-how-auto-tune-works`
   2026-11-23 ("Yes, approve am_onyx"; first approved 2026-10-24). Gate results in BUILD-LOG.md.
 
 ## Watch and review
-Landscape Drive link — 3840×2160 — 2:20.0 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `081fdea008a811975bbff48b4f8f283cae8ad69ac4ae4cac7a99d1eac8a44558` · (master `finished-folder-master.mp4`): `f0f52f802f5f197f21a6b89d27c8e864e0b0f0663049a36ad17d7e53ac6d572d` · Drive link: _to be added_
-Vertical Drive link — 2160×3840 — 0:45.5 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `b4e732dd0132475f9d369da34de38cfbf0af45d57209eef0f405de2cc6609f4c` · (master `finished-folder-short-master.mp4`): `8af9016b75631c3884107ef9cf71d1c655a11b559356ae5701d60353bcc48d52` · Drive link: _to be added_
+Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:20.0 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `081fdea008a811975bbff48b4f8f283cae8ad69ac4ae4cac7a99d1eac8a44558` · (master `finished-folder-master.mp4`): `f0f52f802f5f197f21a6b89d27c8e864e0b0f0663049a36ad17d7e53ac6d572d` · Drive link: _to be added_
+Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:45.5 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `b4e732dd0132475f9d369da34de38cfbf0af45d57209eef0f405de2cc6609f4c` · (master `finished-folder-short-master.mp4`): `8af9016b75631c3884107ef9cf71d1c655a11b559356ae5701d60353bcc48d52` · Drive link: _to be added_
 Sources/large assets Drive link: none (no large source assets)
 PM review status: pending
 YouTube 4K processing check: pending upload

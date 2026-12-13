@@ -17,5 +17,5 @@ Numbers from `../code/results.json`; Boopesh's items from `../../2026-12-05-week
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| master `vertical/slides-became-required-short-master.mp4` | (Drive link: TBD) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
-| delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |
+| master `vertical/slides-became-required-short-master.mp4` | not uploaded (the delivery file is on Drive) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
+| delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |

@@ -38,10 +38,10 @@ The paper (Liu, Ting & Zhou, ICDM 2008) could not be read from this machine: ⚠
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/catching-the-odd-trade-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 133.04 s | `0015b5ef668c107cb6bb8daa9c8943148bcaac760d3e9585d801f01dbcdb45be` |
-| 16:9 delivery `landscape/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 133.10 s | `5b69c0f8b4d5c7cc32e144a2d2499eb4b0cb31fab3002eb80a717b6ae8b4f46c` |
-| 9:16 master `vertical/catching-the-odd-trade-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 47.13 s | `a196db6522f31215945ba2a1d68fadc7349dc9387d6d1544c5489ce0a0dc5906` |
-| 9:16 delivery `vertical/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 47.20 s | `1c1e9393f9d07d1fb45589f924e3c8297488adfe1f2b267f771f95dafbfb24ac` |
+| 16:9 master `landscape/catching-the-odd-trade-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 133.04 s | `0015b5ef668c107cb6bb8daa9c8943148bcaac760d3e9585d801f01dbcdb45be` |
+| 16:9 delivery `landscape/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 133.10 s | `5b69c0f8b4d5c7cc32e144a2d2499eb4b0cb31fab3002eb80a717b6ae8b4f46c` |
+| 9:16 master `vertical/catching-the-odd-trade-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 47.13 s | `a196db6522f31215945ba2a1d68fadc7349dc9387d6d1544c5489ce0a0dc5906` |
+| 9:16 delivery `vertical/CatchingTheOddTrade_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 47.20 s | `1c1e9393f9d07d1fb45589f924e3c8297488adfe1f2b267f771f95dafbfb24ac` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11), AAC 320k, faststart.

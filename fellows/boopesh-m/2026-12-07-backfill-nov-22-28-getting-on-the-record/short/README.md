@@ -16,5 +16,5 @@ Key numbers are the same as the 16:9, from `../code/results.json`. See ../README
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| master `vertical/getting-on-the-record-short-master.mp4` | (Drive link: TBD) | 44.25 s | `2a7076584371d6b7ffeaa89f654bc369e1a420f68251e1224e4346b47a94f420` |
-| delivery `vertical/GettingOnTheRecord_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | (Drive link: TBD) | 44.30 s | `dae852df347fec7f17fd7951eb4ea4394f4d2a606f55e3f433acedaa9a2d40a5` |
+| master `vertical/getting-on-the-record-short-master.mp4` | not uploaded (the delivery file is on Drive) | 44.25 s | `2a7076584371d6b7ffeaa89f654bc369e1a420f68251e1224e4346b47a94f420` |
+| delivery `vertical/GettingOnTheRecord_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 44.30 s | `dae852df347fec7f17fd7951eb4ea4394f4d2a606f55e3f433acedaa9a2d40a5` |

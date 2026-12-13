@@ -44,10 +44,10 @@ made on 7 Dec 2026 and covers that week only from evidence.
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/getting-on-the-record-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 127.83 s | `dbe6b6043e3cf8dca4bdb7cf548830d1e919f72ec6e4d325959f6d171f71981c` |
-| 16:9 delivery `landscape/GettingOnTheRecord_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 127.90 s | `ec7c52b523fc8796f186f95b24e0f889ddc2598bf3bea685c3c9e0c21883e18c` |
-| 9:16 master `vertical/getting-on-the-record-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 44.25 s | `2a7076584371d6b7ffeaa89f654bc369e1a420f68251e1224e4346b47a94f420` |
-| 9:16 delivery `vertical/GettingOnTheRecord_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | (Drive link: TBD) | 44.30 s | `dae852df347fec7f17fd7951eb4ea4394f4d2a606f55e3f433acedaa9a2d40a5` |
+| 16:9 master `landscape/getting-on-the-record-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 127.83 s | `dbe6b6043e3cf8dca4bdb7cf548830d1e919f72ec6e4d325959f6d171f71981c` |
+| 16:9 delivery `landscape/GettingOnTheRecord_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 127.90 s | `ec7c52b523fc8796f186f95b24e0f889ddc2598bf3bea685c3c9e0c21883e18c` |
+| 9:16 master `vertical/getting-on-the-record-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 44.25 s | `2a7076584371d6b7ffeaa89f654bc369e1a420f68251e1224e4346b47a94f420` |
+| 9:16 delivery `vertical/GettingOnTheRecord_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 44.30 s | `dae852df347fec7f17fd7951eb4ea4394f4d2a606f55e3f433acedaa9a2d40a5` |
 
 ## Reproduce
 - **Brutalist version:** `brutalist.art` @ `a99b5323`, not upgraded.
