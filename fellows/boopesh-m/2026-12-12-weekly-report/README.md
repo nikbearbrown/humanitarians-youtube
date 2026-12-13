@@ -1,11 +1,11 @@
-# Weekly report — 6–12 Dec 2026 (backfill)
+# Weekly report — 6–12 Dec 2026
 
 **Project:** Brutalist (weekly STEM/AI and progress videos) · video and code review for Raman Effect and AI+1  
 **Project Manager:** Sanjana R.  
 **Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))  
 **Reporting period:** 6–12 Dec 2026  
-**Written:** 13 Dec 2026, the day after the week ended, so this report is marked as a **backfill**. From the week of
-13 Dec, each report is posted during the week it covers.
+**Written:** 13 Dec 2026, the day after the week ended. From the week of 13 Dec, each report is posted during the
+week it covers.
 
 Items with a link can be opened; items marked *(stated by me)* have no file in a repository.
 

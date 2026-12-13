@@ -3,7 +3,7 @@
 _Drafted by Claude (Claude Code) on 2026-12-13 from the session record and Boopesh's answers that day; written the
 day after the week ended. Boopesh to read, correct and add his own notes._
 
-## 2026-12-13 — backfill for 6–12 Dec
+## 2026-12-13 — report for 6–12 Dec (written the day after the week ended)
 
 - **What was worked on:** catching up the two missed weeks (reports, four backfill videos, week 8 slides) on 7 Dec;
   correcting the week 8 record after Boopesh said there was no PM meeting; starting this week's two videos; reviews
