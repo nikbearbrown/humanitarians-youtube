@@ -23,7 +23,7 @@ Each subfolder holds the `beat_sheet.json`, README (rebuild guide), `SOURCES.md`
 Folders are named `YYYY-MM-DD-physics-NN-slug/` (build date, then series number).
 Final masters are 3840x2160; renders stay out of the repo per the `.gitignore` rule.
 
-| # | Video | Watch |
+| # | Video | Link |
 |---|---|---|
 | 01 | [Who Does the Math](2026-10-30-physics-01-who-does-the-math/) | [YouTube](https://youtu.be/m0ydZBJWnsQ) |
 | 02 | [A Comma Changed the Answer](2026-10-30-physics-02-a-comma-changed-the-answer/) | [YouTube](https://youtu.be/iPoFAXSIx9M) |
@@ -35,8 +35,8 @@ Final masters are 3840x2160; renders stay out of the repo per the `.gitignore` r
 | 08 | [Check It Another Way](2026-10-31-physics-08-check-it-another-way/) | [YouTube](https://youtu.be/U85rHzcQcqk) |
 | 09 | [Same Problem, Same Answer](2026-10-31-physics-09-same-problem-same-answer/) | [YouTube](https://youtu.be/PSwBRdJ461M) |
 | 10 | [Where It Went Wrong](2026-10-31-physics-10-where-it-went-wrong/) | [YouTube](https://youtu.be/0yUerAc84_8) |
-| 11 | [Hints, Not Answers](2026-10-31-physics-11-hints-not-answers/) | upload pending (YouTube daily limit) |
-| 12 | [Measure First](2026-10-31-physics-12-measure-first/) | upload pending (YouTube daily limit) |
+| 11 | [Hints, Not Answers](2026-10-31-physics-11-hints-not-answers/) | [GitHub](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/param-m/2026-10-31-physics-11-hints-not-answers) |
+| 12 | [Measure First](2026-10-31-physics-12-measure-first/) | [GitHub](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/param-m/2026-10-31-physics-12-measure-first) |
 
 ## Frictional log
 
