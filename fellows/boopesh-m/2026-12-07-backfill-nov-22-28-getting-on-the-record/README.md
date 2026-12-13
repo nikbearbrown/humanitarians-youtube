@@ -3,7 +3,7 @@
 **Backfill.**
 
 - **Week covered:** 22–28 Nov 2026
-- **Built:** 7 Dec 2026, New York time (commit 9a285261 at 8 Dec 01:41 UTC = 7 Dec 20:41 EST); merged to main on 10 Dec in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545); corrected and re-rendered on 13 Dec 2026: no PM meeting that week
+- **Built:** 7 Dec 2026, New York time (commit 9a285261 at 8 Dec 01:41 UTC = 7 Dec 20:41 EST); merged to main on 9 Dec, 19:25 EST (10 Dec 00:25 UTC), in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545); corrected and re-rendered on 13 Dec 2026: no PM meeting that week
 
 Progress update for the week of **22–28 Nov 2026** (America/New_York), in two native 4K formats: a 16:9 film
 and its own 9:16 Short. Narration is an AI voice (Kokoro `am_onyx`) reading my script.

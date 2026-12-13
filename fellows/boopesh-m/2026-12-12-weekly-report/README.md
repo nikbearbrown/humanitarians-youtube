@@ -13,7 +13,7 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
 
 - **Backfill reports, videos and slides for 22 Nov – 5 Dec (7 Dec, New York time).** Two weekly reports, four
   backfill videos (each 16:9 4K + 9:16 4K Short, labelled as backfill) and the week 8 slides, all in pull request
-  [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545) (commits from 7 Dec 18:28 to 22:28 EST; merged to main on 10 Dec):
+  [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545) (commits from 7 Dec 18:28 to 22:28 EST; merged to main on 9 Dec, 19:25 EST (10 Dec 00:25 UTC),):
   - [Catching the Odd Trade](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/README.md):
     [code](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/code/isolation_forest.py) →
     [results.json](../2026-12-07-backfill-nov-22-28-catching-the-odd-trade/code/results.json);
@@ -31,8 +31,12 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   corrected to say there was no meeting with my PM in 29 Nov – 5 Dec (commits b18295ef and eb34ae81 in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545)).
 - **This week's two videos: started 7 Dec, finished 13 Dec.** Code, script and narration were done on 7 Dec, within
   the week; the renders were finished on 13 Dec, the day after the week ended. Both dates are stated in their folders:
-  - *The 1/N Surprise* (STEM / AI in finance; DeMiguel, Garlappi & Uppal 2009): `2026-12-13-the-1-n-surprise/`;
-  - *Five Papers, One Lesson* (progress: a review of my AI-in-finance series): `2026-12-13-five-papers-one-lesson/`.
+  - [The 1/N Surprise](../2026-12-13-the-1-n-surprise/README.md) (STEM / AI in finance; DeMiguel, Garlappi & Uppal 2009,
+    read in full; 2:21 + Short 0:51):
+    [code](../2026-12-13-the-1-n-surprise/code/one_over_n.py) → [results.json](../2026-12-13-the-1-n-surprise/code/results.json);
+  - [Five Papers, One Lesson](../2026-12-13-five-papers-one-lesson/README.md) (progress: a review of my AI-in-finance
+    series; 2:33 + Short 0:56): [code](../2026-12-13-five-papers-one-lesson/code/series_summary.py) →
+    [results.json](../2026-12-13-five-papers-one-lesson/code/results.json).
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
 - **Met my Project Manager and presented (Fri 11 Dec).** I met Sanjana R. and presented my week 8 and week 9 work
   *(stated by me)*. Decks: [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) and the
