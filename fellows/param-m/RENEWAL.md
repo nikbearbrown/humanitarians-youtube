@@ -21,7 +21,7 @@
 
 ### Evidence
 
-| # | Video | YouTube | Log |
+| # | Video | Link | Log |
 |---|---|---|---|
 | 01 | [Who Does the Math](./2026-10-30-physics-01-who-does-the-math/) | [watch](https://youtu.be/m0ydZBJWnsQ) | [log](./2026-10-30-physics-01-who-does-the-math/BUILD-LOG.md) |
 | 02 | [A Comma Changed the Answer](./2026-10-30-physics-02-a-comma-changed-the-answer/) | [watch](https://youtu.be/iPoFAXSIx9M) | [log](./2026-10-30-physics-02-a-comma-changed-the-answer/BUILD-LOG.md) |
