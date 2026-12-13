@@ -29,7 +29,8 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 9 | 2026-11-18 – 11-24 | 20 | | | Videos completed late (2026-12-06) |
 | 10 | 2026-11-25 – 12-01 | 20 | | | Videos completed late (2026-12-06) |
 | 11 | 2026-12-02 – 12-08 | 20 | | | |
-| **Total** | | **205.2** | **44.2** | **37** | |
+| 12 | 2026-12-09 – 12-15 | 20 | | | |
+| **Total** | | **225.2** | **44.2** | **37** | |
 
 ---
 

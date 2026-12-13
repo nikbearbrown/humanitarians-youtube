@@ -36,6 +36,7 @@ Full version with more detail: [README: Completed Results](README.md#completed-r
 | 9 · 11-18 – 11-24 | 20 | [Progress (late)](2026-12-05-agent-rework/) · [STEM (late)](2026-12-05-rlm-repl/) | [Progress log](2026-12-05-agent-rework/FRICTIONAL.md) · [STEM log](2026-12-05-rlm-repl/FRICTIONAL.md) |
 | 10 · 11-25 – 12-01 | 20 | [Progress (late)](2026-12-06-inside-agent/) · [STEM (late)](2026-12-06-bm25-search/) | [Progress log](2026-12-06-inside-agent/FRICTIONAL.md) · [STEM log](2026-12-06-bm25-search/FRICTIONAL.md) |
 | 11 · 12-02 – 12-08 | 20 | [Progress](2026-12-06-agent-results/) · [STEM](2026-12-06-grade-answers/) | [Progress log](2026-12-06-agent-results/FRICTIONAL.md) · [STEM log](2026-12-06-grade-answers/FRICTIONAL.md) |
+| 12 · 12-09 – 12-15 | 20 | [Progress](2026-12-12-myelin-tracemine/) · [STEM](2026-12-12-judge-bias/) | [Progress log](2026-12-12-myelin-tracemine/FRICTIONAL.md) · [STEM log](2026-12-12-judge-bias/FRICTIONAL.md) |
 
 ## Next Period
 - **Multi-hop RAG: iterative benchmarking and debugging.** Run the agent against the complete BABILong benchmark (QA1–QA20; the repo currently covers QA1–QA10 at the 1M-token tier), including its extended longer-context versions, and add other long-document and multi-hop datasets. Work in rounds: run, diagnose the failures, apply fixes from the proposed four-layer harness design, rerun, and compare each round against the current 20-book baseline.
