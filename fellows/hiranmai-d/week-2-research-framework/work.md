@@ -1,5 +1,6 @@
+### Week 2 - October 31 to November 6
 
-## Week 2 — Research Framework and Technical Methodology
+## Research Framework and Technical Methodology
 
 ### Overview
 
