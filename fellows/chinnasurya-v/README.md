@@ -1,6 +1,6 @@
 # Chinnasurya V.
 
-**Agreement end date (per Fellows roster):** January 31, 2027
+**Agreement end date (per Fellows roster):** December 13, 2026
 
 **Role:** AI Software Engineer
 **Project:** Medhavy Canvas LTI 1.3 integration
