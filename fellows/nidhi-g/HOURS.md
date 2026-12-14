@@ -22,7 +22,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 2 | 2026-09-30 – 10-06 | 20 | 14 | 6 | |
 | 3 | 2026-10-07 – 10-13 | 20.2 | 10.2 | 10 | |
 | 4 | 2026-10-14 – 10-20 | 20 | 10 | 10 | |
-| 5 | 2026-10-21 – 10-27 | 20 | 10 | 6 | |
+| 5 | 2026-10-21 – 10-27 | 20 | 10 | 10 | |
 | 6 | 2026-10-28 – 11-03 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
 | 7 | 2026-11-04 – 11-10 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
 | 8 | 2026-11-11 – 11-17 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
@@ -30,7 +30,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 10 | 2026-11-25 – 12-01 | 20 | 10 | 10 | Videos completed late (2026-12-06) |
 | 11 | 2026-12-02 – 12-08 | 20 | 10 | 10 | |
 | 12 | 2026-12-09 – 12-15 | 17 | 10 | 7 | |
-| **Total** | | **222.2** | **99.2** | **119** | |
+| **Total** | | **222.2** | **99.2** | **123** | |
 
 ---
 
@@ -80,7 +80,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 5: 2026-10-21 to 2026-10-27
 
-**Hours:** 20
+**Hours:** 20 · Video 10 · Research 10
 
 - Created the backdated Week 3 STEM/AI video: [Stuff It or Search It?](2026-10-22-stuff-or-search/)
 - Created the Week 5 progress video: [Myelin: Teaching Agents Habits](2026-10-24-myelin-habits/)
