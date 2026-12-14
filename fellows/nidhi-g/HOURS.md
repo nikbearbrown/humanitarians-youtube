@@ -153,3 +153,11 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 - **Write-up:** documented the results, limitations and 8 departures from the original plan in the README and research plan. All 208 automated tests pass, and the code is on GitHub ([agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl)).
 - **Demo:** built a demo web page that replays real examples step by step in plain language, with the evidence highlighted, and also answers new questions live.
 - Created the Week 11 videos: [How Do You Grade an AI's Answer?](2026-12-06-grade-answers/) (STEM/AI) and [Did My Agent Work?](2026-12-06-agent-results/) (progress)
+
+## Week 12: 2026-12-09 to 2026-12-15
+
+**Hours:** 20
+
+- **New direction (Myelin to tracemine):** moved from Myelin, which compiled agent habits into code (it needed 50+ repeats and 98% agreement, and had only 2 habits), to tracemine, which discovers agent workflows from their logs.
+- **Built tracemine to be hard to fool ourselves with:** it has its own MIT-licensed engine, value-source tracking that fixed 14 of 120 wrongly attributed values, and pass marks committed in advance with untouched test data held back. 76 tests pass.
+- **Comparison with PM4Py on synthetic workflows:** tracemine beats it on ETC-F1, 0.88 vs 0.82 (+0.06), across 6,600 runs. Precision is 0.86 against a 0.89 ceiling, and our precision measure matches PM4Py's on 300 of 300 checks. The cost is 4 points of recall. It hasn't been tested on public or real data yet.
