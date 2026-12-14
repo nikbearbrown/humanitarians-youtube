@@ -49,7 +49,10 @@ Each **Hours** figure links to that week in [HOURS.md](HOURS.md). **Process logs
 
 1. **Brutalist videos**
    - Set up Brutalist on Windows (after two failed attempts) and produced every video in 16:9 with a matching 9:16 Short.
-   - STEM/AI: *Why RAG fails for complex texts* · *Multi Hop Search*. Progress updates: *Brutalist Installation* · *Multi Hop Reasoning Project Update* · *Myelin Project Update*.
+   - 14 videos in total: 7 STEM/AI and 7 progress updates.
+   - STEM/AI: *Why RAG fails for complex texts* · *Multi Hop Search* · *Sandbox Checks* · [*Recursive Language Models*](2026-12-05-rlm-repl/) · [*How Keyword Search Works*](2026-12-06-bm25-search/) · [*How Do You Grade an AI's Answer?*](2026-12-06-grade-answers/) · [*Why AI Judges Can Be Biased*](2026-12-12-judge-bias/).
+   - Progress updates: *Brutalist Installation* · *Multi Hop Reasoning Project Update* · *Myelin Project Update* · [*When the Score Lies*](2026-12-05-agent-rework/) · [*Inside My Agent*](2026-12-06-inside-agent/) · [*Did My Agent Work?*](2026-12-06-agent-results/) · [*From Myelin to tracemine*](2026-12-12-myelin-tracemine/).
+   - Six are on YouTube; the eight linked above to their folders are not uploaded yet.
    - [STEM/AI playlist](https://www.youtube.com/playlist?list=PLBfwlskHBwRM) · [Progress playlist](https://www.youtube.com/playlist?list=PLMg75wq-4wVw) · [Drive renders](https://drive.google.com/drive/folders/1urwoGwLCSoS4XG3U7dz-HtGePkXyDaGY)
 
 2. **Multi-hop RAG / agentic search** ([agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl))
@@ -65,6 +68,11 @@ Each **Hours** figure links to that week in [HOURS.md](HOURS.md). **Process logs
    - Analyzed public agent traces (tau-bench airline and retail) to find decisions agents repeat often enough to compile.
    - Wrote the [technical design specification](https://github.com/nidhi-humanitarians/myelin/blob/main/docs/DESIGN_SPECIFICATION.md): mining, clustering, code synthesis, sandboxed verification with an abstention rule, baselines and deliverables.
    - Scaffolded the Python package (mining, clustering, synthesis, sandbox, runtime, baseline and dashboard modules) with two example compiled habits and initial tests.
+
+4. **tracemine: discovering agent workflows from logs** (follows Myelin)
+   - Moved from Myelin, which needed 50+ repeats and 98% agreement and had only 2 habits, to discovering whole workflows from agent logs.
+   - Built its own MIT-licensed engine, with value-source tracking that fixed 14 of 120 wrongly attributed values and pass marks committed in advance with untouched test data held back. 76 tests pass.
+   - On synthetic workflows (6,600 runs), ETC-F1 is 0.88 against 0.82 for PM4Py, at a cost of 4 points of recall. Not yet tested on public or real data.
 
 ## Renewal
 Renewal report: [RENEWAL.md](RENEWAL.md)
