@@ -1,6 +1,7 @@
 # Making the pruning hook work on every MoE architecture
 
 **Week:** Nov 23 – 29, 2026  
+**Status:** Backfilled on Dec 13, 2026, from the repo record  
 **Project:** MoE Causal Atlas (Medhavy)  
 **Fellow:** Charitha Sree Veluru
 

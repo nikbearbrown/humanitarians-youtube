@@ -1,6 +1,6 @@
 # FRICTIONAL: Making the pruning hook work on every MoE architecture
 
-## 2026-11-23: covers Nov 23 – 29, 2026 (written Dec 13, 2026 from the repo record)
+## 2026-11-23: covers Nov 23 – 29, 2026 (backfilled Dec 13, 2026, from the repo record)
 
 **Working on:** Confirm the expert-pruning hook works on every MoE router family before any real data is collected (Phase A of the D4 label harness).
 

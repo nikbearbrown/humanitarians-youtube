@@ -1,6 +1,7 @@
 # Harness verified, G1 pilot run, design fixed before the lock
 
 **Week:** Nov 30 – Dec 6, 2026  
+**Status:** Backfilled on Dec 13, 2026, from the repo record  
 **Project:** MoE Causal Atlas (Medhavy)  
 **Fellow:** Charitha Sree Veluru
 

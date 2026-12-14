@@ -1,6 +1,6 @@
 # FRICTIONAL: Harness verified, G1 pilot run, design fixed before the lock
 
-## 2026-11-30: covers Nov 30 – Dec 6, 2026 (written Dec 13, 2026 from the repo record)
+## 2026-11-30: covers Nov 30 – Dec 6, 2026 (backfilled Dec 13, 2026, from the repo record)
 
 **Working on:** Finish Phase A, build the D4 evaluator, run the G1 pilot and settle the lock decisions.
 
