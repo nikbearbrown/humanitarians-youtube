@@ -39,7 +39,7 @@ Plus 1 hr of documentation. **Week total: 22.0 hrs.**
 |---|---|
 | This week's code, results and evaluation files | [`6584894`](https://github.com/Nenyax-AI/team-work/commit/65848940dc746641808face5f05a312cb0ce4f8a) (mirror [`5390149`](https://github.com/sdevanathan96/ant-head-rl-research/commit/5390149)) |
 | Write-up of the results | `RESULTS.md` §6.4, §8.5 and §8.6 at that commit ([mirror copy](https://github.com/sdevanathan96/ant-head-rl-research/blob/5390149/RESULTS.md)) |
-| My check of the numbers and tests | [VERIFICATION.md](VERIFICATION.md), [verify_week8.py](verify_week8.py), [verify_week8_output.json](verify_week8_output.json) |
+| My check of the numbers and tests | [VERIFICATION.md](VERIFICATION.md) |
 | The deck I presented | [slides.html](slides.html) |
 | Project update, "The Discount Test" | [16:9](https://drive.google.com/file/d/1dZ8em2qs2CpeeaWdaTKEtgYX9Bsut-rS/view?usp=sharing) · [9:16](https://drive.google.com/file/d/19REPXkR8faVB-q5NhuJpuEu9GP2Jjq7X/view?usp=sharing) · [beat sheets](ant-head-rl-research/) |
 | STEM explainer, "The Action Gap." | [16:9](https://drive.google.com/file/d/1u0A4EGNFaOWaC2Qpqwmjg55EFDuOuo8F/view?usp=sharing) · [9:16](https://drive.google.com/file/d/1FQLyHHR_4uhtdSBHHcnFh-zuNcjnzm4Z/view?usp=sharing) · [beat sheets](action-gap/) |
@@ -50,9 +50,9 @@ Plus 1 hr of documentation. **Week total: 22.0 hrs.**
 
 | Claim | What backs it | How to check it | Evidence class |
 |---|---|---|---|
-| At 3M steps on the grid, IPPO scores 11.94 and MAPPO 11.79; VDN and QMIX trail by 0.65–1.27 | `results/fix-compare/{honest-3m,tuned-3m}/grid-*/eval_sampled.json` at `6584894` | Run [verify_week8.py](verify_week8.py) on those files | **Committed results, recomputed by me** |
-| Value-based holders pull toward the nest less often within 2 steps of it than 5–8 steps away, and VDN least when one move leads home | `hold_by` in `results/fix-compare/tuned-3m/grid-*/holder_probe.json` | Same script; [VERIFICATION.md](VERIFICATION.md) has the table | **Committed results, recomputed by me** |
-| With γ = 0.95, QMIX reaches 11.73 (grid) and 10.71 (free), and holders pull home on 88–100% of steps | `results/fix-compare/gamma95/*/eval_sampled.json` and `holder_probe.json` | Same script | **Committed results, recomputed by me** |
+| At 3M steps on the grid, IPPO scores 11.94 and MAPPO 11.79; VDN and QMIX trail by 0.65–1.27 | `results/fix-compare/{honest-3m,tuned-3m}/grid-*/eval_sampled.json` at `6584894` | Average `team_value` over the seeds; [VERIFICATION.md](VERIFICATION.md) has the table | **Committed results, recomputed by me** |
+| Value-based holders pull toward the nest less often within 2 steps of it than 5–8 steps away, and VDN least when one move leads home | `hold_by` in `results/fix-compare/tuned-3m/grid-*/holder_probe.json` | Pool the `hold_by` shares over seeds, weighted by steps per episode; [VERIFICATION.md](VERIFICATION.md) has the table | **Committed results, recomputed by me** |
+| With γ = 0.95, QMIX reaches 11.73 (grid) and 10.71 (free), and holders pull home on 88–100% of steps | `results/fix-compare/gamma95/*/eval_sampled.json` and `holder_probe.json` | Average `team_value` and `hold_nestward` over the seeds; [VERIFICATION.md](VERIFICATION.md) | **Committed results, recomputed by me** |
 | The γ = 0.95 runs really used γ = 0.95 | `learner.gamma` in each run's `config.json` | Read the 32 configs | **Committed configs, checked by me** |
 | 49 tests pass | `tests/` at `6584894` | `pytest -q` in the project | **Run by me on December 13** |
 | Both videos were made, in two aspect ratios | Drive links and beat sheets above | Open the links | **Viewable by anyone with the link** |

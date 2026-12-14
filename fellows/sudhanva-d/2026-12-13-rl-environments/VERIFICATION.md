@@ -16,7 +16,22 @@ fresh training run would reproduce them.
 | Mirror holds the same files | Compare the git tree of `projects/learning-environments/ant-foraging` at `6584894` with the mirror's tree at `5390149` | Identical (tree `git rev-parse` hashes match) |
 | Test suite | `.venv/bin/python -B -m pytest -q -p no:cacheprovider` in the mirror | **49 passed** |
 | Discount used by each run | `learner.gamma` in every run's `config.json` | All 32 `gamma95/` runs: 0.95. All 10 `honest-3m/` runs: 0.99 |
-| Reported scores and probe numbers | [`verify_week8.py`](verify_week8.py) recomputes them from `results/fix-compare/` → [`verify_week8_output.json`](verify_week8_output.json) | Match RESULTS.md §6.4, §8.5 and §8.6, except the items below |
+| Reported scores and probe numbers | Recomputed from the committed files under `results/fix-compare/` (see below) | Match RESULTS.md §6.4, §8.5 and §8.6, except the items below |
+
+## How the numbers were recomputed
+
+All from the committed files under `results/fix-compare/` at `6584894`:
+
+- **Team food:** `team_value` in each run's `eval_sampled.json`, averaged over seeds. The ± spread in
+  RESULTS.md is the population standard deviation over seeds.
+- **Direction shares:** the `hold_by` breakdowns in each run's `holder_probe.json` (`nest_dir`,
+  `steps_home`, `spare`), pooled over seeds by weighting each seed's share by its `steps_per_ep`.
+- **Late steps:** `hold_by.spare.late.steps_per_ep`, averaged over seeds.
+- **Wrong pulls by steps to spare:** for each `spare` bucket, (1 − `nestward`) × `steps_per_ep`,
+  summed over seeds, as a share of all wrong pulls.
+- **Pulls toward the nest, holders preferring different actions, gaps:** `hold_nestward`,
+  `hold_split` and `hold_margin`, each averaged over seeds; `hold_top` gives the preferred
+  action's Q-value.
 
 ## Recomputed numbers
 
