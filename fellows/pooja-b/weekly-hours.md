@@ -6,7 +6,7 @@ Logged weekly, in the week it happened. These are hours worked, from the start d
 |---|---|---|
 | 23 Nov – 27 Nov | Onboarding; Meeting the Medhavy team, understanding Medhavy 2.0 and 2.5 | 20 |
 | 30 Nov – 4 Dec | Developing the Developer status tracker and understanding team progress from team leads | 20 |
-
+| 7 Dec – 11 Dec | Followed up with the team on week 2 tasks, went through medhavy documentation and plan and developed a Medhavy team on MS teams with shared document for the team to access. Arranged team meetings and aligned with the team on their work | 20 |
 
 
 
