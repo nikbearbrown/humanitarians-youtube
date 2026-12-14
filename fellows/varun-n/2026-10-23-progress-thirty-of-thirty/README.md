@@ -5,7 +5,8 @@
 **Format:** 4K source, 16:9 (3840x2160) and 9:16 (2160x3840) native, 30fps  
 **Voice:** bm_george (Kokoro)  
 **Beat sheet:** `beat_sheet.json` (this folder, landscape) / `vertical/beat_sheet.json` (portrait)  
-**Video (Google Drive):** [Week 12 folder](https://drive.google.com/drive/folders/1b25mFmxBPPMbZY_uBvW6Bxk5xeRermmJ?usp=drive_link)
+**Video (Google Drive):** [Week 12 folder](https://drive.google.com/drive/folders/1b25mFmxBPPMbZY_uBvW6Bxk5xeRermmJ?usp=drive_link)  
+**Published to YouTube:** [https://youtu.be/eMyJnagIcrA](https://youtu.be/eMyJnagIcrA)
 
 ## What This Video Covers
 
