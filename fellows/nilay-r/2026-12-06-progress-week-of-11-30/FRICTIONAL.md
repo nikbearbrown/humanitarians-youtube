@@ -20,3 +20,16 @@ Dated entries, appended as the work happens. Never rewrite an earlier entry.
   - My reading of the VeriGray paper (not checked yet).
   - Whether the exact test-split counts go into the report.
 - **Evidence:** [README](README.md), [beat_sheet.json](beat_sheet.json), [FACTCHECK.md](FACTCHECK.md), [make_cards.py](make_cards.py).
+
+## 2026-12-13
+
+"Work and expectation", "What I try", "What I do next", "AI and other contributions" and "Evidence" were drafted by Claude from the build record. "Where it resists", "What I understand" and "Still unresolved" were drafted by Claude at my request from the build record.
+
+- **Work and expectation:** Add the native 9:16 vertical version listed as missing on 2026-12-06.
+- **What I try:** Claude added a portrait layout for every card (`make_cards.py --portrait`) and rendered the vertical with `./art vertical`; the landscape cards stayed byte-identical.
+- **Where it resists:** A vertical isn't a crop. The bar chart and the two papers side by side had to be restacked for a tall frame without changing what they show.
+- **What I do next:** get my PM's review; move both files to the shared fellowship Drive folder when I have the link.
+- **AI and other contributions:** Claude Code wrote the portrait layouts and ran the renders and checks; I asked for the verticals and uploaded them.
+- **What I understand:** The toolkit uses a hand-made 9:16 card from pantry/ instead of an automatic crop, so a native vertical means drawing each card twice from the same content.
+- **Still unresolved:** Nothing new for this video.
+- **Evidence:** [README](README.md) (Update 2026-12-13), [make_cards.py](make_cards.py).

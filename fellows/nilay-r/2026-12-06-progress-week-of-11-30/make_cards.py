@@ -6,7 +6,9 @@ for brutalist.art's compile.py (shot.motion = "hold"), so no beat is a slate.
 Text cards, plus B02 (segmented bar chart) and B03 (two papers side by side).
 
 Usage (from this folder, in the `brutalist` conda env):
-    python3 make_cards.py
+    python3 make_cards.py              # 16:9 cards -> media/<BID>.png
+    python3 make_cards.py --portrait   # native 9:16 cards (2160x3840) -> pantry/<BID>-916.png,
+                                       # which `./art vertical` uses instead of cropping
 """
 import json
 from pathlib import Path
@@ -72,12 +74,12 @@ def wrap(draw, text, f, max_w):
     return lines
 
 
-def draw_block(draw, lines, f, y_center, gap=1.25):
+def draw_block(draw, lines, f, y_center, gap=1.25, cx=W / 2):
     """Draw centered lines so the block's vertical middle sits at y_center."""
     lh = f.size / S * gap                # line height back in layout units
     y = y_center - lh * len(lines) / 2 + lh / 2
     for ln in lines:
-        draw.text((W / 2, y), ln, font=f, fill=INK, anchor="mm")
+        draw.text((cx, y), ln, font=f, fill=INK, anchor="mm")
         y += lh
 
 
@@ -169,14 +171,105 @@ def papers_card(beat):
 CARDS = {"B02": chart_card, "B03": papers_card}
 
 
+# ── 9:16 portrait layouts: same content, laid out for a 1080x1920 frame ──
+PW, PH = 1080, 1920                  # portrait layout units (drawn at S x = 2160x3840)
+PTEXT_W = 900                        # max line width in portrait
+
+
+def bwrap(draw, text, f, max_w):
+    """Balanced wrap: same number of lines as wrap(), but as even as possible,
+    so a title never ends with one stray word on its own line."""
+    n = len(wrap(draw, text, f, max_w))
+    w = max_w
+    while w > 200 and len(wrap(draw, text, f, w - 10)) == n:
+        w -= 10
+    return wrap(draw, text, f, w)
+
+
+def portrait_canvas():
+    img = Image.new("RGB", (PW * S, PH * S), CREAM)
+    return img, Scaled(img)
+
+
+def text_card_916(beat):
+    img, d = portrait_canvas()
+    text = beat["on_screen_text"]
+    if beat["beat_id"] == "B00":
+        title, sub = text.split("\n")
+        tf = font(SERIF, 84)
+        draw_block(d, bwrap(d, title, tf, PTEXT_W), tf, 760, cx=PW / 2)
+        draw_block(d, sub.split(" · "), font(SERIF_REG, 52), 1120, gap=1.4, cx=PW / 2)
+        draw_block(d, ["Narrated with an AI voice (Kokoro)"], font(SERIF_REG, 44), 1720, cx=PW / 2)
+    elif " · " in text:
+        f = font(SERIF, 72)
+        lines = []
+        for it in text.split(" · "):
+            lines += bwrap(d, it, f, PTEXT_W) + [""]      # blank line between items
+        draw_block(d, lines[:-1], f, PH / 2, gap=1.3, cx=PW / 2)
+    else:
+        f = font(SERIF, 88)
+        draw_block(d, bwrap(d, text, f, PTEXT_W), f, PH / 2, cx=PW / 2)
+    return img
+
+
+def chart_card_916(beat):
+    """B02 portrait: the same segmented bar, legend stacked below it."""
+    img, d = portrait_canvas()
+    head = font(SERIF, 68)
+    draw_block(d, bwrap(d, "74% of subtle unsupported labels are marked true, but not in the source", head, PTEXT_W),
+               head, 420, cx=PW / 2)
+    true_n, other_n = 1861, 666
+    x0, x1, y0, y1, gap = 90, 990, 760, 900, 2
+    split = x0 + (x1 - x0) * true_n / (true_n + other_n)
+    d.rounded_rectangle((x0, y0, split - gap / 2, y1), radius=4, fill=BLUE)
+    d.rounded_rectangle((split + gap / 2, y0, x1, y1), radius=4, fill=ORANGE)
+    share = font(SERIF, 60)
+    d.text((x0 + 30, (y0 + y1) / 2), "74%", font=share, fill=WHITE, anchor="lm")
+    d.text((split + 24, (y0 + y1) / 2), "26%", font=share, fill=INK, anchor="lm")
+    leg = font(SERIF_REG, 50)
+    for i, (col, label) in enumerate(((BLUE, "Marked true, not in source: 1,861"), (ORANGE, "Other: 666"))):
+        y = 1060 + i * 100
+        d.rounded_rectangle((90, y - 20, 130, y + 20), radius=4, fill=col)
+        d.text((160, y), label, font=leg, fill=INK, anchor="lm")
+    note = font(SERIF_ITALIC, 46)
+    draw_block(d, ["2,527 subtle unsupported spans, all splits"], note, 1500, cx=PW / 2)
+    return img
+
+
+def papers_card_916(beat):
+    """B03 portrait: the two papers stacked, then the dropped plan."""
+    img, d = portrait_canvas()
+    draw_block(d, ["Two closely related papers"], font(SERIF, 72), 260, cx=PW / 2)
+    fh, fb = font(SERIF, 56), font(SERIF_REG, 48)
+    for cy, name, body in ((560, "Cao et al. 2022", "Some hallucinations in summaries are factual"),
+                           (960, "VeriGray 2025", "Similar question, also on summaries")):
+        d.rounded_rectangle((110, cy - 170, 970, cy + 170), radius=14, outline=INK, width=4)
+        d.text((PW / 2, cy - 80), name, font=fh, fill=INK, anchor="mm")
+        for j, ln in enumerate(bwrap(d, body, fb, 760)):
+            d.text((PW / 2, cy + 10 + j * 64), ln, font=fb, fill=INK, anchor="mm")
+    draw_block(d, ["Paraphrase plan: dropped"], font(SERIF, 66), 1400, cx=PW / 2)
+    note = font(SERIF_ITALIC, 48)
+    draw_block(d, bwrap(d, "RAGTruth doesn't have the cases it needs", note, PTEXT_W), note, 1540, cx=PW / 2)
+    return img
+
+
+CARDS_916 = {"B02": chart_card_916, "B03": papers_card_916}
+
+
 def main():
+    import sys
+    portrait = "--portrait" in sys.argv
     sheet = json.loads((HERE / "beat_sheet.json").read_text())
-    out = HERE / "media"
+    out = HERE / ("pantry" if portrait else "media")
     out.mkdir(exist_ok=True)
     for beat in sheet["beats"]:
-        img = CARDS.get(beat["beat_id"], text_card)(beat)
-        img.save(out / f"{beat['beat_id']}.png")
-        print("wrote", out / f"{beat['beat_id']}.png")
+        bid = beat["beat_id"]
+        if portrait:
+            img, name = CARDS_916.get(bid, text_card_916)(beat), f"{bid}-916.png"
+        else:
+            img, name = CARDS.get(bid, text_card)(beat), f"{bid}.png"
+        img.save(out / name)
+        print("wrote", out / name)
 
 
 if __name__ == "__main__":

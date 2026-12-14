@@ -6,7 +6,9 @@ for brutalist.art's compile.py (shot.motion = "hold"), so no beat is a slate.
 Special cards: B01 and B02 RAG pipeline diagram (B01 with the Lewis et al. credit), B04 illustrative claim-check example.
 
 Usage (from this folder, in the `brutalist` conda env):
-    python3 make_cards.py
+    python3 make_cards.py              # 16:9 cards -> media/<BID>.png
+    python3 make_cards.py --portrait   # native 9:16 cards (2160x3840) -> pantry/<BID>-916.png,
+                                       # which `./art vertical` uses instead of cropping
 """
 import json
 from pathlib import Path
@@ -72,12 +74,12 @@ def wrap(draw, text, f, max_w):
     return lines
 
 
-def draw_block(draw, lines, f, y_center, gap=1.25):
+def draw_block(draw, lines, f, y_center, gap=1.25, cx=W / 2):
     """Draw centered lines so the block's vertical middle sits at y_center."""
     lh = f.size / S * gap                # line height back in layout units
     y = y_center - lh * len(lines) / 2 + lh / 2
     for ln in lines:
-        draw.text((W / 2, y), ln, font=f, fill=INK, anchor="mm")
+        draw.text((cx, y), ln, font=f, fill=INK, anchor="mm")
         y += lh
 
 
@@ -168,14 +170,110 @@ def example_card(beat):
 CARDS = {"B01": diagram_card, "B02": diagram_card, "B04": example_card}
 
 
+# ── 9:16 portrait layouts: same content, laid out for a 1080x1920 frame ──
+PW, PH = 1080, 1920                  # portrait layout units (drawn at S x = 2160x3840)
+PTEXT_W = 900                        # max line width in portrait
+
+
+def bwrap(draw, text, f, max_w):
+    """Balanced wrap: same number of lines as wrap(), but as even as possible,
+    so a title never ends with one stray word on its own line."""
+    n = len(wrap(draw, text, f, max_w))
+    w = max_w
+    while w > 200 and len(wrap(draw, text, f, w - 10)) == n:
+        w -= 10
+    return wrap(draw, text, f, w)
+
+
+def portrait_canvas():
+    img = Image.new("RGB", (PW * S, PH * S), CREAM)
+    return img, Scaled(img)
+
+
+def text_card_916(beat):
+    img, d = portrait_canvas()
+    text = beat["on_screen_text"]
+    if beat["beat_id"] == "B00":
+        title, sub = text.split("\n")
+        tf = font(SERIF, 84)
+        draw_block(d, bwrap(d, title, tf, PTEXT_W), tf, 760, cx=PW / 2)
+        draw_block(d, sub.split(" · "), font(SERIF_REG, 52), 1120, gap=1.4, cx=PW / 2)
+        draw_block(d, ["Narrated with an AI voice (Kokoro)"], font(SERIF_REG, 44), 1720, cx=PW / 2)
+    elif " · " in text:
+        f = font(SERIF, 72)
+        lines = []
+        for it in text.split(" · "):
+            lines += bwrap(d, it, f, PTEXT_W) + [""]      # blank line between items
+        draw_block(d, lines[:-1], f, PH / 2, gap=1.3, cx=PW / 2)
+    else:
+        f = font(SERIF, 88)
+        draw_block(d, bwrap(d, text, f, PTEXT_W), f, PH / 2, cx=PW / 2)
+    return img
+
+
+def diagram_card_916(beat):
+    """The RAG pipeline, top to bottom instead of left to right."""
+    img, d = portrait_canvas()
+    head = font(SERIF, 68)
+    draw_block(d, bwrap(d, beat["on_screen_text"], head, PTEXT_W), head, 300, cx=PW / 2)
+    if beat["beat_id"] == "B01":
+        draw_block(d, ["Lewis et al., NeurIPS 2020"], font(SERIF_ITALIC, 48), 480, cx=PW / 2)
+    f = font(SERIF, 52)
+    bw, bh = 480, 120
+    ys = [680 + i * 210 for i in range(5)]
+    for cy, label in zip(ys, ("Question", "Retriever", "Passages", "Model", "Answer")):
+        box(d, PW / 2, cy, bw, bh, label, f)
+    for a, b in zip(ys, ys[1:]):
+        arrow(d, PW / 2, a + bh / 2 + 8, PW / 2, b - bh / 2 - 8)
+    cap = font(SERIF_ITALIC, 48)
+    draw_block(d, bwrap(d, "The model reads the question and the retrieved passages", cap, PTEXT_W),
+               cap, 1700, cx=PW / 2)
+    return img
+
+
+def example_card_916(beat):
+    """Passage and answer on top, then claim -> verdict rows stacked."""
+    img, d = portrait_canvas()
+    d.text((PW / 2, 150), "Illustrative example", font=font(SERIF_ITALIC, 52), fill=INK, anchor="mm")
+    f, fl = font(SERIF_REG, 48), font(SERIF, 48)
+    y = 270
+    for label, quote in (("Passage:", "“The museum opens at 10 a.m., Tuesday to Sunday.”"),
+                         ("Answer:", "“The museum opens at 9 a.m., Tuesday to Sunday, and entry is free.”")):
+        d.text((90, y), label, font=fl, fill=INK, anchor="lm")
+        y += 70
+        for ln in wrap(d, quote, f, PTEXT_W):
+            d.text((90, y), ln, font=f, fill=INK, anchor="lm")
+            y += 66
+        y += 40
+    fb = font(SERIF, 48)
+    rows = (("“Tuesday to Sunday”", "Supported"), ("“opens at 9 a.m.”", "Contradicted"),
+            ("“entry is free”", "Not in source"))
+    top = 860
+    for i, (claim, verdict) in enumerate(rows):
+        cy = top + i * 340
+        box(d, PW / 2, cy, 760, 100, claim, fb)
+        arrow(d, PW / 2, cy + 56, PW / 2, cy + 124)
+        box(d, PW / 2, cy + 180, 560, 100, verdict, fb)
+    return img
+
+
+CARDS_916 = {"B01": diagram_card_916, "B02": diagram_card_916, "B04": example_card_916}
+
+
 def main():
+    import sys
+    portrait = "--portrait" in sys.argv
     sheet = json.loads((HERE / "beat_sheet.json").read_text())
-    out = HERE / "media"
+    out = HERE / ("pantry" if portrait else "media")
     out.mkdir(exist_ok=True)
     for beat in sheet["beats"]:
-        img = CARDS.get(beat["beat_id"], text_card)(beat)
-        img.save(out / f"{beat['beat_id']}.png")
-        print("wrote", out / f"{beat['beat_id']}.png")
+        bid = beat["beat_id"]
+        if portrait:
+            img, name = CARDS_916.get(bid, text_card_916)(beat), f"{bid}-916.png"
+        else:
+            img, name = CARDS.get(bid, text_card)(beat), f"{bid}.png"
+        img.save(out / name)
+        print("wrote", out / name)
 
 
 if __name__ == "__main__":

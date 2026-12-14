@@ -43,3 +43,12 @@
 - **PM review status:** pending
 - **YouTube 4K processing check:** pending upload
 - **Professors' publication decision:** pending
+
+## Update 2026-12-13
+
+The 9:16 vertical version that was missing above is done. The landscape file and its link are unchanged; it moved into a dated Drive folder.
+
+- **Vertical:** [Drive](https://drive.google.com/file/d/1z4-W-tpHRMExkjBvjUU-yDGmjUeKCeKC/view) — `ProjectUpdate_NilayR.mp4` — 2160×3840 — same narration and timing as the landscape — SHA-256 `9bf27afa324bfa43de111d0f9206ef9db9920ea3ac351da80d4c955f99760007`
+- **How:** [make_cards.py](make_cards.py) gained a `--portrait` mode that draws every card natively at 2160×3840; `./art vertical` uses those cards instead of cropping. Landscape cards are byte-identical. GATE T pass, Gate V clean.
+- **Source commit:** [NilayRaut/humanitarians-fellowship@523c3f9](https://github.com/NilayRaut/humanitarians-fellowship/commit/523c3f91dff7efd00f8a8662288987676e8dc483) (branch `chore/weekly-videos-2026-11-30`).
+- **Drive folder:** [2026-11-30](https://drive.google.com/drive/folders/1hraOqga51qFlZWpR6vhpNmFHAN-BvmAX) (landscape/ and vertical/).

@@ -18,3 +18,16 @@ Dated entries, appended as the work happens. Never rewrite an earlier entry.
   - The vertical 9:16 version (next week).
   - The video doesn't cover the retriever bringing back the wrong passages, a second way RAG goes wrong.
 - **Evidence:** [README](README.md), [beat_sheet.json](beat_sheet.json), [FACTCHECK.md](FACTCHECK.md), [make_cards.py](make_cards.py).
+
+## 2026-12-13
+
+"Work and expectation", "What I try", "What I do next", "AI and other contributions" and "Evidence" were drafted by Claude from the build record. "Where it resists", "What I understand" and "Still unresolved" were drafted by Claude at my request from the build record.
+
+- **Work and expectation:** Add the native 9:16 vertical version listed as missing on 2026-12-06.
+- **What I try:** Claude added a portrait layout for every card (`make_cards.py --portrait`) and rendered the vertical with `./art vertical`; the landscape cards stayed byte-identical.
+- **Where it resists:** The RAG pipeline diagram reads left to right, so the vertical had to redraw it top to bottom. Long titles needed balanced line breaks so no word sat alone on a line.
+- **What I do next:** get my PM's review; move both files to the shared fellowship Drive folder when I have the link.
+- **AI and other contributions:** Claude Code wrote the portrait layouts and ran the renders and checks; I asked for the verticals and uploaded them.
+- **What I understand:** The toolkit uses a hand-made 9:16 card from pantry/ instead of an automatic crop, so a native vertical means drawing each card twice from the same content.
+- **Still unresolved:** Nothing new for this video.
+- **Evidence:** [README](README.md) (Update 2026-12-13), [make_cards.py](make_cards.py).
