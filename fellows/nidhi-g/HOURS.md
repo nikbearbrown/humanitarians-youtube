@@ -29,8 +29,8 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 9 | 2026-11-18 – 11-24 | 20 | 10 | 10 | Videos completed late (2026-12-06) |
 | 10 | 2026-11-25 – 12-01 | 20 | 10 | 10 | Videos completed late (2026-12-06) |
 | 11 | 2026-12-02 – 12-08 | 20 | 10 | 10 | |
-| 12 | 2026-12-09 – 12-15 | 20 | 10 | 7 | |
-| **Total** | | **225.2** | **99.2** | **119** | |
+| 12 | 2026-12-09 – 12-15 | 17 | 10 | 7 | |
+| **Total** | | **222.2** | **99.2** | **119** | |
 
 ---
 
@@ -156,7 +156,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 12: 2026-12-09 to 2026-12-15
 
-**Hours:** 20 · Video 10 · Research 7
+**Hours:** 17 · Video 10 · Research 7
 
 - **New direction (Myelin to tracemine):** moved from Myelin, which compiled agent habits into code (it needed 50+ repeats and 98% agreement, and had only 2 habits), to tracemine, which discovers agent workflows from their logs.
 - **Built tracemine to be hard to fool ourselves with:** it has its own MIT-licensed engine, value-source tracking that fixed 14 of 120 wrongly attributed values, and pass marks committed in advance with untouched test data held back. 76 tests pass.
