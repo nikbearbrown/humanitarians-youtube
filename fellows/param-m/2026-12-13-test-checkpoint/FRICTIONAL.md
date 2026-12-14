@@ -42,3 +42,20 @@ _Add what you remember: what surprised you, what you rejected, what you would do
 - I wanted to replay the saved TEST parses through the new rules, as an after-the-fact
   check. It was blocked, and I let that stand: TEST keeps the one score it gave, and the
   rules still need a new held-out set to show they work on unseen problems.
+
+**Later still on 2026-12-13.**
+
+- Word values now need their words. A small whole number the model took from words
+  ("form an antinode" gives n = 1, "open-circuited" gives Y = 0) was being grounded by any
+  stray 1 or 0 in the text ("1 m", "0 ≤ t"). It now counts only when it is written as that
+  kind of quantity, or a word rule supplies it. The first version also rejected numbers
+  written inside equations ("x = 5 cos(2t)"), and I fixed that before merging. One DEV
+  answer that was right moves from Verified to Needs review, because its 0 was never
+  written as a number.
+- Two-step chains: when no single formula card closes, the engine can solve one card and
+  feed its result into a second, but only along declared links. A chained answer is never
+  Verified, and it shows the middle value for a person to check.
+- On the saved DEV parses, nothing changed for any of the 83 problems: Verified 17
+  (16 right), 23/23 battery, 71 CI checks. The chain-shaped DEV problems still decline,
+  because those parses lack the chain's inputs. Whether a fresh parse reaches them is not
+  measured.
