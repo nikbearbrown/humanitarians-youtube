@@ -20,6 +20,9 @@ against 0.449 — and on the hard condition they are indistinguishable. They sep
 code resolution does the work, and sit together on the floor where it does not. So this is not a
 case of one model being weaker. It is an ability that neither has.
 
+The other piece of this week: the eight reels covering Parts 1 to 4 — four STEM AI explainers and
+four weekly progress reels — are finished and on the shared Drive.
+
 ## What went wrong before any of that
 
 I could not rebuild last week's tasks. I had published every model response but not the task files
@@ -120,6 +123,35 @@ match the number of calls I had made. That is now four bugs in this project foun
   comparisons hold; the absolute figures carry it.
 - One prompt wording. Repeat runs vary the sampling, not the question.
 
+## The video series is on the Drive
+
+The reels were built and mastered at the end of last week. This week they went up on the shared
+Drive, so the research now has a watchable version alongside the repo entry. Eight reels, one pair
+per research part: a STEM AI explainer teaching the idea that part turns on, and a weekly progress
+reel reporting what that part found.
+
+| Research part | STEM AI explainer | Weekly progress reel |
+|---|---|---|
+| Part 1 · the ground truth | Confidently Wrong — 2:50 | Known Unknowns, Week One — 2:04 |
+| Part 2 · the selection bias | The Average That Lies — 2:46 | Known Unknowns, Week Two — 1:49 |
+| Part 3 · the grader | Who Grades the Grader? — 2:44 | Known Unknowns, Week Three — 1:47 |
+| Part 4 · the model measurements | What a Zero Means — 2:49 | Known Unknowns, Week Four — 1:50 |
+
+Sixteen masters in all — a 4K landscape (3840×2160) and a 4K vertical (2160×3840) of each reel. The
+vertical is a portrait build and not a crop: its cards are laid out again for a tall frame. All
+sixteen are on the shared Drive:
+<https://drive.google.com/drive/folders/1LEVPhkELBUQBtHTcdykCaaczGpYg38-q>
+
+Every reel passed GATE V with no blockers and no majors, passed GATE T, and carries its export
+receipt. Every figure on screen is my own measurement from this project, with the model responses
+committed so any number in the videos can be recomputed rather than taken on trust. Narration is
+Kokoro `am_onyx`, the series voice, disclosed in the metadata and said out loud in the first beat.
+
+One thing is open before any of these go out publicly. Each explainer's FACTCHECK carries two or
+three rows marked TEXTBOOK — standard definitions of calibration, AUC, Simpson's paradox and
+experimental controls that I did not quote from a named reference. Those need a citation or a
+softer phrasing first. Everything else in those files is VERIFIED-LOCAL.
+
 ## Next week
 
 1. Finish the two short arms so every figure rests on the same number of tasks.
@@ -127,11 +159,12 @@ match the number of calls I had made. That is now four bugs in this project foun
    the hard condition, that tells me something about what the task is actually measuring.
 3. Vary the prompt wording, which is the largest thing I have not tested.
 4. Write the result up for the PM as a document rather than only a repo entry.
+5. Clear the TEXTBOOK rows in the four explainer FACTCHECKs, so the reels can go out.
 
 ## Evidence
 
-- [PR #46 — Part 5, a second model family and a reproducibility failure](https://github.com/Nenyax-AI/team-work/pull/46) (open, 9 Dec)
-- [PR #39 — Part 4, the first model measurements](https://github.com/Nenyax-AI/team-work/pull/39) (open, 4 Dec)
+- [PR #52 — Part 5, a second model family, and the explainer videos](https://github.com/Nenyax-AI/team-work/pull/52) (open, 14 Dec). PR #46 carried the same work but was opened against the Part 4 branch rather than `main`, so it was merged there on 13 Dec and never reached the project folder on `main`. #52 targets `main` and adds the work-progress entry and the videos.
+- [PR #39 — Part 4, the first model measurements](https://github.com/Nenyax-AI/team-work/pull/39) (merged into `main`, 13 Dec)
 - Task files, every model response, and the reproduction commands are committed under
   `results/part5/`, so the figures can be recomputed rather than taken on trust.
 

@@ -10,7 +10,7 @@
 **Group:** Brutalist team (through 2026-10)  
 **Reports to:** Shilpa V. (Iacon Optimus, from 2026-11)  
 **Kokoro voice:** `am_onyx` — chosen for this series and kept across every episode  
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-14
 
 ## Status
 
@@ -22,6 +22,9 @@ The question I am working on: when a system does not have enough to answer, can 
 missing by name, instead of giving a confidence score? Four parts so far. The first three build the
 measuring tools and check them. The fourth puts the question to a model, and the model scores 0 out
 of 58 on the test that matters.
+
+The research has its own video series as well: eight reels covering Parts 1 to 4, four STEM AI
+explainers and four weekly progress reels, on the shared Drive since the week of 8 December.
 
 The Brutalist trial month before it is complete — six videos across three weeks, all
 documented in this folder.
@@ -74,7 +77,8 @@ week where slides were presented:
 - [`2026-12-08-optimus-week-6-known-unknowns-part-5/`](2026-12-08-optimus-week-6-known-unknowns-part-5/README.md) —
   8–14 Dec. Part 5: a second model family, from a different vendor, on identical tasks. Also 0 —
   0 of 55 and 0 of 56. The two models separate on the easy condition and are indistinguishable on
-  the hard one. Also found that week 5's tasks could not be rebuilt, and fixed the sampler.
+  the hard one. Also found that week 5's tasks could not be rebuilt, and fixed the sampler. The
+  eight reels covering Parts 1 to 4 went up on the shared Drive this week.
 
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).
@@ -85,9 +89,14 @@ boundary between them is the fellow's to set rather than inferred here.
 
 ## Renders
 
-Per the collection rule, rendered media is not committed here. All twelve masters — a 4K
-landscape and a 4K vertical for each of the six videos — are on the shared Drive:
+Per the collection rule, rendered media is not committed here. Everything is on the shared Drive:
 <https://drive.google.com/drive/folders/1LEVPhkELBUQBtHTcdykCaaczGpYg38-q>
+
+- The six Brutalist videos — twelve masters, a 4K landscape and a 4K vertical of each.
+- The eight Known Unknowns reels — sixteen masters, again in both orientations. Four STEM AI
+  explainers (Confidently Wrong, The Average That Lies, Who Grades the Grader?, What a Zero Means)
+  and four weekly progress reels, one pair for each of research Parts 1 to 4. Every figure on
+  screen is my own measurement, and the responses behind it are committed in the project folder.
 
 Each video README still carries a per-video viewing-link slot marked NOT PROVIDED; those are
 pending the PM's pre-approval of the individual links.
