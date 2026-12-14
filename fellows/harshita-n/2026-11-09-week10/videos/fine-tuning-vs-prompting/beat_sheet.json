@@ -1,0 +1,491 @@
+{
+  "metadata": {
+    "slug": "fine-tuning-vs-prompting",
+    "title": "Fine-Tuning vs. Prompting: Why the Choice Changes Your Whole Product",
+    "topic": "Prompting means giving the model instructions each time, fresh — the model's underlying behavior never changes. Fine-tuning means training the model further on your own examples so the behavior gets baked in; the model itself changes, not just what you tell it. There's a speed/cost tradeoff (prompting is fast and cheap to change; fine-tuning takes real upfront time/resources but can be faster and more consistent once done) and a flexibility tradeoff (a prompt rewrites in seconds; a fine-tuned model requires retraining to change). This shapes real product decisions: fast-moving products with changing requirements should lean on prompting; stable, high-volume, narrow tasks may benefit from fine-tuning for consistency and cost at scale.",
+    "purpose": "ai-explainer — ~3min cut (8 beats), 16:9 landscape. Technical topic (fine-tuning vs. prompting as real model-adaptation approaches) — accuracy checked against standard, stable, well-established ML practice. See FACTCHECK.md. Per explicit user request, prioritizes visual polish and Gate V density: 5 of 8 beats are new, richly-detailed Manim diagrams, applying every layout lesson learned across this channel's rag-honest-answers, tool-calling-interface, token-limits-ux, and embeddings-similar-to-this reels.",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — fine-tuning vs. prompting explained accurately as real model-adaptation approaches, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (prompting and fine-tuning are standard, well-established terminology across every major model provider's documentation and the ML literature). No specific product, vendor, or numeric cost figure is named. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 landscape — matches rag-honest-answers, tool-calling-interface, token-limits-ux, and embeddings-similar-to-this's landscape base."
+    },
+    "total_estimated_duration_seconds": 179,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 2:59 against the ~3min ask.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk cold open: the framing question",
+      "WHAT PROMPTING ACTUALLY IS — same model, fresh instructions each time",
+      "WHAT FINE-TUNING ACTUALLY IS — training bakes behavior into the model",
+      "THE SPEED AND COST TRADEOFF — two timeline tracks",
+      "THE FLEXIBILITY TRADEOFF — rewritable prompt vs. locked model",
+      "HOW THIS SHAPES PRODUCT DECISIONS — the product decision fork",
+      "TAKEAWAY — 'a conversation every time, vs. a lesson that sticks'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 2,
+      "remotion_new": 0,
+      "manim_new": 5,
+      "body_total": 8,
+      "note": "Gate L run before drafting (2026-11-20): searched 'fine-tuning vs prompting diagram', 'model behavior locked in training examples', 'prompt instruction fresh each time diagram', 'cost time tradeoff upfront investment bar chart', 'decision fork product requirements stable vs changing'. Also checked 'embeddings-similar-to-this' and 'temperature-and-ux' directly (both named by the user, both built this session) — neither has a fine-tuning/prompting-specific component; their bar-chart and fork-diagram VISUAL GRAMMAR informed this reel's style (B03's two-timeline-track layout echoes temperature-and-ux's bar-chart approach, B05's fork echoes embeddings-similar-to-this's B05), but nothing was literally reused — both are reel-local components built for different content. None of the other Gate L hits (SleeperAgentsBehaviorSwitch, BrandB01SignalCollapse, CwcCostLatencyGain, etc.) is a generic, reusable fine-tuning/prompting component either — all reel-local bespoke diagrams for unrelated prior content. Genuine miss, not reuse. Per the user's explicit request ('pay extra attention to visual polish and Gate V density... widen/enhance any new component layouts'), 5 of 7 body beats (B01-B05) are new, intentionally rich Manim diagrams: a 3-column same-model/fresh-prompt diagram, a training-bakes-it-in diagram, a two-track cost/speed timeline, a prompt-vs-locked-model contrast, and a product-decision fork. Every scene applies the layout lessons learned from this channel's four most recent reels up front: single (never stacked) captions, to_edge(DOWN, buff=0.7)+ for bottom text, big 2D-spread node layouts generously sized (the embeddings-similar-to-this B02 near-miss underfill was fixed by enlarging elements, applied here from the start), and a fast front-loaded build followed by a long static hold. Only B06 (takeaway) uses FormACard text, drafted with 4 substantive lines from the start per the token-limits-ux underfill lesson. B00 is ClaudeComposerAsk (cold open), B07 is ClaudeTitleOutro (close)."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 5 new Manim scenes live in scenes.py (B01_PromptingEachTime, B02_FineTuningBakedIn, B03_SpeedCostTradeoff, B04_FlexibilityContrast, B05_ProductDecisionFork) — all pass Gate A static pre-flight clean on first check. All example prompts, training examples, and timeline ticks are generic schematic illustrations, not claimed real benchmarks or costs. This beat_sheet.json was generated via a Python script (not hand-typed JSON in the Write tool) specifically to avoid this session's own repeated 'graphic nested inside shot' bug — beat_plan.fill_plan was run immediately after writing and confirmed every B01-B05 beat prints method='manim' before proceeding to FACTCHECK.md. Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-20T19:06:04",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 12,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: fine-tuning versus prompting — why does that choice change your whole product? It comes down to where the instructions actually end up living.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the 'where instructions live' reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Fine-tuning versus prompting — why does that choice change your whole product?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Fine-Tuning vs. Prompting: Why the Choice Changes Your Whole Product",
+            "runningText": "checking where the instructions actually live…",
+            "output": [
+              "One lives in what you ask, each time.",
+              "The other lives inside the model.",
+              "That difference changes everything."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-21T02:16:57.427208+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 13.38,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 13.416666666666666
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT PROMPTING ACTUALLY IS",
+      "estimated_duration_s": 25,
+      "narration_text": "Prompting means giving the model instructions each time you use it — fresh, every single call, with nothing carried over from the last one. The model's underlying behavior never actually changes, no matter how many times you ask. You're not teaching it anything permanent, and nothing about it is different tomorrow. You're just telling it, right now, in this one conversation, exactly what you'd like it to do.",
+      "new_visual_element": "Three columns, each a fresh PROMPT feeding the SAME unchanged MODEL, producing an OUTPUT — the model chip is identical in all three",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "three different prompt chips fade in across the top ('be formal' / 'summarize' / 'translate')"
+          },
+          {
+            "at": 0.25,
+            "event": "arrows drop down into three identical MODEL chips, tagged 'same model, unchanged'"
+          },
+          {
+            "at": 0.5,
+            "event": "arrows continue down to three different output chips"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'instructions given fresh — nothing carries over'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'you're not teaching it anything permanent'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_PromptingEachTime",
+        "production_viz": {
+          "label": "fresh instructions, every single time",
+          "mechanic": "3 columns: different prompt → identical model chip → different output, emphasizing the model itself never changes",
+          "note": "Gate L confirmed no reusable component — built new, schematic only (example prompts are generic, not real product instructions)."
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.19,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 24.208333333333332
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHAT FINE-TUNING ACTUALLY IS",
+      "estimated_duration_s": 28,
+      "narration_text": "Fine-tuning works completely differently. You're training the model further on your own examples, real ones you've collected, so that the behavior you want gets baked directly into the model itself, not just stated in a prompt. The model's actual weights change, not just the words you happen to feed it in the moment. Once that training is done, the model carries that behavior forward on its own, every time, without you having to ask for it again.",
+      "new_visual_element": "Training examples feed a FINE-TUNING process that transforms the MODEL itself; the changed model then produces correct outputs on its own, with no fresh prompt needed",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a small stack of 'YOUR EXAMPLES' document chips fades in on the left"
+          },
+          {
+            "at": 0.2,
+            "event": "an arrow grows into a 'FINE-TUNING' chip, then into a terracotta-ringed 'MODEL (changed)' chip"
+          },
+          {
+            "at": 0.45,
+            "event": "three arrows drop from the changed model straight to three 'later use' chips — no prompt chips above them"
+          },
+          {
+            "at": 0.65,
+            "event": "tag: 'no fresh prompt needed — it's baked in'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'the model itself changes, not just what you tell it'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_FineTuningBakedIn",
+        "production_viz": {
+          "label": "training it changes the model itself",
+          "mechanic": "examples → fine-tuning → a visually transformed model chip that then outputs directly to 3 later uses with no new prompt step",
+          "note": "Gate L confirmed no reusable component — built new. Deliberately structured to visually contrast with B01 (no prompt chips needed above the later-use outputs)."
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.85,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 24.875
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE SPEED AND COST TRADEOFF",
+      "estimated_duration_s": 31,
+      "narration_text": "There's a real speed and cost tradeoff sitting between these two approaches. Prompting is fast and cheap to change — rewrite it, test it, ship it, all in the same afternoon, with no retraining involved at all. Fine-tuning takes real time and real resources upfront: collecting good examples, running the actual training job, checking the results carefully before you trust it. But once that work is genuinely done, it can run faster and more consistently than re-explaining the same thing in every single prompt, forever.",
+      "new_visual_element": "Two timeline tracks: prompting (tiny upfront edit, small recurring cost ticks) vs. fine-tuning (big upfront investment block, then minimal recurring ticks)",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "PROMPTING track: a small 'edit' box, then a row of small terracotta cost-ticks labeled 'small cost, every time'"
+          },
+          {
+            "at": 0.4,
+            "event": "FINE-TUNING track: a large dark 'train + check (upfront)' block, then a row of tiny ticks labeled 'low cost, after that'"
+          },
+          {
+            "at": 0.75,
+            "event": "caption: 'fast and cheap to change, vs. an upfront investment'"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict line: 'faster and more consistent — once it's actually done'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_SpeedCostTradeoff",
+        "production_viz": {
+          "label": "a real tradeoff: speed and cost",
+          "mechanic": "two horizontal timeline tracks with upfront blocks and recurring cost ticks sized to tell the story (schematic, no real numbers)",
+          "note": "Gate L confirmed no reusable component — built new. Visual grammar (two labeled horizontal tracks) echoes temperature-and-ux's bar-chart style without reusing any component."
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 32.7,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 32.708333333333336
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE FLEXIBILITY TRADEOFF",
+      "estimated_duration_s": 30,
+      "narration_text": "There's a flexibility tradeoff too, and it cuts the opposite way. A prompt can be rewritten in seconds the moment requirements shift under you — a new edge case, a policy change, a totally different tone, all fixable immediately. A fine-tuned model doesn't work that way at all. It's locked into whatever it learned during training, for better or worse. Changing that behavior later doesn't mean editing a line of text somewhere. It means retraining, start to finish, all over again.",
+      "new_visual_element": "Left: a prompt sheet with a pencil tip, 'rewrite anytime.' Right: a fine-tuned model sealed behind a padlock, 'retrain to change.'",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "left: 'A PROMPT' card with text lines and a pencil tip, tagged 'rewrite anytime'"
+          },
+          {
+            "at": 0.35,
+            "event": "right: 'A FINE-TUNED MODEL' dark card with a padlock icon, tagged 'retrain to change'"
+          },
+          {
+            "at": 0.65,
+            "event": "a vertical divider draws between the two panels"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'one bends with you, the other has to be re-taught'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_FlexibilityContrast",
+        "production_viz": {
+          "label": "one rewrites in seconds, one doesn't",
+          "mechanic": "two side-by-side schematic cards — an editable text sheet vs. a padlocked model box",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 30.12,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 30.125
+    },
+    {
+      "beat_id": "B05",
+      "act": "HOW THIS SHAPES PRODUCT DECISIONS",
+      "estimated_duration_s": 29,
+      "narration_text": "All of that shapes real product decisions, not just technical ones. A fast-moving product, one where requirements keep changing week to week, should almost always lean on prompting — you genuinely need that speed and that room to change your mind. A stable, high-volume, narrow task, the same exact job done the same exact way over and over again, might actually benefit from fine-tuning, for the consistency and the real cost savings once you're running it at serious scale.",
+      "new_visual_element": "YOUR PRODUCT forks into two paths: requirements change often → use prompting; stable, high-volume, narrow task → consider fine-tuning",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a 'YOUR PRODUCT' chip fades in at the top"
+          },
+          {
+            "at": 0.2,
+            "event": "two branches fan out: 'requirements change often' and 'stable, high-volume, narrow task'"
+          },
+          {
+            "at": 0.45,
+            "event": "each branches down again to its result: 'USE PROMPTING' / 'CONSIDER FINE-TUNING'"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'speed and change, or consistency and scale'"
+          },
+          {
+            "at": 0.9,
+            "event": "verdict line: 'the product's needs decide — not which one sounds advanced'"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_ProductDecisionFork",
+        "production_viz": {
+          "label": "which one fits your product?",
+          "mechanic": "a 3-level schematic decision tree, same proven family as embeddings-similar-to-this's B05 and tool-calling-interface's B04 (new content, not a reused component)",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 30.24,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 30.25
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 18,
+      "narration_text": "One of these is a conversation you have every single time. The other is a lesson that sticks for good. Your product's actual needs should decide which one is right for this particular job — not which one happens to sound more advanced or more impressive to say out loud.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'One of these is a conversation'"
+          },
+          {
+            "at": 0.2,
+            "event": "line 2 types in: 'you have every single time.'"
+          },
+          {
+            "at": 0.4,
+            "event": "line 3 types in: 'The other is a lesson'"
+          },
+          {
+            "at": 0.56,
+            "event": "line 4 types in: 'that sticks for good.'"
+          },
+          {
+            "at": 0.75,
+            "event": "line 5 types in: \"Your product's actual needs decide —\""
+          },
+          {
+            "at": 0.92,
+            "event": "line 6 types in: 'not which one sounds more advanced.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "One of these is a conversation",
+              "you have every single time.",
+              "The other is a lesson",
+              "that sticks for good.",
+              "Your product's actual needs decide —",
+              "not which one sounds more advanced."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-21T02:20:41.826602+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 15.85,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 15.875
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 5,
+      "narration_text": "Fine-Tuning vs. Prompting: Why the Choice Changes Your Whole Product. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Fine-Tuning vs. Prompting: Why the Choice Changes Your Whole Product",
+            "slug": "fine-tuning-vs-prompting"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-21T02:21:20.472728+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 6.04,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-20T19:06:04"
+      },
+      "render_duration_s": 6.041666666666667
+    }
+  ]
+}

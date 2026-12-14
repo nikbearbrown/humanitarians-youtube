@@ -1,12 +1,18 @@
 """
-PORTRAIT (9:16) Manim scenes for the rag-eval-production Short.
-Claude palette. |x|<=1.86, |y|<=3.3. Facts per ../FACTCHECK.md.
+PORTRAIT (9:16) Manim scenes — mobile-UX rebuild: portrait coordinate frame,
+big type, one centered column scaled to fill the tall safe area, no overlap.
+Claude palette.
 """
 from manim import *
 
+# Force a portrait coordinate frame (9:16). Without this Manim keeps the 14.2-unit
+# landscape frame and squishes content into the center (the "small/overlapping" bug).
+config.frame_width = 4.5
+config.frame_height = 8.0
+
 BG = "#FAF9F5"; INK = "#3D3929"; ACCENT = "#D97757"; MUTE = "#8A8578"
-TAG = "RAG SERIES · EVAL IN PRODUCTION"
-PANEL_W = 3.62
+TAG = 'RAG SERIES · EVAL IN PRODUCTION'
+SAFE_W = 3.7
 
 
 def wrap(text, n):
@@ -21,19 +27,28 @@ def wrap(text, n):
     return lines
 
 
-def centered(text, n, **kw):
-    return Paragraph(*wrap(text, n), alignment="center", line_spacing=1.0, **kw)
+def para(text, n, **kw):
+    return Paragraph(*wrap(text, n), alignment="center", line_spacing=0.9, **kw)
 
 
-def _panel(h, y=-0.1):
-    return RoundedRectangle(width=PANEL_W, height=h, corner_radius=0.28, fill_color=INK,
-                           fill_opacity=0.10, stroke_color=INK, stroke_width=3).move_to([0, y, 0])
+def _fit(m, max_w=SAFE_W):
+    if m.width > max_w:
+        m.scale(max_w / m.width)
+    return m
 
 
-def _chip(label, wrap_n, fs, fill=INK, op=0.12, tcol=INK, w=PANEL_W - 0.3, h=1.0):
-    box = RoundedRectangle(width=w, height=h, corner_radius=0.18, fill_color=fill,
-                           fill_opacity=op, stroke_color=fill, stroke_width=2.5)
-    t = centered(label, wrap_n, color=tcol, weight=BOLD, font_size=fs).move_to(box.get_center())
+def _tag(scene):
+    t = _fit(Text(TAG, color=ACCENT, font_size=30, weight="BOLD"), SAFE_W)
+    t.move_to([0, 3.15, 0])
+    rule = Line([-0.9, 2.78, 0], [0.9, 2.78, 0], color=ACCENT, stroke_width=4)
+    scene.play(FadeIn(t, shift=DOWN * 0.1), GrowFromCenter(rule), run_time=0.6)
+    return 0.6
+
+
+def _chip(label, fs, h, wrap_n, fill=ACCENT, op=0.16, tcol=INK):
+    box = RoundedRectangle(width=SAFE_W, height=h, corner_radius=0.2, fill_color=fill,
+                           fill_opacity=op, stroke_color=fill, stroke_width=3)
+    t = para(label, wrap_n, color=tcol, weight=BOLD, font_size=fs).move_to(box.get_center())
     return VGroup(box, t)
 
 
@@ -42,51 +57,88 @@ class BeatScene916(Scene):
 
     def construct(self):
         self.camera.background_color = BG
-        spec = self.spec; target = float(spec["dur"]); elapsed = 0.0
-        band = RoundedRectangle(width=PANEL_W, height=0.9, corner_radius=0.2, fill_color=ACCENT,
-                                fill_opacity=0.14, stroke_color=ACCENT, stroke_width=3).move_to([0, 3.0, 0])
-        tag = Text(TAG, color=INK, font_size=21, weight="BOLD").move_to(band.get_center())
-        self.play(GrowFromCenter(band), FadeIn(tag), run_time=0.6); elapsed += 0.6
-        kind = spec["kind"]; copy = spec["copy"]; sub = spec.get("sub", "")
-        if kind in ("title", "statement"):
-            panel = _panel(4.9, y=-0.35); self.play(FadeIn(panel), run_time=0.5); elapsed += 0.5
-            head = centered(copy, 15, color=INK, weight=BOLD, font_size=46 if kind == "title" else 44).move_to([0, 0.75, 0])
-            self.play(Write(head), run_time=1.4); elapsed += 1.4
-            rule = Rectangle(width=1.4, height=0.07, color=ACCENT, fill_color=ACCENT, fill_opacity=1, stroke_width=0).next_to(head, DOWN, buff=0.55)
-            self.play(GrowFromCenter(rule), run_time=0.4); elapsed += 0.4
+        spec = self.spec; target = float(spec["dur"]); elapsed = _tag(self)
+        kind = spec["kind"]; copy = spec.get("copy", ""); sub = spec.get("sub", "")
+        TOP, BOT = 2.45, (-2.55 if spec.get("handle") else -3.25)
+        region = TOP - BOT
+        anims = []
+
+        if kind == "credit":
+            head = _fit(para(spec["name"], 12, color=INK, weight=BOLD, font_size=64), SAFE_W)
+            parts = [head]; anims = [Write(head)]
+            if spec.get("role"):
+                r = _fit(Text(spec["role"], color=ACCENT, font_size=40, weight=BOLD), SAFE_W)
+                parts.append(r); anims.append(FadeIn(r, shift=UP * 0.1))
+            for lbl, url in spec.get("links", []):
+                ll = Text(lbl, color=ACCENT, font_size=34, weight=BOLD)
+                uu = _fit(Text(url, color=INK, font_size=30, font="monospace"), SAFE_W)
+                grp = VGroup(ll, uu).arrange(DOWN, buff=0.14)
+                parts.append(grp); anims.append(FadeIn(grp, shift=UP * 0.1))
+            col = VGroup(*parts).arrange(DOWN, buff=0.7)
+        elif kind in ("title", "statement"):
+            head = _fit(para(copy, 11, color=INK, weight=BOLD, font_size=74), SAFE_W)
             if sub:
-                subt = _chip(sub, 22, 29, fill=INK, op=0.10, h=1.8).next_to(rule, DOWN, buff=0.55)
-                self.play(FadeIn(subt, shift=UP * 0.2), run_time=0.8); elapsed += 0.8
-        else:
-            items = spec["items"]; panel = _panel(5.6, y=-0.35); self.play(FadeIn(panel), run_time=0.5); elapsed += 0.5
-            head = centered(copy, 16, color=INK, weight=BOLD, font_size=38).move_to([0, 1.95, 0])
-            self.play(Write(head), run_time=1.1); elapsed += 1.1
-            chips = VGroup(*[_chip(it, 26, 23, fill=ACCENT, op=0.16, h=0.98) for it in items])
-            chips.arrange(DOWN, buff=0.3).next_to(head, DOWN, buff=0.5)
-            self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in chips], lag_ratio=0.5, run_time=2.4)); elapsed += 2.4
+                st = _fit(para(sub, 18, color=INK, weight=BOLD, font_size=50), SAFE_W)
+                buff = max(1.0, region - head.height - st.height)
+                col = VGroup(head, st).arrange(DOWN, buff=buff)
+                anims = [Write(head), FadeIn(st, shift=UP * 0.2)]
+            else:
+                col = VGroup(head); anims = [Write(head)]
+        else:  # list
+            items = spec["items"]; n = len(items)
+            head = _fit(para(copy, 13, color=INK, weight=BOLD, font_size=60), SAFE_W)
+            ch_h = {1: 1.8, 2: 1.7, 3: 1.55, 4: 1.2, 5: 1.0}.get(n, 0.9)
+            fs = 42 if n <= 3 else 34
+            wrap_n = 15 if n <= 3 else 20
+            chips = VGroup(*[_chip(it, fs, ch_h, wrap_n) for it in items]).arrange(DOWN, buff=0.5)
+            widest = max(c[1].width for c in chips)
+            if widest > SAFE_W - 0.5:
+                for c in chips:
+                    c[1].scale((SAFE_W - 0.5) / widest)
+            parts = [head, chips]
+            foot = spec.get("foot", "")
+            if foot:
+                parts.append(_fit(para(foot, 24, color=ACCENT, weight=BOLD, font_size=34), SAFE_W))
+            col = VGroup(*parts).arrange(DOWN, buff=0.7)
+            anims = [Write(head), LaggedStart(*[FadeIn(c, shift=UP * 0.2) for c in chips], lag_ratio=0.5)]
+            if foot:
+                anims.append(FadeIn(parts[-1], shift=UP * 0.1))
+
+        if col.height > region:
+            col.scale_to_fit_height(region)
+        col.move_to([0, TOP - col.height / 2, 0])
+        for a in anims:
+            self.play(a, run_time=1.1); elapsed += 1.1
+
         if spec.get("handle"):
-            self.play(FadeIn(Text("@HumanitariansAI", color=INK, font_size=26, weight="BOLD").move_to([0, -3.05, 0])), run_time=0.5); elapsed += 0.5
+            h = _fit(Text("@HumanitariansAI", color=INK, font_size=30, weight="BOLD"), SAFE_W).move_to([0, -3.3, 0])
+            self.play(FadeIn(h), run_time=0.5); elapsed += 0.5
         self.wait(max(0.4, target - elapsed - 0.2))
 
 
 class B01(BeatScene916):
-    spec = {"kind": "title", "dur": 7.55, "copy": "Eval in Production", "sub": "offline vs online", "handle": True}
+    spec = {'kind': 'title', 'dur': 7.55, 'copy': 'Eval in Production', 'sub': 'offline vs online', 'handle': True}
+
 
 class B02(BeatScene916):
-    spec = {"kind": "statement", "dur": 7.51, "copy": "Two different jobs.", "sub": "offline: known answers · online: no labels"}
+    spec = {'kind': 'statement', 'dur': 7.51, 'copy': 'Two different jobs.', 'sub': 'offline: known answers · online: no labels'}
+
 
 class B03(BeatScene916):
-    spec = {"kind": "statement", "dur": 8.21, "copy": "Offline = a golden set.", "sub": "score hit@k / MRR / faithfulness before deploy"}
+    spec = {'kind': 'statement', 'dur': 8.21, 'copy': 'Offline = a golden set.', 'sub': 'score hit@k / MRR / faithfulness before deploy'}
+
 
 class B04(BeatScene916):
-    spec = {"kind": "statement", "dur": 9.13, "copy": "Gate the deploy.", "sub": "MRR drops in CI → release blocked"}
+    spec = {'kind': 'statement', 'dur': 9.13, 'copy': 'Gate the deploy.', 'sub': 'MRR drops in CI → release blocked'}
+
 
 class B05(BeatScene916):
-    spec = {"kind": "list", "dur": 7.45, "copy": "Online: watch proxies",
-            "items": ["score distribution (mean top-1 ↓)", "refusal rate", "latency + cost"]}
+    spec = {'kind': 'list', 'dur': 7.45, 'copy': 'Online: watch proxies', 'items': ['score distribution', 'refusal rate', 'latency + cost']}
+
 
 class B06(BeatScene916):
-    spec = {"kind": "statement", "dur": 8.21, "copy": "The trace says why.", "sub": "chunks · prompt · latency · cost, per request"}
+    spec = {'kind': 'statement', 'dur': 8.21, 'copy': 'The trace says why.', 'sub': 'chunks · prompt · latency · cost, per request'}
+
 
 class B07(BeatScene916):
-    spec = {"kind": "title", "dur": 4.29, "copy": "Gate before, watch after.", "sub": "@HumanitariansAI", "handle": True}
+    spec = {'kind': 'title', 'dur': 4.29, 'copy': 'Gate before, watch after.', 'sub': '', 'handle': True}

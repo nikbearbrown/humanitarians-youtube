@@ -1,0 +1,547 @@
+{
+  "metadata": {
+    "slug": "2026-12-07-duplicated-gates-two-places-one-rule",
+    "title": "Duplicated Gates: When the Same Rule Lives in Two Places",
+    "date": "December 7, 2026",
+    "report_type": "general-ai-topic-explainer",
+    "fellow": "Sai Pranavi J.",
+    "fellow_folder": "pranavi-j",
+    "series": "Humanitarians AI Fellows \u2014 Weekly STEM Video",
+    "channel": "@HumanitariansAI",
+    "audience": "Engineers building AI/data systems",
+    "persona": "hai",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "voice_policy": "Bella (af_bella) \u2014 persistent voice for this fellow's whole series. Unchanged for this episode.",
+    "voice_selection_basis": "Fellow-confirmed: matches @HumanitariansAI channel and hai/Pragmatist persona.",
+    "voice_approval": "CONFIRMED (carried over from prior episodes)",
+    "register": "Pragmatist",
+    "aspect": "16:9",
+    "builder": "ai-explainer",
+    "runtime_target_s": 200,
+    "source_status": "General software-engineering/AI-pipeline topic explainer, not a report of a live incident. Describes a well-documented, generic fact about duplicated-logic drift (the 'shotgun surgery' code smell, applied to a data/ML pipeline) qualitatively, backed by one real, reproducible local demo over a from-scratch toy dataset. Names one real, already-fixed bug (I1, found and fixed today) from a reference project as an honest, historical illustration. See SOURCES.md and FACTCHECK.md.",
+    "render_state": "final-masters-built-pending-publish-review",
+    "gates": {
+      "plan": "APPROVED \u2014 2026-12-07 (Gate P, self-approved per series convention)",
+      "factcheck": "RESOLVED \u2014 2026-12-07 (see FACTCHECK.md; real demo captured, I1-VERIFICATION.md read directly and confirmed already-fixed, no live bug claimed)",
+      "narration": "APPROVED \u2014 2026-12-07, cleared for audio generation",
+      "audio_lock": "LOCKED \u2014 2026-12-07, Kokoro af_bella, 9 spoken beats + B00 real silent mp3 (ffmpeg anullsrc), durations measured via ffprobe and written to actual_duration_s",
+      "shopping_list": "N/A \u2014 all beats are self-contained Manim scenes (scenes.py); no pantry stills or Remotion assets needed",
+      "previz": "COMPLETE \u2014 10/10 beats real Manim (scenes.py landscape + vertical/scenes.py portrait), no slates",
+      "publish": "READY FOR REVIEW \u2014 not authorized; landscape + vertical 4K masters built and GATE V clean (0 BLOCKER/0 MAJOR each, frame-exact duration parity, 5494 frames/228.958s each), awaiting fellow/PM sign-off per FELLOWS-SUBMISSION.md"
+    },
+    "submission_format": "NEW toolkit spec (brutalist/docs/FELLOWS-SUBMISSION.md, effective 2026-09-07): deliverable naming ProjectName_VolunteerName.mp4 (no date/aspect suffix), separate landscape/vertical deliverable folders, full-length 4K 2160x3840 vertical companion via ./art vertical (not a Shorts-style cut).",
+    "project_manager": "TBD \u2014 Shraddha is no longer the PM for this project; replacement still being confirmed with the program as of 2026-12-07.",
+    "presented_to_pm_this_week": false,
+    "build": {
+      "at": "2026-12-07T14:11:48",
+      "cut": "master",
+      "filled": 10,
+      "of": 10,
+      "slates": [],
+      "skin_warnings": []
+    },
+    "kind": "fellows",
+    "approvals": {
+      "voice": {
+        "status": "approved",
+        "reviewer_type": "human",
+        "reviewed_by": "Sai Pranavi J.",
+        "reviewed_at": "2026-12-09T00:00:00Z",
+        "subject_sha256": "d3486a7ac5d092a1899e7d5610728c96d03bf769ed2c423635e04dbd98e04bf4"
+      },
+      "professor_notes": {
+        "status": "approved",
+        "reviewer_type": "human",
+        "reviewed_by": "Sai Pranavi J.",
+        "reviewed_at": "2026-12-09T00:00:00Z",
+        "notes_sha256": null,
+        "narration_sha256": "bd78ad325f471799abdcd189927c15ea2d100e1e132052731607a086dd8d1445"
+      }
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "TITLE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "",
+      "new_visual_element": "Opening title card: the video title and @HumanitariansAI, silent (no narration), before the executive summary",
+      "estimated_duration_s": 4,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B00_TitleCard",
+          "module": "scenes.py"
+        },
+        "note": "Silent beat, real silent mp3 via ffmpeg anullsrc.",
+        "duration_source": "silent-beat: fixed target, not measured narration",
+        "show": [
+          {
+            "at": "0%",
+            "event": "frame + top rule draw in"
+          },
+          {
+            "at": "30%",
+            "event": "title lines fade in"
+          },
+          {
+            "at": "70%",
+            "event": "bottom rule + @HumanitariansAI handle fade in"
+          }
+        ]
+      },
+      "audio_policy": "silence",
+      "actual_duration_s": 4.0,
+      "render_duration_s": 4.0,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "EXEC-SUMMARY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Hi, I am Sai Pranavi J. and this video is about duplicated gates -- what happens when the exact same business rule needs to be checked in two different places in a system, gets written down as two separate, independently-maintained copies of that rule, and a 3-question test for catching the moment nothing is actually forcing those two copies to stay the same rule.",
+      "new_visual_element": "Personal-intro card: name + role + one-line plain-language summary, spoken",
+      "estimated_duration_s": 24,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B01_ExecSummary",
+          "module": "scenes.py"
+        },
+        "note": "Opens with the required FELLOWS-SUBMISSION.md intro line, verbatim.",
+        "show": [
+          {
+            "at": "0%",
+            "event": "frame + top rule draw in"
+          },
+          {
+            "at": "15%",
+            "event": "badge + initials draw in"
+          },
+          {
+            "at": "30%",
+            "event": "name + role fade in"
+          },
+          {
+            "at": "50%",
+            "event": "one-line summary fades in, bottom rule draws"
+          }
+        ]
+      },
+      "actual_duration_s": 22.49,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 22.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "HOOK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Picture one rule a system needs to check twice: once to decide what gets flagged, once to decide what gets a safety double-check before anyone trusts it. Two separate functions, two separate files, each writing down its own copy of the same sentence -- is this worth flagging? Nothing connects them. No shared constant, no shared call. They just happen to agree, on the data you've seen so far. Until the rule changes, and only one copy gets the memo.",
+      "new_visual_element": "A generic 'ONE RULE. TWO COPIES.' panel -- one rule box, two gate boxes each holding their own literal condition -- then an overlay posing the real question: the same rule, or just two copies that match today? with a small disambiguation tag distinguishing this from last week's multi-head-models topic.",
+      "estimated_duration_s": 30,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B02_TwoCopiesHook",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title writes in"
+          },
+          {
+            "at": "15%",
+            "event": "ONE RULE panel draws, two gate copies fade in"
+          },
+          {
+            "at": "45%",
+            "event": "'currently agree' / 'nothing enforces it' tags fade in"
+          },
+          {
+            "at": "70%",
+            "event": "content fades out fully"
+          },
+          {
+            "at": "80%",
+            "event": "overlay fades in: 'Same rule. Or just two copies that match today?' + disambiguation tag"
+          }
+        ]
+      },
+      "actual_duration_s": 26.5,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 26.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "FRAMEWORK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's the test, before any example -- three questions. One, name the rule: what's the actual invariant being checked, in plain language, not in whatever code happens to express it today? Two, count the copies: how many places in the system encode that exact same rule, independently, as their own separate condition? More than one, and you already have a synchronization hazard, whether or not it's drifted yet. Three, collapse to one source: is there a single shared constant, predicate, or config both copies actually read -- or are they just two literals that happen to match right now?",
+      "new_visual_element": "All 3 tests shown together, before any example (Name the Rule / Count the Copies / Collapse to One Source)",
+      "estimated_duration_s": 42,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B03_ThreeQuestionsFramework",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title writes in"
+          },
+          {
+            "at": "15%",
+            "event": "panel frame draws"
+          },
+          {
+            "at": "25%",
+            "event": "card 1 (Name the Rule) fades in"
+          },
+          {
+            "at": "50%",
+            "event": "card 2 (Count the Copies) fades in"
+          },
+          {
+            "at": "75%",
+            "event": "card 3 (Collapse to One Source) fades in"
+          },
+          {
+            "at": "95%",
+            "event": "closing line writes in"
+          }
+        ]
+      },
+      "actual_duration_s": 33.02,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 33.041666666666664,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "WORKED-EXAMPLE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Twenty toy items, two gates that are supposed to mean the same thing: alert on impact level Critical or High, double-check on urgency score over six -- the old definition. On fourteen ordinary items the two gates agree every time, so the duplication looks completely fine. But six items were built to read Critical under the new rule while the old numeric score stays stuck at baseline. The alert gate says yes, six times. The review gate -- still checking the old rule -- says no, six times. Nothing errors. Six items alert with zero chance of ever reaching the safety check.",
+      "new_visual_element": "The 20-item toy set, the two unsynchronized gates, and the 6 constructed edge-case items where they silently diverge (alert_gate=YES, review_gate_stale=NO), tagged AGREES TODAY -- NOT THE SAME COPY",
+      "estimated_duration_s": 32,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B04_DuplicatedGatesDrift",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title + rule draw in"
+          },
+          {
+            "at": "15%",
+            "event": "AGREEMENT panel (14/14 ordinary) fades in"
+          },
+          {
+            "at": "40%",
+            "event": "EDGE CASES row fades in: alert_gate=YES, review_gate_stale=NO"
+          },
+          {
+            "at": "60%",
+            "event": "GAP RESULT: 6 drifting items highlighted"
+          },
+          {
+            "at": "80%",
+            "event": "AGREES TODAY -- NOT THE SAME COPY tag + box"
+          }
+        ]
+      },
+      "actual_duration_s": 35.47,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 35.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FALSIFIABILITY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Now the fix, tested the same way: same twenty items, same two gates, only one change -- both now call a single shared function, is alert worthy, defined exactly once. Every item the gates agreed on before, they still agree on. All six drifting items now agree too -- zero gap, not because the values happened to re-align, but because there is only one copy of the condition left for either gate to read. The rule changes once, in one place, and both gates change with it, by construction.",
+      "new_visual_element": "The identical 20-item toy set as B04, with both gates now calling one shared predicate function, tagged ONE SOURCE -- CANNOT DRIFT",
+      "estimated_duration_s": 28,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B05_SingleSourceHolds",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title + rule draw in"
+          },
+          {
+            "at": "15%",
+            "event": "GATE: both call is_alert_worthy() panel fades in"
+          },
+          {
+            "at": "40%",
+            "event": "all 6 edge cases now agree, highlighted"
+          },
+          {
+            "at": "65%",
+            "event": "gap = 0 stat row fades in"
+          },
+          {
+            "at": "85%",
+            "event": "ONE SOURCE -- CANNOT DRIFT tag + box"
+          }
+        ]
+      },
+      "actual_duration_s": 29.45,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 29.458333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "REAL-WORLD-NOTE",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's a real, already-fixed example from today, not a live bug. A regulatory alert pipeline's gating node was updated to a new business rule -- what counts as alert-worthy. A sibling node, deciding what gets a safety review, encoded that exact same rule as its own separate copy -- and was never updated. Twelve real items now pass the updated alert gate but fail the stale review gate: they alert with zero chance of ever being caught as a false positive -- the opposite of what both gates together were supposed to guarantee.",
+      "new_visual_element": "Verbatim-quoted JSON condition lines from a reference project's real pipeline (I1), framed as an already-fixed example from today, not a live bug, with the real 411/119/131/12/0 numbers",
+      "estimated_duration_s": 34,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B06_RegIntelRealWorldNote",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title + rule draw in, file tag fades in"
+          },
+          {
+            "at": "20%",
+            "event": "alert-gate condition block fades in (updated rule)"
+          },
+          {
+            "at": "45%",
+            "event": "review-gate condition block fades in (stale rule), highlighted crimson"
+          },
+          {
+            "at": "65%",
+            "event": "411 ROWS / 119 -> 131 / +12 / -0 stat rows fade in"
+          },
+          {
+            "at": "90%",
+            "event": "closing line: already fixed"
+          }
+        ]
+      },
+      "actual_duration_s": 34.01,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 34.041666666666664,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "SCAFFOLDED-TASK",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Here's something to check today. Find every place your system checks the same underlying rule in more than one spot -- two pipeline stages, two services, two functions. Ask: is there one shared definition both copies read, or did someone just copy the condition and hope? If it's two copies, don't add a reminder to keep them in sync -- that's the failure mode, not the fix. Collapse them into one shared constant or function instead, so a future change is structurally incapable of updating only one.",
+      "new_visual_element": "The 3-question rubric restated as a concrete, actionable checklist, distinct from B03's framework card",
+      "estimated_duration_s": 29,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B07_AuditChecklist",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "title writes in"
+          },
+          {
+            "at": "15%",
+            "event": "checklist panel draws, 3 items fade in"
+          },
+          {
+            "at": "50%",
+            "event": "checkmarks draw in sequence"
+          },
+          {
+            "at": "85%",
+            "event": "closing line fades in"
+          }
+        ]
+      },
+      "actual_duration_s": 29.98,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 30.0,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "TAKEAWAY",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Two copies of the same rule are already a bug waiting to happen. The question was never if they'd drift -- nothing was forcing them to agree -- it was only ever when, and whether anything would notice before it mattered.",
+      "new_visual_element": "Statement card: two copies of the same rule are already broken",
+      "estimated_duration_s": 17,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B08_Statement",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "frame draws in"
+          },
+          {
+            "at": "20%",
+            "event": "block 1 fades in: 'Two copies of the same rule are already broken.'"
+          },
+          {
+            "at": "55%",
+            "event": "block 2 fades in: the drift/noticing line"
+          },
+          {
+            "at": "90%",
+            "event": "box highlight draws around block 2"
+          }
+        ]
+      },
+      "actual_duration_s": 12.34,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 12.375,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B08.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "SIGN-OFF",
+      "content_type": "structure",
+      "engine": "kokoro",
+      "voice": "af_bella",
+      "narration_text": "Explained with Claude Code.",
+      "new_visual_element": "@HumanitariansAI brand card, 'explained with Claude Code', 'in for Sai Pranavi J.'",
+      "estimated_duration_s": 2,
+      "lane": "MANIM",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "motion": "build",
+        "manim": {
+          "scene": "B09_BrandOutro",
+          "module": "scenes.py"
+        },
+        "show": [
+          {
+            "at": "0%",
+            "event": "frame + content fade in together"
+          }
+        ]
+      },
+      "actual_duration_s": 1.51,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 1.5416666666666667,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B09.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-07T14:11:48"
+      }
+    }
+  ]
+}

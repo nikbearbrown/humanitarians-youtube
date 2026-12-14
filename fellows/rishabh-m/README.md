@@ -1,5 +1,7 @@
 # Rishabh M.
 
+**Agreement end date (per Fellows roster):** February 18, 2027
+
 **Role:** Technical AI Program Manager  
 **Project:** _to be filled in_  
 **GitHub:** [@RishabhHM](https://github.com/RishabhHM)

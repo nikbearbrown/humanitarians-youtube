@@ -1,5 +1,7 @@
 # Janvi C.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** AI Data Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@JanviChitroda24](https://github.com/JanviChitroda24)

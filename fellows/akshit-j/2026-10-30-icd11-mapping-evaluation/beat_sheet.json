@@ -1,0 +1,742 @@
+{
+  "metadata": {
+    "title": "Evaluating ICD-11 Mapping in the Diagnostic Lookup Table",
+    "slug": "2026-10-30-icd11-mapping-evaluation",
+    "narrator": "Akshit",
+    "series": "MEDAS · Progress",
+    "report_date": "2026-10-30",
+    "report_period": "2026-10-17 to 2026-10-30",
+    "source": "Akshit's work reference for 2026-10-17 to 2026-10-30: evaluation of the Diagnostic Lookup Table (DLUT) workflow on 420 clinical test cases and over 2,700 reviewed diagnosis-term mappings; key findings (about 30-45% of clinically correct diagnoses become incorrect after ICD-11 grounding; error patterns: semantic collapse, cross-system mapping errors, loss of granularity; terminology validation as an independent layer); DLUT framework description (standardization, synonym resolution, human-in-the-loop Same/Different validation, continuous expansion with pending terms)",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "brand": "claude-hai",
+    "topic": "Irreducibly Human",
+    "audience": "Humanitarians AI",
+    "register": "Plain",
+    "palette": "claude",
+    "hello": "Hi",
+    "aspect": "16:9",
+    "description": "Two-week progress update (2026-10-17 to 2026-10-30) on MEDAS 2.0: evaluating the Diagnostic Lookup Table workflow that maps AI-generated diagnoses to ICD-11. Week 1: evaluation setup on 420 clinical test cases and over 2,700 reviewed diagnosis-term mappings, scoring diagnosis text and ICD-11 code separately. Week 2: about 30-45% of clinically correct diagnoses become incorrect after ICD-11 mapping; errors cluster into semantic collapse, cross-system mapping errors and loss of granularity; recommendation: treat terminology validation as an independent layer.",
+    "note": "16:9 only. No people are named. Error-pattern beats describe the patterns without specific ICD-11 codes. Only the numbers supplied by Akshit are used.",
+    "build": {
+      "at": "2026-12-12T21:03:35",
+      "cut": "master",
+      "filled": 15,
+      "of": 15,
+      "slates": [],
+      "skin_warnings": [
+        "B14: palette=claude but the outro is 'OutroCTA' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW -- composer, ask shown answered; intro line + AI narration disclosure",
+      "narration_text": "Hi, I am Akshit, and this is my two-week progress update, from October seventeenth to October thirtieth. These two weeks were evaluation work. I measured how well our Diagnostic Lookup Table maps AI-generated diagnoses to ICD-11 codes, and found a gap that case-level accuracy alone doesn't show. A quick note: the voice you're hearing is an AI narrator reading my script.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "If an AI diagnosis is clinically correct, is its ICD-11 code correct too? How would we know?",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "ICD-11 Evaluation",
+            "greeting": "Hi, Akshit",
+            "runningText": "evaluating ICD-11 mapping…",
+            "output": [
+              "420 clinical test cases, over 2,700 reviewed mappings",
+              "score the diagnosis text and the ICD-11 code separately",
+              "30 to 45 percent of correct diagnoses lose correctness in mapping"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-13T01:42:34.310455+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 20.89,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 20.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OVERVIEW",
+      "role_note": "EXECUTIVE-SUMMARY LAW -- hesitant writer; single-word trigger",
+      "narration_text": "The assumption was simple: if the diagnosis is right, the code that goes with it is right too. The evaluation showed that for a large share of cases, the diagnosis was right, but the code was wrong.",
+      "lead_silence_s": 0.8,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer typing bookend (EXECUTIVE-SUMMARY LAW): the overview accumulates token by token, so mid-beat frames are mostly cream by design."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The diagnosis was right.\nThe code was too.",
+            "triggerWords": "too",
+            "replacementWords": "wrong",
+            "seed": "akshit-icd11-evaluation-2026-10-30",
+            "fontSize": 76
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-13T01:43:23.758824+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 12,
+      "actual_duration_s": 11.5,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 11.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "THE DLUT",
+      "role_note": "what the Diagnostic Lookup Table does",
+      "narration_text": "First, what we were evaluating. The Diagnostic Lookup Table, or D L U T, uses ICD-11 as its reference. AI-generated diagnosis terms are mapped to an ICD-11 code and a standard name. Non-standard terms are matched against existing synonyms. A person labels each candidate mapping as same or different. And new terms are added as pending, then validated over time.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE DIAGNOSTIC LOOKUP TABLE · ICD-11 REFERENCE",
+            "title": "",
+            "inputLabel": "AI diagnosis term",
+            "outputLabel": "Standard name and code",
+            "phases": [
+              {
+                "label": "Standardize",
+                "desc": "term to ICD-11 code"
+              },
+              {
+                "label": "Synonyms",
+                "desc": "match the lookup table"
+              },
+              {
+                "label": "Human review",
+                "desc": "same or different",
+                "accent": true
+              },
+              {
+                "label": "Expand",
+                "desc": "new terms pending"
+              }
+            ],
+            "footerNote": "Four steps, with a person deciding every new mapping.",
+            "sparkLine": "Mapped, then reviewed."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-13T01:44:14.469941+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 24,
+      "actual_duration_s": 21.14,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 21.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE QUESTION",
+      "role_note": "two different kinds of correctness",
+      "narration_text": "The question I set out to answer: are we measuring the right thing? A diagnosis can be correct as text, meaning a clinician would agree with it. And its ICD-11 code can be correct, meaning it points to that same condition. These are usually treated as one score. I measured them separately.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE QUESTION · TWO KINDS OF CORRECT",
+            "title": "",
+            "inputLabel": "One diagnosis",
+            "outputLabel": "Two separate scores",
+            "phases": [
+              {
+                "label": "Text",
+                "desc": "clinically correct?"
+              },
+              {
+                "label": "Code",
+                "desc": "ICD-11 correct?"
+              },
+              {
+                "label": "Usually",
+                "desc": "treated as one",
+                "accent": true
+              },
+              {
+                "label": "This work",
+                "desc": "measured apart"
+              }
+            ],
+            "footerNote": "Agreeing with a clinician and pointing to the right code are different tests.",
+            "sparkLine": "Two tests, not one."
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-13T01:45:04.075130+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 15.49,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 15.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE SETUP",
+      "role_note": "week one: evaluation setup",
+      "narration_text": "Week one was the setup. I ran the lookup table workflow on four hundred and twenty clinical test cases, and used over two thousand seven hundred reviewed diagnosis-term mappings, each labeled same or different. Then every diagnosis got two checks: is the text clinically correct, and is the ICD-11 mapping correct.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WEEK 1 · EVALUATION SETUP",
+            "title": "",
+            "inputLabel": "420 clinical test cases",
+            "outputLabel": "Text and code accuracy",
+            "phases": [
+              {
+                "label": "Run",
+                "desc": "the lookup table workflow"
+              },
+              {
+                "label": "Mappings",
+                "desc": "over 2,700 reviewed"
+              },
+              {
+                "label": "Labels",
+                "desc": "same or different",
+                "accent": true
+              },
+              {
+                "label": "Score",
+                "desc": "text, then code"
+              }
+            ],
+            "footerNote": "Same cases, two independent checks per diagnosis.",
+            "sparkLine": "Measured twice."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-13T01:45:54.106810+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 17.9,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 17.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "HEADLINE",
+      "role_note": "week two: the main finding",
+      "narration_text": "Week two was the results, and the headline was clear. Of the diagnoses that were clinically correct as text, roughly thirty to forty-five percent became incorrect once they were mapped to ICD-11. The clinician would agree with the diagnosis, but the code no longer pointed to it.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WEEK 2 · THE HEADLINE",
+            "title": "",
+            "inputLabel": "Clinically correct diagnoses",
+            "outputLabel": "Incorrect after mapping",
+            "phases": [
+              {
+                "label": "Text",
+                "desc": "clinician agrees"
+              },
+              {
+                "label": "Mapping",
+                "desc": "ICD-11 applied"
+              },
+              {
+                "label": "Result",
+                "desc": "about 30 to 45%",
+                "accent": true
+              },
+              {
+                "label": "Now",
+                "desc": "code is wrong"
+              }
+            ],
+            "footerNote": "A correct diagnosis can still end up with the wrong code.",
+            "sparkLine": "Right text, wrong code."
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-13T01:46:44.249513+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 15.45,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 15.458333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SUMMARY VIEW",
+      "role_note": "evaluation definitions and the numbers given",
+      "narration_text": "Here is the evaluation in one view. Case-level correctness looks at the diagnosis text. Ontology-level correctness looks at the ICD-11 code. The gap is the set of cases where the first is right and the second is wrong.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "evaluation",
+              "diagnostic lookup table",
+              "summary"
+            ],
+            "branch": "main",
+            "lang": "text",
+            "lines": [
+              "# two checks per diagnosis",
+              "case-level correct      the diagnosis text matches the clinical answer",
+              "ontology-level correct  the ICD-11 code points to that same condition",
+              "",
+              "# the gap",
+              "text correct, code wrong   about 30 to 45% of correct diagnoses",
+              "",
+              "# evaluation data",
+              "clinical test cases        420",
+              "reviewed mappings          over 2,700 (labeled same or different)"
+            ],
+            "caption": "Case-level accuracy alone would have hidden this gap."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-13T01:47:11.814192+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 13.35,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 13.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PATTERN 1",
+      "role_note": "semantic collapse; described without specific codes",
+      "narration_text": "The errors weren't random. They fell into three patterns. The first is semantic collapse: two or more distinct conditions get mapped to the same code. Each diagnosis might be right on its own, but after mapping, the difference between them is gone.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "PATTERN 1 · SEMANTIC COLLAPSE",
+            "title": "",
+            "inputLabel": "Distinct conditions",
+            "outputLabel": "One code",
+            "phases": [
+              {
+                "label": "Condition A",
+                "desc": "clinically distinct"
+              },
+              {
+                "label": "Condition B",
+                "desc": "clinically distinct"
+              },
+              {
+                "label": "Mapping",
+                "desc": "same ICD-11 code",
+                "accent": true
+              },
+              {
+                "label": "Effect",
+                "desc": "two become one"
+              }
+            ],
+            "footerNote": "Different conditions should never share a code just because they sound alike.",
+            "sparkLine": "Two become one."
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-13T01:48:01.014618+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 13.1,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 13.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "PATTERN 2",
+      "role_note": "cross-system mapping errors; described without specific codes",
+      "narration_text": "The second pattern is cross-system mapping. The diagnosis is right, but its code lands in a different body system of ICD-11. The condition is correctly named, but filed under the wrong category, which also affects any grouping or statistics built on those codes.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "PATTERN 2 · CROSS-SYSTEM MAPPING",
+            "title": "",
+            "inputLabel": "Correct diagnosis",
+            "outputLabel": "Wrong body system",
+            "phases": [
+              {
+                "label": "Diagnosis",
+                "desc": "correctly named"
+              },
+              {
+                "label": "Mapping",
+                "desc": "code in another system",
+                "accent": true
+              },
+              {
+                "label": "Effect",
+                "desc": "wrong category"
+              },
+              {
+                "label": "Downstream",
+                "desc": "wrong grouping"
+              }
+            ],
+            "footerNote": "A correct name filed under the wrong system is still a wrong code.",
+            "sparkLine": "Wrong shelf."
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-13T01:48:50.484258+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 15.02,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 15.041666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "PATTERN 3",
+      "role_note": "loss of diagnostic granularity; described without specific codes",
+      "narration_text": "The third pattern is loss of granularity. A specific diagnosis gets mapped to a broader parent code. Nothing is technically contradicted, but the detail the clinician needed, the specific type or cause, is lost in the code.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "PATTERN 3 · LOSS OF GRANULARITY",
+            "title": "",
+            "inputLabel": "Specific diagnosis",
+            "outputLabel": "Broad parent code",
+            "phases": [
+              {
+                "label": "Diagnosis",
+                "desc": "specific type"
+              },
+              {
+                "label": "Mapping",
+                "desc": "broader parent code",
+                "accent": true
+              },
+              {
+                "label": "Effect",
+                "desc": "detail lost"
+              },
+              {
+                "label": "Downstream",
+                "desc": "less precise data"
+              }
+            ],
+            "footerNote": "Broad codes look safe, but they quietly drop what made the diagnosis useful.",
+            "sparkLine": "Detail lost."
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-13T01:49:39.515561+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 13.12,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 13.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "NOT RANDOM",
+      "role_note": "why clustering matters",
+      "narration_text": "Because the errors cluster into these patterns, this isn't noise. It's a systematic gap between whether a diagnosis is semantically right and whether its code is right. And a systematic gap is good news in one way: it can be targeted.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "SYSTEMATIC, NOT RANDOM",
+            "title": "",
+            "inputLabel": "Mapping errors",
+            "outputLabel": "Targetable fixes",
+            "phases": [
+              {
+                "label": "Errors",
+                "desc": "cluster in patterns"
+              },
+              {
+                "label": "Gap",
+                "desc": "text versus code",
+                "accent": true
+              },
+              {
+                "label": "So",
+                "desc": "not random noise"
+              },
+              {
+                "label": "Means",
+                "desc": "can be targeted"
+              }
+            ],
+            "footerNote": "Random errors need more data. Patterned errors need a better mapping layer.",
+            "sparkLine": "A pattern can be fixed."
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-13T01:50:29.398060+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 13.03,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 13.041666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "RECOMMENDATION",
+      "role_note": "terminology validation as its own layer",
+      "narration_text": "That leads to the main recommendation. Terminology validation has to be its own layer, measured and reported separately, not folded into case-level diagnostic accuracy. Otherwise a system can look accurate while the codes it produces are wrong.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE RECOMMENDATION",
+            "title": "",
+            "inputLabel": "Diagnostic accuracy",
+            "outputLabel": "Two layers, two scores",
+            "phases": [
+              {
+                "label": "Layer 1",
+                "desc": "case-level accuracy"
+              },
+              {
+                "label": "Layer 2",
+                "desc": "terminology validation",
+                "accent": true
+              },
+              {
+                "label": "Measured",
+                "desc": "separately"
+              },
+              {
+                "label": "Reported",
+                "desc": "side by side"
+              }
+            ],
+            "footerNote": "One combined score can hide a wrong code behind a right diagnosis.",
+            "sparkLine": "Validate codes separately."
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-13T01:51:18.768935+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 14.46,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 14.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SUMMARY",
+      "role_note": "what the two weeks produced",
+      "narration_text": "So, after two weeks, we have evidence that diagnosis accuracy and code accuracy are not the same thing, three patterns that explain most of the gap, and a clear case for validating terminology on its own.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Evaluating ICD-11 Mapping in the Diagnostic Lookup Table",
+            "artifactHeading": "Two weeks",
+            "artifactLines": [
+              "Evaluated the Diagnostic Lookup Table workflow on 420 clinical test cases and over 2,700 reviewed diagnosis-term mappings.",
+              "Scored every diagnosis twice: clinically correct text, and correct ICD-11 code.",
+              "Found that about 30 to 45 percent of clinically correct diagnoses become incorrect after ICD-11 mapping.",
+              "Errors cluster into semantic collapse, cross-system mapping and loss of granularity.",
+              "Recommended terminology validation as an independent layer, reported separately from case-level accuracy."
+            ]
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-13T01:52:41.515754+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "actual_duration_s": 11.8,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 11.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "YOUR TURN",
+      "role_note": "HANDOFF LAW -- prompt read aloud verbatim and discussed",
+      "narration_text": "Your turn. Paste this into Claude: I have model outputs that are scored as correct or incorrect, and each output is also mapped to a standard code. Help me design an evaluation that scores the text and the code separately, and groups the cases where the text is right but the code is wrong into error patterns. The second score is the one most evaluations skip.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "I have model outputs that are scored as correct or incorrect, and each output is also mapped to a standard code. Help me design an evaluation that scores the text and the code separately, and groups the cases where the text is right but the code is wrong into error patterns.",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "ICD-11 Evaluation",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "output": [],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-13T01:53:54.323728+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 18.45,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 18.458333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T21:03:35"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "OUTRO",
+      "role_note": "title restate on the Humanitarians AI outro (OutroCTA); handle in capitals clears the GATE T size floor",
+      "narration_text": "Evaluating ICD-11 Mapping in the Diagnostic Lookup Table. I'm Akshit, thanks for watching.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title-restate outro card (OUTRO LAW) on OutroCTA, the Humanitarians AI outro named in fellows/SKILL.md; ClaudeTitleOutro is locked to @NikBearBrown (OUTRO-LOCK.md)."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Evaluating ICD-11 Mapping in the Diagnostic Lookup Table",
+            "handle": "@HUMANITARIANSAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-13T01:54:04.765460+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "actual_duration_s": 6.49,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 6.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:OutroCTA",
+        "at": "2026-12-12T21:03:35"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Charitha V.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** AWS Specialist  
 **Project:** _to be filled in_  
 **GitHub:** [@VelCharitha77](https://github.com/VelCharitha77)

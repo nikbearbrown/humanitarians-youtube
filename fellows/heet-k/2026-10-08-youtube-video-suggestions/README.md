@@ -1,7 +1,8 @@
 # YouTube video suggestions — first concrete proposals
 
 - **Week:** 5–11 Oct 2026 (Week 19)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Status:** proposals, never written down — two of them became videos the following week.
 - **Evidence:** the [two videos](../2026-10-15-first-branded-videos/) the suggestions turned into.

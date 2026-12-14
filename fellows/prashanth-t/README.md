@@ -1,5 +1,7 @@
 # Prashanth Talwar — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** September 30, 2026
+
 **Role:** AI/ML Developer  
 **Project:** Madison — Jungian Brand Archetype Detector  
 **Repository:** _to be confirmed_  

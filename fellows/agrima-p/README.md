@@ -1,5 +1,7 @@
 # Agrima Parmar — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** Social Media Marketing Manager
 - **Project:** Loon Project / Homes of Hope
 - **GitHub:** @AGRIMAPARMAR4-SUDO
@@ -46,6 +48,14 @@ All videos: [Google Drive folder](https://drive.google.com/drive/folders/1evtv1v
 | 20–24 Oct | Weekly recap: quota | Recap | [folder](./2026-10-24-weekly-recap-quota/) | [log](./2026-10-24-weekly-recap-quota/FRICTIONAL.md) |
 | 25–31 Oct | Chatbot brand check | Topic | [folder](./2026-10-31-chatbot-brand-check/) | [log](./2026-10-31-chatbot-brand-check/FRICTIONAL.md) |
 | 25–31 Oct | Weekly recap: brand check | Recap | [folder](./2026-10-31-weekly-recap-brand-check/) | [log](./2026-10-31-weekly-recap-brand-check/FRICTIONAL.md) |
+| 8–14 Nov | Foundation search research | Topic | [folder](./2026-11-11-foundation-search-research/) | [log](./2026-11-11-foundation-search-research/FRICTIONAL.md) |
+| 8–14 Nov | Weekly recap: foundation search | Recap | [folder](./2026-11-11-weekly-recap-foundation-search/) | [log](./2026-11-11-weekly-recap-foundation-search/FRICTIONAL.md) |
+| 8–14 Nov | Real Art, New Light | Topic | [folder](./2026-11-12-real-art-new-light/) | [log](./2026-11-12-real-art-new-light/FRICTIONAL.md) |
+| 8–14 Nov | Weekly recap: real art | Recap | [folder](./2026-11-13-weekly-recap-real-art/) | [log](./2026-11-13-weekly-recap-real-art/FRICTIONAL.md) |
+| 15–20 Nov | We Ask the AI Now | Topic | [folder](./2026-11-19-we-ask-the-ai-now/) | [log](./2026-11-19-we-ask-the-ai-now/FRICTIONAL.md) |
+| 15–20 Nov | Weekly recap: we ask the AI | Recap | [folder](./2026-11-20-weekly-recap-we-ask/) | [log](./2026-11-20-weekly-recap-we-ask/FRICTIONAL.md) |
+| 21–27 Nov | Jobs Aren't Disappearing, They're Changing | Topic | [folder](./2026-11-26-jobs-arent-disappearing/) | [log](./2026-11-26-jobs-arent-disappearing/FRICTIONAL.md) |
+| 21–27 Nov | Weekly recap: jobs changing | Recap | [folder](./2026-11-27-weekly-recap-jobs-changing/) | [log](./2026-11-27-weekly-recap-jobs-changing/FRICTIONAL.md) |
 
 ## Next steps
 

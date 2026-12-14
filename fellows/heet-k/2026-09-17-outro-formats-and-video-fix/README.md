@@ -1,7 +1,8 @@
 # Final outro in delivery formats, and a production-video fix
 
 - **Week:** 14–20 Sep 2026 (Week 16)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Jash S. (PM changed this week)
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Jash S.](../../jash-s/) (PM changed this week)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Drive (renders):** https://drive.google.com/drive/folders/1yKVBYPyQgFm5b8YU5RWBivLH2E-KP4Hy
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 

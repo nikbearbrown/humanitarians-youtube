@@ -1,0 +1,9 @@
+# Frictional Log, Weekly Progress (ameya-d)
+
+## 2026-12-03, weekly progress submission + Donor-Assistant season (authored 2026-12-03)
+
+- **Working on:** catching up the required weekly Fellows update, and logging this week's work: the 12-episode "Donor-Assistant: Measured RAG" explainer season (24 videos, 4K 16:9 + 9:16 Shorts).
+- **Tried / expected:** I expected a reviewer to be able to open one folder and see the week's work, the deck, and the evidence links. I built a report (`README.md`), an HTML deck (`slides.html`), and this log, and I filled in the `Project` field that was previously blank on my fellow README.
+- **Where it resisted / what I did next:** (1) The season's 9:16 Shorts had a title-safe edge-bleed on the handle text; I added a width-fit guard in the portrait scene framework and re-rendered until the QC gate reported zero blockers. (2) The brutalist QC gate crashed under the Windows console encoding on a Unicode arrow; patched it to force UTF-8 output. (3) The videos are rendered and staged locally/Drive but are not yet at a public viewable link, so the two required weekly video links are marked TO ADD rather than claimed.
+- **What Claude contributed / what I accepted or changed:** Claude drafted the beat sheets and scene code from the project's decision log, corrected one episode's parser figure to the deployed value, and assembled this submission. I accepted the grounded summaries and the honest "pending upload" / "confirm hours" markers; I did not let any unverified number or an unposted link be stated as done.
+- **Understand now / still open:** I understand the weekly cadence the program needs: a dated folder with a report, `slides.html`, a Frictional entry, logged hours, and two viewable videos. Still open: uploading the 24 masters to shareable links and confirming actual logged hours for the week.

@@ -1,0 +1,13 @@
+# Week 34 topic selection (2026-12-06)
+
+**Rule:** the topic comes from a `claude-for-<topic>/<topic>` folder in `humanitarians-youtube` and is available only if no fellow (including us) has covered it. A library film that is already built is a starting point, not a reason to drop the topic.
+
+**Pick:** `claude-for-design/youtubers-phase-transition-free-energy` (random draw from the library topics no fellow or Week 15 to 33 film of ours uses).
+
+## Method (read-only)
+- Local cached remote refs (105, `origin/main` last commit 2026-11-29): `git grep -il` over `fellows/` on every ref for phase transition, free energy, Landau, Gibbs: no fellow video on the topic (a quantum-materials fact-check row and a project-planning phrase only).
+- Gap since the cache: 55 branches (incl. `main`) moved or are new; read through GitHub API GET requests only (branch heads, compare, blobs; no fetch, checkout or write). 203 fellow folders changed: none has a name about phase, energy, Ising, magnets, Landau, thermodynamics, entropy, spin, crystal, melt, freeze, boil, critical, symmetry, water or ice. 407 text files (beat sheets, READMEs, scripts, narration, angle files) scanned for phase transition, free energy, Ising model, ferromagnet, order parameter, symmetry breaking, Landau, supercooling, Curie temperature: **0 hits**. Not scanned: media, other file types, files over 400 KB.
+
+## The two risks Tanmay named, and how the build handles them
+**1. Channel safety.** The folder name starts with `youtubers-` (Week 33 dropped such folders as remakes of third-party channels). What is in the folder is the generic "ask Claude for a simulation" template, with no third-party text or visuals. Our film uses none of it: own C program, own data, own wording, own pictures; no third-party video, image, music or phrasing; the picture of the free-energy valley is drawn from our measured histogram. Sources cited are papers and textbooks (Onsager 1944, Yang 1952, Landau and Lifshitz, Newman and Barkema). The library title is not used as the film's title. Check at PROOF: the ANGLE, narration and visuals contain nothing taken from any other video.
+**2. Physics scope.** The film says once, near the end, that this is the 2D Ising model as a clean worked example of the free-energy picture: not water (ice and water is a first-order transition, the Ising transition at zero field is continuous), not a real magnet, not a statement about any material. Every claim is stated for the model, below its critical temperature, on finite grids; nothing is claimed at Tc; the flip-rate trend is stated as a trend, not a law. FACTCHECK marks each physics sentence "model" or "textbook" and cites the source.

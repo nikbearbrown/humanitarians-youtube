@@ -1,0 +1,723 @@
+{
+  "metadata": {
+    "title": "Securing the Backend Stage Environment",
+    "slug": "2026-09-18-backend-stage-security",
+    "narrator": "Akshit",
+    "series": "MEDAS · Progress",
+    "report_date": "2026-09-18",
+    "source": "Akshit's work reference for the week of 2026-09-18: securing the medas-aggregation-backend stage environment in GCP and GitHub (environment protection rules, invoker restriction, container scanning, internal ingress, 5xx alerting); continues 2026-09-11-backend-stage-environment",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "brand": "claude-hai",
+    "topic": "Irreducibly Human",
+    "audience": "Humanitarians AI",
+    "register": "Plain",
+    "palette": "claude",
+    "hello": "Hi",
+    "aspect": "16:9",
+    "description": "Weekly progress update for the week of 2026-09-18 on MEDAS 2.0 (medas-aggregation-backend). Securing the backend's stage environment with five layered controls so it behaves like production: GitHub stage Environment protection rules (required reviewer, stage-only branch), Cloud Run invoker restricted from allUsers to a tester group, container scanning on the stage registry, internal ingress, and a 5xx alert that turns a crash loop into a notification. Trade-offs named; next: carry the layers to master.",
+    "note": "16:9 only. No people are named. The tester group and notification channel are shown as placeholders. Configuration was done in GCP and GitHub settings, so there is no code commit for this week.",
+    "build": {
+      "at": "2026-12-12T18:54:59",
+      "cut": "master",
+      "filled": 15,
+      "of": 15,
+      "slates": [],
+      "skin_warnings": [
+        "B14: palette=claude but the outro is 'OutroCTA' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW -- composer, ask shown answered; intro line + AI narration disclosure",
+      "narration_text": "Hi, I am Akshit, and this is my progress update for the week of September eighteenth. Last week the backend got a working stage environment. This week I secured it, so stage behaves like production does, not just like dev with a different name. A quick note: the voice you're hearing is an AI narrator reading my script.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Our backend stage deploys and rolls back. What still has to change before it's a production-like environment?",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Backend Security",
+            "greeting": "Hi, Akshit",
+            "runningText": "securing the backend stage…",
+            "output": [
+              "who may deploy, who may call it, what may ship",
+              "which network path reaches it, and who hears when it fails",
+              "five controls, each one layered on the last"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-12T23:47:03.425354+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 16.79,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 16.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OVERVIEW",
+      "role_note": "EXECUTIVE-SUMMARY LAW -- hesitant writer; single-word trigger",
+      "narration_text": "Last week, the backend's stage became functional. But working is not the same as safe. So this week, the backend's stage became secured, guarded the way production will be.",
+      "lead_silence_s": 0.8,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer typing bookend (EXECUTIVE-SUMMARY LAW): the overview accumulates token by token, so mid-beat frames are mostly cream by design."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The backend's stage\nwas functional.",
+            "triggerWords": "functional",
+            "replacementWords": "secured",
+            "seed": "akshit-backend-hardening-2026-09-18",
+            "fontSize": 76
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-12T23:00:24.211940+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 8,
+      "actual_duration_s": 9.81,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 9.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY THE BACKEND",
+      "role_note": "why backend stage needs securing first",
+      "narration_text": "Why start with the backend? It's the part that holds the keys. The backend reads the JWT secret and the database connection string, and it answers every request the frontend makes. After last week, stage worked, but it inherited dev's openness: any branch could deploy to it, and anyone with the URL could call it. That's fine for dev. It's not fine for an environment meant to rehearse production.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WHY THE BACKEND FIRST",
+            "title": "",
+            "inputLabel": "Backend stage service",
+            "outputLabel": "Production-like stage",
+            "phases": [
+              {
+                "label": "Holds",
+                "desc": "JWT and database secrets"
+              },
+              {
+                "label": "Answers",
+                "desc": "every frontend request"
+              },
+              {
+                "label": "Inherited",
+                "desc": "dev's openness",
+                "accent": true
+              },
+              {
+                "label": "Goal",
+                "desc": "rehearse production"
+              }
+            ],
+            "footerNote": "Stage worked after last week. It was not yet guarded like production.",
+            "sparkLine": "It holds the keys."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-12T22:40:09.642542+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 24,
+      "actual_duration_s": 20.44,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 20.458333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE PLAN",
+      "role_note": "five layers, each covering a different failure",
+      "narration_text": "So I added five layers, each answering a different question. Who is allowed to deploy? Who is allowed to call the service? What is allowed to ship? Which network path reaches it? And who finds out when it breaks? No single layer is trusted on its own.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "FIVE LAYERS · ONE QUESTION EACH",
+            "title": "",
+            "inputLabel": "Who may deploy",
+            "outputLabel": "Who hears when it fails",
+            "phases": [
+              {
+                "label": "Who may call",
+                "desc": "the service"
+              },
+              {
+                "label": "What may ship",
+                "desc": "the image"
+              },
+              {
+                "label": "Which path",
+                "desc": "reaches it",
+                "accent": true
+              },
+              {
+                "label": "No single layer",
+                "desc": "trusted alone"
+              }
+            ],
+            "footerNote": "Defense in depth: each control covers a gap the others leave.",
+            "sparkLine": "Layered, not single."
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-12T22:41:00.562631+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 13.08,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 13.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "LAYER 1 DEPLOY",
+      "role_note": "GitHub stage Environment protection rules",
+      "narration_text": "Layer one lives in GitHub. The backend's stage Environment now has protection rules: a required reviewer has to approve before any run can deploy to stage, and only the stage branch is allowed to target it. A feature branch can still deploy to dev, but it can no longer reach stage by accident.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "Settings",
+              "Environments",
+              "stage",
+              "Protection rules"
+            ],
+            "branch": "stage",
+            "lang": "text",
+            "lines": [
+              "# medas-aggregation-backend -> Environments -> stage",
+              "Required reviewers:   1        # approval before any stage deploy",
+              "Deployment branches:  stage    # was: any branch",
+              "Wait timer:           0 minutes",
+              "",
+              "# dev keeps no protection rules: a wrong push there only redeploys dev",
+              "# stage is now gated the way master will be",
+              "",
+              "# a stage run now shows:",
+              "#   deploy (stage)   Waiting for review   1 reviewer required"
+            ],
+            "caption": "Same workflow, new gate: a stage run now pauses for approval."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-12T22:51:56.983635+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 16.47,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 16.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "LAYER 2 CALLERS",
+      "role_note": "Cloud Run invoker restricted on the backend stage service; group shown as placeholder",
+      "narration_text": "Layer two is who can call the service. In dev, the backend's Cloud Run service lets all users invoke it. For stage, I removed that public binding and granted the invoker role only to the group of testers who actually use stage. Finding the URL is no longer enough to reach it.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "TayyarH",
+              "medas-aggregation-backend",
+              "terminal"
+            ],
+            "branch": "stage",
+            "lang": "bash",
+            "lines": [
+              "gcloud run services remove-iam-policy-binding medas-aggregation-stage \\",
+              "  --project=medas-499121 --region=us-east1 \\",
+              "  --member=\"allUsers\" \\",
+              "  --role=\"roles/run.invoker\"",
+              "",
+              "gcloud run services add-iam-policy-binding medas-aggregation-stage \\",
+              "  --project=medas-499121 --region=us-east1 \\",
+              "  --member=\"group:<stage-testers>\" \\",
+              "  --role=\"roles/run.invoker\""
+            ],
+            "caption": "Same service, narrower door: knowing the URL is no longer enough."
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-12T22:42:00.125395+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 15.98,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "LAYER 3 SHIPPING",
+      "role_note": "vulnerability scanning confirmed on the stage registry",
+      "narration_text": "Layer three is what ships. Our backend image carries a Python runtime and its dependencies, like Flask, Gunicorn and PyMongo, and any of them can carry a known vulnerability. I turned on container scanning for the project and checked the scan results on the latest stage image, so a known issue shows up in the registry, before a tester ever runs it.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "TayyarH",
+              "medas-aggregation-backend",
+              "terminal"
+            ],
+            "branch": "stage",
+            "lang": "bash",
+            "lines": [
+              "gcloud services enable containerscanning.googleapis.com \\",
+              "  --project=medas-499121",
+              "",
+              "STAGE=us-east1-docker.pkg.dev/medas-499121/medas-aggregation-stage",
+              "",
+              "# vulnerability results for images in the stage registry",
+              "gcloud artifacts docker images list $STAGE --show-occurrences",
+              "",
+              "# per-package detail for one image, before testers run it",
+              "gcloud artifacts docker images describe \\",
+              "  $STAGE/medas-aggregation:<tag> \\",
+              "  --show-package-vulnerability"
+            ],
+            "caption": "Scan what you ship, not just what you wrote: dependencies come along in the image."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-12T22:52:26.363069+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "actual_duration_s": 18.82,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 18.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "LAYER 4 NETWORK",
+      "role_note": "Cloud Run ingress set to internal for backend stage",
+      "narration_text": "Layer four is the network path. The invoker binding decides who is allowed in. Ingress decides which door exists at all. I set the stage service's ingress to internal, so it only accepts traffic that comes through the project's own network, not straight from the open internet.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "TayyarH",
+              "medas-aggregation-backend",
+              "terminal"
+            ],
+            "branch": "stage",
+            "lang": "bash",
+            "lines": [
+              "gcloud run services update medas-aggregation-stage \\",
+              "  --project=medas-499121 --region=us-east1 \\",
+              "  --ingress=internal",
+              "",
+              "gcloud run services describe medas-aggregation-stage \\",
+              "  --project=medas-499121 --region=us-east1 \\",
+              "  --format=\"value(metadata.annotations)\"",
+              "",
+              "# direct request from the open internet now gets no service:",
+              "curl -s -o /dev/null -w \"%{http_code}\\n\" <stage-service-url>/health"
+            ],
+            "caption": "IAM decides who may enter; ingress decides which door exists."
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-12T22:52:55.239978+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 15.1,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 15.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "LAYER 5 ALERTING",
+      "role_note": "log-based 5xx alert on the backend stage service; channel shown as placeholder",
+      "narration_text": "Layer five is noticing. A Cloud Monitoring alert now watches the stage service's five hundred errors, and notifies us when the rate stays high. A bad deploy shows up as a notification, not as something a tester stumbles on days later.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "Cloud Monitoring",
+              "Alerting",
+              "medas-aggregation-stage 5xx rate"
+            ],
+            "branch": "stage",
+            "lang": "text",
+            "lines": [
+              "# alert policy on the backend stage service",
+              "Policy:      medas-aggregation-stage 5xx rate",
+              "Resource:    Cloud Run revision, medas-aggregation-stage",
+              "Metric:      run.googleapis.com/request_count",
+              "Filter:      response code class = 5xx",
+              "Condition:   above 5 percent of requests for 5 minutes",
+              "Notify:      <team-email-channel>",
+              "",
+              "# a crash loop answers every request with 503,",
+              "# so it trips this policy within minutes"
+            ],
+            "caption": "The same pattern can watch master later. Stage proves it first."
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-12T22:57:30.261818+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 14.19,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 14.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "WHY THE ALERT",
+      "role_note": "ties layer five to the team's two earlier incidents",
+      "narration_text": "This layer matters to us for a specific reason. Both of our earlier incidents looked the same from the outside: the backend crash-looped, and every request returned Service Unavailable. Both times, someone found it by hand. On stage, a crash loop is now a burst of five hundred errors, and that trips the alert within minutes.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WHY LAYER FIVE MATTERS TO US",
+            "title": "",
+            "inputLabel": "Backend crash loop",
+            "outputLabel": "Alert within minutes",
+            "phases": [
+              {
+                "label": "Earlier incidents",
+                "desc": "both crash loops"
+              },
+              {
+                "label": "Symptom",
+                "desc": "Service Unavailable"
+              },
+              {
+                "label": "Found by",
+                "desc": "a person, by hand",
+                "accent": true
+              },
+              {
+                "label": "Now",
+                "desc": "5xx burst trips alert"
+              }
+            ],
+            "footerNote": "The failures we already had are exactly the ones this alert catches.",
+            "sparkLine": "Noticed, not stumbled on."
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-12T22:44:21.865659+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 17.39,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 17.416666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "TRADE-OFFS",
+      "role_note": "FALSIFIABILITY beat -- costs of the controls",
+      "narration_text": "These controls have costs, and they're worth naming. Approval makes every stage deploy wait for a person. Internal ingress means testers and the stage frontend need a path inside the network. And a tester group only stays safe if someone keeps it current. For a production rehearsal, those costs are the point.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE HONEST TRADE-OFFS",
+            "title": "",
+            "inputLabel": "More control",
+            "outputLabel": "More friction, on purpose",
+            "phases": [
+              {
+                "label": "Approval",
+                "desc": "every deploy waits"
+              },
+              {
+                "label": "Internal ingress",
+                "desc": "needs an inside path",
+                "accent": true
+              },
+              {
+                "label": "Tester group",
+                "desc": "must stay current"
+              },
+              {
+                "label": "Worth it",
+                "desc": "it rehearses production"
+              }
+            ],
+            "footerNote": "Security that nobody maintains decays. Each control needs an owner.",
+            "sparkLine": "Friction, on purpose."
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-12T22:45:13.720839+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 16.53,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 16.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "SUMMARY",
+      "role_note": "what exists now",
+      "narration_text": "So here's where the backend's stage stands now. It still deploys and rolls back the same way, but every layer that production will need has been tried here first.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Securing the Backend Stage Environment",
+            "artifactHeading": "This week",
+            "artifactLines": [
+              "Deploy: a required reviewer and a stage-only branch rule gate every stage deploy of the backend.",
+              "Callers: public invoker access removed from medas-aggregation-stage, and only the stage tester group can call it.",
+              "Shipping: container scanning on for the project, with vulnerability results checked on the latest stage image before testers run it.",
+              "Network: ingress set to internal, so the service is no longer reachable straight from the internet.",
+              "Noticing: a 5xx alert on the stage service turns a crash loop into a notification."
+            ]
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-12T23:48:25.782168+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "actual_duration_s": 9.22,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 9.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "NEXT",
+      "role_note": "next steps",
+      "narration_text": "Next, stage has done its job as the rehearsal. The same layers carry over to master, the production environment, and once master is proven, the live service can move onto this pipeline.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "NEXT · FROM STAGE TO MASTER",
+            "title": "",
+            "inputLabel": "Secured stage",
+            "outputLabel": "Live service on the pipeline",
+            "phases": [
+              {
+                "label": "Carry over",
+                "desc": "the five layers"
+              },
+              {
+                "label": "Master",
+                "desc": "the prod environment",
+                "accent": true
+              },
+              {
+                "label": "Prove",
+                "desc": "deploy and rollback"
+              },
+              {
+                "label": "Cut over",
+                "desc": "retire manual deploy"
+              }
+            ],
+            "footerNote": "Every control on master will already have been tried on stage.",
+            "sparkLine": "Master is next."
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-12T23:49:17.052653+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 11.07,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 11.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "YOUR TURN",
+      "role_note": "HANDOFF LAW -- prompt read aloud verbatim and discussed",
+      "narration_text": "Your turn. Paste this into Claude: Here is my Cloud Run service and its GitHub Actions deploy setup. Review it layer by layer: who can deploy, who can invoke it, what scanning covers the image, what ingress allows, and what alerts exist. For each layer, tell me the gap and the smallest change that closes it. Start with whichever layer has no control at all.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Here is my Cloud Run service and its GitHub Actions deploy setup. Review it layer by layer: who can deploy, who can invoke it, what scanning covers the image, what ingress allows, and what alerts exist. For each layer, tell me the gap and the smallest change that closes it.",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Backend Security",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "output": [],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-12T23:50:31.307094+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "actual_duration_s": 18.15,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 18.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T18:54:59"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "OUTRO",
+      "role_note": "title restate on the Humanitarians AI outro (OutroCTA); handle in capitals clears the GATE T size floor",
+      "narration_text": "Securing the Backend Stage Environment. I'm Akshit, thanks for watching.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title-restate outro card (OUTRO LAW) on OutroCTA, the Humanitarians AI outro named in fellows/SKILL.md; ClaudeTitleOutro is locked to @NikBearBrown (OUTRO-LOCK.md)."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Securing the Backend Stage Environment",
+            "handle": "@HUMANITARIANSAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-12T23:50:42.407404+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "actual_duration_s": 4.78,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 4.791666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:OutroCTA",
+        "at": "2026-12-12T18:54:59"
+      }
+    }
+  ]
+}

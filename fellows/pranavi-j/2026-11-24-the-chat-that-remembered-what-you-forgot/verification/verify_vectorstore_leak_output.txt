@@ -1,0 +1,40 @@
+######################################################################
+PRE-FIX reproduction (build_vectorstore_PREFIX — real committed bug body)
+######################################################################
+
+=== PREFIX ===
+Turn 1 (Feed A selected) — collection count: 1
+Turn 2 (Feed A deselected, Feed B selected) — collection count: 2
+Feed-A-specific similarity_search during Feed-B-only turn -> feed_ids returned: ['A', 'B'] (2 doc(s))
+Feed A document leaked into Feed-B-only turn's results: True
+RESULT:1:2:A,B:True
+
+######################################################################
+POST-FIX reproduction (build_vectorstore_POSTFIX — the committed ae470ff fix)
+######################################################################
+
+=== POSTFIX ===
+Turn 1 (Feed A selected) — collection count: 1
+Turn 2 (Feed A deselected, Feed B selected) — collection count: 1
+Feed-A-specific similarity_search during Feed-B-only turn -> feed_ids returned: ['B'] (1 doc(s))
+Feed A document leaked into Feed-B-only turn's results: False
+RESULT:1:1:B:False
+
+######################################################################
+ASSERTIONS
+######################################################################
+[PASS] pre-fix turn1 collection count == 1
+[PASS] pre-fix turn2 collection count == 2 (NOT reset — the bug)
+[PASS] pre-fix Feed-B-turn query returns Feed A's doc (the leak)
+[PASS] pre-fix leaked flag is True
+[PASS] post-fix turn1 collection count == 1
+[PASS] post-fix turn2 collection count == 1 (correctly reset)
+[PASS] post-fix Feed-B-turn query returns ONLY Feed B (['B'])
+[PASS] post-fix leaked flag is False
+
+8 / 8 assertions pass
+
+SUMMARY TABLE
+scenario   turn1_count  turn2_count  feed_ids_returned    leaked
+pre-fix    1            2            ['A', 'B']           True
+post-fix   1            1            ['B']                False

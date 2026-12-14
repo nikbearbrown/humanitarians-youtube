@@ -1,0 +1,60 @@
+Fixing the Agent's Mistakes and Testing It Again — AI Debt Tracker, week 9
+
+Last week my AI agent, which reads companies' SEC filings and keeps a running record of every bond they owe, lost to
+the simplest possible baseline on 400 company-quarters it had never seen. This week I sorted every remaining mistake
+by its cause, fixed five causes on practice data only, froze the result as version 2, and ran the same 400 unseen
+quarters once more. It got better. It is still not the best.
+
+THE FIXES. Last week's diagnosis pointed at bonds read without their due year, and four fixes aimed there. On practice
+data they moved the grade by nothing at all — they changed records the grader does not reach. Sorting every failure by
+cause found the one the plan had missed: some companies (Oracle, Intel, Cipher Mining) list their bonds one by one
+only in their annual report, and the agent never looked back to it. 70 of the 83 missed bonds were there. With that
+fix, practice recall rose from 85.8% to 96.2%.
+
+THE TEST. I froze the code — 53 files hashed, the same model and the same digest as version 1 — and approved exactly
+one run. 400 of 400 quarters, 0 crashes, 30.6 minutes. Nothing was fixed on this data, and it ran once.
+
+THE RESULT. Share of bonds found, graded bond by bond against each company's official report:
+
+  Simple text patterns (regex)          95.7%
+  Copy last quarter's record forward    91.6%
+  Version 2 (this week)                 79.1%
+  Version 1 (last week)                 73.8%
+
+Version 2 finds 5.3 points more bonds than version 1 (95% interval +2.3 to +9.0). That interval does not cross zero,
+so the gain is real. And version 2 is still 12.5 points behind copying last quarter forward (−16.7 to −8.5), which
+does not cross zero either. Both of those are shown, and the second one matters as much as the first.
+
+Practice data had promised +10.5 points and the test gave +5.3. That is what practice data does.
+
+WHERE IT HOLDS. On the 25 AI companies the agent was developed on, it is now level with copying forward: 92.7% against
+89.2%, an interval of −0.6 to +8.3 that crosses zero, so no difference is shown. Level is not ahead. On the 75
+companies it had never read, it is still 16.3 points behind (75.9% against 92.2%).
+
+WHAT IT COST. Precision fell from 91.0% to 89.1% (−2.0, −4.3 to −0.3) — that interval does not cross zero either, so
+the gain was not free. Most of the drop is one company. From Hertz's annual report the agent also took the notes that
+finance its rental cars: 59 bonds the answer key does not hold. They are real debt, but they are not what this agent
+is graded on. The answer key leaves securitisation series out by design, so I decided they are out of scope, logged it
+as P75 for the next version, and let version 2's result stand exactly as it ran. Scope has to be decided by a person;
+it cannot be inferred from what the code can read.
+
+WHERE THE GAIN CAME FROM. Seven companies gained matched bonds and none lost any: Gilead +74 and Carnival +43 from the
+reading fixes, Oracle +36 and Intel +33 from the annual-report look-back. Those four are 186 of the 195 bonds gained.
+
+LIMITS. One test pass, so nothing here can be tuned on. The largest failure class is unchanged in kind: 626 bonds are
+in the starting report but missing from the opening record (749 last week). Whether the follow-up investigators are
+worth keeping is still not known — they were not tested again this week. I reviewed every result and cleared the
+week's gate.
+
+NEXT. Read the starting record on companies outside AI, on development data only, and then the test split once more as
+version 3, with every version's result recorded.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #AIAgents #LocalLLM #Evaluation #ErrorAnalysis #HumanitariansAI #Mycroft

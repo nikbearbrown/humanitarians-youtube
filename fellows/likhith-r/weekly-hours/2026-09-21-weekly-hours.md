@@ -16,3 +16,5 @@
 | **Total** | **23** | **12 System One Models and Jev + 9 Spec-Driven Development + 2 meeting** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-09-21-weekly-report-backfill/REPORT.md)
