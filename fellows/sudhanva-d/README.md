@@ -2,12 +2,15 @@
 
 **Agreement end date (per Fellows roster):** February 28, 2027
 
-**Role:** Software Engineer
-**Project:** RL Environments
+**Role:** Software Engineer  
+**Individual project:** [Ant foraging, multi-agent RL](https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments/ant-foraging): training ant agents to forage alone, then together (public mirror: [sdevanathan96/ant-head-rl-research](https://github.com/sdevanathan96/ant-head-rl-research))  
+**Group project:** [RL Environments](https://github.com/Nenyax-AI/team-work/tree/ant-head-research/projects/learning-environments) (Nenyax-AI/team-work)  
+**Project managers:** Dhruv P. and Dev S. ([Project Manager directory](../project-managers/README.md))  
 **GitHub:** [@sdevanathan96](https://github.com/sdevanathan96)
 
 ## Weekly Work
 
+Each week's report is linked first on its line. From week 8 the report is the week folder's `README.md`, with a separate Frictional log and a verification record; weeks 1–7 combine the report and the log in `FRICTIONAL.md`.
 Hours for every week, with evidence links: [HOURS.md](HOURS.md).
 Renewal requests: [renewal-requests/](renewal-requests/).
 
@@ -32,6 +35,9 @@ Renewal requests: [renewal-requests/](renewal-requests/).
 - [Week 7: December 6](2026-12-06-rl-environments/): tuned VDN and QMIX trained to 3M steps in the RL Environments project (grid 10.67 and 11.14; behind PPO in the free world at the same budget), a probe showing value-based holders split on near-tied action values at little cost, and the two-puller free world at 3M steps, where PPO pulls ahead, plus a discount-factor explainer. [Report and Frictional log](2026-12-06-rl-environments/FRICTIONAL.md) · [Slides](2026-12-06-rl-environments/slides.html)
   - [ant-head-rl-research/](2026-12-06-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
   - [discount-factor/](2026-12-06-rl-environments/discount-factor/): explainer beat sheets, 16:9 and 9:16
+- [Week 8: December 13](2026-12-13-rl-environments/): [Report](2026-12-13-rl-environments/README.md) · [Frictional log](2026-12-13-rl-environments/FRICTIONAL.md) · [Verification](2026-12-13-rl-environments/VERIFICATION.md) · [Slides](2026-12-13-rl-environments/slides.html). Grid PPO trained to 3M steps (still ahead of VDN and QMIX at equal steps), where value-based holders pull the wrong way (most often next to the nest), and a lower discount factor (γ = 0.95) that lifts QMIX from 8.44 to 11.73 on the grid, plus an action-gap explainer.
+  - [ant-head-rl-research/](2026-12-13-rl-environments/ant-head-rl-research/): project-update beat sheets, 16:9 and 9:16
+  - [action-gap/](2026-12-13-rl-environments/action-gap/): explainer beat sheets, 16:9 and 9:16
 
 ## Voice
 
