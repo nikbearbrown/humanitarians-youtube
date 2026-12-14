@@ -6,7 +6,7 @@
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
 **Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-13
 
 ## Quick Review
 
@@ -25,6 +25,10 @@
 | [2026-12-06-progress-week-of-11-30/](2026-12-06-progress-week-of-11-30/README.md) | Brutalist video: progress update, week of 2026-11-30 |
 | [2026-12-06-what-is-rag/](2026-12-06-what-is-rag/README.md) | Brutalist video: what is RAG, and why does it still make things up? |
 | [2026-12-06-weekly-report/](2026-12-06-weekly-report/REPORT.md) | Weekly report and deck for the week of 2026-11-30 |
+| [2026-12-07-direction-and-wice-pilot/](2026-12-07-direction-and-wice-pilot/README.md) | Direction review and E′ pilot on WiCE: label mapping, eight alternatives, pre-registered hand-check sample (code in the research repo) |
+| [2026-12-13-progress-week-of-12-07/](2026-12-13-progress-week-of-12-07/README.md) | Brutalist video: progress update, week of 2026-12-07 (16:9 + 9:16) |
+| [2026-12-13-what-are-hallucinations/](2026-12-13-what-are-hallucinations/README.md) | Brutalist video: what are hallucinations, and can one be true? (16:9 + 9:16) |
+| [2026-12-13-weekly-report/](2026-12-13-weekly-report/REPORT.md) | Weekly report and deck for the week of 2026-12-07 |
 
 ## Frictional Logs
 
