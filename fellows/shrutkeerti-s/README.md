@@ -10,4 +10,4 @@
 
 | Week | Dates | Hours | Report | Frictional log | Slides | Videos |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Nov 11–13, 2026 (backfill) | [x] | [README](2026-11-11-week1-onboarding/README.md) | [log](2026-11-11-week1-onboarding/FRICTIONAL.md) | Did not present | Not required yet (starts week 3) |
+| 1 | Nov 11–13, 2026 (backfill) | [10] | [README](2026-11-11-week1-onboarding/README.md) | [log](2026-11-11-week1-onboarding/FRICTIONAL.md) | Did not present | Not required yet (starts week 3) |
