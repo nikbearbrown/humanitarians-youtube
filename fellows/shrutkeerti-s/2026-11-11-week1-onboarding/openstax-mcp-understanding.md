@@ -64,7 +64,3 @@ Cloudflare Worker  (src/)  ──►  Workers KV      (cache: parsed textbook XM
 - How the textbook XML is split into chunks before it is embedded.
 - How generated practice problems are checked for correctness.
 - How `mcp-proxy.js` differs from the CLI in `packages/cli/`.
-
-## Attribution
-
-Textbook content © OpenStax, licensed CC BY 4.0. The server code is MIT-licensed and not affiliated with Rice University.
