@@ -23,7 +23,7 @@
 | Date | Hours | Activity |
 | --- | --- | --- |
 | Wed Nov 11 | [4] | Onboarding forms; read the Fellows program page |
-| Thu Nov 12 | [3] | Account and links setup; renewal dates; read OpenStax README |
+| Thu Nov 12 | [3] | Account and links setup; read OpenStax README |
 | Fri Nov 13 | [3] | Went through OpenStax repo structure and architecture |
 | **Total** | **[10]** | |
 
