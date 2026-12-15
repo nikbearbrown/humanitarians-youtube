@@ -5,7 +5,7 @@
 - **Name:** Shrutkeerti Sangolkar
 - **Project:** Medhavy 2.5 / 2.0
 - **Project Manager:** Prof. Nik Bear Brown
-- **Hours this week:** [10] — short week: agreement started Wed Nov 11; onboarding signed off by Prof. Brown on Nov 16
+- **Hours this week:** 10 — short week: agreement started Wed Nov 11; onboarding signed off by Prof. Brown on Nov 16
 
 ## What I did
 
