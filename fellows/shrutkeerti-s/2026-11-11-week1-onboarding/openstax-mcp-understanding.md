@@ -1,4 +1,4 @@
-# OpenStax MCP Server — what I understood
+# OpenStax MCP Server - what I understood
 
 *Reading done Nov 11–13, 2026 (week 1); notes written Dec 15, 2026.*
 
