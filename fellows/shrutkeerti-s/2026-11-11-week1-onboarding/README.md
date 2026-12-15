@@ -11,21 +11,19 @@
 
 1. **Onboarding** — completed the Humanitarians AI onboarding steps.
    Evidence: [onboarding-checklist.md](onboarding-checklist.md) (personal documents were sent privately to HR and are not stored here)
-2. **Renewal planning** — recorded the agreement end date and the renewal request deadline.
-   Evidence: [renewal-reminder.md](renewal-reminder.md)
-3. **Accounts and links** — GitHub, YouTube, Fellows folder, project repos.
+2. **Accounts and links** — GitHub, YouTube, Fellows folder, project repos.
    Evidence: [links.md](links.md)
-4. **Getting started with the OpenStax MCP server repo** shared by Prof. Brown — read the README, went through the repo layout, the architecture and how a client connects.
+3. **Getting started with the OpenStax MCP server repo** shared by Prof. Brown — read the README, went through the repo layout, the architecture and how a client connects.
    Evidence: [openstax-mcp-understanding.md](openstax-mcp-understanding.md) · [openstax-mcp-server repo](https://github.com/pythpythpython/openstax-mcp-server)
 
 ## Hours log
 
 | Date | Hours | Activity |
 | --- | --- | --- |
-| Wed Nov 11 | [4] | Onboarding forms; read the Fellows program page |
-| Thu Nov 12 | [3] | Account and links setup; read OpenStax README |
-| Fri Nov 13 | [3] | Went through OpenStax repo structure and architecture |
-| **Total** | **[10]** | |
+| Wed Nov 11 | 4 | Onboarding forms; read the Fellows program page |
+| Thu Nov 12 | 3 | Account and links setup; read OpenStax README |
+| Fri Nov 13 | 3 | Went through OpenStax repo structure and architecture |
+| **Total** | **10** | |
 
 ## Presentation
 
