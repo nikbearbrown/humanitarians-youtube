@@ -6,7 +6,7 @@
 **Reporting period:** Mon 2026-12-07 to Sun 2026-12-13
 
 - **Deck:** [slides.html](slides.html) (arrow keys or space to move; `f` for fullscreen)
-- **Presentation:** to be presented at Prof. Brown's office hours on Tue 12/15. Nothing was presented this week: on Tue 12/08 my microphone failed and Prof. Brown couldn't hear me, and on Thu 12/10 no host joined.
+- **Presentation:** not presented: I did not attend the 12/15 office hours. Nothing was presented this week: on Tue 12/08 my microphone failed and Prof. Brown couldn't hear me, and on Thu 12/10 no host joined.
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md); the week's research has its own in [2026-12-07-direction-and-wice-pilot/](../2026-12-07-direction-and-wice-pilot/FRICTIONAL.md).
 - **Posting:** I still can't post directly to the repo, so this week's work is on the [PR #485](https://github.com/nikbearbrown/humanitarians-youtube/pull/485) branch. My PM wrote on 12/10 that he has raised the access issue with Prof. Brown.
 
