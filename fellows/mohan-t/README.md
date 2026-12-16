@@ -3,9 +3,10 @@
 **Agreement end date (per Fellows roster):** January 31, 2027
 
 **Role:** Full Stack Developer  
-**Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign  
+**Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign; Agents & Jobs website review  
 **PM:** Nina Harris (to 14 Nov 2026) · Durga Sai Tanmay Sangam (from 15 Nov 2026)  
-**GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)
+**GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)  
+**Status:** Fellowship work ended 15 Dec 2026 (last working day), before the agreement end date. Handover in the [final report](2026-12-14-final-site-review-and-handover/REPORT.md).
 
 ## What's in this folder
 
@@ -31,6 +32,7 @@
 | 29 Nov | Staging, part 1: setting up the safe way | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) |
 | 1 Dec | Staging, part 2: proving the backup restores | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) |
 | 6 Dec | Agents & Jobs: website review and testing (PM: Durga Sai Tanmay Sangam) | [2026-12-06-agents-and-jobs-site-review](2026-12-06-agents-and-jobs-site-review/) |
+| 13 Dec | Final week: rest of the site tested, and handover (PM: Durga Sai Tanmay Sangam) | [2026-12-14-final-site-review-and-handover](2026-12-14-final-site-review-and-handover/) |
 
 **Videos** — direct links, anyone with the link can view:
 
