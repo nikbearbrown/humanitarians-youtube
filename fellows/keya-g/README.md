@@ -6,7 +6,7 @@
 
 **Project:** Humanitarians AI / Brutalist Videos
 
-**Project manager:** Sanjana R.
+**Project manager:** Tanmay S.
 
 **GitHub:** [@keyagoswami017](https://github.com/keyagoswami017)
 
@@ -34,6 +34,9 @@ Work folders, one per report or video:
 - [2026-12-07-what-happens-when-you-tap-pay-twice](2026-12-07-what-happens-when-you-tap-pay-twice/README.md): Week 9 explainer, What Happens When You Tap Pay Twice?
 - [2026-12-07-week-9-progress](2026-12-07-week-9-progress/README.md): Week 9 progress video
 - [2026-12-07-week-9-presentation](2026-12-07-week-9-presentation/README.md): Week 9 weekly report and slides
+- [2026-12-14-is-my-phone-always-listening](2026-12-14-is-my-phone-always-listening/README.md): Week 10 explainer, Is My Phone Always Listening?
+- [2026-12-14-week-10-progress](2026-12-14-week-10-progress/README.md): Week 10 progress video
+- [2026-12-14-week-10-presentation](2026-12-14-week-10-presentation/README.md): Week 10 weekly report and slides
 - [HOURS.md](HOURS.md): weekly hours
 - [RENEWAL.md](RENEWAL.md): renewal request and weekly evidence index
 
