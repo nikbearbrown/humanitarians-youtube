@@ -33,7 +33,7 @@
 - No setup problems recorded this week. The first ones I logged came in week 02 (for example, Supabase test users failing with `email_not_confirmed`).
 
 ## 4. What Claude or another person contributed — accepted, changed, rejected
-- Got details about the repository from Jash Shah (manager) when I needed them.
+- Got details about the repository from Jash S. (manager) when I needed them.
 - No help from Claude this week; my work sessions with Claude start on 13 Oct.
 
 ## 5. What I understand now, and what I still don't

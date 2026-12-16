@@ -14,11 +14,11 @@
 | Coordinate with the CI/CD teammate: confirm this runs through his pipeline | 4 | Complete, 4 Nov (PR #9 CI passes) | week 05 |
 | MILESTONE 1: live integrated demo | 10 | Partly (works locally; team demo pending) | week 05 |
 
-**Additional work this week** (from my report): Medhavy infrastructure documentation with Gaurav Bakale, 8–10 hours, PR #19 merged 26 Oct (details below).
+**Additional work this week** (from my report): Medhavy infrastructure documentation with Gaurav B., 8–10 hours, PR #19 merged 26 Oct (details below).
 The plan Week 4 tasks were done in week 05 (3–4 Nov), not this week.
 
 ## 1. What I worked on
-- Medhavy (separate from the Physics Engine), with Gaurav Bakale: infrastructure reference `docs/overall_infrastructure.md` in Medhavy/medhavi-hub. Covers AWS servers and deployment, Supabase, Clerk login, other services.
+- Medhavy (separate from the Physics Engine), with Gaurav B.: infrastructure reference `docs/overall_infrastructure.md` in Medhavy/medhavi-hub. Covers AWS servers and deployment, Supabase, Clerk login, other services.
 - Changes requested in review: removed all usernames, passwords and other credentials, every blank placeholder, and the Risks section.
 - Branch `docs/overall-infrastructure` from `development`; PR #19 into `development`, merged 26 Oct.
 - My time (estimate): about 2 h understanding the platform and talking to Gaurav, 4–5 h reading, 2–3 h writing and revising.
@@ -32,7 +32,7 @@ The plan Week 4 tasks were done in week 05 (3–4 Nov), not this week.
 - Some facts in my draft didn't match the `development` branch (number of servers, auto-deploy, the Electron Microscopy app's port). Corrected them against the repo before the PR.
 
 ## 4. What Claude or another person contributed — accepted, changed, rejected
-- Gaurav Bakale walked me through the setup and asked for the credential, blank and Risks-section changes.
+- Gaurav B. walked me through the setup and asked for the credential, blank and Risks-section changes.
 - Claude helped remove the credentials and blanks, check facts against `development`, and create the branch and PR. I wrote the original draft and reviewed the changes before they were pushed.
 
 ## 5. What I understand now, and what I still don't
