@@ -15,8 +15,9 @@
 - `2026-11-16-physics-engine-week-07/` — supporting the frontend's history page; sign-in captcha issue
 - `2026-11-23-physics-engine-week-08/` — Thanksgiving week
 - `2026-11-30-physics-engine-week-09/` — admin dashboard, similar problems, trends/export/alert (plan weeks 5–7)
-- `2026-12-07-physics-engine-week-10/` — week 7 live, security review, data retention, load test
+- `2026-12-07-physics-engine-week-10/` — week 7 live, security review, data retention, load test, weekly AI digest
+- `2026-12-14-physics-engine-week-11/` — final regression pass, live checks, demo preparation
 
 ## Frictional note
 
-Each folder has a `FRICTIONAL.md`. Weeks 01–05 were written on 2026-11-10 and weeks 06–09 on 2026-12-08. They were reconstructed from my plan of action, mid-term report, commit history, dated findings log and AI chat history, and each file says so. Week 10 was written on 2026-12-08, during the week. Code lives in https://github.com/jashshah127/humanitariansai.
+Each folder has a `FRICTIONAL.md`. Weeks 01–05 were written on 2026-11-10 and weeks 06–09 on 2026-12-08. They were reconstructed from my plan of action, mid-term report, commit history, dated findings log and AI chat history, and each file says so. Week 10 was written on 2026-12-08, during the week, and completed on 2026-12-16. Week 11 was written on 2026-12-16, during the week. Code lives in https://github.com/jashshah127/humanitariansai.
