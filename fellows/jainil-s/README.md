@@ -1,5 +1,7 @@
 # Jainil S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Data Analytics Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@jainil112](https://github.com/jainil112)

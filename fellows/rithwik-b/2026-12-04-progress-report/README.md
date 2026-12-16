@@ -46,6 +46,8 @@ this period go in [weekly-hours/](../weekly-hours/README.md), from my own record
 - **Real structures for named drugs** (RDKit / PubChem). Not started.
 - **Upload renders to the shared Drive**, then get PM pre-approval before any YouTube upload.
 - **Films 2–6 have the same "FILM 1 BUILD" eyebrow on B07.** One re-render each.
+  *Correction, 14 Dec:* only films 5 and 6 were wrong; films 2–4 really show film 1's
+  build. Both fixed, see the [14 Dec report](../2026-12-14-progress-report/README.md).
 
 ## Next
 

@@ -1,0 +1,22 @@
+$ pip install -r asset-gen/tools/requirements.txt   (PR head, fresh venv, Python 3.14.4)
+[exit 0]
+$ pip list | grep -iE 'onnxruntime|nvidia'
+onnxruntime                        1.32.0
+$ python -c 'import onnxruntime, rembg, pymatting, google.genai, xai_sdk'
+imports OK
+[exit 0]
+$ python -c 'import onnxruntime; print(onnxruntime.get_available_providers())'
+['CoreMLExecutionProvider', 'AzureExecutionProvider', 'CPUExecutionProvider']
+
+== end to end: rembg_matting.py on a generated test image (red circle on green)
+wrote test-in.png 512x512
+$ python rembg_matting.py test-in.png -o test-out.png
+[exit 0]
+Mask: fg=51857 (19.8%)
+Regime: trust (bg_thresh=0.05, fg_thresh=1.0)
+Saved: /Users/yeshwanthbalaji/Documents/AI_Content_submission/youtube/claude-hai-walker-weekly/evidence/test-out.png
+  Opaque: 2783
+  Transparent: 210287
+  Semi-transparent: 49074
+output mode RGBA (512, 512)
+corner alpha 0 · centre alpha 254

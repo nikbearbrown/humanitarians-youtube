@@ -1,5 +1,7 @@
 # Vineet S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Product Manager  
 **Project:** AI product management explainer series (with Medhavy)  
 **GitHub:** [@vineetsehrawat6](https://github.com/vineetsehrawat6)

@@ -1,5 +1,7 @@
 # Darshil S.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Software Engineer  
 **Project:** MEDAS  
 **GitHub:** [@shahdarshil123](https://github.com/shahdarshil123)

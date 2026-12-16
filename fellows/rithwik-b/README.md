@@ -1,5 +1,7 @@
 # Rithwik B.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer
 **Project:** AI Fluency × Brutalist — explainer series, and the Medhavy bio-art figure audit
 **GitHub:** [@rithwikbanala](https://github.com/rithwikbanala)
@@ -49,6 +51,8 @@ One folder per week — `README.md` (report and evidence), `SCRIPT.md` (progress
 - [2026-12-04-why-generators-recycle](2026-12-04-why-generators-recycle/) — film 7: compare outputs with each other, not one at a time
 - [2026-12-04-prompt-vs-image](2026-12-04-prompt-vs-image/) — film 8: grade against the prompt; measure the grader
 - [2026-12-04-progress-report](2026-12-04-progress-report/) — renewal-period progress to 4 Dec, and the film 9 outline
+- [2026-12-14-near-identical](2026-12-14-near-identical/) — film 9: hash, distance or a person looking; name the test
+- [2026-12-14-progress-report](2026-12-14-progress-report/) — the week of 7–13 Dec, built 14 Dec; audit re-run on current main
 
 ## Voice choice
 
@@ -66,9 +70,9 @@ on 2026-12-04, with the `@HumanitariansAI` handle and corrected B01/B06/B07 clai
 | Reel | Format | Brand | Spine |
 |---|---|---|---|
 | A Blank Page and 49 AI Figures | CLI explainer | `claude` palette | cold open → problem → ask → code → output → change → summary → next steps → outro |
-| AI Fluency films 1–8 | `ai-explainer` | `claude` · `@HumanitariansAI` | composer cold open → hesitant-writer BLUF → body → verdict → your turn → outro |
+| AI Fluency films 1–9 | `ai-explainer` | `claude` · `@HumanitariansAI` | composer cold open → hesitant-writer BLUF → body → verdict → your turn → outro |
 
-All eight series films use stock toolkit compositions only (`ClaudeComposerAsk`,
+All nine series films use stock toolkit compositions only (`ClaudeComposerAsk`,
 `BrutalistHesitantWriter`, `ShowTellCard`, `ClaudeCodeBeat`); the toolkit stays read-only.
 One deliberate departure: the outro is a `ShowTellCard` layout, not `ClaudeTitleOutro`,
 because that composition hardcodes another channel's handle.
@@ -77,6 +81,7 @@ because that composition hardcodes another channel's handle.
 
 | Date | Title | Subject | Runtime | Status |
 |---|---|---|---|---|
+| 2026-12-14 | [Near-Identical Isn't Identical](2026-12-14-near-identical/) | Three tests for "is this a copy?"; the reel's own "pixel-identical" as the example | 2:48 | Built · QC'd · fact-check drafted · not published |
 | 2026-12-04 | [Prompt vs Image](2026-12-04-prompt-vs-image/) | Grade an AI image against its own prompt; let a measurement check the grader | 2:36 | Built · QC'd · fact-check drafted · not published |
 | 2026-12-04 | [Why Generators Recycle](2026-12-04-why-generators-recycle/) | 184 of 234 figures repeat a drawing — compare outputs with each other | 2:44 | Built · QC'd · fact-check drafted · not published |
 | 2026-10-30 | [The Workflow Is the Lesson](2026-10-30-the-workflow-is-the-lesson/) | The build loop — author, audio, render, check, sign — and where a person must stand | 2:55 | Built · QC'd · fact-check drafted · not published |

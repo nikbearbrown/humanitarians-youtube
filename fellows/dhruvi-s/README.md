@@ -1,5 +1,7 @@
 # Dhruvi S.
 
+**Agreement end date (per Fellows roster):** September 30, 2026
+
 **Role:** Data Scientist  
 **Project:** _to be filled in_  
 **GitHub:** [@dhruvi218](https://github.com/dhruvi218)

@@ -6,8 +6,8 @@
 
 ## Watch
 
-- Landscape (4K 16:9): not yet uploaded — see `deliverables/landscape/CalibrationConfidence_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): not yet uploaded — see `deliverables/vertical/CalibrationConfidence_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/CalibrationConfidence_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1AuF_oHcZ_tRMucnALxtRA3kwY9SORrjz)
+- Vertical (4K 9:16): `deliverables/vertical/CalibrationConfidence_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1vI6pUrtab8tAtznmclv89_q7T_YWdo8x)
 
 This video teaches a reusable 3-question test — **Bucket the Claims / Count the Cases / Spot the Bluff** — for telling whether a model's stated or implied confidence in an answer actually tracks how often that answer is right, or just sounds equally confident whether it's correct or wrong. The framework is taught in full before any example, walked through a worked example (a "90% confident" answer bucket that's actually right only 60% of the time — overconfident), stress-tested against a case where the same bucketing shows a genuinely well-calibrated result (a "90% confident" bucket that really is right about 90% of the time), and closed with a concrete task the viewer can run today.
 

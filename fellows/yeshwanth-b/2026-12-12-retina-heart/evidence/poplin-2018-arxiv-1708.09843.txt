@@ -1,0 +1,787 @@
+       Predicting Cardiovascular Risk Factors from Retinal
+            Fundus Photographs using Deep Learning
+
+Ryan Poplin, MS1*
+Avinash V. Varadarajan, MS1*
+Katy Blumer, BS1
+Yun Liu, PhD1
+Michael V. McConnell, MD, MSEE2
+Greg S. Corrado, PhD1
+Lily Peng, MD, PhD1**
+Dale R. Webster, PhD1**
+
+
+*Equal contribution
+**Equal contribution
+ 1
+    Google Research, Google Inc, Mountain View, CA, USA
+ 2
+    Verily Life Sciences, South San Francisco, CA, USA; Division of Cardiovascular Medicine,
+ Stanford School of Medicine, Stanford, CA USA
+
+Corresponding Author:
+Lily Peng, MD, PhD
+Google Research
+1600 Amphitheatre Way
+Mountain View, CA 94043
+lhpeng@google.com
+ABSTRACT
+
+          Traditionally, medical discoveries are made by observing associations and then designing
+
+experiments to test these hypotheses. However, observing and quantifying associations in images
+
+can be difficult because of the wide variety of features, patterns, colors, values, shapes in real
+
+data. In this paper, we use deep learning, a machine learning technique that learns its own
+
+features, to discover new knowledge from retinal fundus images. Using models trained on data
+
+from 284,335 patients, and validated on two independent datasets of 12,026 and 999 patients, we
+
+predict cardiovascular risk factors not previously thought to be present or quantifiable in retinal
+
+images, such as such as age (within 3.26 years),  gender (0.97 AUC), smoking status (0.71
+
+AUC), HbA1c (within 1.39%), systolic blood pressure (within 11.23mmHg) as well as major
+
+adverse cardiac events (0.70 AUC). We further show that our models used distinct aspects of the
+
+anatomy to generate each prediction, such as the optic disc or blood vessels, opening avenues of
+
+further research.
+
+
+
+INTRODUCTION
+
+          Risk stratification is key to identifying and managing groups at risk for cardiovascular
+
+disease, which remains the leading cause of death globally1. While the availability of
+
+cardiovascular disease risk calculators, such as the Pooled Cohort equations2,  Framingham3–5
+
+and SCORE6,7 is fairly widespread, there are many efforts to improve risk predictions.
+
+Phenotypic information, particularly of vascular health, may further refine/reclassify risk
+
+prediction on an individual basis. Coronary artery calcium8 is one such example in which
+additional signals from imaging has been shown to improve risk stratification. Current
+
+standard-of-care for screening for cardiovascular disease risk requires a variety of variables
+
+derived from patient history and blood samples, such as age, gender, smoking status, blood
+
+pressure, body mass index (BMI), glucose, and cholesterol levels9. Most cardiovascular risk
+
+calculators use some combination of these parameters to identify patients at risk of experiencing
+
+either a major cardiovascular event or cardiac-related mortality within a pre-specified time
+
+period, such as ten years. However, some of these parameters may be unavailable. For example,
+
+in a study from the Practice Innovation and Clinical Excellence (PINNACLE) electronic health
+
+record–based cardiovascular registry, the data required to calculate the 10-year risk scores were
+
+available for less than 30% of patients10. This was largely due to missing cholesterol values10,
+
+which is not surprising given that a fasting blood draw is required to obtain this data. In this
+
+situation, BMI can be used in the place of lipids for a preliminary assessment of cardiovascular
+
+health11–13. Thus, we propose to see if additional signals for risk can be extracted from the retinal
+
+images, which can be obtained quickly, cheaply, and noninvasively in an outpatient setting.
+
+          Markers of cardiovascular disease, such as hypertensive retinopathy and cholesterol
+
+emboli, can often manifest in the eye. Furthermore, because blood vessels can be noninvasively
+
+visualized from retinal fundus images, various features in the retina, such as vessel caliber14–16,
+
+bifurcation or tortuosity17, may reflect the systemic health of the cardiovascular system and
+
+future risk. The clinical utility of such features still requires further study. In this work, we
+
+demonstrate the extraction and quantification of multiple cardiovascular risk factors from retinal
+
+images, using deep learning.
+          Deep learning is a family of machine learning techniques characterized by multiple
+
+computation layers that allow an algorithm to learn the appropriate predictive features based on
+
+examples rather than requiring features to be hand-engineered18. Recently, deep convolutional
+
+neural networks -  a special type of deep learning technique optimized for images - have been
+
+applied to produce highly accurate algorithms that diagnose diseases from medical images with
+
+comparable accuracy to human experts, for example melanoma19 and diabetic retinopathy (DR)20.
+
+
+
+
+Results
+          We developed deep learning models using retinal fundus images from 48,101 patients
+
+from UK Biobank21 and 236,234 patients from EyePACS22, and validated these models using
+
+images from 12,026 patients from UK Biobank and 999 patients from EyePACS (Table 1). The
+
+mean age was 56.9 ± 8.2 on the UK Biobank clinical validation set dataset and 54.9 ± 10.9 in the
+
+EyePACS-2K clinical validation set. The UK Biobank population was predominantly Caucasian
+
+while the EyePACS patients were predominantly Hispanic. Hemoglobin A1c measurements
+
+were available only in 60% of the EyePACS population. Because this population consisted of
+
+mostly diabetic patients presenting for DR screening, the mean HbA1c of this population was 8.2
+
+± 2.1%, well above the normal range. The UK Biobank population was predominately
+
+non-diabetic, and HbA1c levels were not available at the time of this study. Additional patient
+
+demographics are summarized in Table 1.
+
+          We first tested the ability of our model to predict a variety of cardiovascular risk factors
+
+from retinal fundus images (Table 2). Because of the lack of an established baseline for
+predicting these features from retinal images, we use the average value as the baseline for
+
+continuous predictions (e.g., age). The mean absolute error (MAE) for predicting the patient’s
+
+age was 3.26 years (95% confidence interval (CI): (3.22, 3.31) versus baseline 7.06 (6.98, 7.13)
+
+in the UK Biobank validation set. For the EyePACS-2k, the MAE was 3.42 (3.23, 3.61) vs.
+
+baseline: 8.48 (8.07, 8.90). The predicted age and actual age have a fairly linear relationship
+
+(Figure 1A), which is consistent over both datasets. The algorithm also predicted systolic blood
+
+pressure (SBP) better than baseline (Table 2). The predicted SBP increased linearly with actual
+
+SBP until approximately 150 mmHg, but leveled off above that value (Figure 1B). We also
+
+found that our approach was able to infer ethnicity, another potential CV risk factor2 (kappa
+
+score of 0.60 (95% CI: 0.58-0.63) in the UK Biobank validation set, and 0.75 (0.70-0.79) in the
+
+EyePACS-2K validation set).
+
+          Given that retinal images alone were sufficient to predict several cardiovascular risk
+
+factors to varying degrees, we reasoned that the images could be correlated directly with
+
+cardiovascular events. Thus, we next trained a model to predict the onset of major adverse
+
+cardiovascular events (MACE) within 5 years. This outcome was available only for one of our
+
+datasets, the UK Biobank. Because the UK Biobank is a fairly recent study that recruited
+
+relatively healthy participants, MACE were rare (631 events occurred within 5 years of retinal
+
+imaging--150 of which were in the clinical validation set). Despite the limited number of events,
+
+our model achieved an AUC of 0.70 (95% CI: 0.648, 0.740) from retinal fundus images alone,
+
+comparable to the AUC of 0.72 (0.67, 0.76) for the European SCORE risk calculator (Table 3).
+
+          Next, we used soft attention (see Methods) to identify the anatomical regions that the
+
+algorithm might have been using to make its predictions. A representative example of a single
+retinal fundus image with accompanying attention maps (also called saliency maps23) for each
+
+prediction is shown in Figure 2. In addition, for each prediction task, ophthalmologists blinded to
+
+the prediction task of the model assessed 100 randomly chosen retinal images to identify patterns
+
+in the anatomical locations highlighted by the attention maps for each prediction (Table 4).
+
+Encouragingly, the blood vessels were highlighted in the models trained to predict risk factors
+
+such as age, smoking, and SBP. Models trained to predict HbA1c tended to highlight the
+
+perivascular surroundings, and models trained to predict gender primarily highlighted the optic
+
+disc. For other predictions, such as diastolic blood pressure and BMI, the attention masks were
+
+non-specific, such as uniform “attention” or highlighting the circular border of the image,
+
+suggesting that the signals for those predictions may be distributed more diffusely throughout the
+
+image.
+
+
+
+Discussion
+
+          Our results indicate that deep learning of retinal fundus images alone can predict multiple
+
+cardiovascular risk factors, including as age, gender, and systolic blood pressure. That these risk
+
+factors are core components used in multiple cardiovascular risk calculators indicates that our
+
+model can potentially predict cardiovascular risk directly. This is supported by our preliminary
+
+results for prediction of MACE.
+
+          Encouragingly, the corresponding attention maps also indicate that the neural network
+
+model is paying attention to the vascular regions in the retina to predict several variables
+
+associated with cardiovascular risk. These attention data, together with the fact that our results
+are consistent in two separate validation datasets, suggest that the predictions are likely to
+
+generalize to other datasets, and indicate pathological phenomena that can be studied further.
+
+          Despite these promising results, our study contains several limitations. The dataset size is
+
+relatively small for deep learning. In particular, although the AUC for cardiovascular events was
+
+comparable to SCORE, the confidence intervals for both methods were wide. A significantly
+
+larger dataset or a population with more cardiovascular events may enable more accurate deep
+
+learning models to be trained and evaluated with high confidence. In addition, some of the risk
+
+factors were not available for both datasets (Table 2). Additional validation of our models on
+
+other datasets would be beneficial for these predictions. Furthermore, training with larger
+
+datasets and more clinical validation will help determine whether retinal fundus images may be
+
+able to augment or replace some of the other markers, such as lipid panels, to yield more
+
+accurate score.
+
+          To conclude, our study provides evidence that deep learning may uncover additional
+
+novel signals in retinal images that will allow for better cardiovascular risk stratification, and
+
+suggests avenues of future research into the source of these associations and whether they can be
+
+used to better understand and prevent cardiovascular disease.
+
+
+
+
+METHODS
+
+Study participants
+
+          We used two datasets in this study. The first, UK Biobank, is an observational study that
+
+recruited 500,000 participants, aged 40-69, across the UK between 2006 and 2010. Each
+participant was consented and went through a series of health measurements and questionnaires.
+
+Each participant also provided blood, urine and saliva samples21. However, glucose, cholesterol
+
+and hemoglobin A1c (HbA1c) measurements were not available at the time of this study. A total
+
+of 67,725 patients24 also subsequently underwent paired retinal fundus and OCT imaging using a
+
+Topcon 3D OCT 1000 Mk2 (Topcon Corporation, Tokyo, Japan). Participants were then
+
+followed for health outcomes such as hospitalizations, mortality, and cause of death. The study
+
+was reviewed and approved by the North West Multi-Centre Research Ethics Committee. We
+
+divided this dataset into a development set to develop our models (80%) and validation set to
+
+assess our model’s performance (20%).
+
+         The second dataset, EyePACS, is a U.S.-based teleretinal services provider that provides
+
+screening for diabetic eye disease to over 300 clinics worldwide. EyePACS images were
+
+acquired as a part of routine clinical care for DR screening, and approximately 40% of the
+
+images were acquired with pupil dilation. A variety of cameras were used, including Centervue
+
+DRS, Optovue iCam, Canon CR1/DGi/CR2, and Topcon NW using 45-degree fields of view. A
+
+subset of the EyePACS clinics recorded HbA1c at each visit. All images and data were
+
+de-identified according to HIPAA Safe Harbor prior to transfer to study investigators. Ethics
+
+review and Institutional Review Board exemption was obtained using Quorum Review IRB
+
+(Seattle, WA).
+
+         Retinal fundus images from EyePACS dataset collected between 2007 and 2015 were
+
+used as for our development set. For the clinical validation set (EyePACS-2K), we used a
+
+random sample of macula-centered images taken at EyePACS screening sites between May 2015
+and October 2015 with HbA1c measurements (Table 1). There was no overlap in patients
+
+between the EyePACS development set and EyePACS-2K validation set.
+
+
+
+
+Model development
+
+             A deep neural network model is a sequence of mathematical operations applied to input,
+
+such as pixel values in an image. There can be millions of parameters (weights) in this
+
+mathematical function25. Deep learning is the process of learning the right parameter values
+
+(“training”) such that this function performs a given task. For example, the model can output a
+
+prediction of interest from the pixels values in a fundus image. The development dataset is
+
+divided into two components: a “train” set and a “tune” set1. During the training process, the
+
+parameters of the neural network are initially set to random values. Then for each image, the
+
+prediction given by the model is compared to the known label from the training set and
+
+parameters of the model are then modified slightly to decrease the error on that image (stochastic
+
+gradient descent). This process is repeated for every image in the training set until the model
+
+‘learns’ how to accurately compute the label from the pixel intensities of the image for all images
+
+in the training set. With appropriate tuning and sufficient data, the result is a model general
+
+enough to predict the labels (e.g., cardiovascular risk factors) on new images.  In this study, we
+
+use the Inception-v3 neural network architecture proposed by Szegedy et al26 to predict the
+
+labels.
+
+
+
+
+1
+  The “tune” set is also commonly called the “validation” set, but to avoid confusion with a clinical validation set (which consists
+of data the the model did not train on), we are calling it the “tune” set.
+          We preprocessed the images for training and validation, and trained the neural network
+
+following the same procedure as in Gulshan et al20, but for multiple predictions simultaneously:
+
+age, gender, smoking status, BMI, systolic and diastolic blood pressure, and HbA1c. To keep the
+
+loss functions on consistent scales, we trained two separate models, one for predicting the binary
+
+risk factors (gender, smoking status) and one for the continuous risk factors (age, BMI, blood
+
+pressures, HbA1c).
+
+
+
+          Because the network in this study had a large number of parameters (22 million), we used
+
+early stopping criteria27 to help avoid overfitting: terminate training when the model performance
+
+(such as AUC, see statistical analysis section) on a “tuning dataset” stopped improving. The
+
+tuning dataset was a random subset of the development dataset that was not used to train the
+
+model parameters, but was used as a small evaluation dataset for tuning the model. This tuning
+
+set comprised 10% of the UK Biobank dataset, and 2.1% of the EyePACS dataset. To further
+
+improve results, we averaged the results of 10 neural network models that were trained on the
+
+same data (ensembling28).
+
+          TensorFlow29, an open-source software library for Machine Intelligence, was used in the
+
+training and evaluation of the models.
+
+
+
+Evaluating the algorithm
+
+          To evaluate the model performance for continuous predictions (age, systolic and diastolic
+
+blood pressure, HbA1c), we used the mean absolute error. For binary classification (gender,
+smoking status), we used the area under the receiver operating curve (AUC). For multiclass
+
+classification, we used a simple Cohen’s kappa.
+
+
+
+Statistical Analysis
+
+         To assess the statistical significance of these results, we used the non-parametric
+
+bootstrap procedure: from the validation set of N patients, sample N patients with replacement
+
+and evaluate the model on this sample. By repeating this sampling and evaluation 2,000 times,
+
+we obtain a distribution of the performance metric (e.g. AUC), and report the 2.5 and 97.5
+
+percentiles as 95% confidence intervals.
+
+
+
+Mapping Models’ Attention
+
+         To better understand how the neural network models arrived at the predictions, we used a
+
+deep learning technique called soft attention30–32 a different neural network model with fewer
+
+parameters compared to Inception-v3. These small models are less powerful than Inception-v3,
+
+and were used only for generating attention heatmaps and not for the best performances results
+
+observed with Inception-v3. For each prediction shown in Figure 2, a separate model with
+
+identical architecture was trained. The models were trained on the same training data as the
+
+Inception-v3 network described above, and the same early stopping criteria were used.
+
+
+
+Acknowledgements
+
+From Google Research: Christof Angermueller, PhD, Arunachalam Narayanaswamy, PhD,
+
+Alvin Rajkomar, MD, Ankur Taly, PhD, and Philip Nelson.
+From EyePACS: Jorge Cuadros, OD, PhD
+
+
+
+This research has been conducted using the UK Biobank Resource under Application Number
+
+17643.
+
+
+
+                                                        Tables & Figures
+
+
+                               Development Set                                   Clinical Validation Set
+
+ Characteristics               UK Biobank            EyePACS                     UK Biobank               EyePACS-2K
+
+ Number of Patients        48,101                  236,234                     12,026                     999
+
+ Number of Images          96,082                  1,682,938                   24,008                     1,958
+
+ Age: Mean, years          56.8 (8.2)            53.6 (11.6)               56.9 (8.2)               54.9 (10.9)
+ (SD)
+
+ Gender (% male)           44.9                    39.2                        44.9                       39.2
+
+ Ethnicity                     1.2% Black,           4.9% Black,               1.3% Black,              6.4% Black,
+                               3.4% Asian/PI,        5.5% Asian/PI,            3.6% Asian/PI,           5.7% Asian/PI,
+                               90.6% White,          7.7% White,               90.1% White,             11.3% White,
+                               4.1% Other            58.1% Hispanic,           4.2% Other               57.2% Hispanic,
+                                                       1.2% Native Am,                                    0.7% Native Am,
+                                                       1.7% Other                                           2% Other
+
+ BMI: Mean (SD)            27.31 (4.78)          n/a                         27.37 (4.79)             n/a
+
+ Systolic BP: Mean,        136.82 (18.41)        n/a                         136.89 (18.3)            n/a
+ mmHg (SD)
+
+ Diastolic BP: Mean,       81.78 (10.08)         n/a                         81.76 (9.87)             n/a
+ mmHg (SD)
+
+ HbA1c: Mean, %            n/a                     8.23 (2.14)               n/a                        8.2 (2.13)
+ (SD)
+
+ Current Smoker: %         9.53%                   n/a                         9.87%                      n/a
+
+
+Table 1. Baseline characteristics of patients in the development and validation sets
+                                     UK Biobank Validation Set                         EyePACS-2K Validation Set
+                                          (n=12,026 patients)                                   (n=999 patients)
+
+   Predicted Risk                 Algorithm                    Baseline                   Algorithm                     Baseline
+       Factor                       (95% CI)                                              (95% CI)
+    (Evaluation
+      Metric)
+
+ Age (MAE in                       3.26                        7.06                         3.42                        8.48
+ years)                            (3.22-3.31)                 (6.98-7.13)                  (3.23-3.61)                 (8.07-8.90)
+
+ Age (R2)                          0.74                         0.00                        0.82                         0.00
+                                   (0.73-0.75)                                              (0.79-0.84)
+
+ Gender (AUC)                       0.97                          0.50                        0.97                         0.50
+                                 (0.966-0.971)                                              (0.96-0.98)
+
+ Current Smoker                      0.71                         0.50                         n/a                         n/a
+ (AUC)                             (0.70-0.73)
+
+ HbA1c (MAE in                      n/a                         n/a                         1.39                        1.67
+ %)                                                                                         (1.29-1.50)                 (1.58-1.77)
+
+ HbA1c (R2)                         n/a                         n/a                         0.09                         0.00
+                                                                                            (0.03-0.16)
+
+ Systolic BP (MAE                11.35                       14.57                           n/a                         n/a
+ in mmHg)                      (11.18-11.51)               (14.38-14.77)
+
+ Systolic BP (R2)                0.36                         0.00                         n/a                         n/a
+                                   (0.35-0.37)
+
+ Diastolic BP (MAE                 6.42                        7.83                          n/a                         n/a
+ in mmHg)                        (6.33-6.52)                 (7.73-7.94)
+
+ Diastolic BP (R2)               0.32                         0.00                         n/a                         n/a
+                                   (0.30-0.33)
+
+ BMI (MAE)                           3.29                        3.62                          n/a                         n/a
+                                   (3.24-3.34)                 (3.57-3.68)
+
+ BMI (R2)                          0.13                         0.00                         n/a                         n/a
+                                   (0.11-0.14)
+
+
+Table 2. Algorithm performance on predicting cardiovascular risk factors in the two validation sets. 95%
+confidence intervals on the metrics were calculated with 2000 bootstrap samples (Methods). MAE: Mean
+Absolute Error; R2 : R-squared, AUC: Area under the Receiver Operator Curve (c-statistic). For continuous
+risk factors (like age), the baseline value is the Mean Absolute Error of predicting the mean value for all
+patients.
+Figure 1. (A) Comparing predicted and actual age in the two validation sets, with the y=x line in black. In
+the UK Biobank validation dataset, age was calculated using the birth year because birth months and
+days were not available. In the EyePACS-2K dataset, age is available only in units of whole years. (B)
+Predicted vs actual systolic blood pressure on the UK Biobank validation dataset, with the y=x line in
+black.
+
+
+ Model                                                                              AUC (95% CI)
+
+ Age                                                                                0.66 (0.61-0.71)
+
+ Systolic blood pressure (SBP)                                                0.66 (0.61-0.71)
+
+ Body mass index (BMI)                                                        0.62 (0.56-0.67)
+
+ Gender                                                                             0.57 (0.53-0.62)
+
+ Current smoker                                                                   0.55 (0.52-0.59)
+
+ Algorithm                                                                          0.70 (0.65-0.74)
+
+ Age + SBP + BMI + gender + current smoker                        0.72 (0.68-0.76)
+
+ Algorithm + age + SBP + BMI + gender + current smoker        0.73 (0.69-0.77)
+
+ Systematic COronary Risk Evaluation (SCORE)6,7                        0.72 (0.67-0.76)
+
+ Algorithm + SCORE                                                              0.72 (0.67-0.76)
+
+
+Table 3. Predicting 5-year MACE on biobank validation set. Of the 12,026 patients in the UK Biobank
+validation dataset, 91 experience a previous cardiac event prior to retinal imaging and were excluded
+from the analysis. Of the 11,835 patients in the validation set without a previous cardiac event, 105
+patients experienced a MACE within 5 years of retinal imaging. 95% confidence intervals were calculated
+using 2000 bootstrap samples.
+     Original                  Age
+
+
+
+
+                       Actual: 57.6 years
+                      Predicted: 59.1 years
+
+     Gender             Current smoker
+
+
+
+
+ Actual: Female      Actual: Nonsmoker
+Predicted: Female   Predicted: Nonsmoker
+
+     HbA1c                     BMI
+                    Actual: (Nondiabetic]*                                                Actual: 26.3 kg/m2
+                      Predicted: 6.7%                                                    Predicted: 24.1 kg/m2
+
+                  Systolic blood pressure                                           Diastolic blood pressure
+
+
+
+
+                    Actual: 148.5 mmHg                                                  Actual: 78.5 mmHg
+                   Predicted: 148.0 mmHg                                               Predicted: 86.6 mmHg
+
+
+Figure 2. Top left: Sample retinal image from the UK Biobank dataset in color. Remaining images:
+same retinal image, but in black-and-white. The soft attention heatmap (Methods) for the each prediction
+is overlaid in green, indicating the areas of the heatmap that the neural network model is using to make
+the prediction for this image. For a quantitative analysis of what was highlighted, see Table 4. *HbA1c
+values are not available for UK Biobank patients, so self-reported diabetes status is shown instead.
+
+
+
+ Risk factor             Vessels                Optic disc           Nonspecific
+                                                                         features
+
+ Age                       95%                    33%                    38%
+
+ Gender                    71%                    78%                    50%
+ Current smoker         91%                    25%                   38%
+
+ HbA1c                    78%                    32%                   46%
+
+ Systolic BP            98%                    14%                   54%
+
+ Diastolic BP           29%                    5%                    97%
+
+ BMI                      1%                     6%                    99%
+
+
+Table 4. Percentage of 100 attention heatmaps where doctors agreed that the heatmap highlighted the
+given feature. Percentages higher than 75% are bolded. 100 heatmaps were generated for each risk
+factor, then presented to 3 ophthalmologists who were asked to check off the features highlighted in each
+image. The images were shuffled and presented as a set of 800, and the ophthalmologists were not told
+what the heatmaps were intended to explain.
+
+
+
+
+1.     WHO | The top 10 causes of death. (2017).
+
+2.     Stone, N. J. et al. 2013 ACC/AHA guideline on the treatment of blood cholesterol to reduce
+
+       atherosclerotic cardiovascular risk in adults: a report of the American College of
+
+       Cardiology/American Heart Association Task Force on Practice Guidelines. Circulation
+
+       129, S1–45 (2014).
+
+3.     Wilson, P. W. et al. Prediction of coronary heart disease using risk factor categories.
+
+       Circulation 97, 1837–1847 (1998).
+
+4.     National Cholesterol Education Program (NCEP) Expert Panel on Detection, Evaluation,
+
+       and Treatment of High Blood Cholesterol in Adults (Adult Treatment Panel III). Third
+
+       Report of the National Cholesterol Education Program (NCEP) Expert Panel on Detection,
+
+       Evaluation, and Treatment of High Blood Cholesterol in Adults (Adult Treatment Panel III)
+
+       final report. Circulation 106, 3143–3421 (2002).
+
+5.     D’Agostino, R. B., Sr et al. General cardiovascular risk profile for use in primary care: the
+
+       Framingham Heart Study. Circulation 117, 743–753 (2008).
+6.    Conroy, R. M. et al. Estimation of ten-year risk of fatal cardiovascular disease in Europe:
+
+      the SCORE project. Eur. Heart J. 24, 987–1003 (2003).
+
+7.    Graham, I. et al. Fourth Joint Task Force of the European Society of Cardiology and other
+
+      Societies on Cardiovascular Disease Prevention in Clinical Practice (constituted by
+
+      representatives of nine societies and by invited experts). Eur. J. Cardiovasc. Prev. Rehabil.
+
+      14, E1–E40 (2007).
+
+8.    Yeboah, J. et al. Comparison of novel risk markers for improvement in cardiovascular risk
+
+      assessment in intermediate-risk individuals. JAMA 308, 788–795 (2012).
+
+9.    Goff, D. C. et al. 2013 ACC/AHA guideline on the assessment of cardiovascular risk.
+
+      Circulation 01–cir (2013).
+
+10. Hira, R. S. et al. Frequency and practice-level variation in inappropriate aspirin use for the
+
+      primary prevention of cardiovascular disease: insights from the National Cardiovascular
+
+      Disease Registry’s Practice Innovation and Clinical Excellence registry. J. Am. Coll.
+
+      Cardiol. 65, 111–121 (2015).
+
+11. Cardiovascular Disease | Risk | Framingham Heart Study. Available at:
+
+      https://www.framinghamheartstudy.org/risk-functions/cardiovascular-disease/10-year-risk.p
+
+      hp. (Accessed: 21st June 2017)
+
+12. Cooney, M. T. et al. How much does HDL cholesterol add to risk estimation? A report from
+
+      the SCORE Investigators. Eur. J. Cardiovasc. Prev. Rehabil. 16, 304–314 (2009).
+
+13. Dudina, A. et al. Relationships between body mass index, cardiovascular mortality, and risk
+
+      factors: a report from the SCORE investigators. Eur. J. Cardiovasc. Prev. Rehabil. 18,
+
+      731–742 (2011).
+14. Wang, J. J. et al. Retinal vascular calibre and the risk of coronary heart disease-related
+
+      death. Heart 92, 1583–1587 (2006).
+
+15. Wong, T. Y. et al. Quantitative retinal venular caliber and risk of cardiovascular disease in
+
+      older persons: the cardiovascular health study. Arch. Intern. Med. 166, 2388–2394 (2006).
+
+16. Seidelmann, S. B. et al. Retinal Vessel Calibers in Predicting Long-Term Cardiovascular
+
+      Outcomes: The Atherosclerosis Risk in Communities Study. Circulation 134, 1328–1338
+
+      (2016).
+
+17. Witt, N. et al. Abnormalities of retinal microvascular structure and risk of mortality from
+
+      ischemic heart disease and stroke. Hypertension 47, 975–981 (2006).
+
+18. LeCun, Y., Bengio, Y. & Hinton, G. Deep learning. Nature 521, 436–444 (2015).
+
+19. Esteva, A. et al. Dermatologist-level classification of skin cancer with deep neural
+
+      networks. Nature (2017). doi:10.1038/nature21056
+
+20. Gulshan, V. et al. Development and Validation of a Deep Learning Algorithm for Detection
+
+      of Diabetic Retinopathy in Retinal Fundus Photographs. JAMA 316, 2402–2410 (2016).
+
+21. About UK Biobank | UK Biobank. Available at:
+
+      http://www.ukbiobank.ac.uk/about-biobank-uk/. (Accessed: 26th March 2017)
+
+22. Welcome to EyePACS. Available at: http://www.eyepacs.org. (Accessed: 31st July 2017)
+
+23. Simonyan, K., Vedaldi, A. & Zisserman, A. Deep Inside Convolutional Networks:
+
+      Visualising Image Classification Models and Saliency Maps. arXiv [cs.CV] (2013).
+
+24. Eye & vision research | UK Biobank. Available at:
+
+      http://www.ukbiobank.ac.uk/eye-vision-consortium/. (Accessed: 4th July 2017)
+
+25. Angermueller, C., Pärnamaa, T., Parts, L. & Stegle, O. Deep learning for computational
+      biology. Mol. Syst. Biol. 12, 878 (2016).
+
+26. Szegedy, C., Vanhoucke, V., Ioffe, S., Shlens, J. & Wojna, Z. Rethinking the Inception
+
+      Architecture for Computer Vision. arXiv preprint arXiv:1502.03167 (2015).
+
+27. Caruana, R., Lawrence, S. & Giles, L. Overtting in Neural Nets: Backpropagation,
+
+      Conjugate Gradient, and Early Stopping. in Advances in Neural Information Processing
+
+      Systems 13: Proceedings of the 2000 Conference. (MIT Press, 2001).
+
+28. Krizhevsky, A., Sutskever, I. & Hinton, G. E. Imagenet classification with deep
+
+      convolutional neural networks. in Advances in Neural Information Processing Systems.
+
+      1097–1105 (2012).
+
+29. TensorFlow. TensorFlow Available at: http://tensorflow.org. (Accessed: 3rd August 2017)
+
+30. Xu, K. et al. Show, Attend and Tell: Neural Image Caption Generation with Visual
+
+      Attention. in International Conference on Machine Learning 2048–2057 (2015).
+
+31. Cho, K., Courville, A. & Bengio, Y. Describing Multimedia Content Using Attention-Based
+
+      Encoder-Decoder Networks. IEEE Trans. Multimedia 17, 1875–1886 (2015).
+
+32. Bahdanau, D., Cho, K. & Bengio, Y. Neural Machine Translation by Jointly Learning to
+
+      Align and Translate. arXiv [cs.CL] (2014).
+

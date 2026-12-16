@@ -72,7 +72,7 @@ The four-master chain ran sequentially. The reported detail ratios come from ten
 
 | Ratio | Master | Receipt |
 |---|---|---|
-| 16:9 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\Vikhyat_Raghumanda_hai-fewer-bits.mp4 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\hai-fewer-bits.verified.json |
-| 9:16 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\Vikhyat_Raghumanda_hai-fewer-bits-vertical.mp4 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\hai-fewer-bits-vertical.verified.json |
+| 16:9 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\<fellow>_hai-fewer-bits.mp4 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\hai-fewer-bits.verified.json |
+| 9:16 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\<fellow>_hai-fewer-bits-vertical.mp4 | C:\Users\vikhy\Claude\brutalist-renders\2026-11-17\hai-fewer-bits-vertical.verified.json |
 
 Receipt output paths were updated after filing. Master SHA-256 and every recorded input SHA-256 were checked. The date folder contains exactly four masters and four receipts; uploads remain Vikhyat's task.

@@ -1,5 +1,7 @@
 # Priya Adlakha
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Research Fellow  
 **Project:** Laya & Jev Fine-Tuning Pipeline (RLCD Strategy 1)  
 **Organization:** [Humanitarians AI](https://www.humanitarians.ai) (Iacon Optimus Program — Prof. Nik Bear Brown & Dev Shah)  

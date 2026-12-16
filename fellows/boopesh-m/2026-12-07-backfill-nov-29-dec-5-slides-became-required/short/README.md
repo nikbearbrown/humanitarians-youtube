@@ -1,0 +1,19 @@
+# The Week Slides Became Required — Short (native 9:16, 2160×3840)
+
+**Backfill for the week of 29 Nov – 5 Dec 2026, made on 7 Dec 2026.**
+
+Boopesh M. · Humanitarians AI Fellow · Brutalist team · AI voice (Kokoro `am_onyx`)
+
+**Status: rendered and verified.** 0:45.4. Passed `./art final` (GATE T, then the final frame check).
+Its own beat sheet and scenes (`short/scenes.py`, frame 4.5 × 8 units), never a crop of the 16:9.
+Five beats, 45.32 s of narration (target 0:40–0:60): B00 composer (ClaudeComposerAsk916) · B10 the slides,
+day by day (10 files, 4 fellows, all Friday) · B20 the same week (40 PRs, 142 folders, 102 dated earlier) ·
+B30 my week (own account; no PM meeting, no video, no deck) · B90 outro. No fellow is named.
+
+Numbers from `../code/results.json`; Boopesh's items from `../../2026-12-05-weekly-report-backfill/README.md`.
+
+## Watch and review
+| File | Link | Duration | SHA-256 |
+|---|---|---|---|
+| master `vertical/slides-became-required-short-master.mp4` | (Drive link: TBD) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
+| delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |

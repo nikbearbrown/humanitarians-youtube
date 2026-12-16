@@ -1,0 +1,717 @@
+{
+  "metadata": {
+    "title": "Staging Ground: Bringing the Backend to Stage",
+    "slug": "2026-09-11-backend-stage-environment",
+    "narrator": "Akshit",
+    "series": "MEDAS · Progress",
+    "report_date": "2026-09-11",
+    "source": "Akshit's work reference for the week of 2026-09-11 (backend stage environment provisioning, MEDAS-docs); MEDAS-docs gcp-environment-setup.md and pending-items-roadmap.md; medas-aggregation-backend .github/workflows/deploy.yaml and rollback.yaml",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "brand": "claude-hai",
+    "topic": "Irreducibly Human",
+    "audience": "Humanitarians AI",
+    "register": "Plain",
+    "palette": "claude",
+    "hello": "Hi",
+    "aspect": "16:9",
+    "description": "Weekly progress update for the week of 2026-09-11 on MEDAS 2.0 (medas-aggregation-backend). Provisioning the backend's stage environment to mirror dev: a dedicated Artifact Registry repo, the existing repository-scoped Workload Identity trust (no new pool), a stage GitHub Environment, a stage-only database secret in the shared GCP project, a stage-v0.1.0 tag deploy with a health check, and a rollback run against the same tag. Also: the MEDAS-docs infrastructure reference set (architecture, GCP and Atlas setup guides, seeding how-to, incident reports, roadmap). Next: port safe_create_index, reconcile drift with the live version, stand up master.",
+    "note": "16:9 only. No people are named. The WIF provider number is shown as a placeholder. Command and workflow views come from the MEDAS-docs setup guide and the backend's own workflow files.",
+    "build": {
+      "at": "2026-12-12T17:01:57",
+      "cut": "master",
+      "filled": 15,
+      "of": 15,
+      "slates": [],
+      "skin_warnings": [
+        "B14: palette=claude but the outro is 'OutroCTA' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW -- composer, ask shown answered; intro line + AI narration disclosure",
+      "narration_text": "Hi, I am Akshit, and this is my progress update for the week of September eleventh. This week I brought the MEDAS backend to a stage environment that mirrors dev, and I wrote down how our infrastructure works, so the next person doesn't have to rediscover it. A quick note: the voice you're hearing is an AI narrator reading my script.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Dev works end to end. What does it take to give the backend a stage environment that mirrors it?",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Backend to Stage",
+            "greeting": "Hi, Akshit",
+            "runningText": "provisioning stage for the backend…",
+            "output": [
+              "same pipeline, new target: the tag decides the environment",
+              "a stage registry, a stage GitHub Environment, a stage database",
+              "proven twice: a real deploy, then a real rollback"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-12T21:19:26.511730+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 17.11,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 17.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OVERVIEW",
+      "role_note": "EXECUTIVE-SUMMARY LAW -- hesitant writer; single-word trigger",
+      "narration_text": "At the start of the week, the backend's stage environment didn't exist. By the end of it, stage was live, deployed by the same pipeline as dev.",
+      "lead_silence_s": 0.8,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer typing bookend (EXECUTIVE-SUMMARY LAW): the overview accumulates token by token, so mid-beat frames are mostly cream by design."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The backend's stage\nenvironment: missing.",
+            "triggerWords": "missing",
+            "replacementWords": "live",
+            "seed": "akshit-backend-stage-2026-09-11",
+            "fontSize": 76
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-12T21:20:15.989895+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 10,
+      "actual_duration_s": 8.41,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 8.416666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "STARTING POINT",
+      "role_note": "where the week began",
+      "narration_text": "Here's where things stood. Dev was fully working: Cloud Run, Artifact Registry, Workload Identity, and a tag-driven deploy. On the database side, the stage cluster already existed. What was missing was everything in Google Cloud and GitHub that would let the backend actually deploy to stage.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE STARTING POINT · WEEK OF SEPTEMBER 11",
+            "title": "",
+            "inputLabel": "Dev: working end to end",
+            "outputLabel": "Stage: mirrors dev",
+            "phases": [
+              {
+                "label": "Dev",
+                "desc": "Cloud Run and CI/CD"
+              },
+              {
+                "label": "Stage database",
+                "desc": "Atlas cluster ready"
+              },
+              {
+                "label": "Stage cloud side",
+                "desc": "not started",
+                "accent": true
+              },
+              {
+                "label": "Goal",
+                "desc": "same pipeline, new target"
+              }
+            ],
+            "footerNote": "Stage should behave exactly like dev, with its own registry, service and data.",
+            "sparkLine": "One working environment."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-12T21:21:07.106116+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 16.36,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 16.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE DESIGN",
+      "role_note": "the routing already in deploy.yaml",
+      "narration_text": "The design was already in our deploy workflow. Deploys are triggered by git tags, and the prefix decides the environment: dev dash v goes to dev, stage dash v goes to stage, and a plain v goes to master. So stage didn't need a new pipeline. It needed the cloud resources and the GitHub Environment that the stage tag resolves to.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "ONE WORKFLOW · THE TAG DECIDES",
+            "title": "",
+            "inputLabel": "git tag",
+            "outputLabel": "Cloud Run service",
+            "phases": [
+              {
+                "label": "dev-v*",
+                "desc": "deploys to dev"
+              },
+              {
+                "label": "stage-v*",
+                "desc": "deploys to stage",
+                "accent": true
+              },
+              {
+                "label": "v*",
+                "desc": "deploys to master"
+              },
+              {
+                "label": "deploy.yaml",
+                "desc": "one file for all three"
+              }
+            ],
+            "footerNote": "No new pipeline: stage needed only the resources its tag resolves to.",
+            "sparkLine": "The tag picks the target."
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-12T21:21:57.481513+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 18.28,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 18.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "STEP 1 REGISTRY",
+      "role_note": "stage Artifact Registry repo; command from the MEDAS-docs GCP setup guide",
+      "narration_text": "Step one: somewhere for stage images to live. I created a dedicated Artifact Registry repository, medas aggregation stage, next to dev's, so a stage build can never overwrite a dev image.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "TayyarH",
+              "medas-aggregation-backend",
+              "terminal"
+            ],
+            "branch": "stage",
+            "lang": "bash",
+            "lines": [
+              "gcloud artifacts repositories create medas-aggregation-stage \\",
+              "  --project=medas-499121 \\",
+              "  --repository-format=docker \\",
+              "  --location=us-east1 \\",
+              "  --description=\"Docker images for medas stage environment\"",
+              "",
+              "gcloud artifacts repositories list --project=medas-499121 --location=us-east1",
+              "",
+              "# after the first stage deploy: images appear here",
+              "gcloud artifacts docker images list \\",
+              "  us-east1-docker.pkg.dev/medas-499121/medas-aggregation-stage \\",
+              "  --project=medas-499121"
+            ],
+            "caption": "stage-v* images land here; dev-v* images stay in medas-aggregation-dev."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-12T21:41:17.559138+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "actual_duration_s": 11.95,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 11.958333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "STEP 2 IDENTITY",
+      "role_note": "why no new Workload Identity setup was needed for backend stage runs",
+      "narration_text": "Step two was identity, and here the answer was: nothing new. The backend's Workload Identity provider and its binding are scoped to the backend repository, and a stage deploy runs from that same repository. So GitHub could already sign in to Google Cloud for stage. That's convenient, and it's also worth knowing: dev and stage share that trust, so tighter, environment-level scoping is a hardening item for later.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "IDENTITY · NO NEW POOL NEEDED",
+            "title": "",
+            "inputLabel": "Stage run from the backend repo",
+            "outputLabel": "Already trusted",
+            "phases": [
+              {
+                "label": "Provider",
+                "desc": "trusts the backend repo"
+              },
+              {
+                "label": "Binding",
+                "desc": "scoped by repository"
+              },
+              {
+                "label": "Stage runs",
+                "desc": "same repository"
+              },
+              {
+                "label": "Result",
+                "desc": "no new pool",
+                "accent": true
+              }
+            ],
+            "footerNote": "Shared trust is simpler today; environment-level scoping is a later hardening step.",
+            "sparkLine": "Already trusted."
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-12T21:23:16.692677+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 24,
+      "actual_duration_s": 21.5,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 21.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "STEP 3 GITHUB",
+      "role_note": "stage GitHub Environment; values from the MEDAS-docs GCP setup guide",
+      "narration_text": "Step three, on GitHub: a new Environment called stage. It has the same two secrets as dev, the identity provider and the service account. The variables have the same shape too. Only three change: the repository, the service name, and the log level, which drops from debug to info.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "Settings",
+              "Environments",
+              "stage"
+            ],
+            "branch": "stage",
+            "lang": "text",
+            "lines": [
+              "# Secrets -- same as dev",
+              "WIF_PROVIDER         = projects/<number>/.../providers/github-provider",
+              "WIF_SERVICE_ACCOUNT  = github-actions@medas-499121.iam.gserviceaccount.com",
+              "",
+              "# Variables -- only REPOSITORY, SERVICE and LOG_LEVEL change from dev",
+              "PROJECT_ID = medas-499121      REGION   = us-east1",
+              "REGISTRY   = us-east1-docker.pkg.dev   IMAGE = medas-aggregation",
+              "REPOSITORY = medas-aggregation-stage",
+              "SERVICE    = medas-aggregation-stage",
+              "LOG_LEVEL  = info"
+            ],
+            "caption": "Same shape as dev's Environment. Diff it against dev before the first run."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-12T21:31:46.539049+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 19,
+      "actual_duration_s": 15.57,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 15.583333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "THE WATCH-OUT",
+      "role_note": "the database question in a shared project",
+      "narration_text": "Then the part that's easy to miss. Dev and stage share one Google Cloud project, and the deploy names its secrets directly. Left alone, a stage deploy would read the same database secret as dev, and quietly use dev's data. So stage got its own database secret, pointing at the stage cluster. A stage environment that reads dev's database isn't really a stage environment.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE WATCH-OUT · WHICH DATABASE?",
+            "title": "",
+            "inputLabel": "Shared cloud project",
+            "outputLabel": "Stage reads stage data",
+            "phases": [
+              {
+                "label": "Workflow",
+                "desc": "names its secrets"
+              },
+              {
+                "label": "Same project",
+                "desc": "same secret names"
+              },
+              {
+                "label": "Risk",
+                "desc": "stage reads dev data",
+                "accent": true
+              },
+              {
+                "label": "So",
+                "desc": "a stage-only secret"
+              }
+            ],
+            "footerNote": "Check which database each environment reads before the first deploy, not after.",
+            "sparkLine": "Its own data."
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-12T21:24:38.051739+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "actual_duration_s": 20.01,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 20.041666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "STEP 4 VALIDATE",
+      "role_note": "first real stage deploy, then public access and a health check",
+      "narration_text": "Then the first real test: tag stage v zero point one point zero and push it. The setup job resolved the environment as stage, the image was built and pushed to the stage registry, and Cloud Run deployed the stage service. After making the service public, as in dev, the health endpoint returned a JSON status, not Service Unavailable.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "FIRST STAGE DEPLOY",
+            "title": "",
+            "inputLabel": "git tag stage-v0.1.0",
+            "outputLabel": "/health: OK",
+            "phases": [
+              {
+                "label": "Setup job",
+                "desc": "env stage, version 0.1.0"
+              },
+              {
+                "label": "Build, push",
+                "desc": "stage registry"
+              },
+              {
+                "label": "Deploy",
+                "desc": "stage Cloud Run service",
+                "accent": true
+              },
+              {
+                "label": "Public access",
+                "desc": "invoker binding"
+              }
+            ],
+            "footerNote": "Same deploy.yaml as dev and master. Only the resolved environment changed.",
+            "sparkLine": "Deployed to stage."
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-12T21:25:29.334810+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 18.79,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 18.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "STEP 5 ROLLBACK",
+      "role_note": "rollback run against the same tag; real input-validation code from rollback.yaml",
+      "narration_text": "A working deploy doesn't prove the recovery path, so I ran the rollback workflow against the same tag, with the environment set to stage. It checks that a stage target only accepts a stage tag, confirms the image exists, and redeploys it without rebuilding. That run is what made stage complete.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "rollback.yaml",
+            "language": "bash",
+            "code": "# Validate inputs: reject mismatched env/version before touching the cloud\ncase \"$ENV\" in\n  dev)\n    case \"$VERSION\" in dev-v*) ;; *) echo \"::error::expects dev-v*\"; exit 1 ;; esac ;;\n  stage)\n    case \"$VERSION\" in stage-v*) ;; *) echo \"::error::expects stage-v*\"; exit 1 ;; esac ;;\n  master)\n    case \"$VERSION\" in dev-v*|stage-v*) exit 1 ;; v*) ;; *) exit 1 ;; esac ;;\nesac\necho \"Inputs OK: env=$ENV version=$VERSION\"",
+            "sparkLine": "Recovery, proven."
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-12T21:25:58.082000+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 16.53,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 16.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "DOCUMENTATION",
+      "role_note": "the MEDAS-docs reference set",
+      "narration_text": "The other half of the week was writing things down. I created MEDAS docs, one reference set for how our infrastructure works: the architecture and which repos exist, step by step setup guides for Google Cloud and MongoDB Atlas, how to seed a lower environment safely with mongodump, our two incident reports, and a living roadmap of what's done and what's still open.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WRITING IT DOWN · MEDAS-DOCS",
+            "title": "",
+            "inputLabel": "Knowledge in heads and chats",
+            "outputLabel": "One reference set",
+            "phases": [
+              {
+                "label": "Architecture",
+                "desc": "repos and owners"
+              },
+              {
+                "label": "Setup guides",
+                "desc": "Google Cloud, Atlas",
+                "accent": true
+              },
+              {
+                "label": "How-to",
+                "desc": "seeding with mongodump"
+              },
+              {
+                "label": "Incidents",
+                "desc": "01, 02 and a roadmap"
+              }
+            ],
+            "footerNote": "Each doc stands on its own: open only the one you need for the task.",
+            "sparkLine": "Written down once."
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-12T21:26:49.633815+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "actual_duration_s": 19.22,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 19.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "SUMMARY",
+      "role_note": "what exists now",
+      "narration_text": "So here's what exists now that didn't before. The backend deploys to stage the same way it deploys to dev, it can be rolled back there, and the setup is written down well enough to repeat for master.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Staging Ground: Bringing the Backend to Stage",
+            "artifactHeading": "This week",
+            "artifactLines": [
+              "Registry: medas-aggregation-stage in the shared project, kept separate from dev's images so a stage build never overwrites a dev one.",
+              "GitHub: a stage Environment with the same two secrets as dev and only three variables changed: repository, service and log level.",
+              "Data: stage reads its own database secret, pointing at the stage cluster, so a stage deploy never touches dev's data.",
+              "Proven twice: a real stage-v0.1.0 deploy, then a rollback against the same tag.",
+              "Docs: MEDAS-docs, with setup guides, incident reports and a living roadmap."
+            ]
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-12T21:33:11.734638+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "actual_duration_s": 11.31,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 11.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "NEXT",
+      "role_note": "next steps from the MEDAS-docs roadmap",
+      "narration_text": "Next, from the roadmap: port the safe create index fix into our backend repository, reconcile the rest of the drift with the version running live, and stand up master. Once dev, stage and master are all proven, the live service can move onto this pipeline and the manual deploy can be retired.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "NEXT · FROM THE ROADMAP",
+            "title": "",
+            "inputLabel": "Stage proven",
+            "outputLabel": "Live service on the pipeline",
+            "phases": [
+              {
+                "label": "Port the fix",
+                "desc": "safe_create_index"
+              },
+              {
+                "label": "Reconcile",
+                "desc": "drift with live"
+              },
+              {
+                "label": "Master",
+                "desc": "the prod environment",
+                "accent": true
+              },
+              {
+                "label": "Cut over",
+                "desc": "retire manual deploy"
+              }
+            ],
+            "footerNote": "Stage was the rehearsal. Master is where the live service moves.",
+            "sparkLine": "Master is next."
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-12T21:29:11.332798+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 16.13,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 16.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "YOUR TURN",
+      "role_note": "HANDOFF LAW -- prompt read aloud verbatim and discussed",
+      "narration_text": "Your turn. Paste this into Claude: My GitHub Actions workflow deploys to dev and stage in the same Google Cloud project. Check my workflow and list every secret, variable and service name that could make a stage deploy touch dev's resources, then show me how to make each one environment-specific. The secrets are the ones to check first.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "My GitHub Actions workflow deploys to dev and stage in the same Google Cloud project. Check my workflow and list every secret, variable and service name that could make a stage deploy touch dev's resources, then show me how to make each one environment-specific.",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Backend to Stage",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "output": [],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-12T21:30:25.808803+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 22,
+      "actual_duration_s": 18.37,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 18.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T17:01:57"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "OUTRO",
+      "role_note": "title restate on the Humanitarians AI outro (OutroCTA); handle in capitals clears the GATE T size floor",
+      "narration_text": "Staging Ground: Bringing the Backend to Stage. I'm Akshit, thanks for watching.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title-restate outro card (OUTRO LAW) on OutroCTA, the Humanitarians AI outro named in fellows/SKILL.md; ClaudeTitleOutro is locked to @NikBearBrown (OUTRO-LOCK.md)."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Staging Ground: Bringing the Backend to Stage",
+            "handle": "@HUMANITARIANSAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-12T21:30:36.183002+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "actual_duration_s": 4.91,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 4.916666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:OutroCTA",
+        "at": "2026-12-12T17:01:57"
+      }
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "metadata": {
+    "title": "Validating the Backend Stage Pipeline",
+    "slug": "2026-10-02-backend-stage-pipeline-validation",
+    "narrator": "Akshit",
+    "series": "MEDAS · Progress",
+    "report_date": "2026-10-02",
+    "report_period": "2026-09-19 to 2026-10-02",
+    "source": "Akshit's work reference for 2026-09-19 to 2026-10-02: validating the medas-aggregation-backend stage pipeline (first stage-v1.0.0 release, step-by-step checks, rollback, end-to-end check, master planning); medas-aggregation-backend deploy.yaml and rollback.yaml",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "brand": "claude-hai",
+    "topic": "Irreducibly Human",
+    "audience": "Humanitarians AI",
+    "register": "Plain",
+    "palette": "claude",
+    "hello": "Hi",
+    "aspect": "16:9",
+    "description": "Two-week progress update (2026-09-19 to 2026-10-02) on MEDAS 2.0 (medas-aggregation-backend). Week 1: the first real release (stage-v1.0.0) through the approval-gated stage Environment, validated step by step (auth, build, push, deploy) from the run's own logs, plus backend checks (secrets, stage database, health, 5xx alert). Week 2: rollback against the same release, rollback error cases, an end-to-end check of the stage frontend, backend and database, and planning the master environment.",
+    "note": "16:9 only. No people are named. Rollback error messages come from rollback.yaml.",
+    "build": {
+      "at": "2026-12-12T19:40:18",
+      "cut": "master",
+      "filled": 14,
+      "of": 14,
+      "slates": [],
+      "skin_warnings": [
+        "B13: palette=claude but the outro is 'OutroCTA' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW -- composer, ask shown answered; intro line + AI narration disclosure",
+      "narration_text": "Hi, I am Akshit, and this is my two-week progress update, from September nineteenth to October second. With the backend's stage set up and secured, these two weeks were about proof: shipping a real release through the pipeline, checking every step of it, and proving we can roll it back. A quick note: the voice you're hearing is an AI narrator reading my script.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Our backend stage is set up and secured. How do we prove the pipeline works for a real release, not just a test run?",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Stage Validation",
+            "greeting": "Hi, Akshit",
+            "runningText": "validating the backend stage pipeline…",
+            "output": [
+              "ship a real release tag through the full pipeline",
+              "check each step on its own: auth, build, push, deploy",
+              "then prove rollback against the same release"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-13T00:24:58.393159+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 18.24,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 18.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OVERVIEW",
+      "role_note": "EXECUTIVE-SUMMARY LAW -- hesitant writer; single-word trigger",
+      "narration_text": "Two weeks ago, the backend stage pipeline had only run test deploys. It had never shipped a real release. By October second, it was validated end to end, release and rollback both.",
+      "lead_silence_s": 0.8,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer typing bookend (EXECUTIVE-SUMMARY LAW): the overview accumulates token by token, so mid-beat frames are mostly cream by design."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The backend pipeline\nwas untested.",
+            "triggerWords": "untested",
+            "replacementWords": "validated",
+            "seed": "akshit-stage-validation-2026-10-02",
+            "fontSize": 76
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-13T00:25:47.422106+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "actual_duration_s": 10.62,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 10.625,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "TWO WEEKS",
+      "role_note": "the two weeks at a glance",
+      "narration_text": "Here are the two weeks at a glance. Week one was the first real release to stage, checked step by step. Week two was rollback, an end-to-end check with the stage frontend, and planning the production environment.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "TWO WEEKS · SEPTEMBER 19 TO OCTOBER 2",
+            "title": "",
+            "inputLabel": "Secured stage",
+            "outputLabel": "Validated pipeline",
+            "phases": [
+              {
+                "label": "Week 1",
+                "desc": "first release, stage-v1.0.0"
+              },
+              {
+                "label": "Checks",
+                "desc": "step by step"
+              },
+              {
+                "label": "Week 2",
+                "desc": "rollback proven",
+                "accent": true
+              },
+              {
+                "label": "Then",
+                "desc": "plan production"
+              }
+            ],
+            "footerNote": "Prove the forward path, then the recovery path, before moving on.",
+            "sparkLine": "Release, then rollback."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-13T00:26:36.455435+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 11.63,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 11.666666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE RELEASE",
+      "role_note": "first real release through the protected stage Environment",
+      "narration_text": "Week one started with a real release tag: stage v one point zero point zero. Because of last week's security work, the run paused for a reviewer to approve it. After approval, the setup job resolved the environment as stage, and the deploy job took over.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WEEK 1 · THE FIRST REAL RELEASE",
+            "title": "",
+            "inputLabel": "git tag stage-v1.0.0",
+            "outputLabel": "Deploy job running",
+            "phases": [
+              {
+                "label": "Tag push",
+                "desc": "triggers deploy.yaml"
+              },
+              {
+                "label": "Approval",
+                "desc": "required reviewer",
+                "accent": true
+              },
+              {
+                "label": "Setup job",
+                "desc": "env stage, version 1.0.0"
+              },
+              {
+                "label": "Deploy job",
+                "desc": "stage Environment"
+              }
+            ],
+            "footerNote": "The approval gate from last week ran on its first real release.",
+            "sparkLine": "Approved, then deployed."
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-13T00:27:25.773971+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 14.74,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 14.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "STEP BY STEP",
+      "role_note": "validate the run step by step instead of one pass or fail",
+      "narration_text": "Instead of reading the run as one pass or fail, I checked it step by step. Authentication: did GitHub get Google Cloud access? Build: did the image build with stage settings? Push: did it land in the stage registry? Deploy: did Cloud Run start a healthy new revision? If something breaks, this tells you exactly where.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "STEP BY STEP, NOT PASS OR FAIL",
+            "title": "",
+            "inputLabel": "One pipeline run",
+            "outputLabel": "The failing step, by name",
+            "phases": [
+              {
+                "label": "Auth",
+                "desc": "Google Cloud access"
+              },
+              {
+                "label": "Build",
+                "desc": "Docker image"
+              },
+              {
+                "label": "Push",
+                "desc": "stage registry",
+                "accent": true
+              },
+              {
+                "label": "Deploy",
+                "desc": "new Cloud Run revision"
+              }
+            ],
+            "footerNote": "A single red X tells you something failed. Checking each step tells you where.",
+            "sparkLine": "Know where it broke."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-13T00:28:15.286470+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 16.94,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 16.958333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "WHAT TO CHECK",
+      "role_note": "what to read at each step, from the run's own logs",
+      "narration_text": "Each step leaves evidence in the GitHub Actions logs. Authentication shows which service account it signed in as. The build step prints the full image address with the release tag. The deploy step shows the new revision. Then the health endpoint confirms the service actually answers.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "Actions",
+              "Deploy",
+              "stage-v1.0.0"
+            ],
+            "branch": "stage",
+            "lang": "text",
+            "lines": [
+              "# what to confirm at each step of the run",
+              "Authenticate to Google Cloud",
+              "  signed in as github-actions@medas-499121",
+              "Build and push Docker image",
+              "  IMAGE_URI .../medas-aggregation-stage/medas-aggregation:stage-v1.0.0",
+              "Deploy to Cloud Run",
+              "  new revision of medas-aggregation-stage serving traffic",
+              "Health check",
+              "  /health returns a JSON status, not Service Unavailable"
+            ],
+            "caption": "The run's own logs are the evidence: read them step by step."
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-13T00:28:42.789707+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 15.47,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 15.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "BACKEND CHECKS",
+      "role_note": "backend-specific checks after deploy",
+      "narration_text": "For the backend, a green deploy isn't enough. It also has to start correctly. So after each deploy I checked that the secrets were mounted, that the service could reach the stage database, that health returned a status instead of an error, and that the five hundred error alert stayed quiet.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "BACKEND CHECKS AFTER DEPLOY",
+            "title": "",
+            "inputLabel": "Deployed revision",
+            "outputLabel": "Backend actually ready",
+            "phases": [
+              {
+                "label": "Secrets",
+                "desc": "JWT and database URI"
+              },
+              {
+                "label": "Database",
+                "desc": "stage cluster reached"
+              },
+              {
+                "label": "Health",
+                "desc": "status, not 503",
+                "accent": true
+              },
+              {
+                "label": "5xx alert",
+                "desc": "stays quiet"
+              }
+            ],
+            "footerNote": "Our past incidents were green deploys that crashed on startup.",
+            "sparkLine": "Green is not ready."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-13T00:29:32.082280+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 15.34,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 15.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "ROLLBACK",
+      "role_note": "week two: rollback against the same release",
+      "narration_text": "Week two was the recovery path. I ran the rollback workflow against the same release, with the environment set to stage. It also waited for approval, checked that the image exists in the registry, and redeployed it without rebuilding. Recovery now works for a real release, not just a test tag.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "WEEK 2 · ROLLBACK ON A REAL RELEASE",
+            "title": "",
+            "inputLabel": "rollback.yaml, stage",
+            "outputLabel": "Recovery proven",
+            "phases": [
+              {
+                "label": "Version",
+                "desc": "stage-v1.0.0"
+              },
+              {
+                "label": "Approval",
+                "desc": "same gate as deploy"
+              },
+              {
+                "label": "Image check",
+                "desc": "exists in registry"
+              },
+              {
+                "label": "Redeploy",
+                "desc": "no rebuild",
+                "accent": true
+              }
+            ],
+            "footerNote": "A deploy that works is not proof the rollback works too.",
+            "sparkLine": "Recovery, proven."
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-13T00:30:21.550507+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "actual_duration_s": 16.17,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 16.208333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "ERROR CHECKS",
+      "role_note": "rollback input checks; messages from rollback.yaml",
+      "narration_text": "I also tested the cases that should fail. Asking stage to roll back to a dev tag is rejected before anything touches the cloud. Asking for a version that was never built fails with a clear message instead of a broken deploy.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "GitHubCodeViewer",
+          "props": {
+            "path": [
+              "Actions",
+              "Rollback",
+              "environment: stage"
+            ],
+            "branch": "stage",
+            "lang": "text",
+            "lines": [
+              "# wrong tag for the environment: rejected up front",
+              "version: dev-v1.2.3",
+              "  ::error::Environment 'stage' expects a 'stage-v*' version",
+              "",
+              "# a version that was never built: clear failure",
+              "version: stage-v9.9.9",
+              "  ::error::Could not resolve image",
+              "",
+              "# the real release: redeployed",
+              "version: stage-v1.0.0",
+              "  Rollback complete"
+            ],
+            "caption": "Testing what should fail is part of proving what should work."
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-13T00:30:48.779031+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 13.16,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 13.166666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:GitHubCodeViewer",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "END TO END",
+      "role_note": "stage frontend to stage backend to stage database",
+      "narration_text": "Last, I checked the whole stack together. The stage frontend calls the stage backend, and the backend reads from the stage database. Nothing in that path touches dev, so stage really is a separate copy of production's setup.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "END TO END · THE WHOLE STAGE STACK",
+            "title": "",
+            "inputLabel": "Stage frontend",
+            "outputLabel": "Stage data only",
+            "phases": [
+              {
+                "label": "Frontend",
+                "desc": "calls stage backend"
+              },
+              {
+                "label": "Backend",
+                "desc": "stage secrets"
+              },
+              {
+                "label": "Database",
+                "desc": "stage cluster"
+              },
+              {
+                "label": "Dev",
+                "desc": "never touched",
+                "accent": true
+              }
+            ],
+            "footerNote": "Stage is only useful if every layer of it is stage.",
+            "sparkLine": "Separate, end to end."
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-13T00:31:39.755486+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 12.54,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 12.541666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "SUMMARY",
+      "role_note": "what the two weeks proved",
+      "narration_text": "So, after two weeks, the backend stage pipeline is validated end to end, and we have a repeatable way to check every release that follows.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Validating the Backend Stage Pipeline",
+            "artifactHeading": "Two weeks",
+            "artifactLines": [
+              "Release: stage-v1.0.0 shipped through the approval gate, the first real release on the backend stage pipeline.",
+              "Checks: auth, build, push and deploy confirmed step by step from the run's own logs.",
+              "Backend: secrets mounted, stage database reached, health returning a status, 5xx alert quiet.",
+              "Rollback: the same release redeployed without a rebuild, and wrong or missing versions rejected with clear errors.",
+              "End to end: stage frontend, backend and database working together, with nothing touching dev."
+            ]
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-13T00:33:01.391081+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 12,
+      "actual_duration_s": 8.17,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 8.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "NEXT",
+      "role_note": "next steps",
+      "narration_text": "Next is production. The master environment needs its own project and registry, the same GitHub Environment and security controls, and then its first release. After that, the live service can move onto this pipeline.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "NEXT · THE PRODUCTION ENVIRONMENT",
+            "title": "",
+            "inputLabel": "Validated stage",
+            "outputLabel": "Live service on the pipeline",
+            "phases": [
+              {
+                "label": "Master",
+                "desc": "project and registry",
+                "accent": true
+              },
+              {
+                "label": "Environment",
+                "desc": "same controls"
+              },
+              {
+                "label": "First release",
+                "desc": "v1.0.0"
+              },
+              {
+                "label": "Cut over",
+                "desc": "retire manual deploy"
+              }
+            ],
+            "footerNote": "Everything master needs has now been tried on stage first.",
+            "sparkLine": "Production is next."
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-13T00:33:50.887239+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "actual_duration_s": 12.42,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 12.458333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "YOUR TURN",
+      "role_note": "HANDOFF LAW -- prompt read aloud verbatim and discussed",
+      "narration_text": "Your turn. Paste this into Claude: Here is my GitHub Actions deploy log for one release. Walk through it step by step, authentication, build, push and deploy, and tell me what each step proves, what it doesn't prove, and what I should check after it. The question to keep asking is what each green step doesn't prove.",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Here is my GitHub Actions deploy log for one release. Walk through it step by step, authentication, build, push and deploy, and tell me what each step proves, what it doesn't prove, and what I should check after it.",
+            "topic": "HUMANITARIANS AI | MEDAS",
+            "segment": "Stage Validation",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "output": [],
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-13T00:35:03.374283+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "actual_duration_s": 16.34,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 16.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T19:40:18"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "OUTRO",
+      "role_note": "title restate on the Humanitarians AI outro (OutroCTA); handle in capitals clears the GATE T size floor",
+      "narration_text": "Validating the Backend Stage Pipeline. I'm Akshit, thanks for watching.",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title-restate outro card (OUTRO LAW) on OutroCTA, the Humanitarians AI outro named in fellows/SKILL.md; ClaudeTitleOutro is locked to @NikBearBrown (OUTRO-LOCK.md)."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Validating the Backend Stage Pipeline",
+            "handle": "@HUMANITARIANSAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-13T00:35:13.431938+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "actual_duration_s": 4.74,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 4.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:OutroCTA",
+        "at": "2026-12-12T19:40:18"
+      }
+    }
+  ]
+}

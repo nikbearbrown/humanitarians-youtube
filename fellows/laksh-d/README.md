@@ -1,5 +1,7 @@
 # Laksh D.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 - **Role:** Software Engineer
 - **Project:** Predictive Autoscaling with Reinforcement Learning
 - **Group:** RL Environment

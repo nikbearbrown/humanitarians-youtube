@@ -1,5 +1,7 @@
 # Aishwarya Patil
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Software Engineer, AI Systems
 
 **Project:** Mycroft

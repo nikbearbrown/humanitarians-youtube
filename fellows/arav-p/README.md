@@ -1,5 +1,7 @@
 # Arav Pandey
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** Volunteer AI Engineer, Humanitarians AI
 - **Project:** Iacon, "Any video to a Franka skill": human video to a simulated Franka Panda skill, run via the Optimus agent in ArkenOS
 - **Project lead:** Dhruv Patel

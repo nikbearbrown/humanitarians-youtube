@@ -16,3 +16,5 @@
 | **Total** | **22** | **10 Higgsfield + 12 Grokking** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-11-02-weekly-report-backfill/REPORT.md)

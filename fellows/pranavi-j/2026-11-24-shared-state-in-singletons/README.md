@@ -11,8 +11,8 @@ confirmed by direct source read, never a live bug report. See `FACTCHECK.md` and
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/SharedStateSingletons_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/SharedStateSingletons_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/SharedStateSingletons_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1cH-byk47zH7AIECnti9AeoTkh0xMVkfC)
+- Vertical (4K 9:16): `deliverables/vertical/SharedStateSingletons_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1phglygf36x-FyiFm5qXOC8G1-tjoSCND)
 
 This video teaches a reusable 3-question test — **Trace the Constructor / Name the Boundary /
 Watch for Silence** — for reasoning about shared mutable state in singletons: a singleton (one
