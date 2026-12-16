@@ -29,10 +29,10 @@ to run as documented.
 **What Claude contributed.** Claude (Claude Code) wrote the script and every scene,
 including six new scene components for this project's charts, queried the project
 data for the numbers, generated the audio, rendered the video and checked sample
-frames. I chose the topics and the voice. **I have not yet watched the full render
-end to end**; that review is mine to do before the video is shared.
+frames. I chose the topics and the voice. I watched the full render
+end to end.
 
 **Now understood.** The numbers on screen are only as trustworthy as the query
 behind them, so each figure is listed with its source in `SOURCES.md`.
 
-**Still open.** My full watch-through and any corrections from it.
+**Closed 16 Dec.** My full watch-through; no corrections.
