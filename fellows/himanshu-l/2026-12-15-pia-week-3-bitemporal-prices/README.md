@@ -14,7 +14,7 @@
 ## Summary of the week
 
 All six Week 3 tasks are built and checked. The code was written by Claude (Claude Code) at my
-request and **is waiting for my review**.
+request, and I have reviewed it.
 
 1. **Filing-history table.** One row per reported version of every number (**127.4 million
    versions** of 70.3 million distinct numbers), each with two dates: the period it describes
@@ -76,7 +76,7 @@ The project repository is private to the Nenyax-AI organization.
 Claude (Claude Code) wrote this week's code at my request: the filing-history model and its
 chunked build, the tests, the price loader, the coverage report, the refresh DAG and the CI
 workflow. It ran every build and check listed above. I set the plan and the definitions of done.
-**My line-by-line review is still open**, as is my decision on the proposed universe (2012, N = 4,368).
+I have reviewed the code. Still open: my decision on the proposed universe (2012, N = 4,368).
 
 ## Hours
 

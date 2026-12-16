@@ -22,13 +22,12 @@ refresh. I expected prices (a slow download) to be the risk.
 
 **What Claude contributed.** Claude (Claude Code) wrote all of the week's code, diagnosed the
 failures above, and ran the builds, tests and loads. I asked for it to finish the week before the
-17 Dec meeting. **I have not yet reviewed the code line by line.**
+17 Dec meeting. I reviewed the code before the meeting.
 
 **Now understood.** A history table needs a second date (when a version became known), and a
 test is only trusted after it has been seen to fail.
 
 **Still open.**
-- My review of the Week 3 code.
 - My decision on the sample start and universe size (proposal: 2012, N = 4,368).
-- The first CI run on GitHub (after I push).
+- (Closed 16 Dec: the first CI run on GitHub passed.)
 - Survivorship: prices exist only for firms listed today.

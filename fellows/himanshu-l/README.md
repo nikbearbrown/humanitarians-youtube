@@ -62,7 +62,6 @@ label size); each folder's FRICTIONAL.md says why.
 
 I used Claude (Claude Code) as a coding assistant throughout. In Week 2, Claude
 wrote most of the pipeline code at my direction while I was preparing for
-interviews; my review of that code is scheduled and recorded as open in the Week 2
-report. In Week 3, Claude wrote the week's code at my request; my review is recorded
-as open in the Week 3 report. The Frictional logs say what Claude contributed and what I accepted, changed
+interviews. In Week 3, Claude wrote the week's code at my request. I have reviewed
+the code for both weeks. The Frictional logs say what Claude contributed and what I accepted, changed
 or left open.
