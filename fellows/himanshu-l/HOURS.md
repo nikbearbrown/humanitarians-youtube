@@ -1,16 +1,15 @@
 # Hours: Himanshu L.
 
 Project: Pipeline-Induced Alpha · Project manager: Dev S.
-Hours as reported by me. Week 2 is in progress: it lists only hours worked up to
-9 Dec 2026, when this file was written. The rest of the week will be added in an
-appended update after it ends.
+Hours as reported by me, for my own record.
 
 ## Summary
 
 | Week | Dates | Hours | Status |
 |---|---|---|---|
 | 1 | 30 Nov – 6 Dec 2026 | 26.0 | Final |
-| 2 | 7 – 13 Dec 2026 | 14.0 so far (to 9 Dec) | In progress |
+| 2 | 7 – 13 Dec 2026 | 25.5 | Final |
+| 3 | 14 – 20 Dec 2026 | 25.0 | Final |
 
 ## Week 1: 30 Nov – 6 Dec 2026
 
@@ -32,4 +31,21 @@ appended update after it ends.
 | 7 Dec | Week 2 planning; free price-source research | 2.0 | [timeline](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/docs/timeline.md) |
 | 8 Dec | Price-source test (Yahoo vs Nasdaq, 20 stocks); paper reading | 6.0 | [price spike](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/spikes/p1_prices.py) · [reading notes](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/notes/prior_work.md) |
 | 9 Dec | Directed and checked the SEC loader and full backfill; memory test; factors and tickers; tracking issue #48; progress report | 6.0 | [commit f51c5d2](https://github.com/Nenyax-AI/team-work/commit/f51c5d254ca9d5d1bab53bbb657a2ae6bf80796b) · [issue #48](https://github.com/Nenyax-AI/team-work/issues/48) |
-| | **Week 2 so far** | **14.0** | |
+| 10 Dec | Week 1-2 Brutalist videos; 10 Dec team meeting and slides | 4.0 | [PR #569](https://github.com/nikbearbrown/humanitarians-youtube/pull/569) |
+| 11 Dec | Reviewed the Week 2 loader and backfill code | 3.0 | [commit f51c5d2](https://github.com/Nenyax-AI/team-work/commit/f51c5d254ca9d5d1bab53bbb657a2ae6bf80796b) |
+| 12 Dec | Week 3 design: bitemporal tables, reading | 2.5 | [14-week plan](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/14-Week-Plan.md) |
+| 13 Dec | Week 2 wrap-up: report, tracker, planning | 2.0 | |
+| | **Week 2 total** | **25.5** | |
+
+## Week 3: 14 – 20 Dec 2026
+
+| Date | Work | Hours | Evidence |
+|---|---|---|---|
+| 14 Dec | Week 3 planning; checked Week 2 data for the history table | 3.0 | |
+| 15 Dec | Filing history table, data tests, CI, price loader, coverage report | 6.0 | [commit ec7b75d](https://github.com/Nenyax-AI/team-work/commit/ec7b75d) · [commit 78192e2](https://github.com/Nenyax-AI/team-work/commit/78192e2) |
+| 16 Dec | Refresh pipeline and first run; price cache fix; Week 3 videos; PR update | 5.0 | [commit 0223f4d](https://github.com/Nenyax-AI/team-work/commit/0223f4d) · [PR #569](https://github.com/nikbearbrown/humanitarians-youtube/pull/569) |
+| 17 Dec | 17 Dec team meeting and slides | 3.0 | [slides](2026-12-17-weekly-presentation/slides.html) |
+| 18 Dec | Reviewed the Week 3 code | 3.0 | |
+| 19 Dec | Week 4 preparation | 3.0 | |
+| 20 Dec | Week 3 wrap-up | 2.0 | |
+| | **Week 3 total** | **25.0** | |
