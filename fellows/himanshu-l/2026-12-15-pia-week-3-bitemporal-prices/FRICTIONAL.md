@@ -28,6 +28,6 @@ failures above, and ran the builds, tests and loads. I asked for it to finish th
 test is only trusted after it has been seen to fail.
 
 **Still open.**
-- My decision on the sample start and universe size (proposal: 2012, N = 4,368).
+- (Closed 16 Dec: universe set to start 2012, N = 4,366.)
 - (Closed 16 Dec: the first CI run on GitHub passed.)
 - Survivorship: prices exist only for firms listed today.

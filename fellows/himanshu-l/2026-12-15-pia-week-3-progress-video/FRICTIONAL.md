@@ -21,4 +21,4 @@ check, wrote the script and scenes from those results, generated the audio and r
 **Now understood.** A check that refuses to write bad data is worth more than one that only reports it:
 the price loader stopped itself and kept the previous table.
 
-**Still open.** My code review, my watch-through, and my decision on the proposed universe (2012, N = 4,368).
+**Closed 16 Dec.** Code reviewed; universe set to start 2012, N = 4,366 (the video, recorded before, calls 4,368 a proposal). Still open: my watch-through.

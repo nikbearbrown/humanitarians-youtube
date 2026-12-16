@@ -29,8 +29,8 @@ request, and I have reviewed it.
    matched to SEC company IDs through the dated ticker list. The first full load failed its own
    check (five tickers with broken Yahoo adjustments); those are now dropped and listed.
 4. **Coverage report.** Firms with both filings and prices: 1,835 in 2011, 1,915 in 2012,
-   4,345 in 2026: above the plan's 500-firm risk line in every year. **Proposal for me to
-   confirm:** start the sample in 2012 with **N = 4,368 firms**.
+   4,345 in 2026: above the plan's 500-firm risk line in every year. **Decided (16 Dec):**
+   start the sample in 2012 with **N = 4,366 firms** (4,368 before the first refresh).
 5. **Weekly refresh.** One Airflow DAG downloads SEC's new data, adds new versions, refreshes
    tickers, prices and factors, rebuilds the dbt models and writes the coverage report. It is
    paused by default and stops itself once the data is frozen. Its first run (15 Dec) succeeded in 36 minutes and added 372,356 new versions from SEC's latest file. It also exposed a bug: a same-day price reload missed new tickers; that is fixed and tested.
@@ -50,7 +50,7 @@ The Week 3 commits are on my local branch and **not pushed yet**; the links belo
 | Filing-history model | [dbt/models/silver/silver_fact_versions.sql](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/dbt/models/silver/silver_fact_versions.sql) |
 | Golden and no-look-ahead tests | [dbt/tests/](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/dbt/tests) |
 | Price loader | [pipeline/prices.py](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/pipeline/prices.py) |
-| Coverage numbers and proposal | [docs/coverage.md](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/docs/coverage.md) |
+| Coverage numbers and universe decision | [docs/coverage.md](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/docs/coverage.md) |
 | Refresh DAG (first run in the runbook) | [dags/refresh_pia.py](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/dags/refresh_pia.py) |
 | CI workflow | [.github/workflows/pipeline-induced-alpha.yml](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/.github/workflows/pipeline-induced-alpha.yml) |
 | How to run each piece | [docs/RUNBOOK-week-3.md](https://github.com/Nenyax-AI/team-work/blob/pipeline-induced-alpha/projects/data-and-knowledge/pipeline-induced-alpha/docs/RUNBOOK-week-3.md) |
@@ -76,7 +76,7 @@ The project repository is private to the Nenyax-AI organization.
 Claude (Claude Code) wrote this week's code at my request: the filing-history model and its
 chunked build, the tests, the price loader, the coverage report, the refresh DAG and the CI
 workflow. It ran every build and check listed above. I set the plan and the definitions of done.
-I have reviewed the code. Still open: my decision on the proposed universe (2012, N = 4,368).
+I have reviewed the code and set the universe: start 2012, N = 4,366.
 
 ## Hours
 
