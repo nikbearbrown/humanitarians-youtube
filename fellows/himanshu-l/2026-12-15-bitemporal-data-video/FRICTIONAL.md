@@ -16,10 +16,10 @@ Weeks 1 and 2: script from the week's real data, Kokoro audio (Bella), Remotion 
 
 **What Claude contributed.** Claude (Claude Code) wrote the script and scenes, queried the silver
 table for every number, generated the audio, rendered the video and checked preview frames.
-I chose the weekly routine and the voice. **I have not yet watched the full render end to end**;
-that review is mine to do before the video is shared.
+I chose the weekly routine and the voice. I watched the full render end to end
+before it was uploaded.
 
 **Now understood.** A table with one date per number silently overwrites the history a backtest
 needs; the second clock (when a version was known) is what makes "as of" queries possible.
 
-**Still open.** My full watch-through and any corrections from it.
+**Closed 16 Dec.** My full watch-through; no corrections.

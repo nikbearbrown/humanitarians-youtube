@@ -16,9 +16,9 @@ the same routine as Weeks 1 and 2.
 
 **What Claude contributed.** Claude (Claude Code) wrote the week's code at my request, ran every
 check, wrote the script and scenes from those results, generated the audio and rendered the video.
-**I have not yet reviewed the week's code or watched the full render end to end**; both are mine to do.
+I reviewed the week's code and watched the full render end to end.
 
 **Now understood.** A check that refuses to write bad data is worth more than one that only reports it:
 the price loader stopped itself and kept the previous table.
 
-**Closed 16 Dec.** Code reviewed; universe set to start 2012, N = 4,366 (the video, recorded before, calls 4,368 a proposal). Still open: my watch-through.
+**Closed 16 Dec.** Code reviewed; universe set to start 2012, N = 4,366 (the video, recorded before, calls 4,368 a proposal). Watched end to end; no corrections.
