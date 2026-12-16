@@ -73,3 +73,49 @@ No finer activity-level or daily allocation was supplied, so none is inferred. T
 I confirmed the previously provisional Weeks 8–9 allocations as **18 progress/workflow + 12 STEM = 30 estimated hours per week**. Together they add 60 hours. The finalized Weeks 1–9 cumulative estimate is **137 progress/workflow + 110 STEM = 247 hours** (101 + 36; 86 + 24; 187 + 60). The historical Weeks 1–7 record remains 187 hours. Confirmation records my acceptance of these estimated allocations; it does not establish independently verified time records or organizational approval. These are estimates, not exact contemporaneous records. Both formats, contributor support, documentation and corrections are counted within each weekly estimate, not added separately.
 
 Arithmetic: **30 + 30 = 60; 187 + 60 = 247; 101 + 18 + 18 = 137; 86 + 12 + 12 = 110; 137 + 110 = 247**. Subtotal and breakdown tables describe the same hours, not additional work. These figures were supplied and confirmed as estimates by Deepa; no contemporaneous daily records were supplied. No hour measurements are inferred from render time, Git activity, video length or contributor counts. Production and redesign documentation extends beyond the reporting intervals; no precise work dates or extra hours are inferred. The earlier weekly reports retain their hours-pending checkpoints; this file records the later confirmed estimated allocations.
+
+## Weeks 10–11 — confirmation pending
+
+| Week | Progress / workflow work | Progress hrs | STEM topic | STEM hrs | Total |
+|---|---|---:|---|---:|---:|
+| Week 10 — Nov 9–15, 2026 (proposed estimate) | [Contributor reviews, YouTube metadata, weekly progress production and documentation](2026-11-22-week-10-contributor-video-reviews-and-youtube-publishing-preparation/README.md) | 19 | [The Metric That Changed Without Anyone Changing the Data](2026-11-22-week-10-the-metric-that-changed-without-anyone-changing-the-data/README.md) | 11 | 30 |
+| Week 11 — Nov 16–22, 2026 (proposed estimate) | [Contributor reviews, YouTube metadata, weekly progress production and documentation](2026-11-22-week-11-contributor-reviews-healthcare-ai-and-publishing-readiness/README.md) | 20 | [The Dashboard Was Green. The Business Was Losing Money.](2026-11-22-week-11-the-dashboard-was-green-the-business-was-losing-money/README.md) | 10 | 30 |
+| **Cumulative total (Weeks 1–11, including proposed estimates)** | | **176** | | **131** | **307** |
+
+Weeks 10–11 are approximate user-proposed estimates pending confirmation from Deepa, not independently verified timer records or exact daily timesheets. The historical Weeks 1–9 estimate remains **137 progress/workflow + 110 STEM = 247 hours**. Including the proposed allocations gives **176 progress/workflow + 131 STEM = 307 estimated hours**. Video duration, render time, two aspect ratios, contributor entries and documentation mentions are not additional hours. Historical provenance and confirmations above remain unchanged.
+
+## Week 10 estimated breakdown — November 9–15, 2026
+
+| Activity | Estimated hours |
+|---|---:|
+| Contributor video reviews and QC | 7 |
+| YouTube metadata/publishing preparation | 5 |
+| Weekly Progress video production | 4 |
+| GitHub documentation/reporting | 3 |
+| STEM research and technical preparation | 4 |
+| STEM AI video production | 7 |
+| **Total** | **30** |
+
+These approximate user-proposed allocations remain pending confirmation from Deepa. No exact contemporaneous daily records or independently verified time measurements are claimed. The allocation does not establish completed review stages where source evidence is missing. Actual production and validation dates remain November 22–23, separate from the reporting period.
+
+For continuity with the existing columns, reviews (7), metadata (5), progress production (4) and documentation (3) are grouped as progress/workflow: 19. Research (4) and STEM production (7) are grouped as STEM: 11. Arithmetic: 7 + 5 + 4 + 3 = 19; 4 + 7 = 11; 19 + 11 = 30. Both formats, rerenders, reviews, metadata, documentation and QC are included once within these allocations, not added separately.
+
+## Week 11 estimated breakdown — November 16–22, 2026
+
+| Activity | Estimated hours |
+|---|---:|
+| Contributor video reviews and QC | 8 |
+| YouTube metadata/publishing preparation | 5 |
+| Weekly Progress video production | 4 |
+| GitHub documentation/reporting | 3 |
+| STEM research and technical preparation | 4 |
+| STEM AI video production | 6 |
+| **Total** | **30** |
+
+These approximate user-proposed allocations remain pending confirmation from Deepa. No exact contemporaneous daily records or independently verified time measurements are claimed. The allocation does not establish completed review stages where source evidence is missing. Actual production and validation dates remain November 22–23, separate from the reporting period.
+
+For continuity with the existing columns, reviews (8), metadata (5), progress production (4) and documentation (3) are grouped as progress/workflow: 20. Research (4) and STEM production (6) are grouped as STEM: 10. Arithmetic: 8 + 5 + 4 + 3 = 20; 4 + 6 = 10; 20 + 10 = 30. Both formats, rerenders, reviews, metadata, documentation and QC are included once within these allocations, not added separately.
+
+Cumulative arithmetic: **137 + 19 + 20 = 176; 110 + 11 + 10 = 131; 30 + 30 = 60; 247 + 60 = 307; 176 + 131 = 307**. Historical subtotal rows and activity breakdowns are checkpoints for the same hours, not additional hours. The proposed Weeks 1–11 total remains subject to confirmation of the Weeks 10–11 allocations.
+
+**Subsequent hours confirmation:** Deepa confirmed the previously proposed estimates as recorded: Week 10 **19 progress/workflow + 11 STEM = 30 hours**; Week 11 **20 progress/workflow + 10 STEM = 30 hours**. The cumulative Weeks 1–11 estimate is **176 progress/workflow + 131 STEM = 307 hours**. This supersedes the hours-confirmation-pending checkpoint above; it does not establish exact time records, independent verification, completed contributor reviews, or human/team video approval.
