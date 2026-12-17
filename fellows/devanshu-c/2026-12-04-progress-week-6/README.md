@@ -39,7 +39,7 @@ The runs finished on 2026-12-13 (2,112 runs, all with integrity ok; the Z experi
 - T (timing): noise in rounds 4 to 6 costs less than the same noise in rounds 1 to 3 (0.77 against 0.47 of the exact checker's gain).
 - Z (scale): not concluded, because the larger learner leaves no room to learn on this testbed.
 
-The report (`X_REPORT.md`) and the independent check (`signoff_x.md`) are committed in my branch of the private team repository and go to review in a follow-up pull request. The earlier pull request, which carries the plan, the pre-registration and the analysis code, was merged on 2026-12-13.
+The report (`X_REPORT.md`) and the independent check (`signoff_x.md`) are committed in my branch of the private team repository and went to review in pull request #55, opened 2026-12-17. The earlier pull request, which carries the plan, the pre-registration and the analysis code, was merged on 2026-12-13.
 
 ## Evidence
 

@@ -18,6 +18,7 @@ Each dated folder is one week of work, Friday to Thursday. Weeks 1 to 5 are back
 - [2026-11-20-progress-week-4/](2026-11-20-progress-week-4/README.md): backfill, 2026-11-20 to 2026-11-26. Part 3 plan, W design audits, experiment S pilot, a matching defect found before any run.
 - [2026-11-27-progress-week-5/](2026-11-27-progress-week-5/README.md): backfill, 2026-11-27 to 2026-12-03. Experiment S frozen, run and analysed (verdict Refuted at the 0.20 level).
 - [2026-12-04-progress-week-6/](2026-12-04-progress-week-6/README.md): 2026-12-04 to 2026-12-10, written 2026-12-13. Part 4 frozen, run and analysed: experiments C, F and T have results, Z was not concluded. The Part 4 pull request was merged on 2026-12-13.
+- [2026-12-11-progress-week-7/](2026-12-11-progress-week-7/README.md): 2026-12-11 to 2026-12-17. Part 4 results analysed and independently checked (pull request #55); Part 5 designed, audited, frozen and running.
 - [2026-12-07-weekly-presentation/](2026-12-07-weekly-presentation/README.md): the weekly deck (`slides.html`) is not saved yet and will be added in a follow-up commit.
 
 ## Frictional note
