@@ -16,7 +16,8 @@
 | Week 3 **Backfilled** (written 12/05/2026) | Nov 19 – Nov 25, 2026 | 26 | Project approval, setup, simulator and first hypothesis test | [PR #29](https://github.com/Nenyax-AI/team-work/pull/29) · [PR #30](https://github.com/Nenyax-AI/team-work/pull/30) · [PR #33](https://github.com/Nenyax-AI/team-work/pull/33) |
 | Week 4 **Backfilled** (written 12/05/2026) | Nov 26 – Dec 2, 2026 | 20 | Noisy interventions | [Week 4 details](#week-4--nov-26--dec-2-2026) · [PR #40](https://github.com/Nenyax-AI/team-work/pull/40) |
 | Week 5 | Dec 3 – Dec 9, 2026 | 23 | Time budget and accuracy-vs-budget study | [Week 5 details](#week-5--dec-3--dec-9-2026) · [PR #41](https://github.com/Nenyax-AI/team-work/pull/41) |
-| **Total** | | **113** | | |
+| Week 6 | Dec 10 – Dec 16, 2026 | 22 | LLM agent loop, two conditions, anchoring metric and evaluation script | [Week 6 details](#week-6--dec-10--dec-16-2026) · [team-work PR #53](https://github.com/Nenyax-AI/team-work/pull/53) |
+| **Total** | | **135** | | |
 
 Related work: [AIOpsLab](https://arxiv.org/abs/2501.06706) · [Cloud-OpsBench](https://arxiv.org/abs/2603.00468). These benchmarks evaluate agents on root cause analysis; this project isolates whether intervening beats observing.
 
@@ -98,6 +99,23 @@ Related work: [AIOpsLab](https://arxiv.org/abs/2501.06706) · [Cloud-OpsBench](h
 - [Work log: 2026-12-05 entry](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/WORK_PROGRESS.md)
 - [PR #41: time budget, experimenter v2, accuracy-vs-budget sweep, 46 tests](https://github.com/Nenyax-AI/team-work/pull/41) (commit [e0f1a46](https://github.com/Nenyax-AI/team-work/commit/e0f1a462c582d502178080bf20753f95eabb3d78))
 - [results/budget_sweep.csv](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/budget_sweep.csv) · [results/accuracy_vs_budget.png](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/accuracy_vs_budget.png) · [results/tune_cutoffs.csv](https://github.com/Nenyax-AI/team-work/blob/main/projects/causal-science/intervene-to-debug/results/tune_cutoffs.csv)
+
+---
+
+## Week 6 · Dec 10 – Dec 16, 2026
+
+**Actual hours:** 22
+
+**Work done:**
+- Built an LLM agent loop (`agents/llm_agent.py`) with three tools: observe, intervene (restart) and submit_root_cause, using the same `agent(env, seed)` interface as the baselines. Each call carries the agent's current hypothesis. Settings: temperature 0, 25-step cap, one retry on an invalid reply; running out of budget counts as a failure.
+- Two experimental conditions: observe-only (intervene removed) vs observe+intervene.
+- Anchoring metric: first guess vs final answer, whether the agent revises after evidence against its suspect, and the anchoring rate (first guess wrong AND final answer = first guess).
+- Evaluation script (`experiments/llm_eval.py`): runs the LLM against log-reader, experimenter v1 and v2 on the same Week 5 held-out seeds, at budget 15 and with no limit; outputs a CSV, a chart and token counts.
+- Tests: 62 passing (16 new tests with a scripted FakeLLM, no network; all 46 earlier tests unchanged).
+- Next (Week 7): run the full evaluation with a local open-weights model and report LLM vs baselines and anchoring.
+
+**Evidence:**
+- [team-work PR #53: LLM agent loop, evaluation script, 62 tests](https://github.com/Nenyax-AI/team-work/pull/53) (commit [3b07bed](https://github.com/Nenyax-AI/team-work/commit/3b07bed)) (projects/causal-science/intervene-to-debug)
 
 ---
 
