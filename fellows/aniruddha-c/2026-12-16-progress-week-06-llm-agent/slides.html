@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 Progress Update: LLM Agent · Aniruddha C.</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#f4f1ea;color:#111;font-family:"Helvetica Neue",Arial,sans-serif}
+  .slide{display:none;height:100vh;padding:7vh 8vw;flex-direction:column;justify-content:center;border:10px solid #111}
+  .slide.active{display:flex}
+  .kicker{font:700 1.6vw/1 "Courier New",monospace;text-transform:uppercase;letter-spacing:.15em;margin-bottom:3vh}
+  h1{font-size:5vw;line-height:1.05;font-weight:900;text-transform:uppercase;margin-bottom:4vh}
+  h2{font-size:3.6vw;font-weight:900;text-transform:uppercase;margin-bottom:4vh;border-bottom:6px solid #111;padding-bottom:1.5vh}
+  p,li{font-size:2vw;line-height:1.45}
+  ul{list-style:none} li{padding:.8vh 0 .8vh 2.2vw;position:relative}
+  li::before{content:"\25A0";position:absolute;left:0;font-size:1.2vw;top:1.6vh}
+  code{font-family:"Courier New",monospace;background:#111;color:#f4f1ea;padding:0 .4vw}
+  .row{display:flex;gap:3vw;align-items:stretch}
+  .box{flex:1;border:5px solid #111;padding:2.5vh 2vw;background:#fff}
+  .box h3{font:900 2vw/1.2 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin-bottom:1.5vh}
+  .off{text-decoration:line-through;opacity:.45}
+  .flow{display:flex;align-items:center;gap:1.2vw;font:700 1.7vw/1.2 "Courier New",monospace;margin-top:3vh;flex-wrap:wrap}
+  .flow span{border:4px solid #111;padding:1.2vh 1vw;background:#fff}
+  .flow b{font-size:2.4vw}
+  .term{background:#111;color:#f4f1ea;font:700 2.2vw/1.6 "Courier New",monospace;padding:4vh 3vw}
+  .term .ok{color:#7CFC00;font-size:3.4vw}
+  .foot{position:fixed;bottom:2.5vh;left:0;right:0;text-align:center;font:700 1.1vw "Courier New",monospace}
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <div class="kicker">Humanitarians AI · Week 6 · Dec 10 – Dec 16, 2026 · 22 hours</div>
+  <h1>Intervene to Debug</h1>
+  <p>Do AI agents find the root cause of a system failure better by running experiments (restarts) than by only reading logs?</p>
+  <p style="margin-top:3vh;font-size:1.6vw">Aniruddha C. · PM: Shilpa V. · Supervisor: Dev S.</p>
+</section>
+
+<section class="slide">
+  <h2>What I built</h2>
+  <p>An LLM agent loop, <code>agents/llm_agent.py</code>, with the same <code>agent(env, seed)</code> interface as the baselines.</p>
+  <div class="flow">
+    <span>LLM + hypothesis</span><b>&rarr;</b>
+    <span>observe | intervene | submit_root_cause</span><b>&rarr;</b>
+    <span>environment</span><b>&#8634;</b>
+  </div>
+  <ul style="margin-top:3vh">
+    <li>Temperature 0 · 25-step cap · one retry on an invalid reply</li>
+    <li>Running out of budget counts as a failure</li>
+    <li><code>experiments/llm_eval.py</code>: LLM vs log-reader, experimenter v1 and v2 on the Week 5 held-out seeds, budget 15 and no limit</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Two conditions + anchoring</h2>
+  <div class="row">
+    <div class="box"><h3>Observe-only</h3><p>observe<br><span class="off">intervene</span><br>submit_root_cause</p></div>
+    <div class="box"><h3>Observe + intervene</h3><p>observe<br>intervene (restart)<br>submit_root_cause</p></div>
+  </div>
+  <div class="box" style="margin-top:3vh">
+    <h3>Anchoring</h3>
+    <p>First guess vs final answer · does it revise after evidence against its suspect?<br>
+    <b>Anchored</b> = first guess wrong AND final answer = first guess</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>Tests</h2>
+  <div class="term">
+    $ pytest<br>
+    <span class="ok">62 passed</span><br>
+    16 new · 46 earlier unchanged
+  </div>
+  <ul style="margin-top:3vh">
+    <li>Scripted FakeLLM: no network</li>
+    <li>Parsing · retry · observe-only tool restriction · budget-out · step cap · anchoring</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Next week (Week 7)</h2>
+  <ul>
+    <li>Run the full evaluation with a local open-weights model</li>
+    <li>Report LLM vs baselines</li>
+    <li>Report anchoring</li>
+  </ul>
+  <p style="margin-top:4vh;font-size:1.6vw">No LLM accuracy or anchoring results yet. @HumanitariansAI</p>
+</section>
+
+<div class="foot" id="foot"></div>
+<script>
+  const s=[...document.querySelectorAll('.slide')];let i=0;const f=document.getElementById('foot');
+  function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('active',k===i));f.textContent=(i+1)+' / '+s.length+'  ·  \u2190 \u2192 to navigate';}
+  document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);});
+  document.addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));
+  show(0);
+</script>
+</body>
+</html>
