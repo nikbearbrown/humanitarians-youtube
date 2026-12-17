@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "title": "From Prompt to Production: Agents with Mastra",
+    "slug": "from-prompt-to-production-mastra",
+    "topic": "Irreducibly Human",
+    "register": "Pragmatist",
+    "voice": "claude-hai",
+    "voice_kokoro": "af_bella",
+    "engine": "kokoro",
+    "palette": "humanitarians",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "channel": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "note": "STEM/AI framework video. Repo date folder: 2026-11-14. Sources: Mastra v1 docs read 2026-12-10 (agents/overview, agents/using-tools, reference/agents/generate, memory/overview, reference/memory/memory-class, workflows/overview, observability/tracing/overview, reference/observability/tracing/exporters/mastra-storage-exporter, reference/core/mastra-class); Mastra 1.0 announcement, Jan 20 2026. On-screen code per NARRATION.md.",
+    "total_estimated_duration_seconds": 181,
+    "estimate_basis": "2.59 words/s — measured af_bella rate across built Mycroft videos",
+    "build": {
+      "at": "2026-12-10T22:28:46",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00A",
+      "act": "INTRO",
+      "role_note": "presenter executive summary",
+      "narration_text": "Hi, I'm Aishwarya from the Humanitarians AI team. This video is about what changes when a single call to a language model becomes a production agent, and how Mastra, a TypeScript framework, handles each of those changes.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "",
+            "topic": "Irreducibly Human",
+            "segment": "From Prompt to Production: Agents with Mastra",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "Hi, I'm Aishwarya",
+            "runningText": "from the Humanitarians AI team",
+            "output": [
+              "What changes when one model call becomes a production agent,",
+              "and how Mastra handles each change in TypeScript."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00A.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "audio_file": "mp3/beat-B00A.mp3",
+      "actual_duration_s": 14.74,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00A.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW",
+      "narration_text": "A raw model call is one function: text in, text out. That's enough for a demo. Then real users arrive. They ask it to look things up and do things. They come back tomorrow and expect it to remember. They need multi-step jobs done in the right order. And when something breaks, you need to see what happened. Each of those is a layer the raw call doesn't have.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "",
+            "topic": "Irreducibly Human",
+            "segment": "From Prompt to Production: Agents with Mastra",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "One model call:",
+            "runningText": "text in, text out…",
+            "output": [
+              "real users want it to: act · remember · follow steps · be debuggable",
+              "the raw call has none of these layers"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 27,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 21.46,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "METHOD",
+      "role_note": "Agent: id, name, instructions, 'provider/model'; generate returns text + toolCalls + usage; Mastra 1.0 Jan 2026",
+      "narration_text": "Method: build the layers one at a time. Mastra reached version 1.0 in January 2026. Its starting point is an Agent: an id, a name, instructions, and a model, written as a provider and model name. Calling generate returns the text, and also the tool calls it made and the tokens it used. So far, that's still the raw call, with a name.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "visual_intent": "Left: a code card with the Agent snippet from NARRATION.md (new Agent({ id, name, instructions, model: 'anthropic/claude-sonnet-5-5' }), then supportAgent.generate). Right: a small core box 'model call' that gains a name label; generate's result fans out into three chips: text, toolCalls, usage. Kicker: 'Mastra 1.0 · January 2026'.",
+        "manim": {
+          "scene_class": "B01_TheAgent",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 24,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 23.47,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_TheAgent",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "METHOD",
+      "role_note": "Tools: createTool id/description/Zod in+out schemas/execute; model chooses by description+schema; attached by name",
+      "narration_text": "A model can't check an order status on its own. A tool lets it. In Mastra, you define one with createTool: an id, a description, input and output schemas written with Zod, and an execute function. The model reads the description and schema to decide when to call it, and your code does the work. You attach tools to the agent by name.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "visual_intent": "Code card with the createTool snippet (order-status, Zod schemas, execute). Diagram: model reads description + schema, arrow to 'execute' labelled 'your code', status returns to the model. Final line highlights 'tools: { orderStatus }'. lookupStatus labelled 'your code'.",
+        "manim": {
+          "scene_class": "B02_Tools",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 24,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 21.23,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim:B02_Tools",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "METHOD",
+      "role_note": "Memory on agent, storage on Mastra (LibSQL); resource+thread per call; history default + working/semantic/observational",
+      "narration_text": "Each model call starts from nothing. Memory fixes that. You give the agent a Memory object, and give Mastra a storage backend, like a LibSQL database. Then each call names a resource, usually the user, and a thread, the conversation. Mastra keeps the message history by default, and can add working memory, semantic recall of older messages, and what it calls observational memory.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "visual_intent": "Code card with Memory, LibSQLStore and the generate call with resource/thread. Diagram: a stack of past messages in a 'thread: order-1042' box inside 'resource: user-123', feeding the next call. Four chips: message history (default), working memory, semantic recall, observational memory.",
+        "manim": {
+          "scene_class": "B03_Memory",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 24,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 24.55,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim:B03_Memory",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "METHOD",
+      "role_note": "Workflows: createStep, createWorkflow .then .commit; createRun + run.start; agent can be a step",
+      "narration_text": "Some jobs shouldn't be left to the model's judgment. A refund should check the order before it pays anything. A workflow fixes the order. Each step is created with createStep, with its own input and output schemas. createWorkflow chains them with then, and commit seals the chain. You start a run with createRun, then run.start with the input. An agent can be a step too.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "visual_intent": "Code card with createStep / createWorkflow(...).then(checkOrder).then(issueRefund).commit() and createRun/run.start. Diagram: two step boxes joined by an arrow, check order -> issue refund, sealed with a 'commit' tag; a third box shows 'an agent can be a step'. issueRefund labelled 'your code'.",
+        "manim": {
+          "scene_class": "B04_Workflows",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 25,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 22.7,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_Workflows",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "METHOD",
+      "role_note": "Observability: nested traces of agent/model/tool/memory/workflow; configured on Mastra with agents+workflows; Studio or external, OTel-compatible",
+      "narration_text": "When an agent gives a wrong answer, you need to know why. Mastra's observability package records traces: agent runs, model calls, tool executions, memory operations and every workflow step, nested inside each other. You switch it on in the Mastra config, where you also register your agents and workflows. Traces show up in Mastra Studio, or go to external platforms, including OpenTelemetry-compatible ones.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "visual_intent": "Code card with new Mastra({ agents, workflows, storage, observability: new Observability({...MastraStorageExporter()}) }). Diagram: a nested trace tree (agent run > model call, tool: order-status, memory; workflow > step check-order, step issue-refund) with bars. Destinations: 'Mastra Studio' and 'OpenTelemetry-compatible platforms'.",
+        "manim": {
+          "scene_class": "B05_Observability",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 24,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 26.28,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim:B05_Observability",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "NEXT STEPS",
+      "role_note": "HANDOFF LAW",
+      "narration_text": "Your turn. Take one model call you already have. Write down which of the four it needs first: a tool, memory, a fixed workflow, or a trace. Then build only that layer, and see what changes.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"look at this model call and tell me which layer it needs first: a tool, memory, a fixed workflow, or a trace. Then help me build only that layer in Mastra\"",
+            "topic": "Irreducibly Human",
+            "segment": "From Prompt to Production: Agents with Mastra",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "Your turn.",
+            "runningText": "pick one layer…"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 14,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 12.14,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T22:28:46"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW",
+      "narration_text": "From Prompt to Production: Agents with Mastra. Built with Claude, for Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "From Prompt to Production: Agents with Mastra",
+            "handle": "@HumanitariansAI",
+            "subline": "one layer at a time"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 5.89,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T22:28:46"
+      }
+    }
+  ]
+}

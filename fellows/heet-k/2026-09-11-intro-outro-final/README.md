@@ -1,7 +1,8 @@
 # Intro and outro — both professor-confirmed final
 
 - **Week:** 7–13 Sep 2026 (Week 15)
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Clafacio L.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Clafacio L.](../../clafacio-l/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Drive (renders):** https://drive.google.com/drive/folders/1yKVBYPyQgFm5b8YU5RWBivLH2E-KP4Hy
   (`medhavy Outros/`, 11 Sep)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
@@ -33,7 +34,7 @@ Note that "confirmed final" here means the *design* was confirmed. Delivery in
 the concrete formats the channel actually uses came the following week, and is
 recorded separately rather than folded into this confirmation.
 
-## Evidence gaps
+## Notes
 
 - **No source committed.** Renders only, in Drive.
 - **Confirmation form.** The professor's finalization is reported by the

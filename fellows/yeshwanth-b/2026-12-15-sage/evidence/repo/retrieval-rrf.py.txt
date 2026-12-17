@@ -1,0 +1,16 @@
+
+    def top(self, query: str, n: int) -> List[Tuple[int, float]]:
+        return sorted(self.scores(query).items(), key=lambda x: (-x[1], x[0]))[:n]
+
+
+def rrf(rankings: Sequence[Sequence[int]], k: int = RRF_K) -> List[Tuple[int, float]]:
+    """Reciprocal Rank Fusion: score(d) = sum over rankings of 1 / (k + rank of d)."""
+    score: Dict[int, float] = defaultdict(float)
+    for ranking in rankings:
+        for rank, i in enumerate(ranking, start=1):
+            score[i] += 1.0 / (k + rank)
+    return sorted(score.items(), key=lambda x: (-x[1], x[0]))
+
+
+# ── v1 query expansion and contact handling (kept for the "v1" preset) ───────
+

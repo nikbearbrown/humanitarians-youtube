@@ -1,0 +1,41 @@
+=== H1 gate comparison — live query against mycroft_intelligence, localhost:5431 ===
+Run 2026-12-02, this video-build session, read-only (SELECT only, no writes).
+
+--- total rows ---
+   411
+
+--- old gate: urgency_score > 6 ---
+   119
+
+--- new gate: impact_level IN ('Critical','High') ---
+   131
+
+--- newly included (new gate passes, old gate doesn't) ---
+    12
+
+--- newly excluded (old gate passes, new gate doesn't) ---
+     0
+
+--- the 12 newly-included rows ---
+  id  | impact_level | urgency_score |                                    title                                    
+------+--------------+---------------+-----------------------------------------------------------------------------
+  112 | High         |             6 | Sunshine Act Meetings; Open Commission Meeting Thursday, June 25, 2026
+  338 | High         |             5 | Hedge Clauses in Focus: The SEC Charges an Investment Adviser with Four Adv
+  347 | High         |             5 | SEC News Roundup: Private Funds Rule Compliance Date Set, Nine Investment A
+  483 | High         |             5 | FINRA Expels BD Over Reg BI Violations - ThinkAdvisor
+  555 | High         |             5 | Order Providing Exemptive Relief To Facilitate Listing of Cash-Settled Futu
+ 1008 | High         |             5 | Order Under Section 36 of the Securities Exchange Act of 1934 (the “Exchang
+  115 | Critical     |             6 | Request for Comment on the Extension of Standard Futures Contracts to 24/7 
+  153 | Critical     |             5 |   SEC Charges 21 Individuals With Alleged Wide-Reaching Insider Trading Sch
+  322 | Critical     |             6 | Illinois investment advisor indicted in $4M Ponzi fraud scheme - Investment
+  326 | Critical     |             6 | SEC charges unregistered advisor with fraud over fake credentials, false AI
+  356 | Critical     |             6 | SEC Scorches New Mexico Investment Advisers for Allegedly Defrauding Elderl
+  364 | Critical     |             6 | Requirement To Identify All Real Parties in Interest to a Third Party Reque
+(12 rows)
+
+
+Note: llm_downgrade is NOT a column on regulatory_feeds (confirmed via \d regulatory_feeds)
+— it is computed upstream at runtime by an LLM node in the n8n workflow, not persisted to the DB.
+It is ANDed identically into both the old and new gate (combineOperation: "all"), so it cancels
+out of this delta; the 119/131/12/0 comparison above is taken directly over urgency_score and
+impact_level alone, which is what the gate's severity condition actually differs on.

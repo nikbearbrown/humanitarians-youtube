@@ -1,0 +1,43 @@
+Real local demo -- multihead_disagreement_demo.py
+Total toy items: 20 (14 ordinary + 6 constructed edge-case)
+
+id   score     level  old_gate(>6)  new_gate(Crit/High)  text
+----------------------------------------------------------------------------------------------------
+o01      5       Low         False                False  Routine quarterly filing update, no action required.
+o02      5       Low         False                False  CFTC margin rule update affecting clearing members.
+o03      5       Low         False                False  Standard advisory bulletin on reporting deadlines.
+o04     10  Critical          True                 True  SEC charged a broker with fraud and manipulation in 
+o05      5       Low         False                False  Minor compliance reminder, administrative notice onl
+o06      5       Low         False                False  FINRA routine exam notice, no violations found.
+o07     10  Critical          True                 True  Company charged with fraud; lawsuit filed in federal
+o08      5       Low         False                False  Scheduled maintenance notice for filing portal.
+o09     10  Critical          True                 True  Advisor charged with manipulation and fraud, lawsuit
+o10      5       Low         False                False  Public comment period opened on a proposed technical
+o11      5       Low         False                False  Routine license renewal notice, no issues identified
+o12     10  Critical          True                 True  Firm charged with fraud; manipulation lawsuit also f
+o13      5       Low         False                False  Non-substantive correction to a previously filed not
+o14      5       Low         False                False  Standard annual disclosure reminder, no deficiencies
+e01      5  Critical         False                 True  SEC charges 21 individuals in a wide-reaching inside
+e02      5  Critical         False                 True  Investment advisor indicted in a multi-million dolla
+e03      5      High         False                 True  SEC scorches advisers for allegedly misleading elder
+e04      5  Critical         False                 True  Unregistered advisor implicated in an insider tradin
+e05      5  Critical         False                 True  Regulators scorches a firm over an alleged insider t
+e06      5  Critical         False                 True  Advisor indicted: Ponzi scheme and insider trading s
+
+======================================================================
+  SUMMARY
+======================================================================
+Items where old gate (urgency_score > 6) and new gate (impact_level in Critical/High) AGREE: 14 / 20
+Items where the signals DISAGREE (old gate says no, new gate says yes -- 'newly included'): 6
+  - [e01] score=5 (gate: NO) level=Critical (gate: YES) -- SEC charges 21 individuals in a wide-reaching insider trading scheme.
+  - [e02] score=5 (gate: NO) level=Critical (gate: YES) -- Investment advisor indicted in a multi-million dollar Ponzi scheme.
+  - [e03] score=5 (gate: NO) level=High (gate: YES) -- SEC scorches advisers for allegedly misleading elderly clients in a scheme.
+  - [e04] score=5 (gate: NO) level=Critical (gate: YES) -- Unregistered advisor implicated in an insider trading and Ponzi scheme.
+  - [e05] score=5 (gate: NO) level=Critical (gate: YES) -- Regulators scorches a firm over an alleged insider trading scheme.
+  - [e06] score=5 (gate: NO) level=Critical (gate: YES) -- Advisor indicted: Ponzi scheme and insider trading scheme alleged.
+Items where old gate said yes but new gate says no ('newly excluded'): 0
+
+Agreement rate across the whole toy set: 70% (14/20) -- the two signals are 'usually correlated.'
+But on the 6 constructed edge-case items (same two independent functions, no special-casing), 6 of 6 are scored Critical/High by impact_level while staying at or under the numeric gate's threshold -- a numeric-only gate would have silently dropped every one of them, with zero error raised.
+
+All assertions passed: the two signals agree on every ordinary item, and diverge on every constructed edge-case item -- divergence only shows up on the edge cases that matter most, exactly as the premise describes.

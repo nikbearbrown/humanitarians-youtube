@@ -3,6 +3,7 @@
 - **Role:** Technical Lead
 - **Supervisor:** Nik Bear Brown
 - **Agreement period:** 1 Aug — 31 Oct
+- **Agreement end date (per Fellows roster):** February 18, 2027
 - **GitHub:** [@RishabhHM](https://github.com/RishabhHM)
 - **Drive (all weeks):** https://drive.google.com/drive/folders/1T7BaNfXxid7w38P0RiMq-5RKPZWBqHSo
 

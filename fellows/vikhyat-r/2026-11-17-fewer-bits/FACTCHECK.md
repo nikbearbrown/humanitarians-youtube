@@ -1,0 +1,29 @@
+# FACTCHECK.md — hai-fewer-bits
+
+## Source-check limitation
+
+The user explicitly waived source verification on 2026-11-17 and asked production to proceed. This is a source ledger, **not a claim that every assertion was independently verified**. Production, layout, timing, transcription, and native-4K gates remain required at their original strictness. No verification result is inferred from the waiver.
+
+Primary source / version: Jacob, Kligys, Chen, Zhu, Tang, Howard, Adam & Kalenichenko, *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference*, CVPR (2018), pp. 2704–2713. https://openaccess.thecvf.com/content_cvpr_2018/papers/Jacob_Quantization_and_Training_CVPR_2018_paper.pdf
+
+| Beat | Narration and screen claims | Status | Source location |
+|---|---|---|---|
+| B00 | Neural networks store numbers. Can those numbers take less space? In twenty eighteen, Jacob and colleagues explored this tradeoff for mobile vision models. Screen: Composer: why use fewer bits inside a neural network? | SOURCE-BASED; independent verification waived | pp. 2704–2705, abstract and contributions |
+| B01 | Start with a weight in thirty-two bits. Use eight bits: its payload takes one quarter of the space. That is arithmetic, not measured file size. Screen: Less space per value · 32 bits per weight · 8 bits per weight · ¼ of the value payload | SOURCE-BASED; independent verification waived | pp. 2704–2706, §2.1; arithmetic 8/32 = 1/4 of a value’s payload, excluding metadata/biases |
+| B02 | Fewer bits mean fewer codes. Nearby values share a code, losing precision. Think of replacing a fine ruler with a coarser set of marked steps. Screen: A coarser ruler · many possible values · nearby values share a code · coarser steps | SOURCE-BASED; independent verification waived | pp. 2706, 2708, §§2.1, 3 |
+| B03 | The paper writes a mapping. Subtract the zero point from the code, then multiply by the scale to recover the real value. The zero point makes real zero representable. Screen: The mapping · real value ↔ code · S: size of each step · Z: code for real zero | SOURCE-BASED; independent verification waived | p. 2706, equation (1): r = S(q − Z) |
+| B04 | The researchers quantize weights and activations, intermediate values in the network. Inference uses integer arithmetic, taking advantage of fast integer circuits on suitable processors. Screen: More than storage · weights · activations · integer computation | SOURCE-BASED; independent verification waived | pp. 2705–2707, §§2.1–2.4 |
+| B05 | Not every number becomes eight bits. Products accumulate in thirty-two-bit integers; biases also use thirty-two bits. Wider quantities help preserve accuracy. Screen: Not everything is eight · 8-bit weights and activations · 32-bit accumulator · 32-bit biases | SOURCE-BASED; independent verification waived | p. 2707, §2.4, equation (10) |
+| B06 | Simply rounding can damage accuracy. The paper simulates quantization during training. Its floating-point forward pass includes rounding behavior. Screen: Train for the rounding · rounding changes values · simulate during training · learn with rounding present | SOURCE-BASED; independent verification waived | pp. 2707–2708, §3 and Figure 1.1b |
+| B07 | Here is one measured case: their modified MobileNet object detector, at half width, on the COCO task. On a Snapdragon eight thirty-five big core, single-threaded latency fell from one hundred twenty-one to sixty-one milliseconds. Screen: One measured case · MobileNet SSD DM 50% · COCO · Snapdragon 835 big · 1 thread · 121 → 61 ms float → 8-bit | SOURCE-BASED; independent verification waived | pp. 2710–2711, §4.2.2 and Table 4.4: DM 50%, modified MobileNet SSD, COCO object detection, Snapdragon 835 big core, single thread; floats 121 ms, 8 bits 61 ms |
+| B08 | For that detector, average precision moved from sixteen point seven to sixteen point six. That does not establish the cost for every network. Screen: The accuracy cost · same detector same COCO task · mAP 16.7 → 16.6 · one experiment not every model | SOURCE-BASED; independent verification waived | p. 2711, same Table 4.4 row pair: mAP 16.7 and 16.6; same model/task/hardware context as B07. Accuracy is the task evaluation, not hardware-specific arithmetic |
+| B09 | The paper stresses hardware matters. A processor optimized for floating point may show a smaller gain. These are not universal speed guarantees. Screen: Hardware changes it · hardware matters · integer versus floating point · measure on your target | SOURCE-BASED; independent verification waived | p. 2710, §4.2.1: smaller latency reduction on Snapdragon 821 due to floating-point optimization |
+| B10 | The takeaway: a tradeoff. Fewer bits can reduce storage and improve inference efficiency. Check model, task, hardware, and accuracy together. Screen: Measure both sides · smaller value representations · measure inference speed · check accuracy on the task | SOURCE-BASED; independent verification waived | p. 2711, §5; editorial summary |
+
+## Drawings, scope, and cuts
+
+All graphics are original Manim drawings. Concept diagrams are labelled illustrative. The quantization benchmark values are a redraw from Table 4.4, not copied figures. No generative images/video or external paper figures are used. B11 contains only the title, channel handle and voice disclosure.
+
+No cow-on-a-beach, clinical, or language example is used. The shortcut reel uses the review authors’ own toy experiment, rather than attributing another study’s result to the review. No experimental accuracy percentages are used there. No verbatim long quotations are used.
+
+No energy or data-center claim is made. The storage ratio is explicitly arithmetic per value, not a measured whole-file ratio. Latency and accuracy claims use one matched Table 4.4 row pair and retain model/task/hardware scope. Do not describe these as universal speedups.

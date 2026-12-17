@@ -1,7 +1,8 @@
 # Medhavy brand intro — logo reel and ident
 
 - **Week:** 17–30 Aug 2026
-- **Project:** Medhavy · **Role:** AI Software Engineer · **PM:** Clafacio L.
+- **Project:** Medhavy · **Role:** AI Software Engineer · **Project Manager:** [Clafacio L.](../../clafacio-l/)
+- **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Drive (renders):** https://drive.google.com/drive/folders/1fZCmWm_aQgs1epDGp085T5Ucs0VcK7XK (`Intros/`)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Status:** first-pass intro set. Professor-confirmed final in Week 14 — see

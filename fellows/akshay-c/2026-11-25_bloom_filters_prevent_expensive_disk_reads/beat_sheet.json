@@ -1,0 +1,316 @@
+{
+  "metadata": {
+    "title": "How Bloom Filters Prevent Expensive Disk Reads",
+    "slug": "how-bloom-filters-prevent-expensive-disk-reads",
+    "topic": "Irreducibly Human",
+    "register": "Teardown-warm",
+    "audience": "backend engineers, software engineers, technical learners",
+    "brand": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "creator": "Akshay Chavan",
+    "engine": "kokoro",
+    "palette": "claude",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "voice_kokoro": "am_onyx",
+    "voice_policy": "fellow-selected",
+    "voice_approval": "PENDING_REVIEW",
+    "aspect_ratio": "16:9",
+    "source_resolution": "3840x2160",
+    "delivery_resolution": "3840x2160",
+    "youtube_required_min_height": 2160,
+    "fps": 24,
+    "total_estimated_duration_seconds": 75,
+    "build": {
+      "at": "2026-11-25T22:10:48",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'un-annotated' \u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u009d COLD OPEN LAW wants ClaudeComposerAsk"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "PROBLEM",
+      "narration_text": "When a database receives a query for a key that does not exist, standard storage engines suffer severe penalties. The engine must scan in-memory indexes and perform expensive random disk seeks across SSTables just to confirm the key is missing.",
+      "visual_intent": "Random disk seek bottleneck: queries for missing keys causing wasted disk reads and I/O thrashing.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B00_RandomDiskSeekBottleneck",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B00.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Single database query flow showing costly random disk seek penalties."
+      },
+      "actual_duration_s": 14.91,
+      "render_duration_s": 14.916666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CONCEPT",
+      "narration_text": "A Bloom filter solves this with an ultra-compact probabilistic data structure stored entirely in memory. It delivers an immediate verdict on set membership: an element is either definitely not in the set, or it might be in the set.",
+      "visual_intent": "Bloom filter concept: memory gatekeeper evaluating set membership ahead of persistent storage.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B01_BloomFilterConcept",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B01.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Architectural gatekeeper diagram separating in-memory filter from physical storage."
+      },
+      "actual_duration_s": 13.44,
+      "render_duration_s": 13.458333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "HASH_MAPPING",
+      "narration_text": "When inserting an element, the key is fed into k independent uniform hash functions. Each hash function computes an integer value that maps the key to a specific index in a fixed-size bit array.",
+      "visual_intent": "Multi-hash function mapping: single key splitting across k independent hash functions.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B02_MultiHashFunctionMapping",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B02.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Mathematical hashing pipeline projecting key across independent hash blocks."
+      },
+      "actual_duration_s": 11.48,
+      "render_duration_s": 11.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "BIT_ARRAY",
+      "narration_text": "The filter starts as a dense array of bits initialized to zero. For every computed hash value, the corresponding bit is set to one. Multiple keys share the same bit array without storing raw keys or consuming pointer overhead.",
+      "visual_intent": "Bit array representation: toggling bit array slots to 1 across multiple inserted keys.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B03_BitArrayRepresentation",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B03.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Clean bit array visualization with highlighted slots and zero pointer overhead."
+      },
+      "actual_duration_s": 13.25,
+      "render_duration_s": 13.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "DEFINITE_NEGATIVE",
+      "narration_text": "During a read query, the incoming key is hashed using the exact same functions. If even a single bit position contains a zero, the key is mathematically guaranteed to be absent. The database aborts the lookup with zero disk reads.",
+      "visual_intent": "Definite negative lookup: zero bit detected, instantly terminating query with 0 disk I/O.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B04_DefiniteNegativeZeroDiskIO",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B04.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Fast rejection path stopping query at the in-memory bit array with zero disk I/O."
+      },
+      "actual_duration_s": 13.89,
+      "render_duration_s": 13.916666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FALSE_POSITIVES",
+      "narration_text": "If all inspected bits are one, the key might be present. However, because different keys can set overlapping bits, hash collisions can produce a false positive. Bloom filters never produce false negatives, only controlled false positives.",
+      "visual_intent": "False positive tradeoff: collision overlap where absent key hits bits set by other elements.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B05_FalsePositiveTradeoff",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B05.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Side-by-side comparison of true negatives versus probabilistic false positive collisions."
+      },
+      "actual_duration_s": 13.27,
+      "render_duration_s": 13.291666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "OPTIMAL_TUNING",
+      "narration_text": "The false positive rate is mathematically tunable based on bit allocation. Allocating just ten bits per key with seven hash functions achieves a one percent false positive rate, compressing a million keys into just over one megabyte of RAM.",
+      "visual_intent": "Optimal tuning: memory footprint versus error rate curve and bit-to-key ratios.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B06_OptimalSizingRatio",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B06.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Mathematical formula and tuning metrics matrix showing 10 bits per item."
+      },
+      "actual_duration_s": 14.7,
+      "render_duration_s": 14.708333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PRODUCTION_LSM",
+      "narration_text": "In high-throughput storage engines like RocksDB, Apache Cassandra, and Google BigTable, every on-disk SSTable is fronted by an in-memory Bloom filter. Over ninety-nine percent of non-existent key lookups are discarded before touching disk.",
+      "visual_intent": "Full production LSM storage architecture: in-memory filters guarding tiered SSTable files.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B07_LSMTreeProductionArchitecture",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B07.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Production LSM-tree storage architecture showing in-memory filters shielding SSTables."
+      },
+      "actual_duration_s": 14.81,
+      "render_duration_s": 14.833333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-25T22:10:48"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "For more deep dives into high-performance distributed systems, subscribe to Humanitarians AI.",
+      "visual_intent": "Branded Humanitarians AI closing card.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "How Bloom Filters Prevent Expensive Disk Reads",
+            "handle": "@HumanitariansAI",
+            "subline": "with Akshay Chavan | Distributed Systems"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-11-26T05:48:16.385987+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "audio_file": "mp3/beat-B08.mp3",
+      "qc": {
+        "full_bleed": true
+      },
+      "actual_duration_s": 6.14,
+      "render_duration_s": 6.166666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-25T22:10:48"
+      }
+    }
+  ]
+}
