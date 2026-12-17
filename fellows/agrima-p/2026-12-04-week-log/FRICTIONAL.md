@@ -39,6 +39,8 @@ Agrima reports a Substack article, "Should a Brand Say Made With AI?", and two B
 
 All four video files are under 100 MB and are committed here. No file over 100 MB was left out.
 
+Code and paperwork for the two videos (beat sheets, scenes, fact checks, Frictional logs), each labelled as a backfill for this week: [`../2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/`](../2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/) and [`../2026-12-17-backfill-nov-30-dec-4-weekly-recap/`](../2026-12-17-backfill-nov-30-dec-4-weekly-recap/). These links work once both pull requests are merged.
+
 ## What I can and cannot show
 
 - **Can show:** the article link above (as supplied by Agrima; not opened or checked by Claude) and the four video files.
