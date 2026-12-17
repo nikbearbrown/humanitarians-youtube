@@ -2,7 +2,7 @@
 
 ECIS (Earnings Call Intelligence Signals) is a financial intelligence system that transforms raw earnings call transcripts into structured, confidence-scored guidance signals, and then holds itself accountable by grading every prediction against real market outcomes.
 
-**Period:** June 29 – December 05, 2026 (Weeks 1–23)
+**Period:** June 29 – December 19, 2026 (Weeks 1–25)
 
 **Project:** [Mycroft — ECIS](https://github.com/nikbearbrown/mycroft/tree/main/projects/ecis)
 
