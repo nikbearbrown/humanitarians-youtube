@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline-Induced Alpha: Week 3 update (Himanshu L., 17 Dec 2026)</title>
+<style>
+  :root { --bg:#faf9f5; --fg:#1f1e1d; --muted:#6b6a65; --accent:#2f6f4f; --warn:#a15c07; --line:#e3e1d9; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .slide { display:none; position:absolute; inset:0; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.on { display:flex; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:clamp(28px,5vw,56px); margin:0 0 2vh; line-height:1.1; }
+  h2 { font-family: Georgia, serif; font-weight:400; font-size:clamp(22px,3.4vw,40px); margin:0 0 3vh; }
+  p, li { font-size:clamp(16px,1.9vw,24px); line-height:1.45; }
+  ul { margin:0; padding-left:1.2em; } li { margin:.45em 0; }
+  .muted { color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2vw; margin-top:2vh; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:2.5vh 1.6vw; background:#fff; }
+  .kpi b { display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(26px,3.6vw,46px); font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:clamp(13px,1.3vw,17px); }
+  table { border-collapse:collapse; font-size:clamp(14px,1.6vw,20px); margin-top:1vh; }
+  td, th { border-bottom:1px solid var(--line); padding:.5em .9em; text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  .ok { color:var(--accent); } .warn { color:var(--warn); }
+  a { color:var(--accent); }
+  .nav { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:14px; user-select:none; }
+  .nav button { background:none; border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; color:var(--fg); }
+  .bars td.b { width:50%; } .bar { height:14px; background:#3d3a2e; border-radius:2px; } .bar.hl { background:#c2603e; }
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <p class="muted">Weekly team meeting · 17 December 2026</p>
+  <h1>Pipeline-Induced Alpha<br>Week 3 of 14</h1>
+  <p>Himanshu L. · Project manager: Dev S.</p>
+  <p class="muted">RL trading agents (trader, risk manager, hedger) learning on point-in-time SEC data and free daily prices.</p>
+</section>
+
+<section class="slide">
+  <h2>Where things stand</h2>
+  <div class="kpis">
+    <div class="kpi"><b>23 / 23</b><span>Week 1–3 tasks built</span></div>
+    <div class="kpi"><b>127.4 M</b><span>filed versions, each with two dates</span></div>
+    <div class="kpi"><b>16.6 M</b><span>daily prices, 7,353 stocks, 2010–2026</span></div>
+    <div class="kpi"><b>4,366</b><span>firms with filings and prices (decided)</span></div>
+  </div>
+  <p class="muted">Week 3 code written with Claude Code at my request; my review is open.</p>
+</section>
+
+<section class="slide">
+  <h2>Two clocks per number</h2>
+  <ul>
+    <li><b>Valid time:</b> the period the number describes.</li>
+    <li><b>Transaction time:</b> when a filing made this version public, until the next one replaced it.</li>
+    <li>Apple FY2008 net income: $4.834 B filed 27 Oct 2009; restated to $6.119 B on 25 Jan 2010 (10-K/A).</li>
+    <li>3.78 M versions changed a number, at 15,621 companies. A one-date table would silently keep only the last.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Tests that have been seen to fail</h2>
+  <table>
+    <tr><th>Test</th><th>Result</th></tr>
+    <tr><td>5 golden tests (Apple FY2008 versions, as-of answers, revenue restatement)</td><td class="ok">pass</td></tr>
+    <tr><td>No look-ahead on 4 dates (nothing filed after d is visible)</td><td class="ok">pass</td></tr>
+    <tr><td>Version chain (dates ordered, one latest per number, no rows lost)</td><td class="ok">pass</td></tr>
+    <tr><td>Same golden tests with Apple's 10-K/A deleted</td><td class="warn">all 5 fail, as they should</td></tr>
+    <tr><td>CI: ruff, 17 Python tests, dbt on a small real-data fixture</td><td class="ok">pass locally; GitHub run after push</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <h2>Coverage: firms with filings and prices</h2>
+  <table class="bars">
+    <tr><td>2010</td><td class="b"><div class="bar" style="width:18%"></div></td><td>769</td></tr>
+    <tr><td>2011</td><td class="b"><div class="bar" style="width:42%"></div></td><td>1,835</td></tr>
+    <tr><td>2012</td><td class="b"><div class="bar hl" style="width:44%"></div></td><td>1,915</td></tr>
+    <tr><td>2014</td><td class="b"><div class="bar" style="width:49%"></div></td><td>2,121</td></tr>
+    <tr><td>2016</td><td class="b"><div class="bar" style="width:53%"></div></td><td>2,320</td></tr>
+    <tr><td>2018</td><td class="b"><div class="bar" style="width:59%"></div></td><td>2,577</td></tr>
+    <tr><td>2020</td><td class="b"><div class="bar" style="width:65%"></div></td><td>2,820</td></tr>
+    <tr><td>2022</td><td class="b"><div class="bar" style="width:79%"></div></td><td>3,443</td></tr>
+    <tr><td>2024</td><td class="b"><div class="bar" style="width:85%"></div></td><td>3,689</td></tr>
+    <tr><td>2026</td><td class="b"><div class="bar" style="width:100%"></div></td><td>4,345</td></tr>
+  </table>
+  <p class="muted">Above the 500-firm risk line every year. Decided: start 2012 (first year almost every firm with prices also has a 10-K), N = 4,366.</p>
+</section>
+
+<section class="slide">
+  <h2>What resisted</h2>
+  <ul>
+    <li><b>Memory:</b> the history table ran out of memory as one query at 768 MB; now built in 40 company ranges, 3.5 min.</li>
+    <li><b>Bad data:</b> the first full price load failed its own check (Yahoo adjusted closes below zero for 5 tickers). The loader kept the old table; those tickers are now dropped and listed.</li>
+    <li><b>Survivorship:</b> prices exist only for firms listed today, so early years hold only survivors. Stated, not fixed.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Next: Week 4</h2>
+  <ul>
+    <li>Review the Week 3 code; confirm the start year and universe.</li>
+    <li>Push Week 3 and watch the first GitHub CI run.</li>
+    <li>Build the as-of layer: what each agent is allowed to see on each trading day.</li>
+  </ul>
+  <p class="muted">Tracking issue: <a href="https://github.com/Nenyax-AI/team-work/issues/48">Nenyax-AI/team-work #48</a></p>
+</section>
+
+<div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button> <span id="count"></span> <button id="next" aria-label="Next slide">&rarr;</button></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+  });
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  show(i);
+</script>
+</body>
+</html>
