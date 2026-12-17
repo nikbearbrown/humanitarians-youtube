@@ -44,7 +44,7 @@ Hours as reported by me, for my own record.
 | 14 Dec | Week 3 planning; checked Week 2 data for the history table | 3.0 | |
 | 15 Dec | Filing history table, data tests, CI, price loader, coverage report | 6.0 | [commit ec7b75d](https://github.com/Nenyax-AI/team-work/commit/ec7b75d) · [commit 78192e2](https://github.com/Nenyax-AI/team-work/commit/78192e2) |
 | 16 Dec | Refresh pipeline and first run; price cache fix; Week 3 videos; PR update | 5.0 | [commit 0223f4d](https://github.com/Nenyax-AI/team-work/commit/0223f4d) · [PR #569](https://github.com/nikbearbrown/humanitarians-youtube/pull/569) |
-| 17 Dec | 17 Dec team meeting and slides | 3.0 | [slides](2026-12-17-weekly-presentation/slides.html) |
+| 17 Dec | 17 Dec team meeting and slides; video Drive folder renamed to `RL-Environment-Himanshu-Laddhad` | 3.0 | [slides](2026-12-17-weekly-presentation/slides.html) |
 | 18 Dec | Reviewed the Week 3 code | 3.0 | |
 | 19 Dec | Week 4 preparation | 3.0 | |
 | 20 Dec | Week 3 wrap-up | 2.0 | |

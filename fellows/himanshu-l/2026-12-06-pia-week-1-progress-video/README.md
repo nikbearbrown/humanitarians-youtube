@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 14 s, 9 beats
-- **Render:** 4K MP4, to be uploaded to the fellows Drive folder
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 Week 1 of Pipeline-Induced Alpha: the 14-week plan for three RL trading agents, the laptop stack test (Airflow, Delta Lake, dbt, DuckDB), the resumable SEC download, and the first known-answer test.
 

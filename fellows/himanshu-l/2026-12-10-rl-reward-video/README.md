@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 31 s, 10 beats
-- **Render:** 4K MP4, to be uploaded to the fellows Drive folder
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 How a reinforcement-learning agent learns from rewards, three ways a careless reward goes wrong, and the reward shape this project plans for its trader, risk manager and hedger.
 

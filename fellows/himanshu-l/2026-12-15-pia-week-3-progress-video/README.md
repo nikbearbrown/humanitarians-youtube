@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 9 s, 9 beats
-- **Render:** 4K MP4, to be uploaded to the fellows Drive folder
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 What Week 3 built (the bitemporal filing-history table, its tests, daily prices, the weekly refresh
 and CI), what resisted (memory), and what the coverage count says about the trading universe.

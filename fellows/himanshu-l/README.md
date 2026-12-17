@@ -43,7 +43,7 @@ presentations and Frictional logs that point to that code.
 ## Brutalist videos
 
 Weeks 1–2 made on 9 Dec 2026 and Week 3 on 15 Dec 2026, with the Brutalist toolkit (Kokoro voice `af_bella`, 4K).
-Renders are uploaded to the shared fellows Drive folder; script, sources and
+Renders are uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`; script, sources and
 fact-check for each are in its folder.
 
 | Week | Type | Video | Folder |

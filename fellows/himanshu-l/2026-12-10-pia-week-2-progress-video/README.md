@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 11 s, 9 beats
-- **Render:** 4K MP4, to be uploaded to the fellows Drive folder
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 Week 2 of Pipeline-Induced Alpha: the full SEC backfill (127.4 M facts), the measured memory limit, the Yahoo vs Nasdaq price check, and the survivorship gap found in the ticker list.
 
