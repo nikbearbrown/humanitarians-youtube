@@ -3,7 +3,7 @@
 **Project:** Verifier Frontier (vertical: Intelligence Measurement)
 **Project Manager:** Shilpa V., under Dhruv and Dev supervision
 **Week covered:** Friday 2026-12-11 to Thursday 2026-12-17
-**Status:** written on 2026-12-17. Part 5 is frozen and its runs are in progress; no Part 5 outcome is reported.
+**Status:** written on 2026-12-17, updated the same day after the Part 5 runs finished and were checked.
 **Reviewer who merges pull requests:** Dhruv
 
 ## What I worked on
@@ -24,9 +24,16 @@ Finishing Part 4 (experiments C, F, T and Z) and starting Part 5, which follows 
 - 2026-12-17: pilots (exact checker and a checker that accepts nothing, spare seeds only) showed that the larger learner's gains come almost entirely from further training on its warm-start examples: a checker that accepts nothing gained almost as much as the exact checker. By the rule written before the freeze, the scale experiment was dropped, and its compute went to experiment M (30 seeds, and the same "accepts nothing" control for the small learner).
 - 2026-12-17: a code review of the analysis against the pre-registration found that the runner and the analysis named the experiment arms differently, which would have made every result "not concluded". Fixed, with a test that keeps the two in step. The analysis passes 139 synthetic-data tests. I froze the pre-registration (`METHOD_Y.md` 1.0) and committed it before the first registered run.
 
+- 2026-12-17: the Part 5 runs finished (810 runs, all with integrity ok, 20.1 process-hours against a pinned 26). I ran the frozen analysis once. A separate reviewer reimplemented it from the plan and the raw files without reading my code, and every registered number matched.
+  - M1: the Part 4 timing result replicates on 30 new seeds per domain (early minus late -0.312, 95 percent interval -0.347 to -0.279). The early schedule also let in 23 percent more wrong examples, which the registered rule reports as a confound.
+  - M2: not resolved. When each round's examples are trained in that round only, early noise no longer costs more (+0.074, interval 0.041 to 0.108). The interval misses the registered band by 0.008.
+  - M3: one exact check of the stored examples at round 4 raises the early schedule from 0.47 to 0.81 of the exact checker's gain, using about half the exact checks ("the audit helps"). Whether training on wrong data leaves damage after removal is not resolved (0.082, interval 0.048 to 0.112).
+  - A checker that accepts nothing still gets 0.60 of the exact checker's gain, so most of the measured gain in this testbed is further training on the starting examples. In an exploratory check, the early noisy schedule ended below that floor.
+- 2026-12-17: wrote `Y_REPORT.md` and a plain-language practitioner guide, `VERIFIER_GUIDE.md`, covering Parts 1 to 5. Opened pull request #56 with the Part 5 results.
+
 ## Running now
 
-Part 5 runs for experiment M (810 runs), sharded in the background. No outcome is reported here.
+Drafting Part 6 (`METHOD_V.md`, not frozen): at a false-accept rate of 0.20 and of 0.10, is a cheap checker better or worse than no checker, and does dropping its examples after one round change that. No Part 6 run has started.
 
 ## Evidence
 
@@ -34,6 +41,7 @@ All items are in the team repository (Nenyax-AI/team-work, private; the project 
 
 - Part 4 results, report and independent check: pull request #55; files `X_REPORT.md`, `signoff_x.md`.
 - Part 4 plan, pre-registration and analysis: pull request #45 (merged 2026-12-13).
+- Part 5 results, report and independent check: pull request #56; files `Y_REPORT.md`, `signoff_y.md`, `VERIFIER_GUIDE.md`.
 - Part 5 pre-registration and code: `METHOD_Y.md`, `scripts/run_y.py`, `scripts/train_p5.py`, `scripts/analyze_y.py`, `scripts/test_analyze_y.py`; dated entries in `WORK_PROGRESS.md` for 2026-12-13 and 2026-12-17.
 
 ## Hours
@@ -50,8 +58,8 @@ No deck saved for this week yet. It will be added as `slides.html` in a follow-u
 
 ## What was not done
 
-- No Part 5 result exists yet.
-- The plain-language guide to the results was not written.
+- Two Part 5 rules ended "not resolved" by small margins; I report them as estimates.
+- Part 6 is a draft only.
 
 ## Frictional log
 
