@@ -56,6 +56,8 @@ All videos: [Google Drive folder](https://drive.google.com/drive/folders/1evtv1v
 | 15–20 Nov | Weekly recap: we ask the AI | Recap | [folder](./2026-11-20-weekly-recap-we-ask/) | [log](./2026-11-20-weekly-recap-we-ask/FRICTIONAL.md) |
 | 21–27 Nov | Jobs Aren't Disappearing, They're Changing | Topic | [folder](./2026-11-26-jobs-arent-disappearing/) | [log](./2026-11-26-jobs-arent-disappearing/FRICTIONAL.md) |
 | 21–27 Nov | Weekly recap: jobs changing | Recap | [folder](./2026-11-27-weekly-recap-jobs-changing/) | [log](./2026-11-27-weekly-recap-jobs-changing/FRICTIONAL.md) |
+| 14–20 Dec | Should a Brand Say "Made With AI"? | Topic | [folder](./2026-12-17-made-with-ai-label/) | [log](./2026-12-17-made-with-ai-label/FRICTIONAL.md) |
+| 14–20 Dec | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-17-weekly-recap-made-with-ai/) | [log](./2026-12-17-weekly-recap-made-with-ai/FRICTIONAL.md) |
 
 ## Next steps
 
