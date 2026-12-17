@@ -17,6 +17,12 @@ and portrait-specific configuration where applicable.
 
 - [Weekly hours summary](./HOURS.md) · [Detailed weekly breakdowns](./weekly-hours/README.md)
 
+## Week of 2026-12-16
+
+- Reviewed 14 videos from the Claude_bear Google Drive folder and published them to the Humanitarians AI YouTube channel.
+- Created [How Distributed Locks Prevent Race Conditions](./2026-12-16_distributed-locks-prevent-race-conditions/) as a Brutalist technical explainer in 4K landscape (16:9) and portrait (9:16) formats.
+- Created weekly update videos in 16:9 and 9:16 aspect ratios and 4K resolution.
+
 ## Week of 2026-12-09
 
 - Reviewed 14 videos from the Claude_bear Google Drive folder and published them to the Humanitarians AI Claude Basics and Extending Claude playlists.

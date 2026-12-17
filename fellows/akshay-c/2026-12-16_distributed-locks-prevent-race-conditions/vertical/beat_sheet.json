@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "title": "How Distributed Locks Prevent Race Conditions",
+    "slug": "how-distributed-locks-prevent-race-conditions-vertical",
+    "topic": "Irreducibly Human",
+    "register": "Teardown-warm",
+    "audience": "backend engineers, software engineers, technical learners",
+    "brand": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "creator": "Akshay Chavan",
+    "engine": "kokoro",
+    "palette": "claude",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "voice_kokoro": "am_onyx",
+    "voice_policy": "fellow-selected",
+    "voice_approval": "PENDING_REVIEW",
+    "aspect_ratio": "9:16",
+    "source_resolution": "2160x3840",
+    "delivery_resolution": "2160x3840",
+    "youtube_required_min_height": 3840,
+    "fps": 24,
+    "total_estimated_duration_seconds": 82,
+    "build": {
+      "at": "2026-12-16T11:05:33",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'un-annotated' Ã¢â‚¬â€ COLD OPEN LAW wants ClaudeComposerAsk",
+        "B08: palette=claude but the outro is 'ClaudeTitleOutro916' Ã¢â‚¬â€ OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "PROBLEM",
+      "narration_text": "When two servers read and update the same database row simultaneously, one write silently overwrites the other. In an inventory system, that race condition oversells stock.",
+      "visual_intent": "Two concurrent workers reading stock=1 and both writing stock=0, causing a lost update and oversell.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B00_ConcurrentRaceCondition",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Two-worker read-modify-write collision diagram showing lost update."
+      },
+      "actual_duration_s": 10.6,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 10.625,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CONCEPT",
+      "narration_text": "A local mutex only protects threads inside one process. Across multiple servers, a distributed lock uses a shared coordinator so only one node enters the critical section.",
+      "visual_intent": "Three app servers coordinating through a central distributed lock service so only one holds the token.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B01_DistributedLockConcept",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Cluster mutual exclusion flow through a shared lock coordinator."
+      },
+      "actual_duration_s": 11.2,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 11.208333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "LEASE_TTL",
+      "narration_text": "What if a worker crashes while holding the lock? Without an expiration lease, every other node blocks forever. A time-to-live guarantees the lock automatically releases.",
+      "visual_intent": "Worker crashing while holding a lock, contrasting infinite deadlock against a TTL lease countdown that auto-releases.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B02_LeaseTTLRecovery",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Deadlock vs TTL lease auto-expiry comparison."
+      },
+      "actual_duration_s": 9.45,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 9.458333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "ATOMIC_ACQUIRE",
+      "narration_text": "Acquiring and releasing must be atomic. In Redis, SET with NX and PX sets a unique owner token only if absent, and a Lua script verifies ownership before deleting.",
+      "visual_intent": "Atomic Redis SET NX PX command with unique UUID owner token and Lua compare-and-delete release.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B03_AtomicAcquireRelease",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Atomic acquire and Lua owner-verified release flow."
+      },
+      "actual_duration_s": 11.01,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 11.041666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "STALE_LOCK_RACE",
+      "narration_text": "Leases introduce a subtle hazard. If Worker A freezes in a long garbage collection pause, its lease expires, Worker B acquires the lock, and A wakes up to corrupt data.",
+      "visual_intent": "Timeline showing Worker A GC pause exceeding TTL, Worker B acquiring lock, and stale Worker A writing anyway.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B04_StaleWorkerGCPause",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Timeline of GC pause causing split-brain stale write."
+      },
+      "actual_duration_s": 10.15,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 10.166666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FENCING_TOKENS",
+      "narration_text": "The fix is a monotonically increasing fencing token. Each lock grant increments the number, so the storage layer rejects any write carrying an older token.",
+      "visual_intent": "Lock service issuing token 33 to A and 34 to B; storage accepts 34 and rejects stale token 33.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B05_FencingTokens",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Fencing token sequence guarding storage writes."
+      },
+      "actual_duration_s": 9.26,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 9.291666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "CONSENSUS_TRADEOFF",
+      "narration_text": "Single-node Redis locks fail if the primary crashes before replicating. Consensus stores like etcd or ZooKeeper replicate via Raft, trading extra latency for strict correctness.",
+      "visual_intent": "Side-by-side comparison of single-node Redis lock vs Raft quorum consensus (etcd / ZooKeeper).",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B06_ConsensusVsSingleNode",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Single-node async replication vs Raft quorum comparison."
+      },
+      "actual_duration_s": 11.29,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 11.291666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PRODUCTION_PATTERN",
+      "narration_text": "In production, pair short leases with background heartbeats, enforce unique owner tokens on release, and always validate fencing tokens at the storage boundary.",
+      "visual_intent": "Production distributed locking architecture checklist combining heartbeats, Lua release, and storage fencing.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B07_ProductionArchitecture",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Three-pillar production distributed lock architecture."
+      },
+      "actual_duration_s": 9.41,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 9.416666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-16T11:05:33"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "For more deep dives into high-performance distributed systems, subscribe to Humanitarians AI.",
+      "visual_intent": "Branded Humanitarians AI closing card.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "How Distributed Locks Prevent Race Conditions",
+            "handle": "@HumanitariansAI",
+            "subline": "with Akshay Chavan | Distributed Systems"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-16T18:51:59.841632+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "full_bleed": true
+      },
+      "actual_duration_s": 6.14,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 6.166666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro916",
+        "at": "2026-12-16T11:05:33"
+      }
+    }
+  ]
+}

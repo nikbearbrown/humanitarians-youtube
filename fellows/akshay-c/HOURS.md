@@ -20,6 +20,7 @@ Hours worked each week across YouTube content review/publishing, Brutalist techn
 | 2026-11-25 | Reviewed/published 14 `Claude_bear` videos; *How Bloom Filters Prevent Expensive Disk Reads*; 4K 16:9 & 9:16 weekly update videos | 20 |
 | 2026-12-02 | Reviewed/published 14 `Claude_bear` videos; *How Write Ahead Logs Guarantee Database Durability*; 4K weekly update videos; Notification Pipeline integration sync | 22 |
 | 2026-12-09 | Reviewed/published 14 `Claude_bear` videos (*Claude Basics* & *Extending Claude*); *How Rate Limiters Protect APIs from Traffic Spikes* (16:9 & 9:16); 4K weekly update videos | 20 |
-| **Total** | | **296** |
+| 2026-12-16 | Reviewed/published 14 `Claude_bear` videos; *How Distributed Locks Prevent Race Conditions* (4K 16:9 & 9:16); 4K weekly update videos | 20 |
+| **Total** | | **316** |
 
 Every week meets the 20-hour minimum. Detailed per-task breakdowns and artifact links are in [weekly-hours/](weekly-hours/README.md).
