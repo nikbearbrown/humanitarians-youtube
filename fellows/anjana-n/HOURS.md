@@ -34,4 +34,5 @@ ECIS (Earnings Call Intelligence Signals) is a financial intelligence system tha
 | 22 | Nov 22 – Nov 28 | 29.75 | [2026-11-27-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-11-27-weekly-work-progress) |
 | 23 | Nov 29 – Dec 5 | 34.5 | [2026-12-04-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-04-weekly-work-progress) |
 | 24 | Dec 6 – Dec 12 | 30.75 | [2026-12-11-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-11-weekly-work-progress) |
+| 25 | Dec 13 – Dec 19 | 31.5 | [2026-12-18-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-18-weekly-work-progress) |
 ---
