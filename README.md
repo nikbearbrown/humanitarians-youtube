@@ -158,3 +158,5 @@ Brutalist is audio-first and local: the beat sheet drives narration, measured au
 This is currently a collection or support folder. Add each new video in its own lowercase kebab-case subfolder with a `beat_sheet.json` and README.
 
 <!-- END BRUTALIST REBUILD GUIDE -->
+
+For work under `fellows/`, follow the [lowercase kebab-case naming rules](fellows/README.md#file-and-folder-naming).

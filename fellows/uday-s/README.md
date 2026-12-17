@@ -153,11 +153,23 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
 - [2026-12-08 — A Label Is Not A Fix](./2026-12-08-a-label-is-not-a-fix/) —
   explainer on AI incident response: the published systems assign a category to
   an incident, and categorising is not resolving. 11 beats · ~4:17.
+- [2026-12-15 — It Arrives Still Wrong](./2026-12-15-mycroft-weekly-it-arrives-still-wrong/) —
+  weekly work report on `mycroft` @ `fc94c49`, **episode 17** and a direct sequel
+  to 16: the ingest step whose whole discipline is refusing to help, carrying a
+  listing that declares eight records and holds seven without touching it.
+  12 beats · ~4:11.
+- [2026-12-15 — Faster At What, Exactly?](./2026-12-15-faster-at-what-exactly/) —
+  explainer on AI and developer productivity across three randomised trials:
+  55.8% faster on a blank page, about 21% and not significant on a seeded task,
+  and 19% *more* time on a mature repository. 12 beats · ~5:11.
 - [2026-12-04 — Weekly presentation](./2026-12-04-weekly-presentation/) —
   report for 30 Nov – 4 Dec with the [slides](./2026-12-04-weekly-presentation/slides.html)
   presented to the project manager and team.
 - [2026-12-08 — Weekly presentation](./2026-12-08-weekly-presentation/) —
   report for 5 – 8 Dec with the [slides](./2026-12-08-weekly-presentation/slides.html)
+  presented to the project manager and team.
+- [2026-12-16 — Weekly presentation](./2026-12-16-weekly-presentation/) —
+  report for 9 – 16 Dec with the [slides](./2026-12-16-weekly-presentation/slides.html)
   presented to the project manager and team.
 
 The two 2026-08-27 folders carry a `short/` subfolder: a derivative 1080×1920 cut
@@ -176,7 +188,7 @@ closes on "gate 2 cannot clear"; ep 2 resolves two rows of that list; ep 3's
 falsifiability beat lands back on ep 1's frozen corpus; ep 4 closes the ledger
 at six of six steps and finds the same ep-1 defect one level up (a gate with
 nothing to fail). Watch them in order:
-`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3`.
+`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3` → `fc94c49`.
 
 **Dual-use note:** *The Gap You Can Actually Close* is a security topic handled
 defensively. It explains what the term names, reports published statistics, and

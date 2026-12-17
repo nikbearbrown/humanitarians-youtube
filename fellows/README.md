@@ -91,7 +91,17 @@ Profile introduction videos live under
 `fellows/profiles/first-name-last-initial/`. Weekly work reports remain under
 the fellow's direct folder.
 
-## Folder naming and the fellow README
+## File and folder naming
+
+Use **lowercase kebab case** for names you choose under `fellows/`: lowercase
+letters and digits separated by single hyphens, with lowercase file extensions.
+For example: `2026-12-14-weekly-report/report.md`. Do not use spaces, underscores,
+or punctuation such as question marks in names. These names must work in a
+shared checkout on Windows, macOS, and Linux. Keep exact names required by a
+reporting template or a build tool, such as `README.md`, `FRICTIONAL.md`,
+and `beat_sheet.json`.
+
+### Fellow folders and READMEs
 
 Every directory under `fellows/` is lowercase kebab-case and named
 `first-name-last-initial` — `asavari-s/`, `rohan-v/`. Where two fellows share a first

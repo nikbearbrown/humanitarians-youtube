@@ -9,7 +9,7 @@ Key numbers: 54 new work folders; beat sheet in 51, PROOF in 4; no folder had al
 description.txt. Narration: AI voice (Kokoro `am_onyx`), approved by Boopesh on 2026-10-24 and re-approved for this week on 2026-11-23.
 
 ## Watch and review
-Vertical Drive link — 2160×3840 — 0:45.5 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `b4e732dd0132475f9d369da34de38cfbf0af45d57209eef0f405de2cc6609f4c` · (master `finished-folder-short-master.mp4`): `8af9016b75631c3884107ef9cf71d1c655a11b559356ae5701d60353bcc48d52` · Drive link: _to be added_
+Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:45.5 — SHA-256 (delivery `FinishedFolder_BoopeshM.mp4`, −14 LUFS): `b4e732dd0132475f9d369da34de38cfbf0af45d57209eef0f405de2cc6609f4c` · (master `finished-folder-short-master.mp4`): `8af9016b75631c3884107ef9cf71d1c655a11b559356ae5701d60353bcc48d52` · Drive link: _to be added_
 
 Rebuild: see `../README.md` (Reproduce) — `./art run <reel>/short --height 1920`, then
 `./art final <reel>/short --height 3840 --out <vertical dir>`.

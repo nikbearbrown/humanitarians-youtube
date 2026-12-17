@@ -17,7 +17,9 @@
 - `2026-11-16-physics-engine-week-09/` — admin problem-log page, guest sign-in
 - `2026-11-23-physics-engine-week-10/` — Thanksgiving week, no work
 - `2026-11-30-physics-engine-week-11/` — UGPhysics pivot, landing page, admin dashboard
+- `2026-12-07-physics-engine-week-12/` — admin dashboard (PR #16), security review fixes, test battery, answer feedback, UGPhysics report cancelled
+- `2026-12-14-physics-engine-week-13/` — final regression, test battery re-run, architecture diagrams, project briefing and handoff (final week)
 
 ## Frictional note
 
-Each folder has a `FRICTIONAL.md`. Weeks 01–11 were written in a timely manner, reconstructed from my plan of action, mid-point report and AI chat history; each file says so. Code lives in https://github.com/jashshah127/humanitariansai.
+Each folder has a `FRICTIONAL.md`. Weeks 01–13 were written in a timely manner, reconstructed from my plan of action, mid-point report and AI chat history; each file says so. Code lives in https://github.com/jashshah127/humanitariansai.

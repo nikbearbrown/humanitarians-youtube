@@ -22,15 +22,15 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 | 2 | 2026-09-30 – 10-06 | 20 | 14 | 6 | |
 | 3 | 2026-10-07 – 10-13 | 20.2 | 10.2 | 10 | |
 | 4 | 2026-10-14 – 10-20 | 20 | 10 | 10 | |
-| 5 | 2026-10-21 – 10-27 | 20 | 10 | 6 | |
-| 6 | 2026-10-28 – 11-03 | 20 | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 7 | 2026-11-04 – 11-10 | 20 | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 8 | 2026-11-11 – 11-17 | 20 | | | Very limited access to Claude; could not generate Brutalist videos. |
-| 9 | 2026-11-18 – 11-24 | 20 | | | Videos completed late (2026-12-06) |
-| 10 | 2026-11-25 – 12-01 | 20 | | | Videos completed late (2026-12-06) |
-| 11 | 2026-12-02 – 12-08 | 20 | | | |
-| 12 | 2026-12-09 – 12-15 | 20 | | | |
-| **Total** | | **225.2** | **44.2** | **37** | |
+| 5 | 2026-10-21 – 10-27 | 20 | 10 | 10 | |
+| 6 | 2026-10-28 – 11-03 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
+| 7 | 2026-11-04 – 11-10 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
+| 8 | 2026-11-11 – 11-17 | 20 | 5 | 15 | Very limited access to Claude; could not generate Brutalist videos. |
+| 9 | 2026-11-18 – 11-24 | 20 | 10 | 10 | Videos completed late (2026-12-06) |
+| 10 | 2026-11-25 – 12-01 | 20 | 10 | 10 | Videos completed late (2026-12-06) |
+| 11 | 2026-12-02 – 12-08 | 20 | 10 | 10 | |
+| 12 | 2026-12-09 – 12-15 | 17 | 10 | 7 | |
+| **Total** | | **222.2** | **99.2** | **123** | |
 
 ---
 
@@ -80,7 +80,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 5: 2026-10-21 to 2026-10-27
 
-**Hours:** 20
+**Hours:** 20 · Video 10 · Research 10
 
 - Created the backdated Week 3 STEM/AI video: [Stuff It or Search It?](2026-10-22-stuff-or-search/)
 - Created the Week 5 progress video: [Myelin: Teaching Agents Habits](2026-10-24-myelin-habits/)
@@ -92,7 +92,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 6: 2026-10-28 to 2026-11-03
 
-**Hours:** 20
+**Hours:** 20 · Video 5 · Research 15
 
 - **First agent on BABILong:** ran the first version of the agent on 100 BABILong books, each about 2,500 pages long. It scored 79% and took about 26 seconds per question. I sorted the 21 failures into types: 15 were on the two multi-step tracking tasks (QA2 and QA3), where the agent had to follow an object or person across several facts and usually ran out of turns before it finished.
 - **Evaluator change and wider testing:** after I changed the evaluator, scores rose to 91% on the same 100 books, 95% on a second phase and 93% on a combined set of 200 books, even though the agent itself had barely changed.
@@ -101,14 +101,14 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 7: 2026-11-04 to 2026-11-10
 
-**Hours:** 20
+**Hours:** 20 · Video 5 · Research 15
 
 - **Minimal prompt:** a stripped-down prompt with almost no guidance still scored 91% on 200 books, about the same as the detailed prompts.
 - **First sign of a problem:** large prompt changes made almost no difference to the score, and the multi-step tracking tasks that had caused most failures had not clearly improved. This suggested that the high numbers came from how answers were graded, not from the agent getting better.
 
 ## Week 8: 2026-11-11 to 2026-11-17
 
-**Hours:** 20
+**Hours:** 20 · Video 5 · Research 15
 
 - **Audit confirmed the scores were inflated:** the evaluator marked an answer correct if the expected word appeared anywhere in it, so an answer that listed every possible location passed even when it was wrong. BABILong also turned out to test mainly whether a fact can be found in a long text, not whether several facts can be combined, so it was a poor test of multi-step reasoning.
 - **Restart on established benchmarks:** decided to start again on standard multi-step question sets: MuSiQue (Wikipedia questions that need two to four connected facts), HotpotQA, LV-Eval (very long documents) and DocFinQA (questions over long financial reports).
@@ -119,7 +119,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 9: 2026-11-18 to 2026-11-24
 
-**Hours:** 20
+**Hours:** 20 · Video 10 · Research 10
 
 - **Plan and full system build:** finalised the research plan and built the system. A DeepSeek model writes Python code in a persistent session (a REPL) to search, read and take notes over the document collection, with a 15-step limit and a sandbox around the code.
   - Citation check: a second step lists the facts each answer relies on, with word-for-word quotes, and code verifies that each quote really appears in the cited passage.
@@ -130,7 +130,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 10: 2026-11-25 to 2026-12-01
 
-**Hours:** 20
+**Hours:** 20 · Video 10 · Research 10
 
 - **Progress report and evaluation plan:** sent a progress summary on 11/26 and fixed the final order of work: confirm on tuning questions, validate on 700 held-out questions, then run each sealed test set exactly once per system. Statistics were fixed in advance too: paired bootstrap confidence intervals (10,000 resamples) and an exact McNemar test.
 - **Choosing the main comparison:** prepared an embedding-based retrieval baseline, then dropped it in favour of IRCoT, a published method that alternates reasoning and retrieval step by step. IRCoT is the more meaningful competitor for a multi-step agent, and it was run with the same model and the same search index so that only the method differed.
@@ -138,7 +138,7 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 
 ## Week 11: 2026-12-02 to 2026-12-08
 
-**Hours:** 20
+**Hours:** 20 · Video 10 · Research 10
 
 - **Validation and sealed test results:**
   - Confirmation on tuning questions: 73.5% (147 of 200).
@@ -153,3 +153,11 @@ Weekly record of hours and tasks. Hours are split into **Video** (making STEM/AI
 - **Write-up:** documented the results, limitations and 8 departures from the original plan in the README and research plan. All 208 automated tests pass, and the code is on GitHub ([agentic-repl](https://github.com/nidhi-humanitarians/agentic-repl)).
 - **Demo:** built a demo web page that replays real examples step by step in plain language, with the evidence highlighted, and also answers new questions live.
 - Created the Week 11 videos: [How Do You Grade an AI's Answer?](2026-12-06-grade-answers/) (STEM/AI) and [Did My Agent Work?](2026-12-06-agent-results/) (progress)
+
+## Week 12: 2026-12-09 to 2026-12-15
+
+**Hours:** 17 · Video 10 · Research 7
+
+- **New direction (Myelin to tracemine):** moved from Myelin, which compiled agent habits into code (it needed 50+ repeats and 98% agreement, and had only 2 habits), to tracemine, which discovers agent workflows from their logs.
+- **Built tracemine to be hard to fool ourselves with:** it has its own MIT-licensed engine, value-source tracking that fixed 14 of 120 wrongly attributed values, and pass marks committed in advance with untouched test data held back. 76 tests pass.
+- **Comparison with PM4Py on synthetic workflows:** tracemine beats it on ETC-F1, 0.88 vs 0.82 (+0.06), across 6,600 runs. Precision is 0.86 against a 0.89 ceiling, and our precision measure matches PM4Py's on 300 of 300 checks. The cost is 4 points of recall. It hasn't been tested on public or real data yet.
