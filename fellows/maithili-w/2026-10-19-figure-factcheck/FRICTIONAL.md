@@ -1,0 +1,10 @@
+# Frictional log: Figure fact-check pilot (Chapter 1)
+
+## Entry written 2026-12-05, describing work from the week of 2026-10-19 (backfill)
+
+- **Working on:** The professor's new task: a pilot fact-check of the AI-generated figures and captions in one chapter, to triage which figures pass and which need a biology reviewer. I chose Chapter 1 (7 figures).
+- **Tried / expected:** Split the work into separate Claude Code runs: an inventory of the figures and captions; a blind description of each image written without seeing the captions, so the description couldn't be biased by them; then a claim-by-claim comparison and fact-check against NCI, NCBI Gene, NCBI Bookshelf and PubMed reviews only. I expected mostly visual problems in the AI-generated images.
+- **Where it resisted / what I did next:** None of the 7 figures passed. Some errors were factual, not just visual: a codon (GUA) labeled as the wrong amino acid in an NCI-sourced image, and a histone "octamer" drawn with six subunits. A source audit found one cited article wasn't a review, and some NCI Dictionary entries had no links; both were fixed before sending. NCBI Bookshelf often blocked automated access, so some sources had to be reached through NCBI's own alternate routes.
+- **What Claude or others contributed (accepted / changed / rejected):** Claude Code ran the inventory, blind descriptions, fact-check and report. Claude (chat) helped design the separate-session workflow to keep the descriptions blind, and suggested extra fixes beyond what the professor asked for; I kept only the ones her instructions required. I left all scientific judgments to the reviewer.
+- **Understand now / still unresolved:** Keeping the description step blind matters, and a single run can miss things, so sources must be audited. Still open: whether NCI-sourced images are in scope, and how the reviewer will confirm or reject the flags.
+- **Files:** `Chapter1/` holds the inventory, blind descriptions, report, JSON, the original review workbook and the v2 workbook (rebuilt 2026-11-23 in the layout the professor approved), plus the images checked.
