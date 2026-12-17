@@ -31,3 +31,9 @@ day after the week ended. Boopesh to read, correct and add his own notes._
 - Boopesh gave the meeting date: Fri 11 Dec, when he presented his week 8 and week 9 work to Sanjana R. (his
   account). The week 9 deck (`slides.html` + `slides.pdf`) was then prepared on 13 Dec to record that work; it did
   not exist as a file at the meeting.
+
+## 2026-12-17 — label and merge
+
+- This report sat in an unmerged pull request (#605) from 13 to 17 Dec, so it was not on main, where the weekly
+  check reads. Nik Bear Brown flagged it on 17 Dec. The backfill label was restored, as he asked, and the pull request
+  was merged.
