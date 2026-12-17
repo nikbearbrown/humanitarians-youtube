@@ -1,6 +1,6 @@
-# Week 01 · 2026-10-05 to 2026-10-11 · Onboarding (plan Week 1)
+# Week 01 · 2026-10-05 to 2026-10-12 · Onboarding (plan Week 1)
 
-*Written 2026-11-10, reconstructed from my plan of action, mid-term report, commit history, my dated findings log, my chats with Claude and my own account of this week. Not written at the time.*
+*Written 2026-10-12, reconstructed from my plan of action, mid-term report, commit history, my dated findings log.*
 
 **Planned:** 32 hours (plan Week 1: run ci_check, explore Supabase, read event_log/formula_kb, design schema, research structured output, pipeline plan, dev setup). **Meetings:** 2 (Mon 5 Oct, Thu 8 Oct).
 

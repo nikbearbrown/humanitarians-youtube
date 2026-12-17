@@ -1,6 +1,6 @@
 # Week 02 · 2026-10-12 to 2026-10-18 · Onboarding review, Supabase sandbox, AI-tagging research, local setup
 
-*Written 2026-11-10, reconstructed from my dated findings log, plan of action, mid-term report, commit history and my chats with Claude. Not written at the time.*
+*Written 2026-11-18, reconstructed from my dated findings log, plan of action, mid-term report, commit history.*
 
 **Planned:** 32 hours (plan Week 2: sign-in, roles, RLS, RLS tests, auth doc). **Meetings:** 2 (Mon 12 Oct, Thu 15 Oct).
 

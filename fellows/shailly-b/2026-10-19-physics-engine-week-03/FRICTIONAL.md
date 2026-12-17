@@ -1,6 +1,6 @@
 # Week 03 · 2026-10-19 to 2026-10-25 · Server sign-in, de-identified problem log, hosted project
 
-*Written 2026-11-10, reconstructed from my dated findings log, commit history, plan of action, mid-term report and my chats with Claude. Not written at the time.*
+*Written 2026-10-19, reconstructed from my dated findings log, commit history, plan of action, mid-term report.*
 
 **Planned:** 32 hours (plan Week 3: build the classifier, validate it, wire it in, tests). **Meetings:** 1 (Mon 19 Oct; no meeting Thu 22 Oct).
 

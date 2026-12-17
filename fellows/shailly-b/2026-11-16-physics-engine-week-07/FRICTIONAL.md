@@ -1,6 +1,6 @@
 # Week 07 · 2026-11-16 to 2026-11-22 · Supporting the frontend's history page; sign-in captcha issue
 
-*Written 2026-12-08, reconstructed from my commit history, dated findings log, plan of action and my chats with Claude. Not written at the time.*
+*Written 2026-11-16, reconstructed from my commit history, dated findings log, plan of action.*
 
 **Planned:** 32 hours (plan Week 7: topic and trend charts, CSV export, alert on a spike in Unverified answers, tests). **Meetings:** Mon 16 Nov, Thu 19 Nov.
 

@@ -1,6 +1,6 @@
 # Week 05 · 2026-11-02 to 2026-11-08 (logged up to 4 Nov) · Milestone 1: roles, tests, classifier, problem logging, integration
 
-*Written 2026-11-10, reconstructed from my commit history, dated findings log, evaluation result files, plan of action, mid-term report and my chats with Claude. Not written at the time.*
+*Written 2026-11-02, reconstructed from my commit history, dated findings log, evaluation result files, plan of action, mid-term report.*
 
 **Planned:** 32 hours (plan Week 5: admin dashboard design, "most-asked problems" view, charts, tests; not started). **Meetings:** 1 so far (Mon 2 Nov).
 

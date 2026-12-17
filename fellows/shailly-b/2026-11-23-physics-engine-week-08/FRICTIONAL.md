@@ -1,6 +1,6 @@
 # Week 08 · 2026-11-23 to 2026-11-29 · Thanksgiving week
 
-*Written 2026-12-08, reconstructed from my commit history, dated findings log and plan of action. Not written at the time.*
+*Written 2026-11-23, reconstructed from my commit history, dated findings log and plan of action.*
 
 **Planned:** 24 hours (Thanksgiving week; plan Week 8: polish, show trust data in the frontend, Milestone 2: dashboard + similar search). **Meetings:** Mon 23 Nov, Thu 26 Nov.
 

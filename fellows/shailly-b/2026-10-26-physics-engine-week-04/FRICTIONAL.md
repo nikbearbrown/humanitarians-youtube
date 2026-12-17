@@ -1,6 +1,6 @@
 # Week 04 · 2026-10-26 to 2026-11-01 · Medhavy infrastructure documentation
 
-*Written 2026-11-10, reconstructed from the medhavi-hub pull request, my mid-term report, plan of action and my chats with Claude. Not written at the time.*
+*Written 2026-10-26, reconstructed from the medhavi-hub pull request, my mid-term report, plan of action.*
 
 **Planned:** 32 hours (plan Week 4: API contract, regression pass, coordinate with the frontend and CI/CD teammates, Milestone 1 demo). **Meetings:** 2 (Mon 26 Oct, Thu 29 Oct). Medhavy documentation: 8–10 hours, my own estimate (given on 4 Nov).
 

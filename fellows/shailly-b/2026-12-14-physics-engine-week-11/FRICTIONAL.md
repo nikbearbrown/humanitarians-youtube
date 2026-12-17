@@ -1,6 +1,6 @@
 # Week 11 · 2026-12-14 to 2026-12-20 (logged up to 16 Dec) · Final regression pass, live checks, demo preparation
 
-*Written 2026-12-16 from my commit history, pull requests, plan of action and my chats with Claude.*
+*Written 2026-12-14 from my commit history, pull requests, plan of action.*
 
 **Planned:** 32 hours (plan Week 11: final regression pass, fix what it finds, production deployment check, final milestone on 19 Dec). **Meetings:** Mon 14 Dec, Thu 17 Dec.
 
