@@ -19,3 +19,11 @@ later than the week it describes. Boopesh to read, correct and add his own notes
 - **Why this report is late:** weekly reports were not posted for this week at the time. This backfill was written
   on 7 Dec, when the programme asked every fellow to report weekly.
 - **Still open:** the review counts for this week are in the Video Review Logs, not repeated here.
+
+## 2026-12-13 — correction
+
+_Added by Claude (Claude Code) at Boopesh's request; the entry above is left as written._
+
+- **Correction (Boopesh's account):** no meeting was held with his Project Manager, Sanjana R., in the week of
+  22–28 Nov, so nothing was presented that week. The weekly report, the hours page and the progress video
+  "Getting on the Record" were corrected on 13 Dec to say so.

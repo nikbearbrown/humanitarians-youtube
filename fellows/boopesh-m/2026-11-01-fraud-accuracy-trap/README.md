@@ -53,7 +53,7 @@ number comes from my own small experiment on **synthetic** data with the same si
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:23 — SHA-256: 4a34fe75a30bcb1cf43f1100d97bcebcd89bb92f5aff2602eda9c58b84b8a278 (−14.1 LUFS; verified master f3e7e564…b51e3ebe with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:53 — SHA-256: 56893c18832918756b6f22cab189adbf7a8d4bfe1d3638a8422195226391beb2 (−14.2 LUFS; verified master 6e3e4134…7cca012a with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:23 — SHA-256: 4a34fe75a30bcb1cf43f1100d97bcebcd89bb92f5aff2602eda9c58b84b8a278 (−14.1 LUFS; verified master f3e7e564…b51e3ebe with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:53 — SHA-256: 56893c18832918756b6f22cab189adbf7a8d4bfe1d3638a8422195226391beb2 (−14.2 LUFS; verified master 6e3e4134…7cca012a with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - Professors' publication decision: pending

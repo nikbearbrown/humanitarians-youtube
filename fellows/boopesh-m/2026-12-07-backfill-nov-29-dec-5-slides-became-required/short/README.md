@@ -1,6 +1,8 @@
 # The Week Slides Became Required — Short (native 9:16, 2160×3840)
 
-**Backfill for the week of 29 Nov – 5 Dec 2026, made on 7 Dec 2026.**
+**Backfill.**
+**Week covered:** 29 Nov – 5 Dec 2026
+**Built:** 7 Dec 2026, New York time (commit 9a285261 at 8 Dec 01:41 UTC = 7 Dec 20:41 EST); merged to main on 9 Dec, 19:25 EST (10 Dec 00:25 UTC), in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545); corrected and re-rendered later the same evening (commit eb34ae81 at 8 Dec 03:28 UTC = 7 Dec 22:28 EST): no PM meeting that week
 
 Boopesh M. · Humanitarians AI Fellow · Brutalist team · AI voice (Kokoro `am_onyx`)
 
@@ -15,5 +17,5 @@ Numbers from `../code/results.json`; Boopesh's items from `../../2026-12-05-week
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| master `vertical/slides-became-required-short-master.mp4` | (Drive link: TBD) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
-| delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |
+| master `vertical/slides-became-required-short-master.mp4` | not uploaded (the delivery file is on Drive) | 45.42 s | `1e84c1e22d93a2af9ede2749d9dbeaad3d00cdcb76f38c3e1e54e117fc4fa64f` |
+| delivery `vertical/SlidesBecameRequired_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 45.50 s | `0b15384dd5617e466965f9acbfcedb84228a2531745a20979675c2067749c82e` |

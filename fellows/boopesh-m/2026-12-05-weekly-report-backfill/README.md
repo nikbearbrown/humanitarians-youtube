@@ -1,10 +1,11 @@
 # Weekly report — 29 Nov – 5 Dec 2026 (backfill)
 
-**Project:** Brutalist (weekly STEM/AI and progress videos) · video and code review for Raman Effect and AI+1
-**Project Manager:** Sanjana R.
-**Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))
-**Reporting period:** 29 Nov – 5 Dec 2026
-**Backfill:** written on 2026-12-07, after the week it covers. **Why it is late:** I had an interview during this
+**Project:** Brutalist (weekly STEM/AI and progress videos) · video and code review for Raman Effect and AI+1  
+**Project Manager:** Sanjana R.  
+**Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))  
+**Reporting period:** 29 Nov – 5 Dec 2026  
+**Written:** 7 Dec 2026, New York time (first commit 961e20b0 at 7 Dec 23:28 UTC = 18:28 EST); updated the same evening. This is a
+**backfill**, written after the week it covers. **Why it is late:** I had an interview during this
 period and did not submit my weekly report on time *(stated by me)*. Items marked *(stated by me)* have no file in a
 repository. This also misses the commitment in my [renewal request](../renewal-requests/2026-11-24-renewal-request.md)
 to log each week in the week itself; from the week of 6 Dec I do.
@@ -32,8 +33,8 @@ to log each week in the week itself; from the week of 6 Dec I do.
 
 ## Slides
 
-[slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill. These slides were **not presented**:
-there was no PM meeting this week, and no deck was saved during the week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
+[slides.html](slides.html) · [slides.pdf](slides.pdf). Prepared on 7 Dec 2026 as a backfill. These slides were **not presented in this
+week**: there was no PM meeting this week. They were presented later, to Sanjana R. on Fri 11 Dec *(stated by me)*; and no deck was saved during the week, although decks were required from 1 Dec. Five slides: the week and hours, the literature review, what it means for
 my research, the STEM video, and the week 9 plan.
 
 ## Hours

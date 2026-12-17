@@ -13,5 +13,5 @@ Key numbers are the same as the 16:9, from `../code/results.json`. See ../README
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| master `vertical/ai-sells-a-big-order-short-master.mp4` | (Drive link: TBD) | 46.25 s | `cf0282bb3456f946b6926a438aa30ad2bde6e28ff127a829f611fcae7af78652` |
-| delivery `vertical/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 46.30 s | `78e15fd0e6cb7a4e24726fa66c13dbd60becb661322a027bc9d29e7c4e3e9a44` |
+| master `vertical/ai-sells-a-big-order-short-master.mp4` | not uploaded (the delivery file is on Drive) | 46.25 s | `cf0282bb3456f946b6926a438aa30ad2bde6e28ff127a829f611fcae7af78652` |
+| delivery `vertical/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) | 46.30 s | `78e15fd0e6cb7a4e24726fa66c13dbd60becb661322a027bc9d29e7c4e3e9a44` |

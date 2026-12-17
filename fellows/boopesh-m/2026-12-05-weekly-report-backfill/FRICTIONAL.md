@@ -23,3 +23,8 @@ _Added by Claude (Claude Code) at Boopesh's request; the entry above is left as 
 - **Correction (Boopesh's account):** no meeting was held with his Project Manager, Sanjana R., in the week of
   29 Nov – 5 Dec, so nothing was presented that week. The entry above, the weekly report, the hours page, the week 8
   slides and the progress video "The Week Slides Became Required" were corrected on 8 Dec to say so.
+
+## 2026-12-13 — date note
+
+- The correction above is headed 2026-12-08 because the build session used UTC. In New York time it was
+  7 Dec 2026, about 22:08 EST (commit b18295ef).

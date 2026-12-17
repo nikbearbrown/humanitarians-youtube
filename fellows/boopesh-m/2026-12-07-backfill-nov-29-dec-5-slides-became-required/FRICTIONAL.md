@@ -58,3 +58,8 @@ Earlier entries above are left as written._
   presented" item that contradicts its own Slides section ("there was no PM meeting this week"). This build
   does not edit the report; Boopesh to correct it.
 - Only B60, B70 and Short B30 were re-voiced and re-rendered; the rest of the film is unchanged.
+
+## 2026-12-13 — still-open item closed
+
+- The "still open" item above is resolved: the weekly report (`2026-12-05-weekly-report-backfill/README.md`) was
+  corrected the same evening to say there was no PM meeting in 29 Nov – 5 Dec, so it no longer contradicts this film.
