@@ -16,7 +16,7 @@ Homes of Hope (as stated by Agrima)
 
 ## Project manager
 
-[MISSING]
+Sanjana Rao
 
 ## Slides
 
@@ -24,13 +24,13 @@ I did not present this week.
 
 ## Summary
 
-Agrima reports a Substack article, "Should a Brand Say Made With AI?", and two Brutalist videos made for the week: an explainer video for that article and a weekly recap video. Each video is exported in 16:9 and 9:16, and all four files are in this folder. This report is filed late as a backfill.
+Agrima reports a Substack article, "Should a Brand Say Made With AI?", and two Brutalist videos made for the week: an explainer video for that article and a weekly recap video. Each video is exported in 16:9 and 9:16, and all four files are in this folder. The article was published on 17 December 2026 (as Agrima states), and this report is filed late as a backfill.
 
 ## Table of work done
 
 | Item | Evidence link or file path |
 |---|---|
-| Substack article: "Should a Brand Say Made With AI?" | https://humanitariansai.substack.com/p/should-a-brand-say-made-with-ai?r=8eoihq&utm_campaign=post&utm_medium=web |
+| Substack article: "Should a Brand Say Made With AI?" (published 17 Dec 2026, as Agrima states) | https://humanitariansai.substack.com/p/should-a-brand-say-made-with-ai?r=8eoihq&utm_campaign=post&utm_medium=web |
 | Brutalist video 1 (article video): "Should a Brand Say Made With AI?", 16:9 | `should-a-brand-say-made-with-ai-16x9.mp4` (in this folder) |
 | Brutalist video 1 (article video), 9:16 | `should-a-brand-say-made-with-ai-9x16.mp4` (in this folder) |
 | Brutalist video 2: weekly recap video, 16:9 | `weekly-recap-16x9.mp4` (in this folder) |
@@ -44,7 +44,7 @@ Code and paperwork for the two videos (beat sheets, scenes, fact checks, Frictio
 ## What I can and cannot show
 
 - **Can show:** the article link above (as supplied by Agrima; not opened or checked by Claude) and the four video files.
-- **Cannot show:** any dated proof that the work was done between 30 Nov and 4 Dec. The video files were exported on 16–17 Dec 2026 (file dates), and the Substack publication date is [MISSING]. The article's own text is not in this folder, because no `Should-a-Brand-Say-Made-With-AI.md` file exists; the Substack link is the evidence.
+- **Cannot show:** any dated proof that the work was done between 30 Nov and 4 Dec. The video files were exported on 16–17 Dec 2026 (file dates), and Agrima states the Substack article was published on 17 Dec 2026, which is after this week. The article's own text is not in this folder, because no `Should-a-Brand-Say-Made-With-AI.md` file exists; the Substack link is the evidence.
 
 ## My contribution
 
@@ -54,7 +54,7 @@ Agrima wrote and published the article, and made the two Brutalist videos with C
 
 - **Next steps:** continue this work (the weekly recap's own closing line). Anything more specific: [MISSING].
 - **Blockers:** none reported; [MISSING] to confirm.
-- **Open:** the project manager's name, the Substack publication date, and a dated record for the 30 Nov – 4 Dec week.
+- **Open:** a dated record for the 30 Nov – 4 Dec week.
 
 ## Your own notes
 
