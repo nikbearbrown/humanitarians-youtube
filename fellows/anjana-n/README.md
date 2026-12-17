@@ -93,6 +93,9 @@ ECIS turns that language into structured intelligence, not by trusting a single 
 * `2026-12-11-ecis-explained/` — ecis explained (2026-12-11)
 * `2026-12-11-rl-explainer/` — rl explainer (2026-12-11)
 * `2026-12-11-weekly-work-progress/` — weekly work progress (2026-12-11)
+* `2026-12-18-ecis-explained/` — ecis explained (2026-12-18)
+* `2026-12-18-ml-eval-explainer/` — ml eval explainer (2026-12-18)
+* `2026-12-18-weekly-work-progress/` — weekly work progress (2026-12-18)
   
 ## Frictional log
 
