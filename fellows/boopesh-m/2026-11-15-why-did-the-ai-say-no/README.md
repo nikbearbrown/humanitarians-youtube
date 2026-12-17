@@ -66,7 +66,7 @@ applicants**. This is what the rule asks for, not legal advice.
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:27 — SHA-256: 494e9c394b7acd0ae387fafb41a861bf34a315cc2e7b907a16bbb81525d661d2 (−14.2 LUFS; verified master cbadb94f…ceb1b283 with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:46 — SHA-256: 7a5d69adb8c42a7dcb82203e7720e588918c7ab061219114bdc0def31869772c (−14.2 LUFS; verified master b09068b5…6b7fc42 with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:27 — SHA-256: 494e9c394b7acd0ae387fafb41a861bf34a315cc2e7b907a16bbb81525d661d2 (−14.2 LUFS; verified master cbadb94f…ceb1b283 with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:46 — SHA-256: 7a5d69adb8c42a7dcb82203e7720e588918c7ab061219114bdc0def31869772c (−14.2 LUFS; verified master b09068b5…6b7fc42 with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - Professors' publication decision: pending

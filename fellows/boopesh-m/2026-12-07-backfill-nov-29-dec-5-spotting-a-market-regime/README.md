@@ -1,6 +1,9 @@
 # Spotting a Market Regime
 
-**Backfill for the week of 29 Nov – 5 Dec 2026, made on 7 Dec 2026.**
+**Backfill.**
+
+- **Week covered:** 29 Nov – 5 Dec 2026
+- **Built:** 7 Dec 2026, New York time (commit 9a285261 at 8 Dec 01:41 UTC = 7 Dec 20:41 EST); merged to main on 9 Dec, 19:25 EST (10 Dec 00:25 UTC), in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545)
 
 **Boopesh M. · Humanitarians AI Fellow · Brutalist team** · STEM explainer (AI in finance)
 Narration: AI voice (Kokoro `am_onyx`) · 16:9 3840×2160 + native 9:16 2160×3840 Short
@@ -45,10 +48,10 @@ The code was run twice with identical output (`code/determinism.txt`).
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/spotting-a-market-regime-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 136.33 s | `fad3cd0247b08191067e90c1e325ce917da5541d94c60be11682e50cceed7d3b` |
-| 16:9 delivery `landscape/SpottingAMarketRegime_BoopeshM.mp4` (−14.2 LUFS, TP −0.9) | (Drive link: TBD) | 136.40 s | `57efd322a08e9a4c8d2d1b65596a2724f01be2419f156fbb6f4faad90a5f2b9a` |
-| 9:16 master `vertical/spotting-a-market-regime-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 46.21 s | `7ebad00e4190bd827218abfda1a536096e28e602fdce4b9360cfc01482a03cdb` |
-| 9:16 delivery `vertical/SpottingAMarketRegime_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | (Drive link: TBD) | 46.30 s | `4dbe5ad9b10ecff07589dfdd9bbe5a058765b6d9a40e91bca3bd39fb155fa54e` |
+| 16:9 master `landscape/spotting-a-market-regime-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 136.33 s | `fad3cd0247b08191067e90c1e325ce917da5541d94c60be11682e50cceed7d3b` |
+| 16:9 delivery `landscape/SpottingAMarketRegime_BoopeshM.mp4` (−14.2 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 136.40 s | `57efd322a08e9a4c8d2d1b65596a2724f01be2419f156fbb6f4faad90a5f2b9a` |
+| 9:16 master `vertical/spotting-a-market-regime-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 46.21 s | `7ebad00e4190bd827218abfda1a536096e28e602fdce4b9360cfc01482a03cdb` |
+| 9:16 delivery `vertical/SpottingAMarketRegime_BoopeshM.mp4` (−14.1 LUFS, TP −0.9) | [Google Drive](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link) | 46.30 s | `4dbe5ad9b10ecff07589dfdd9bbe5a058765b6d9a40e91bca3bd39fb155fa54e` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11, linear requested), AAC 320k, faststart.

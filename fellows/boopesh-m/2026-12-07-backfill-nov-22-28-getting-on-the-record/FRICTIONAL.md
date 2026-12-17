@@ -42,3 +42,17 @@ time (Boopesh had an interview that week, by his own account in `../2026-11-28-w
 - The first 16:9 `./art run` hit the session's 10-minute command limit after every scene had rendered; a second run
   only recompiled. The Short's outro failed GATE T once because the SUBSCRIBE pill was caught mid-fade; it now
   fades in with the logo. Details in BUILD-LOG.md.
+
+## 2026-12-13 — correction at Boopesh's request
+
+_Drafted by Claude (Claude Code) from the correction session, for Boopesh to read and correct._
+
+- **What changed:** Boopesh said on 13 Dec that in 22–28 Nov there was no meeting with his Project Manager and nothing
+  was presented. The first version of this film (built 7 Dec) said, from his weekly report, that he presented his work
+  at the team meeting. That claim is withdrawn.
+- **What was done:** the B40 narration now says his reviews rest on his own account and that "there was no meeting
+  with my project manager that week, so nothing was presented"; the screen shows "No meeting with my PM this week ·
+  nothing presented". Only B40 was re-voiced and re-rendered; the 16:9 and the Short were re-exported and re-delivered.
+  The Short never mentioned a meeting (only its metadata source line changed). FACTCHECK row 9a records the withdrawn
+  claim.
+- **Still open:** the weekly report and hours page still mention the meeting; they are the coordinator's to correct.

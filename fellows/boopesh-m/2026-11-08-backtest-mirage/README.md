@@ -58,7 +58,7 @@ own small experiment on **synthetic noise data**, where no strategy can have a r
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:24 — SHA-256: 3ae8c51555e605794f6851226d0dd205f8a4352b2c67bb1ef19eee6ef55661fa (−14.2 LUFS; verified master 2463630b…eb97f0f0 with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:45 — SHA-256: 97134de6416ca71e1d42ab92e5ea6a94f6c845117034c433087efbb0d221980b (−14.3 LUFS; verified master f3c8f271…1be47667 with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:24 — SHA-256: 3ae8c51555e605794f6851226d0dd205f8a4352b2c67bb1ef19eee6ef55661fa (−14.2 LUFS; verified master 2463630b…eb97f0f0 with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:45 — SHA-256: 97134de6416ca71e1d42ab92e5ea6a94f6c845117034c433087efbb0d221980b (−14.3 LUFS; verified master f3c8f271…1be47667 with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - Professors' publication decision: pending

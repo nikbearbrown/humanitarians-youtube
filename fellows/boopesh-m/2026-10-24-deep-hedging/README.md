@@ -46,7 +46,7 @@ DOI 10.1080/14697688.2019.1571683, arXiv:1802.03042), with a small replication o
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:33 — SHA-256: c555305956a0fdca09a8cd465976e2dad8fb800d1d6555d1e8f1a5953c450ca7 (−14.2 LUFS; verified master e2efd5eb…b4676 with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:51 — SHA-256: 193a2855eac6a85f50f828817aa8e44689beef8b1f7ddd3054f1a3703e9f14f7 (−14.2 LUFS; verified master a773b3e6…2203b with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:33 — SHA-256: c555305956a0fdca09a8cd465976e2dad8fb800d1d6555d1e8f1a5953c450ca7 (−14.2 LUFS; verified master e2efd5eb…b4676 with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:51 — SHA-256: 193a2855eac6a85f50f828817aa8e44689beef8b1f7ddd3054f1a3703e9f14f7 (−14.2 LUFS; verified master a773b3e6…2203b with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - Professors' publication decision: pending
