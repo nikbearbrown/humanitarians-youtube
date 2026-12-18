@@ -8,7 +8,14 @@ Logged weekly. These are hours worked, approximate (~).
 | 5–9 Oct | Stage 2A — arXiv metadata ingestion | ~14 | ~10 | ~24 |
 | 12–16 Oct | Stage 2B — PDF processing | ~15 | ~10 | ~25 |
 | 19–23 Oct | Stage 2C — orchestration and operations | ~13.5 | ~10 | ~23.5 |
-| **To date** | | **~53.5** | **~42** | **~95.5** |
+| 26–30 Oct | Stage 2 redo, 2A + 2B — arXiv client, upsert, metadata DAG, PDF cache, Docling, PDF processing | ~13 | ~12 | ~25 |
+| 2–6 Nov | Stage 2 redo, 2C — lookback window, daily schedule, cache pruning, report task, papers API, mypy, README | ~12 | ~10 | ~22 |
+| 9–13 Nov | Stage 3A — indexing: settings, mapping + alias, `indexed_at`, bulk indexer, DAG branch, rebuild | ~13 | ~10 | ~23 |
+| 16–20 Nov | Stage 3B — search: query builder, client search, `/search`, API tests, relevance check, README | ~12 | ~10 | ~22 |
+| 23–27 Nov | Stage 4A — chunks and embeddings: chunker, model benchmark + client, chunk index, chunk indexer, decision-point run | ~13 | ~14 | ~27 |
+| 30 Nov – 4 Dec | Stage 4B — hybrid search: vector query + RRF, search modes, mode tests, relevance check, README | ~11 | ~10 | ~21 |
+| 7–11 Dec | Stage 5A — generation and `/ask`: LLM measurement, native-Ollama switch, generation client, embedding fix, prompt + citations, real `/ask` | ~11.5 | ~10 | ~21.5 |
+| **To date** | | **~139** | **~118** | **~257** |
 
 **Sprint hrs** : Technical work on different projects: design, code, tests and documentation. 
 <br>
