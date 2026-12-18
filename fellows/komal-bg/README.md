@@ -50,6 +50,8 @@ Channel chip on these cuts: `Komal`. House channel: `@HumanitariansAI`.
 - [2026-12-04 Madison Weekly — Dec 4.](./2026-12-04-madison-weekly/)
 - [2026-12-11 The Agent Brief.](./2026-12-11-agent-brief/) (back-dated; research week Dec 7–11)
 - [2026-12-11 Madison Weekly — Dec 11.](./2026-12-11-madison-weekly/) (back-dated; research week Dec 7–11)
+- [2026-12-18 The Boutique Test.](./2026-12-18-boutique-test/) (research week Dec 14–18)
+- [2026-12-18 Madison Weekly — Dec 18.](./2026-12-18-madison-weekly/) (research week Dec 14–18)
 
 ## Frictional log
 
