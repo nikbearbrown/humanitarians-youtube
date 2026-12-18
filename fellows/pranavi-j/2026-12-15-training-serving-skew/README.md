@@ -34,10 +34,8 @@ this episode before publication prep, consistent with every prior week in this s
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/TrainingServingSkew_SaiPranaviJ.mp4` — [pending Drive
-  upload — this session doesn't have upload access; links added after the fellow uploads]
-- Vertical (4K 9:16): `deliverables/vertical/TrainingServingSkew_SaiPranaviJ.mp4` — [pending Drive
-  upload — this session doesn't have upload access; links added after the fellow uploads]
+- Landscape (4K 16:9): `deliverables/landscape/TrainingServingSkew_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/17y50Wp9WLeUXaNkBBEF-ypcs8K8DAzeW)
+- Vertical (4K 9:16): `deliverables/vertical/TrainingServingSkew_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1ZkpMMFgBnpHM8Q0NhijxlB1TBSOZaMtn)
 
 This video teaches **training-serving skew** — a named, standard failure mode in production machine
 learning systems (Google's Rules of ML names it directly as Rule #37, "Measure Training/Serving

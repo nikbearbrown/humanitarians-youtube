@@ -17,8 +17,8 @@ no "not yet pushed" caveat.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — this session doesn't have upload access; links added after the fellow uploads]
-- Vertical (4K 9:16): [pending Drive upload — this session doesn't have upload access; links added after the fellow uploads]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/17aN-0SV7ER-8HbL5a01AXCBfiEBcMQVk)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1cmek1tis658w6aKh44s40SAkuubh2Il-)
 
 This video covers a bug found and fixed today (J1) in Project 29's regulatory intelligence
 pipeline. H1 (2026-12-02) made `impact_level IN ('Critical','High')` the authoritative "high
