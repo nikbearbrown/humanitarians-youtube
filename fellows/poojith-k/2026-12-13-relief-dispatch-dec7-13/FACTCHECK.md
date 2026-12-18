@@ -1,0 +1,10 @@
+# Relief Dispatch: Dec 7–13 — Claim ledger
+
+| ID | Beat | Claim | Source and scope |
+| --- | --- | --- | --- |
+| P1 | B00INTRO, B01HARNESS | When the simulator rejects an action, the run record keeps the reason for the actions skipped after it. This helps a reviewer see what went wrong. | Dec 12 video brief, item 2, with the presenter’s approved B01 wording. Presenter-reported implementation progress. |
+| P2 | B01HARNESS | The harness runs evaluations under common rules. Coverage describes how many requests were covered. | PR #523, Dec 6 project SCRIPT.md, B02HARNESS and B04PILOT, and FACTCHECK.md, P3. PR #464, Nov 29 project SCRIPT.md, B01SHIFT and B04REPLAY. Coverage can include partner fills. |
+| P3 | B02REPLAY | Earlier repeats with the same setup on the same simulated shift differed, and premature closes were observed in weaker runs. | PR #464, Nov 29 project SCRIPT.md, B04REPLAY, and FACTCHECK.md, B04REPLAY rows. This is a descriptive replay observation. The script introduces no result numbers and claims no single cause. |
+| P4 | B03NEXT | The proposed test compares matching setups with and without a required latest-status check before closing. It would repeat both conditions on the same simulated shifts to ask whether the check makes the runs more consistent. | Dec 12 video brief, item 2, and presenter’s approved B03 wording specify the proposed comparison. PR #464, Nov 29 project SCRIPT.md and FACTCHECK.md, B07NEXT, and PR #523, Dec 6 project SCRIPT.md, B04PILOT, and FACTCHECK.md, P5b, document prior plans. No outcome claimed. |
+| P5 | B04TAKEAWAY | Preserve rejection reasons for investigation. The proposed comparison would show how the check performs across repeats. | Editorial synthesis of P1 and P4. PR #434, Nov 21 project SCRIPT.md and FACTCHECK.md, B06TAKEAWAY, documents the rationale for repeated evidence. |
+| P6 | B00INTRO, B99CREDIT | The episode opens with the standard intro and AI narration disclosure and ends with a silent three-line credit. | Dec 12 video brief and standing Videos rules. |
