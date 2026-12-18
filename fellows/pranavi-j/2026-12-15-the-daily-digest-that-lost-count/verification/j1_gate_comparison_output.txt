@@ -1,0 +1,30 @@
+# J1 live-DB gate comparison — captured 2026-12-15T22:20:05Z
+# Command: psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence (read-only, SELECT-only, local trust auth, no password)
+
+$ SELECT COUNT(*) FILTER (WHERE urgency_score > 6) AS old_highpriority_gate, COUNT(*) FILTER (WHERE impact_level IN ('Critical','High')) AS new_impact_gate, COUNT(*) FILTER (WHERE urgency_score > 6 AND impact_level NOT IN ('Critical','High')) AS old_only_false_positive, COUNT(*) FILTER (WHERE urgency_score <= 6 AND impact_level IN ('Critical','High')) AS new_only_missed_by_old FROM regulatory_feeds;
+ old_highpriority_gate | new_impact_gate | old_only_false_positive | new_only_missed_by_old 
+-----------------------+-----------------+-------------------------+------------------------
+                   119 |             131 |                       0 |                     12
+(1 row)
+
+
+$ SELECT id, impact_level, urgency_score FROM regulatory_feeds WHERE impact_level IN ('Critical','High') AND NOT (urgency_score > 6) ORDER BY id;
+  id  | impact_level | urgency_score 
+------+--------------+---------------
+  112 | High         |             6
+  115 | Critical     |             6
+  153 | Critical     |             5
+  322 | Critical     |             6
+  326 | Critical     |             6
+  338 | High         |             5
+  347 | High         |             5
+  356 | Critical     |             6
+  364 | Critical     |             6
+  483 | High         |             5
+  555 | High         |             5
+ 1008 | High         |             5
+(12 rows)
+
+
+# Total row count: 411 (confirmed via SELECT COUNT(*) FROM regulatory_feeds;)
+# Cross-check: these 12 row ids are identical to H1's and I1's own reported 12 rows (same underlying dataset).

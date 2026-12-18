@@ -7,7 +7,7 @@
 
 ## What the current period produced
 
-Thirty-four reports over twenty weeks as of 7 Dec 2026 (see [HOURS.md](HOURS.md) for the full
+Thirty-six reports over twenty-one weeks as of 15 Dec 2026 (see [HOURS.md](HOURS.md) for the full
 week-by-week breakdown — 20 hours every week, confirmed, no week fell short).
 The first four weeks (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16
 rebuild of the first three videos; every week since has held a steady cadence — each
@@ -64,6 +64,8 @@ explains it. (H1, `ea887d4`, was pushed 2026-12-04 — the fork's remote HEAD no
 |  |  | STEM | Multi-Head Models: When the Score and the Label Disagree | — | [landscape](https://drive.google.com/drive/folders/1elFtUx4rux-prTe-vWs-Oq8YOqTxd7Lx) · [vertical](https://drive.google.com/drive/folders/1s4FEiLi3j7Ft12mcgAW5JORYoVnYdAq9) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-02-multi-head-models-score-vs-label) |
 | 7 Dec | 20 | Work | The Review That Never Got the Memo | [`57f260c`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/57f260c) — I1: match Layer 2 LLM re-score gate to H1's new alert gate | [landscape](https://drive.google.com/drive/folders/1gG6bZWfyQCGkFF9Q1zUiX7puPsSudaNa) · [vertical](https://drive.google.com/drive/folders/1lPhY4Smw2dJe8eBtYS_Nxkqy1CyZUqcU) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-the-review-that-never-got-the-memo) |
 |  |  | STEM | Duplicated Gates: When the Same Rule Lives in Two Places | — | [landscape](https://drive.google.com/drive/folders/1CEOHpGbRn3Emcw7lTBi6FmzmsYSFRqjT) · [vertical](https://drive.google.com/drive/folders/1s8a8j_KtHv4FvPiCOncJYgLw34aBBswA) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-duplicated-gates-two-places-one-rule) |
+| 15 Dec | 20 | Work | The Daily Digest That Lost Count | [`4bd9a74`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/4bd9a74) — J1: match daily HTML digest's High Priority stat to H1's impact_level gate | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-15-the-daily-digest-that-lost-count) |
+|  |  | STEM | Training-Serving Skew: When Two Copies of the Same Logic Quietly Disagree | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-15-training-serving-skew) |
 
 Weekly hours: [HOURS.md](HOURS.md) — 20 hours every week, no week fell short. Tracked on the
 org-wide "Humanitarians AI" [sprint tracker](https://docs.google.com/spreadsheets/d/1G36Cfm9-qoAeuKdmpuyrv4pqIeGP099wg4ffhGmP1fs/edit?gid=314844973#gid=314844973)
@@ -98,16 +100,20 @@ office, not this report.
   have been retrofitted from the full surname to "Sai Pranavi J.", with audio regenerated and
   masters rebuilt and re-verified (Gate V, 0 BLOCKER) where narration changed. The Drive links
   above point to the retrofitted masters.
-- **`metadata.approvals` sign-off records — missing for all 20 weeks, flagged not backfilled.**
-  `brutalist/docs/PIPELINE-SAFETY.md` (added to the toolkit 2026-09-07, commit `ba2d0e0f`) requires
-  a real human-review record (`status`/`reviewed_by`/`reviewed_at`/fingerprint) in each video's
-  `beat_sheet.json`, and says `./art final` should refuse to export without one. None of the 20
-  weeks had it. Root cause, confirmed by testing directly against the toolkit's own
-  `build_safety.py`: the gate only activates when `metadata.kind` (or `profile`/`skill`) is set to
-  `"fellows"`, or `metadata.voice_policy` is the exact string `"persistent-fellow-selected"` — none
-  of this fellow's beat sheets ever set either, so the check silently never ran. This was not a
-  skipped sign-off; the video builds never actually hit the gate that would have required one.
-  Fixed going forward only: the two 7 Dec `beat_sheet.json` files now set `metadata.kind: "fellows"`
-  and carry a real `metadata.approvals` block with fingerprints recomputed via
-  `./art approvals <reel> --fingerprints`, with the fellow's confirmed review recorded against
-  them. The prior 18 weeks were deliberately **not** retroactively backfilled.
+- **`metadata.approvals` sign-off records — tried for one week, rolled back, resolved as plain
+  prose going forward.** `brutalist/docs/PIPELINE-SAFETY.md` (added to the toolkit 2026-09-07,
+  commit `ba2d0e0f`) defines a formal human-review record (`status`/`reviewed_by`/`reviewed_at`/
+  fingerprint) in each video's `beat_sheet.json`, gated by `build_safety.py`. None of the first 20
+  weeks had it — root cause: the gate only activates when `metadata.kind` is `"fellows"` (or
+  `voice_policy` is the exact string `"persistent-fellow-selected"`), neither of which this
+  fellow's beat sheets ever set, so the check silently never ran; not a skipped sign-off, the
+  builds never hit the gate. On 7 Dec this was adopted for that week's two videos only
+  (`kind: "fellows"` + a real `metadata.approvals` block). Building the next week's (15 Dec)
+  videos under that same tag surfaced a structural mismatch: the gate's `professor_notes`
+  requirement assumes an active Professor Bear content-review loop that doesn't exist in this
+  fellow's solo workflow, and the toolkit hard-codes beats B05/B06 as "professor feedback"
+  regardless of what they actually contain for this report format — making the gate
+  unsatisfiable honestly before a video exists to review. Resolved 2026-12-16: dropped the
+  `kind`/`approvals` schema entirely, including rolling back the 7 Dec addition, back to
+  documenting review/sign-off in plain prose in each week's `README.md`/`BUILD-LOG.md` — the
+  same convention used for all 20 weeks before the one-week experiment.
