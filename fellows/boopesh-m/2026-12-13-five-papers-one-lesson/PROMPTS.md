@@ -30,7 +30,7 @@ checklist to start from, not a verdict on your model.
 
 ## Build brief (the request this film was made from, paraphrased)
 
-Weekly progress video for Boopesh M., week of Dec 6–12, 2026 (finished on 13 Dec 2026, the day after
+Weekly progress video for Boopesh M., week of Dec 6–12, 2026 (finished on 12 Dec 2026, New York time, 13 Dec in UTC; formerly described as the day after
 the week ended): a short literature review of the
 five AI-in-finance explainers (Oct 24 – Nov 22). What each paper argued; one number each from our
 own seed-locked runs, read from each folder's results.json by a new script; the shared lesson;

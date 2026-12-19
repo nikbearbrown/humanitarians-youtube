@@ -1,7 +1,7 @@
 # Five Papers, One Lesson — Short (9:16) — Boopesh M.
 
 - **Week covered:** 6–12 Dec 2026
-- **Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+- **Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Native 2160×3840 Short (0:56): its own beat sheet
 (`beat_sheet.json`, written by `../make_sheet.py`) and its own portrait scenes (`scenes.py`), not a

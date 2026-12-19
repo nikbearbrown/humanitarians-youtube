@@ -4,7 +4,7 @@ _Drafted by Claude (Claude Code) from the build sessions on 7 and 13 Dec 2026, f
 add his own notes. Nothing here is Boopesh's first-person reflection unless he adds it._
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 ## 2026-12-07 — code, script and narration (first build session)
 
@@ -46,3 +46,9 @@ add his own notes. Nothing here is Boopesh's first-person reflection unless he a
   - Understood: at five years of data the optimiser averages 0.32 against 0.37 for the equal split, wins 44.5% of
     the time, and needs 20 years to win nine times out of ten (110 years if the differences are halved).
   - Open: nobody has listened to the narration in either session; Boopesh has not reviewed the claims.
+
+## 2026-12-18 — date note (New York time)
+
+- Dates written as "13 Dec" in this folder are UTC dates. In New York time the renders and the commit were on
+  Saturday 12 Dec (commits d303bb61 at 21:31 EST and 6b12acaf at 21:33 EST), inside the week of 6–12 Dec. The folder
+  name keeps its UTC date. The work reached main on Thu 17 Dec, 15:47 EST (pull request #605).

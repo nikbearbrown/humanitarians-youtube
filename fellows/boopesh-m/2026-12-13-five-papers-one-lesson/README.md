@@ -1,7 +1,7 @@
 # Five Papers, One Lesson — Boopesh M.
 
 - **Week covered:** 6–12 Dec 2026
-- **Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+- **Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Weekly Humanitarians AI progress video: a short literature review of the five original papers of my
 AI-in-finance series (Oct 24 – Nov 22), in two native 4K formats: a 16:9 film (2:33) and its own
