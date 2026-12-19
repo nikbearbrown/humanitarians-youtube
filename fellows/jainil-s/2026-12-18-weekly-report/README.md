@@ -9,8 +9,10 @@
 
 **Written:** 18 December 2026, in the week it covers. Not a backfill.
 
-**Presentation.** [`slides.html`](./slides.html) is posted with this report,
-as required from this week onward.
+**Presentation.** I did not present this week — no meeting was held, so
+nothing was presented. [`slides.html`](./slides.html) is posted with this
+report because the deck is required from this week onward; it was written
+alongside the report rather than shown to anyone.
 
 ---
 
