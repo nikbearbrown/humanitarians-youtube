@@ -1,7 +1,7 @@
 # BUILD-LOG — The 1/N Surprise
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Toolkit: /home/user/nikbearbrown/brutalist.art @ a99b5323 (not modified, not updated; `git status` clean; the
 Remotion "BEHIND" notice was ignored). Env: /opt/brut/bin (Python 3.13.18, numpy 2.5.5, Manim 0.20.1). The 4 CPUs
@@ -80,3 +80,9 @@ were shared with another builder; 4K renders were run one at a time.
 
 Not done: no person listened to the narration (no speech-to-text model was available offline to confirm the
 re-voiced B50 by machine); pronunciation relies on the sheet's `pronounce` entries (Kokoro, Garlappi) and was not checked by ear.
+
+## 2026-12-18 — date note (New York time)
+
+- Dates written as "13 Dec" in this folder are UTC dates. In New York time the renders and the commit were on
+  Saturday 12 Dec (commits d303bb61 at 21:31 EST and 6b12acaf at 21:33 EST), inside the week of 6–12 Dec. The folder
+  name keeps its UTC date. The work reached main on Thu 17 Dec, 15:47 EST (pull request #605).

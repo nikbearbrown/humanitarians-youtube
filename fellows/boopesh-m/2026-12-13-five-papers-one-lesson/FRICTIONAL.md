@@ -77,3 +77,9 @@ he adds it below.
     cost-and-risk scoring and explanations.
   - Open: three main sources remain unread; every experiment used synthetic data; the narration has
     not been listened to by a person in this build; the Drive links are not yet in the README.
+
+## 2026-12-18 — date note (New York time)
+
+- Dates written as "13 Dec" in this folder are UTC dates. In New York time the renders and the commit were on
+  Saturday 12 Dec (commits d303bb61 at 21:31 EST and 6b12acaf at 21:33 EST), inside the week of 6–12 Dec. The folder
+  name keeps its UTC date. The work reached main on Thu 17 Dec, 15:47 EST (pull request #605).

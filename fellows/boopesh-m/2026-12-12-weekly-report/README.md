@@ -4,8 +4,9 @@
 **Project Manager:** Sanjana R.  
 **Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))  
 **Reporting period:** 6–12 Dec 2026  
-**Written:** 13 Dec 2026, the day after the week ended, so this report is marked as a **backfill**. It reached main
-on 17 Dec. From the week of 13 Dec, each report is posted during the week it covers.
+**Written:** Sat 12 Dec 2026, 20:51 New York time (13 Dec in UTC), on the last day of the week. It reached main only
+on Thu 17 Dec, after the week ended, so it is marked as a **backfill**. From the week of 13 Dec, each report is posted
+and merged during the week it covers.
 
 Items with a link can be opened; items marked *(stated by me)* have no file in a repository.
 
@@ -29,8 +30,8 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
   - [week 8 slides](../2026-12-05-weekly-report-backfill/slides.html) ([PDF](../2026-12-05-weekly-report-backfill/slides.pdf)).
 - **Corrections (7 Dec evening, New York time).** At my request, the week 8 record and the progress video were
   corrected to say there was no meeting with my PM in 29 Nov – 5 Dec (commits b18295ef and eb34ae81 in [#545](https://github.com/nikbearbrown/humanitarians-youtube/pull/545)).
-- **This week's two videos: started 7 Dec, finished 13 Dec.** Code, script and narration were done on 7 Dec, within
-  the week; the renders were finished on 13 Dec, the day after the week ended. Both dates are stated in their folders:
+- **This week's two videos: started 7 Dec, finished 12 Dec.** Code, script and narration were done on 7 Dec; the
+  renders were finished on Sat 12 Dec in the evening (New York time; 13 Dec in UTC). Both dates are in their folders:
   - [The 1/N Surprise](../2026-12-13-the-1-n-surprise/README.md) (STEM / AI in finance; DeMiguel, Garlappi & Uppal 2009,
     read in full; 2:21 + Short 0:51):
     [code](../2026-12-13-the-1-n-surprise/code/one_over_n.py) → [results.json](../2026-12-13-the-1-n-surprise/code/results.json);
@@ -45,14 +46,14 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
 ## Video masters
 
 The backfill videos are in this [Google Drive folder](https://drive.google.com/drive/folders/1mKIvPvL4xBsKymINx9llMyn3K7wppFUd?usp=drive_link).
-No video was finished within 6–12 Dec itself. This week's two videos (finished on 13 Dec) are in this
+This week's two videos (finished on Sat 12 Dec, New York time) are in this
 [Google Drive folder](https://drive.google.com/drive/folders/11uNTIk1KKBiw-IGqpryv9zaK5no-R2Lg?usp=drive_link).
 
 ## Slides
 
 - **Week 9:** [slides.html](slides.html) · [slides.pdf](slides.pdf). Five slides: the week and hours, the literature review
   (DeMiguel, Garlappi & Uppal 2009), what it means for my research, the STEM video, and the week 10 plan. The deck file
-  was prepared on 13 Dec, after the meeting, to record the week 9 work I presented on Fri 11 Dec.
+  was prepared on Sat 12 Dec (New York time), after the meeting, to record the week 9 work I presented on Fri 11 Dec.
 - **Week 8:** [slides.html](../2026-12-05-weekly-report-backfill/slides.html), prepared on 7 Dec as a backfill for
   29 Nov – 5 Dec, and also presented on Fri 11 Dec *(stated by me)*.
 

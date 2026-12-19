@@ -1,7 +1,7 @@
 # FACTCHECK — The 1/N Surprise (16:9 + Short)
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Boopesh M. · claims checked 2026-12-07; re-checked 2026-12-13 against a fresh double run of the code
 (byte-identical to the 7 Dec outputs).

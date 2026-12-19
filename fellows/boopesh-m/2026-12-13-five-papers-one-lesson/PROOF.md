@@ -1,4 +1,4 @@
-# PROOF — 12-point self-review (Boopesh M., week covered 6–12 Dec 2026; built 7–13 Dec 2026)
+# PROOF — 12-point self-review (Boopesh M., week covered 6–12 Dec 2026; built 7–12 Dec 2026, New York time)
 
 Six criteria, 0–2 each. Scored honestly against what is in this folder, not against intent.
 
