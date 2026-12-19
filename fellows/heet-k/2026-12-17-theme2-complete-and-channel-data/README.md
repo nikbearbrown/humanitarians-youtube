@@ -16,6 +16,9 @@
   I produce is YouTube video, not slide material, so it is reviewed with the
   professor in the team meeting rather than presented to the group. Nothing was
   confirmed this week.
+- **Shared for review:** I sent the analysis findings to the professor by email
+  and am awaiting his reply. There is nothing to demo or present here — the
+  videos are live on the channel and the findings are written up.
 - **Previous week:** [Spin & Angular Momentum, first run](../2026-12-10-spin-angular-momentum/)
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 - **Dating:** written 18 Dec 2026 from the Week 29 report; the week runs to 20 Dec.
@@ -32,10 +35,14 @@ Four pieces of work at three different states.
 2. **YouTube titles and descriptions written, and the Shorts uploaded** (2 hrs).
    The live uploads are the checkable evidence.
 3. **Theme 3 planned — Hydrogen, Atoms & Spectra** (3 hrs). Fifteen Shorts
-   scoped. **Plan only** — no Theme 3 production this week, and the plan has
-   not been reviewed.
-4. **The `youtube-seo` tool run on Medhavy's 90-day Studio data** (6 hrs).
-   Two concrete recommendations, plus a reproducible defect in the tool itself.
+   scoped. **Discussed with the professor in the team meeting, but not
+   reviewed or approved by him.** **Plan only** — no Theme 3 production this
+   week, and it is not written down anywhere.
+4. **Medhavy's 90-day Studio data analysed** (6 hrs). The `youtube-seo` tool
+   produced **no usable answer** — it crashed on the first run and returned zero
+   comparable videos on the second. I re-applied its own rules in a script
+   across the whole channel, and that produced **two recommendations**. The crash is
+   a reproducible defect in the tool, now filed.
 
 Plus 1 hr self-review and 2 hrs full-team meeting. **Week total 21.0 hrs.**
 
@@ -63,15 +70,17 @@ with the professor in the weekly team meeting rather than presented as a deck.
 | Shorts #11–15 were finished in 4K and published | The [playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) | Open it — the five are there | **Published and publicly checkable** |
 | All 15 Theme 2 Shorts are complete | The playlist | Count it | **Published and publicly checkable** |
 | Titles and descriptions were written and uploaded | The published videos | Open any of them | **Published and publicly checkable** |
-| Theme 3 (Hydrogen, Atoms & Spectra) was planned | [FRICTIONAL.md](FRICTIONAL.md) | The plan was scoped rather than written up as a document | **Reported by me — plan only, not reviewed** |
-| `youtube-seo` was run on 90 days of channel data | [FRICTIONAL.md](FRICTIONAL.md) | The reports are kept outside this repo (see the note below) | **Reported by me** |
-| Two recommendations came out of it | The two videos are linked above | Open them; whether the advice is right is untested | **Reported by me — proposals, not results** |
+| Theme 3 (Hydrogen, Atoms & Spectra) was planned | [FRICTIONAL.md](FRICTIONAL.md) | Discussed with the professor in the team meeting; not written down anywhere, so there is no document to open | **Reported by me — discussed, not reviewed; plan only** |
+| The channel's 90-day data was analysed and two recommendations produced | The analysis write-up, emailed to the professor — kept outside this repo (see the note below) | Ask me or the professor for the document; the two videos are linked above | **Reported by me — sent, awaiting reply** |
+| The `youtube-seo` tool itself produced no answer; the picks came from re-applying its rules in my own script | The analysis write-up, which records all three runs | Run 1 errored, Run 2 returned zero comparable videos, Run 3 was mine | **Reported by me** |
+| The second recommendation goes against the tool's own verdict | The analysis write-up | The tool returned `monitor`, not `test_packaging` — the video fell below its comparable-videos threshold. I recommended the test anyway and labelled it a hypothesis | **Reported by me — a judgement call, not a tool output** |
 | A reproducible defect was found in the tool | [FRICTIONAL.md](FRICTIONAL.md) | Filed as a GitHub issue, taken up as Part 2 | **Reported by me — identified and filed, not fixed** |
 
-**On the analytics.** The `youtube-seo` reports and the Studio figures behind
-them are kept **outside this repository** by deliberate decision — channel
-performance data does not belong in a public tree. What is recorded here is the
-work, the two decisions it produced, and the defect it surfaced.
+**On the analytics.** The analysis write-up and the Studio figures behind it are
+kept **outside this repository** by deliberate decision — channel performance
+data does not belong in a public tree. The document itself carries the same
+instruction. What is recorded here is the work, the two decisions it produced,
+and the defect it surfaced. The write-up is what went to the professor by email.
 
 **On the skill.** It remains **in progress**. Built in
 [Week 26](../2026-11-26-automation-skill-built/), refined in
@@ -109,15 +118,31 @@ Each time the answer came from reading what exists rather than deciding in the
 abstract. This is the third time, and the first time the evidence was audience
 behaviour rather than the work itself.
 
-## Finding a defect is also a contribution
+## The tool failed, so I rebuilt its rules
 
-The `youtube-seo` run stopped with an error on any video newer than its 90-day
-window — reproduced on the channel data, then filed as a GitHub issue and taken
-up as Part 2.
+This is the part of the week I would defend first, and it is not "ran a tool".
 
-That is a different kind of output from a video: reading a failure as a defect
-in the tool rather than a problem with the data, and filing it so it can be
-fixed. The fix is not claimed here. It belongs to Part 2.
+| Run | What happened |
+|---|---|
+| 1 — full channel | **Crashed.** It aborts the whole run on one video newer than its 90-day window, instead of skipping it. Nothing was written |
+| 2 — only videos live all 90 days | Finished, and found **zero videos with comparable evidence** |
+| 3 — my own script | I re-applied the tool's exact thresholds, percentiles, action rules and age bands across the whole channel, skipping only the window-age check. **This produced the picks.** |
+
+So the recommendations are not the tool's output. The tool gave no answer twice;
+the analysis is mine, built on its logic.
+
+**The crash is a defect, not bad data.** My first assumption was that my export
+was malformed. It was not. Reproducing it and filing it as a GitHub issue — Part
+2 — took longer than working around it would have, and that is the right trade:
+a workaround helps me once, a filed defect helps whoever runs it next. The fix
+is not claimed here.
+
+**One recommendation overrides the tool.** For the title test, the tool returned
+`monitor` rather than `test_packaging`, because the video had too few comparable
+Shorts above its impressions threshold. I recommended the test anyway — the gap
+between its click-through and the channel median is large enough to be worth one
+title change — and recorded it as a hypothesis rather than a finding. That is a
+judgement against the tool's verdict, and it should be read as one.
 
 ## Hours
 
