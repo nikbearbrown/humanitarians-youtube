@@ -3,12 +3,23 @@
 **Agreement end date (per Fellows roster):** February 20, 2027
 
 **Role:** AI Engineer  
-**Project:** _to be filled in_  
+**Project:** Madison (project manager: Komal)  
 **GitHub:** [@nikhil-kunapareddy](https://github.com/nikhil-kunapareddy)
+
+## Weekly reports
+
+From the week of December 4, 2026, each week has a `REPORT.md` (period covered, what was done, links to the
+evidence) and the slides presented that week, at the top of that week's project reel folder. Before that, each
+week's update is its two dated reel folders, listed below.
+
+| Week | Period covered | Report | Slides | Status |
+|---|---|---|---|---|
+| December 4, 2026 | Nov 28 – Dec 4 | [REPORT.md](2026-12-04-test-it-before-apple-does/REPORT.md) | [slides](2026-12-04-test-it-before-apple-does/test-it-before-apple-does-2026-12-04-slides.html) | Backfilled 2026-12-18 (first submitted in PR #547) |
+<!-- weekly-reports:end -->
 
 ## What's in this folder
 
-30 work folders, one per report or video:
+32 work folders, one per report or video:
 
 - `2026-08-21-every-image-earns-its-place/` — every image earns its place (2026-08-21)
 - `2026-08-21-model-to-the-bill/` — model to the bill (2026-08-21)
@@ -40,6 +51,8 @@
 - `2026-11-20-ask-then-check/` — ask, then check: how Netflix turns plain questions into checked search filters (2026-11-20)
 - `2026-11-27-more-than-a-dmg/` — more than a DMG: what publishing a Mac app like Gavia takes (2026-11-27)
 - `2026-11-27-checking-was-the-hard-part/` — checking was the hard part: Anthropic's Messages API migration to Rust (2026-11-27)
+- `2026-12-04-test-it-before-apple-does/` — test it before Apple does: Gavia's speed and the Mac App Store rules, checked (2026-12-04)
+- `2026-12-04-check-the-shape-first/` — check the shape first: what LeetCode patterns assume, broken on purpose (2026-12-04)
 
 ## Frictional log
 
