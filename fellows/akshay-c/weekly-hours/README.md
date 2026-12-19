@@ -19,6 +19,8 @@ One file per week, following the structure in [example-f/weekly-hours/](../../ex
 | 2026-11-18 | 25 | [2026-11-18-weekly-hours.md](2026-11-18-weekly-hours.md) |
 | 2026-11-25 | 20 | [2026-11-25-weekly-hours.md](2026-11-25-weekly-hours.md) |
 | 2026-12-02 | 22 | [2026-12-02-weekly-hours.md](2026-12-02-weekly-hours.md) |
-| **Total** | **276** | |
+| 2026-12-09 | 20 | [2026-12-09-weekly-hours.md](2026-12-09-weekly-hours.md) |
+| 2026-12-16 | 20 | [2026-12-16-weekly-hours.md](2026-12-16-weekly-hours.md) |
+| **Total** | **316** | |
 
 Every week is at or above 20 hours. See the summary table in [HOURS.md](../HOURS.md).

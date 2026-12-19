@@ -1,5 +1,7 @@
 # Usha S.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Research Assistant  
 **Project:** Brutalist; ESG Analysis using AI  
 **GitHub:** [@us-sharma1612](https://github.com/us-sharma1612)  

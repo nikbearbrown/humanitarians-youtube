@@ -2,7 +2,7 @@
 
 ECIS (Earnings Call Intelligence Signals) is a financial intelligence system that transforms raw earnings call transcripts into structured, confidence-scored guidance signals, and then holds itself accountable by grading every prediction against real market outcomes.
 
-**Period:** June 29 – December 05, 2026 (Weeks 1–23)
+**Period:** June 29 – December 19, 2026 (Weeks 1–25)
 
 **Project:** [Mycroft — ECIS](https://github.com/nikbearbrown/mycroft/tree/main/projects/ecis)
 
@@ -33,5 +33,6 @@ ECIS (Earnings Call Intelligence Signals) is a financial intelligence system tha
 | 21 | Nov 15 – Nov 21 | 32 | [2026-11-20-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-11-20-weekly-work-progress) |
 | 22 | Nov 22 – Nov 28 | 29.75 | [2026-11-27-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-11-27-weekly-work-progress) |
 | 23 | Nov 29 – Dec 5 | 34.5 | [2026-12-04-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-04-weekly-work-progress) |
-
+| 24 | Dec 6 – Dec 12 | 30.75 | [2026-12-11-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-11-weekly-work-progress) |
+| 25 | Dec 13 – Dec 19 | 31.5 | [2026-12-18-weekly-work-progress](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/anjana-n/2026-12-18-weekly-work-progress) |
 ---

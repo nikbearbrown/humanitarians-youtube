@@ -1,6 +1,11 @@
 # Rishika K.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** AI Engineer  
+**Status:** Former contributor  
+**Start date:** June 22, 2026  
+**Last day:** September 14, 2026  
 **Project:** _to be filled in_  
 **GitHub:** [@RishikaBhatKuthyar](https://github.com/RishikaBhatKuthyar)
 

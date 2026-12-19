@@ -1,9 +1,12 @@
 # Mohan T.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Full Stack Developer  
-**Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign  
+**Project:** National Loon Center educational games; Project Ledger ([humanitarians.ai/ledger](https://www.humanitarians.ai/ledger)); timesheet redesign; Agents & Jobs website review  
 **PM:** Nina Harris (to 14 Nov 2026) · Durga Sai Tanmay Sangam (from 15 Nov 2026)  
-**GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)
+**GitHub:** [@MohanKrishna27062001](https://github.com/MohanKrishna27062001)  
+**Status:** Fellowship work ended 15 Dec 2026 (last working day), before the agreement end date. Handover in the [final report](2026-12-14-final-site-review-and-handover/REPORT.md).
 
 ## What's in this folder
 
@@ -28,6 +31,8 @@
 | 22 Nov | Timesheet redesign: up to date with main, and the staging kit | [2026-11-22-up-to-date-and-staging-kit](2026-11-22-up-to-date-and-staging-kit/) |
 | 29 Nov | Staging, part 1: setting up the safe way | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) |
 | 1 Dec | Staging, part 2: proving the backup restores | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) |
+| 6 Dec | Agents & Jobs: website review and testing (PM: Durga Sai Tanmay Sangam) | [2026-12-06-agents-and-jobs-site-review](2026-12-06-agents-and-jobs-site-review/) |
+| 13 Dec | Final week: rest of the site tested, and handover (PM: Durga Sai Tanmay Sangam) | [2026-12-14-final-site-review-and-handover](2026-12-14-final-site-review-and-handover/) |
 
 **Videos** — direct links, anyone with the link can view:
 
@@ -46,6 +51,7 @@
 | [2026-11-22-up-to-date-and-staging-kit](2026-11-22-up-to-date-and-staging-kit/) | [16:9](https://drive.google.com/file/d/1BqFmB3RvVBVP8hu-z4hquybpZoxNerZb/view) | [9:16](https://drive.google.com/file/d/1hg5QYTbVhhzxZTvP5LEHTVCbcbU_AqxS/view) |
 | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) | [16:9](https://drive.google.com/file/d/1xU5Bo7NF08BCPR8lOtPZnj8ruuBvMCAm/view) | [9:16](https://drive.google.com/file/d/1CHW1WwfFw3B1CtbZBR3ICJbcqmM2QyFX/view) |
 | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) | [16:9](https://drive.google.com/file/d/11ZW9yrR8weHbIB0YN-QYTH-pHEHsMSXg/view) | [9:16](https://drive.google.com/file/d/1MGhr1qx264ZW9RhIHuZZCgvmXKX-uJPV/view) |
+| [2026-12-06-agents-and-jobs-site-review](2026-12-06-agents-and-jobs-site-review/) | [16:9](https://drive.google.com/file/d/1o60e2sPDQfe850A8TPRcNu5YzgG9ovpb/view) | [9:16](https://drive.google.com/file/d/1DHM5YsRDMcPi2WfwzbpDaEC6zodhn-c6/view) |
 
 ## Frictional log
 

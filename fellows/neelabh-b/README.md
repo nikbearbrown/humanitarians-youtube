@@ -1,5 +1,7 @@
 # Neelabh B.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer  
 **Project:** Brutalist research explainers — reducing a paper to one claim and building it as a beat-sheet-driven reel  
 **GitHub:** [@NEELABHBHARD](https://github.com/NEELABHBHARD)

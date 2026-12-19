@@ -1,5 +1,10 @@
 # Asavari S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
+**Status:** Fellowship concluded.  
+**Last day with Humanitarians AI:** November 29, 2026 (reported by Asavari).
+
 **Role:** AI Data Engineer  
 **Project:** Mycroft — SEC Filings Financial Metrics Agent  
 **GitHub:** [@Asavari24](https://github.com/Asavari24)

@@ -1,10 +1,17 @@
 # Walker Weekly Update: The Mac Fix and the Asset Ledger
 
+**Project:** Walker (github.com/nikbearbrown/walker) · **Project manager:** Nik Bear Brown
+**Week:** December 7–13, 2026 · **Report:** [REPORT.md](REPORT.md) · **Slides:** [slides.html](slides.html)
+
 **Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-07
 **Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
-**Subject:** Walker, github.com/nikbearbrown/walker: main `a596b23`; Issue #1 and PR #2 (`fix/macos-requirements`, head `687356c`).
+**Subject:** Walker, github.com/nikbearbrown/walker: main `a596b23`; Issue #1 and PR #2 (`fix/macos-requirements`, head `687356c`); Issue #3 (ledger proposal).
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link
+
+---
+
+**This week's report:** [REPORT.md](REPORT.md): what I did, links to Issue #1, PR #2 and Issue #3, and the test results.
 
 ---
 
@@ -82,6 +89,7 @@ into a scratch folder. It pushes nothing and calls no paid API: `asset_gen.py` i
 - Extended the `WalkerBoard` scene: an image block, a vertical flow, per-line code reveals, a 1 px card inset, and `bugText` (the channel handle as a serif wordmark in place of the logo image).
 - Added `handleStyle` to `ChannelTitleOutro` (`src/ChannelTitleOutro.excerpt.tsx`), so the outro shows the handle in the serif with no logo.
 - Wrote the narration timing and both cuts, and these records.
+- Built `slides.html` from my 17-slide brief, with the same wording corrections as the film.
 
 **Corrected during the build:**
 
@@ -96,7 +104,7 @@ into a scratch folder. It pushes nothing and calls no paid API: `asset_gen.py` i
 
 **Not done:**
 
-- The ledger is not built, and no issue for it is filed yet.
+- The ledger is not built. Its issue (#3) was filed after the video was built, so `FACTCHECK.md` still says "no issue filed yet".
 - No maintainer has seen this.
 - YouTube 4K processing has not been checked.
 
@@ -122,4 +130,5 @@ and uses the toolkit's 916 compositions for the composer, writer, recap and outr
 |---|---|
 | Professor review | pending |
 | Maintainer review of PR #2 | pending |
+| Maintainer approval of Issue #3 (ledger) | pending |
 | Maintainer decision: record only vs record + spend cap | pending |

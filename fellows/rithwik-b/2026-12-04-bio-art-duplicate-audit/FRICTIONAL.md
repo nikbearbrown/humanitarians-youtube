@@ -42,3 +42,20 @@ mostly reproduce the hand result, plus a few extras.
 - Now: batches 001–003 have no repeats and 004–009 are 84% repeats.
 - Still open: why the generator changed between batch 003 and batch 004. That needs the
   bio-art maintainers.
+
+## 2026-12-14 — Re-run on current main
+
+> Written with Claude on 2026-12-14, the same day as the work.
+
+**Working on.** Film 9 quotes the audit's counts, and the outline said to confirm them
+against current `main` before scripting.
+
+**Where it resisted.** The local clone was 43 commits behind. The detector then crashed on
+the fresh checkout: the hand audit file was never committed, only kept locally. After that,
+the CSVs differed byte for byte. A first comparison script grouped on the wrong column and
+reported 19 groups; corrected, the groups match exactly. The real difference: PNGs moved
+out of their batch folders and `index.json` dropped `batch`. My own "no PNG changed" check
+had compared old paths, so I re-checked by hash: same 234 files.
+
+**Understand now / still don't.** The counts are stable. The batch finding now depends on
+the July snapshot, because `main` no longer records batches.

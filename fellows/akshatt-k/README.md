@@ -1,5 +1,7 @@
 # Akshatt K.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** AI/ML Developer
 **Project:** Retraction Exposure in Medical RAG
 **GitHub:** [@Akshattkain](https://github.com/Akshattkain)

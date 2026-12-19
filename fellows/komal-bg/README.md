@@ -1,5 +1,7 @@
 # Komal BG — Humanitarians AI fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 Claude-branded explainers and weekly research / build reports.
 
 ## Voice choice
@@ -46,6 +48,10 @@ Channel chip on these cuts: `Komal`. House channel: `@HumanitariansAI`.
 - [2026-11-27 Madison Weekly — Nov 27.](./2026-11-27-madison-weekly/)
 - [2026-12-03 The House Voice.](./2026-12-03-house-voice/)
 - [2026-12-04 Madison Weekly — Dec 4.](./2026-12-04-madison-weekly/)
+- [2026-12-11 The Agent Brief.](./2026-12-11-agent-brief/) (back-dated; research week Dec 7–11)
+- [2026-12-11 Madison Weekly — Dec 11.](./2026-12-11-madison-weekly/) (back-dated; research week Dec 7–11)
+- [2026-12-18 The Boutique Test.](./2026-12-18-boutique-test/) (research week Dec 14–18)
+- [2026-12-18 Madison Weekly — Dec 18.](./2026-12-18-madison-weekly/) (research week Dec 14–18)
 
 ## Frictional log
 

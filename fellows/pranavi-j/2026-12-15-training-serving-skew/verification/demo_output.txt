@@ -1,0 +1,47 @@
+Real local demo -- training_serving_skew_demo.py
+Total toy customers: 20 (14 ordinary + 6 constructed edge-case, no order history)
+
+======================================================================================
+  PART 1 -- TWO INDEPENDENT IMPLEMENTATIONS OF ONE FEATURE ('recency_score')
+======================================================================================
+id    train_recency_score  serving_recency_score   MATCH?  orders
+----------------------------------------------------------------------------------------------------
+c01                    25                     25     True  1 order(s)
+c02                    13                     13     True  2 order(s)
+c03                     1                      1     True  1 order(s)
+c04                    15                     15     True  2 order(s)
+c05                     5                      5     True  1 order(s)
+c06                    14                     14     True  2 order(s)
+c07                     2                      2     True  1 order(s)
+c08                    44                     44     True  1 order(s)
+c09                    10                     10     True  1 order(s)
+c10                    30                     30     True  2 order(s)
+c11                     6                      6     True  1 order(s)
+c12                    56                     56     True  1 order(s)
+c13                    14                     14     True  1 order(s)
+c14                    17                     17     True  1 order(s)
+e01                   999                      0    False  0 order(s)
+e02                   999                      0    False  0 order(s)
+e03                   999                      0    False  0 order(s)
+e04                   999                      0    False  0 order(s)
+e05                   999                      0    False  0 order(s)
+e06                   999                      0    False  0 order(s)
+
+Customers where train_recency_score != serving_recency_score (SKEW): 6
+  - [e01] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+  - [e02] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+  - [e03] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+  - [e04] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+  - [e05] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+  - [e06] train=999 (no history -> sentinel) serve=0 (no history -> 0) -- DIFFERENT FEATURE VALUE, SAME CUSTOMER
+Customers where both implementations agree: 14
+
+On the 14 ordinary customers (real order history), the two independent implementations agree 100% of the time -- which is exactly why this kind of duplication can ship and look fine for a long time. The skew only shows up on the 6 no-history edge-case customers, and nothing anywhere raises an error when it does: 6 of 6 edge-case customers get a DIFFERENT value for the exact same feature, the exact same customer, depending only on whether the value was computed by the training pipeline or the serving pipeline -- a 999-point swing in a feature a downstream model was trained to treat as 0-to-~180.
+
+======================================================================================
+  PART 2 -- ONE SHARED FEATURE DEFINITION: BOTH PIPELINES CALL compute_recency_score()
+======================================================================================
+train_recency_score_fixed() and serving_recency_score_fixed() both call compute_recency_score() directly -- there is exactly one function body defining the feature (including its null-handling policy), not two independent implementations that happen to currently agree.
+Customers with a train/serve mismatch, under the fixed, shared implementation: 0 / 20
+
+All assertions passed: Part 1's two independent implementations skew on exactly the no-history edge cases that matter (0 errors raised, 0 warnings -- the model simply trains on one value and serves on another); Part 2's single shared feature function cannot skew at all, because there is no second copy of the null-handling policy left to fall out of sync -- both pipelines are, by construction, computing the same feature twice, not two features that happen to agree today.

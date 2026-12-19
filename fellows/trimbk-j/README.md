@@ -1,5 +1,7 @@
 # Trimbk J.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer
 **Project:** RL Environment
 **GitHub:** [@Trimbkjagtap](https://github.com/Trimbkjagtap)

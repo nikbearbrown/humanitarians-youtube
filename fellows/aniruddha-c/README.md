@@ -1,4 +1,7 @@
 # Aniruddha C.
+
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** AI Software Engineer
 **Project:** Intervene to Debug (RL Environments)
 **GitHub:** [@Aniruddhachitte26](https://github.com/Aniruddhachitte26)
@@ -7,11 +10,12 @@
 
 ## Work folders
 
-- [`2026-11-04-progress-week-01-onboarding/`](2026-11-04-progress-week-01-onboarding/): Week 1 progress update (11/04/2026–11/11/2026, 21 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1LZQGlXJaqsohBwCm5DYDbwSPn_Av3_HH/view?usp=sharing).
-- [`2026-11-12-progress-week-02-proposals/`](2026-11-12-progress-week-02-proposals/): Week 2 progress update (11/12/2026 – 11/18/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/18piKF8Nxn1oJIFxb3gaFaObMJX7tMlRo/view?usp=sharing).
-- [`2026-11-19-progress-week-03-simulator-v1/`](2026-11-19-progress-week-03-simulator-v1/): Week 3 progress update (11/19/2026 – 11/25/2026, 26 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1CEPvuncaRgHJ_LdhngY_7TlxHE4TGlKQ/view?usp=sharing).
-- [`2026-11-26-progress-week-04-noisy-interventions/`](2026-11-26-progress-week-04-noisy-interventions/): Week 4 progress update (11/26/2026 – 12/02/2026, 20 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1VyhBxG_DMherrOESQTsumDEIsAxlJAZr/view?usp=sharing).
-- [`2026-12-03-progress-week-05-time-budget/`](2026-12-03-progress-week-05-time-budget/): Week 5 progress update (12/03/2026 – 12/09/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1ow1Qccenf1mCxCUg9TL6hRzfYsqe6rEP/view?usp=sharing).
+- [`2026-11-11-progress-week-01-onboarding/`](2026-11-11-progress-week-01-onboarding/) **Backfilled** (written 12/05/2026): Week 1 progress update (11/04/2026–11/11/2026, 21 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1LZQGlXJaqsohBwCm5DYDbwSPn_Av3_HH/view?usp=sharing).
+- [`2026-11-18-progress-week-02-proposals/`](2026-11-18-progress-week-02-proposals/) **Backfilled** (written 12/05/2026): Week 2 progress update (11/12/2026 – 11/18/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/18piKF8Nxn1oJIFxb3gaFaObMJX7tMlRo/view?usp=sharing).
+- [`2026-11-25-progress-week-03-simulator-v1/`](2026-11-25-progress-week-03-simulator-v1/) **Backfilled** (written 12/05/2026): Week 3 progress update (11/19/2026 – 11/25/2026, 26 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1CEPvuncaRgHJ_LdhngY_7TlxHE4TGlKQ/view?usp=sharing).
+- [`2026-12-02-progress-week-04-noisy-interventions/`](2026-12-02-progress-week-04-noisy-interventions/) **Backfilled** (written 12/05/2026): Week 4 progress update (11/26/2026 – 12/02/2026, 20 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1VyhBxG_DMherrOESQTsumDEIsAxlJAZr/view?usp=sharing).
+- [`2026-12-09-progress-week-05-time-budget/`](2026-12-09-progress-week-05-time-budget/): Week 5 progress update (12/03/2026 – 12/09/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1ow1Qccenf1mCxCUg9TL6hRzfYsqe6rEP/view?usp=sharing).
+- [`2026-12-16-progress-week-06-llm-agent/`](2026-12-16-progress-week-06-llm-agent/): Week 6 progress update (12/10/2026 – 12/16/2026, 22 hours): beat sheet, slides, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/18fsAu-8nak9dTtMqUIlbO1p-LerCRLue/view?usp=sharing).
 
 Other records: [HOURS.md](HOURS.md) (weekly hours and evidence) · [renewal-requests/](renewal-requests/) (renewal report, 2026-11-25).
 

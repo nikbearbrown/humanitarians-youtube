@@ -1,0 +1,57 @@
+Testing an AI Agent on Data It Has Never Seen — AI Debt Tracker, week 8
+
+400 of 400 test quarters, 0 crashes, run once, and the tracker loses to the simplest baseline. Version 1, exactly as
+frozen (48 files, 0 changed; the model digest the same), opened the test split held back since week 1: the 25 AI
+companies (100 quarters) and 75 companies it had never seen (300), quarters to June 2026. 276 minutes over three
+sittings: the laptop ran out of memory twice, and each resume picked up from checkpoints, so every quarter ran once.
+
+THE RESULTS TABLE (the week 8 check). 329 quarters graded bond by bond, paired 95% bootstrap intervals:
+
+                                  recall    precision   total debt within 2%
+  B1 regex, applied naively       95.7%     92.7%       174 of 358
+  A4 v1, oracle start             95.7%     91.4%       169 of 358   (start borrowed from the answer key)
+  B0 carry forward                91.6%     92.6%       163 of 358
+  v1, the full agent              73.8%     91.0%       133 of 358
+
+v1 against B0: recall −17.8 points (−22.8 to −13.2). Below the floor. Against B1: −21.9 (−26.8 to −17.4).
+
+WHERE IT LOSES. Given B0's starting ledger, the same readings find 95.7% (+21.9 points, +17.4 to +26.8): the loss is
+the opening ledger. Of the 801 bonds v1 misses that the oracle start finds:
+
+  483  bonds read without a due year (P69)       Mastercard: 24 of 24 found, none with a year
+  159  bonds read with years, still missed
+   78  no debt table found
+   43  no bonds read
+   38  a different opening report
+
+The grader pairs bonds on the due year, so a yearless bond is a miss, not an extra: recall falls, precision holds.
+Across all 400 opening ledgers, 1,529 of 4,700 bonds had no year.
+
+WHERE IT HOLDS. The 25 AI companies: v1 82.9%, B0 89.2% (−6.3, −18.5 to +5.2, no difference shown). The 75 others:
+71.6% vs 92.2% (−20.6, −26.2 to −15.5). B2, one model call per document, 93.3% on the AI-25.
+
+WHAT DOES NOT HELP. Investigators +0.1 points (A1). Exhibits +0.4 (A2, AI-25). Four companies at a time against one:
+1.11× faster (A3), because the GPU has one slot. A5 not run: v1 is qwen3:4b everywhere already.
+
+THE SIGNAL CONTRACT. 398 of 400 company records and 12 of 12 sector records valid. The two refused (Goodyear,
+Occidental) started from a total summed from the wrong balance-sheet lines (P70), then repayments took it below zero
+(P68). One ablation lost 40 quarters to a 7-second empty reply from SEC (P71); all 40 finished on resume.
+
+LIMITS. One test pass, so no tuning on these numbers. B2 and A2 ran on the 25 AI companies only. The diagnosis classes
+are computed by code; why the years go missing is my reading of the ledgers. The v1 git tag is not made yet.
+
+REVIEWED AND CLEARED. I set the week's plan and checks and used Claude Code to write the code and run the jobs. I
+reviewed the week's outputs manually and cleared the gate (recorded 2026-12-05).
+
+NEXT. Week 9: read the year column and the year in a row label by code, fix the opening total and the negative totals,
+all on development data only. Then the test split once more, as v2, with both results recorded.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #LangGraph #LocalLLM #Evaluation #Baselines #HumanitariansAI #Mycroft

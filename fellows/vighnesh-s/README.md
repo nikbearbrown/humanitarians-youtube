@@ -1,5 +1,7 @@
 # Vighnesh S.
 
+**Agreement end date (per Fellows roster):** September 24, 2026
+
 **Role:** Neuroengineering Researcher  
 **Project:** _to be filled in_  
 **GitHub:** [@BOOLEANMAN99](https://github.com/BOOLEANMAN99)

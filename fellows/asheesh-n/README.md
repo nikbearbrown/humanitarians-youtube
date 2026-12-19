@@ -1,5 +1,7 @@
 # Asheesh N.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Research Analyst  
 **GitHub:** [@asheeshnellutla92](https://github.com/asheeshnellutla92)
 

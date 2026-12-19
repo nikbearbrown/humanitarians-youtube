@@ -57,8 +57,8 @@ examples and what fixed them, one comparison with last week, plus my own part �
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:21 — SHA-256: 371372ccbf4740c0319acbbb6923aeb8cd3e072fd40752273b98f69082bb2e7e (−14.2 LUFS; verified master 4b3e4d69…3312bc4d with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:49 — SHA-256: 43c25a19cd76ed650d07d6c94ad94591b876b8f893fa46c3b1fc99ed5511f035 (−14.1 LUFS; verified master d0c0db11…be23f45c with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:21 — SHA-256: 371372ccbf4740c0319acbbb6923aeb8cd3e072fd40752273b98f69082bb2e7e (−14.2 LUFS; verified master 4b3e4d69…3312bc4d with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:49 — SHA-256: 43c25a19cd76ed650d07d6c94ad94591b876b8f893fa46c3b1fc99ed5511f035 (−14.1 LUFS; verified master d0c0db11…be23f45c with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - YouTube 4K processing check: pending upload
 - Professors' publication decision: pending

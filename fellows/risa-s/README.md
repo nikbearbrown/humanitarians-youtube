@@ -1,5 +1,7 @@
 # Risa S.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Machine Learning Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@risa-samanta](https://github.com/risa-samanta)

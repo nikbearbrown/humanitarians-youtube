@@ -1,0 +1,395 @@
+{
+  "metadata": {
+    "title": "Who Can Review?",
+    "slug": "vendor-intel-auth-short",
+    "topic": "Vendor Intelligence",
+    "register": "Pragmatist",
+    "audience": "HAI",
+    "brand": "claude-hai-muskan",
+    "channel": "claude-hai-muskan",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "9:16",
+    "greeting": "Hey, Muskan",
+    "note": "Weekly project update (changelog framing, neutral). Narrator Muskan, @HumanitariansAI, banner 'Vendor Intelligence'. Direct follow-on to the 2026-10-23 dashboards reel (which SPLIT the reviewer page off the public one but left the endpoint open). ONE ticket: add role-based authentication. The light throughline/verdict: hiding a control isn't access control — gate the ACTION at the endpoint, not the view, and record WHO approved. DOUBLE-CHECK LAW (figures verbatim from the creator's PR, do not invent): the API had NO auth — every endpoint open, including the two that approve/rewrite a brief; splitting the dashboard hid the button, not the endpoint. Fix = individual accounts + two roles (viewer: view/search stays open, no login; analyst: must sign in, can review/approve). require_analyst guards /review-queue and /review/{brief_id}; no token→401, viewer→403, analyst→200. Audit gap closed: brief_cache had review_notes + reviewed_at but no reviewed_by (approvals anonymous — unacceptable for a procurement audit); new app_users table (email, password_hash, role, is_active) + new brief_cache.reviewed_by column; approvals now write the reviewer's email. Security details (the transferable part): table named app_users NOT users (Supabase provides auth.users in the same DB; a bare 'users' resolves via search_path to the wrong table — caught during verification; renamed while empty); JWT_SECRET has NO default (a hardcoded fallback would make every deployment forgeable); token in sessionStorage not localStorage (expires with the tab, not the shared machine); dummy password hash on unknown email + identical message for wrong-password vs unknown-email (so timing/messages don't reveal which emails are registered). Honest limits: plain HTTP in dev (needs TLS), no login rate limiting, two test accounts to remove. Bookends render via remotion at --scale=2 (4K); body B01-B04 are 4K PIL cards (make_cards.py) — kinds grid, versus, example, grid.",
+    "tags": [
+      "vendor intelligence",
+      "authentication",
+      "authorization",
+      "role-based access",
+      "least privilege",
+      "audit trail",
+      "JWT",
+      "human review",
+      "Humanitarians AI"
+    ],
+    "build": {
+      "at": "2026-12-09T13:28:46",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'ClaudeComposerAsk916' — COLD OPEN LAW wants ClaudeComposerAsk",
+        "B07: palette=claude but the outro is 'ClaudeTitleOutro916' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    },
+    "fit": "crop",
+    "kind": "short",
+    "reformat": "center-cut, focus-aware; pantry/<bid>-916.* is the human replacement slot; -916 overrides honored",
+    "derived_from": "vendor-intel-auth",
+    "dropped_beats": [],
+    "playlist_short": "Shorts",
+    "total_estimated_duration_seconds": 176.4
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hey, I'm Muskan. One ticket this week, and it closes something I only half-fixed last time. I'd split the reviewer dashboard off the public page, so the Approve button wasn't in front of everyone. But the button was never the real problem. The API behind it had no authentication at all. Anyone with the URL could still approve or rewrite a brief, and nothing recorded who did. Let's actually gate it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "greeting": "Hey, Muskan",
+            "topic": "Vendor Intelligence",
+            "segment": "Who Can Review?",
+            "command": "I hid the Approve button last week — but the API behind it still had no auth. Anyone with the URL could approve. Who should actually be allowed?",
+            "runningText": "gating the endpoints…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "the API had no authentication at all",
+              "add accounts + two roles: viewer / analyst",
+              "record who approved — not just that it was"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 24.41,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "THE-GAP",
+      "narration_text": "Here's what I was looking at. The API had no auth, full stop. Every endpoint was open, including the two that let you approve or rewrite a vendor brief. Hiding the button last week changed the page, not the lock, the endpoint was still wide open to anyone who found the URL. And there was a second gap: the cache recorded the review notes and the time, but not the person. Approvals were anonymous. For a procurement audit trail, that's not acceptable.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "no auth, full stop",
+            "event": "the four cards snap in"
+          },
+          {
+            "at": "not acceptable",
+            "event": "the 'anonymous' card lands (accent)"
+          }
+        ],
+        "card": {
+          "kind": "grid",
+          "title": "The Door Was Open.",
+          "subtitle": "hiding the button didn't lock it",
+          "items": [
+            {
+              "tag": "NO AUTH",
+              "quote": "every endpoint open, no login"
+            },
+            {
+              "tag": "APPROVE + REWRITE",
+              "quote": "the two risky ones, ungated"
+            },
+            {
+              "tag": "URL = ACCESS",
+              "quote": "the split hid the page, not the lock"
+            },
+            {
+              "tag": "ANONYMOUS",
+              "quote": "notes + time logged, but not who"
+            }
+          ],
+          "caption": "the reviewer-page split hid the control; the endpoint behind it stayed wide open",
+          "footer": "OPEN ENDPOINT · UNNAMED APPROVALS"
+        }
+      },
+      "estimated_duration_s": 30,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 25.45,
+      "build": {
+        "status": "STILL",
+        "src": "media/B01.png",
+        "filled_by": "still",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "TWO-ROLES",
+      "narration_text": "The fix is individual accounts with two roles. Viewing stays open, the search page works with no login, because reading isn't the risk. Acting is. So there's a viewer role and an analyst role, and only analysts can review. A dependency called require-analyst guards the review queue and the approve endpoint. No token gets a 401, a viewer a clean 403, an analyst gets through. Gate what people can do, not what they can see.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "two roles",
+            "event": "the before/after columns build"
+          },
+          {
+            "at": "not what they can see",
+            "event": "the analyst column resolves (accent)"
+          }
+        ],
+        "card": {
+          "kind": "versus",
+          "title": "Gate the Act, Not the View.",
+          "subtitle": "two roles",
+          "left_title": "Viewer",
+          "left_flow": [
+            "search stays open",
+            "no login needed",
+            "reading isn't the risk"
+          ],
+          "left_note": "viewing left public",
+          "right_title": "Analyst",
+          "right_flow": [
+            "must sign in",
+            "can review + approve",
+            "require_analyst on the endpoints"
+          ],
+          "right_note": "acting is gated",
+          "caption": "no token → 401 · viewer → 403 · analyst → 200",
+          "footer": "GATE WHAT PEOPLE DO · NOT WHAT THEY SEE"
+        }
+      },
+      "estimated_duration_s": 30,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 26.56,
+      "build": {
+        "status": "STILL",
+        "src": "media/B02.png",
+        "filled_by": "still",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "WHO-APPROVED",
+      "narration_text": "And now every approval has a name on it. There's a new users table, email, password hash, role, active, and a new reviewed-by column on the brief cache. When an analyst approves a brief, their email is written down. So the audit trail stops saying 'approved' and starts saying who approved, and when. That's the difference between a log and an actual record.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "new users table",
+            "event": "the hub lights"
+          },
+          {
+            "at": "an actual record",
+            "event": "the answer row resolves (accent)"
+          }
+        ],
+        "card": {
+          "kind": "example",
+          "title": "Now Every Approval Has a Name.",
+          "subtitle": "closing the audit gap",
+          "input_image": "[ an analyst approves ]",
+          "input_text": "record it",
+          "hub": "app_users",
+          "answer": "new users table (email · hash · role · active) + a reviewed_by column → the brief cache now names who approved, and when",
+          "caption": "the trail stops saying 'approved' and starts saying who approved",
+          "footer": "A LOG → AN ACTUAL RECORD"
+        }
+      },
+      "estimated_duration_s": 28,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 21.44,
+      "build": {
+        "status": "STILL",
+        "src": "media/B03.png",
+        "filled_by": "still",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE-DETAILS",
+      "narration_text": "The small decisions mattered more than the feature. I named the table app-users, not users, because the database already has its own users table, and a bare name could silently hit the wrong one. The signing secret has no default, because a hardcoded fallback would make every deployment forgeable. And the login does a dummy password check even for unknown emails, so timing can't reveal who's registered, and a wrong password and an unknown email return the same message. Security lives in those details.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "mattered more than the feature",
+            "event": "the four cards snap in"
+          },
+          {
+            "at": "lives in those details",
+            "event": "the 'same error' card lands (accent)"
+          }
+        ],
+        "card": {
+          "kind": "grid",
+          "title": "The Details That Mattered.",
+          "subtitle": "security lives here",
+          "items": [
+            {
+              "tag": "app_users, NOT users",
+              "quote": "the DB's own users table could be hit by mistake"
+            },
+            {
+              "tag": "NO SECRET DEFAULT",
+              "quote": "a hardcoded fallback = forgeable tokens"
+            },
+            {
+              "tag": "sessionStorage",
+              "quote": "token dies with the tab, not the machine"
+            },
+            {
+              "tag": "SAME ERROR",
+              "quote": "wrong password = unknown email, so emails don't leak"
+            }
+          ],
+          "caption": "a dummy hash on unknown emails keeps response timing from revealing who's registered",
+          "footer": "THE FEATURE WAS EASY · THE DETAILS WEREN'T"
+        }
+      },
+      "estimated_duration_s": 33,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 32.27,
+      "build": {
+        "status": "STILL",
+        "src": "media/B04.png",
+        "filled_by": "still",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "VERDICT",
+      "narration_text": "So: hiding a control isn't access control. The fix was real accounts, roles that gate the action and not the view, and an audit trail that names who approved. Still open, honestly: it needs TLS in production, there's no rate limiting on login yet, and two test accounts to remove. But the open door is closed.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "stagger",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact916",
+          "props": {
+            "sparkLine": "",
+            "artifactTitle": "This week — vendor intelligence",
+            "artifactHeading": "Hiding a control isn't access control",
+            "artifactLines": [
+              "The API had no auth — every endpoint open, including approve and rewrite. Splitting the dashboard hid the button, not the endpoint.",
+              "Added individual accounts with two roles: viewing stays public, but review actions require the analyst role (require_analyst → 401 / 403 / 200).",
+              "Closed the audit gap: a new reviewed_by column records which analyst approved a brief — approvals are no longer anonymous.",
+              "Care in the details: table named app_users (not users), no default JWT secret, sessionStorage tokens, and identical errors so registered emails don't leak."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "lead_silence_s": 0.5,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 20.63,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HANDOFF",
+      "narration_text": "Your turn. Take one tool you've built with a privileged action, approve, delete, publish. Two questions. First, if someone hid the button but called the endpoint directly, would anything stop them? And second, when that action runs, does your system record who did it, by name? If either answer is no, you've got the same two gaps I just closed.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Vendor Intelligence",
+            "segment": "Hidden, or gated?",
+            "command": "One tool I've built with a privileged action (approve / delete / publish): if someone hid the button and called the endpoint directly, would anything stop them? And does the system record WHO ran it, by name?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "hiding a control isn't access control",
+              "gate the action at the endpoint",
+              "every privileged action names who did it"
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 26,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 20.52,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-09T13:28:46"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "Role-based access. Gate the action, name who acted. Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "Who Can Review?",
+            "handle": "@HumanitariansAI",
+            "subline": "gate the action, name who acted"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 5.12,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-09T13:28:46"
+      }
+    }
+  ]
+}

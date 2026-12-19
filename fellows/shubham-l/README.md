@@ -1,5 +1,7 @@
 # Shubham L.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Humanitarians AI Fellow
 **Project:** Medhavy
 **GitHub:** [@ShubhamLakhotia-ui](https://github.com/ShubhamLakhotia-ui)

@@ -131,3 +131,20 @@ incorrect) are a separate judgment, and this check does not change them.
 - Run `dupdetect.py` on every new batch before it merges. Flag any new figure within
   2/255 of an existing one.
 - Replace template figures for named drugs with real structures (RDKit / PubChem).
+
+## Re-run on current `main` — 2026-12-14
+
+Run against `Medhavy/bio-art` `main` at `c3387a9` (13 Dec 2026, 43 commits after the July
+snapshot `706ce39`). Output: [`out-main-c3387a9/`](out-main-c3387a9/).
+
+- **Same figures.** The 234 PNGs are byte-identical to the snapshot (same 234 MD5s), so
+  the counts stand: 184 of 234 in 33 groups, same group sizes, same membership.
+- **Still no exact copies.** 234 files, 234 distinct MD5s.
+- **Files moved.** PNGs moved from `figures/batch-00x/` to `figures/`, and `index.json`
+  no longer has a `batch` field, so the `batch` column is empty in this run. The
+  batch 001–003 vs 004–009 finding can only be reproduced from the snapshot.
+- **Hand audit file.** `audit-molecule-drug-figures.md` is not tracked in the repo; it is
+  a local file. It was copied in for calibration only.
+- **Distances.** Closest pair 0.57/255; 906 pairs under 2/255; median pair 9.7/255.
+- The 13 Dec commit "added audit tool and use the reuse function in the library" is a
+  library-first workflow, not a duplicate detector. Not yet read in full.

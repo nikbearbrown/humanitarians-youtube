@@ -1,5 +1,7 @@
 # Sai Nikhil K.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** AI Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@nikhil-kunapareddy](https://github.com/nikhil-kunapareddy)

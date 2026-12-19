@@ -1,5 +1,7 @@
 # Agrima Parmar — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** Social Media Marketing Manager
 - **Project:** Loon Project / Homes of Hope
 - **GitHub:** @AGRIMAPARMAR4-SUDO
@@ -54,6 +56,10 @@ All videos: [Google Drive folder](https://drive.google.com/drive/folders/1evtv1v
 | 15–20 Nov | Weekly recap: we ask the AI | Recap | [folder](./2026-11-20-weekly-recap-we-ask/) | [log](./2026-11-20-weekly-recap-we-ask/FRICTIONAL.md) |
 | 21–27 Nov | Jobs Aren't Disappearing, They're Changing | Topic | [folder](./2026-11-26-jobs-arent-disappearing/) | [log](./2026-11-26-jobs-arent-disappearing/FRICTIONAL.md) |
 | 21–27 Nov | Weekly recap: jobs changing | Recap | [folder](./2026-11-27-weekly-recap-jobs-changing/) | [log](./2026-11-27-weekly-recap-jobs-changing/FRICTIONAL.md) |
+| 30 Nov – 4 Dec (backfill, made 16–17 Dec) | Should a Brand Say "Made With AI"? | Topic | [folder](./2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/) | [log](./2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/FRICTIONAL.md) |
+| 30 Nov – 4 Dec (backfill, made 16–17 Dec) | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-17-backfill-nov-30-dec-4-weekly-recap/) | [log](./2026-12-17-backfill-nov-30-dec-4-weekly-recap/FRICTIONAL.md) |
+| 7 – 11 Dec (backfill, made 17–18 Dec) | AI Writes the First Draft. Someone Still Has to Sign It. | Topic | [folder](./2026-12-17-backfill-dec-7-11-ai-writes-first-draft/) | [log](./2026-12-17-backfill-dec-7-11-ai-writes-first-draft/FRICTIONAL.md) |
+| 7 – 11 Dec (backfill, made 17–18 Dec) | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-17-backfill-dec-7-11-weekly-recap/) | [log](./2026-12-17-backfill-dec-7-11-weekly-recap/FRICTIONAL.md) |
 
 ## Next steps
 

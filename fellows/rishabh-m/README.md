@@ -1,18 +1,43 @@
-# Rishabh M.
+# Rishabh M. — Humanitarians AI Fellow
 
-**Role:** Technical AI Program Manager  
-**Project:** _to be filled in_  
-**GitHub:** [@RishabhHM](https://github.com/RishabhHM)
+- **Role:** Technical Lead
+- **Supervisor:** Nik Bear Brown
+- **Agreement period:** 1 Aug — 31 Oct
+- **Agreement end date (per Fellows roster):** February 18, 2027
+- **GitHub:** [@RishabhHM](https://github.com/RishabhHM)
+- **Drive (all weeks):** https://drive.google.com/drive/folders/1T7BaNfXxid7w38P0RiMq-5RKPZWBqHSo
 
-## What's in this folder
+## Weekly work
 
-5 work folders, one per report or video:
+Drive folders are named by the Friday of each reporting week.
 
-- `2026-07-29-fellows-portal-refactor/` — fellows portal refactor (2026-07-29)
-- `2026-08-14-dead-links-live-redirects/` — dead links live redirects (2026-08-14)
-- `2026-08-28-agentic-design-patterns-part-1/` — agentic design patterns part 1 (2026-08-28)
-- `2026-09-04-agentic-design-patterns-part-2/` — agentic design patterns part 2 (2026-09-04)
-- `2026-09-11-agentic-design-patterns-part-3/` — agentic design patterns part 3 (2026-09-11)
+| Week | Work | Result | Evidence | Log |
+|---|---|---|---|---|
+| [3–7 Aug](./2026-07-29-fellows-portal-refactor/) | Fellows Portal refactor | One shared admin password replaced by three roles (fellow, admin, super-admin), without a roles table | [drive](https://drive.google.com/drive/folders/1nCRcJBro2DOLOOiIDad9eehPNXtCSQsp) | - |
+| [10–14 Aug](./2026-08-14-dead-links-live-redirects/) | Site link and route cleanup | Dead links, duplicated tool files and an unreachable route fixed | [drive](https://drive.google.com/drive/folders/1ZpGBUbUjC_IPkM-zQ-sbvsQYPRLAgZKO) | - |
+| [24–28 Aug](./2026-08-28-agentic-design-patterns-part-1/) | Agentic Design Patterns · Part 1 | *The Prompt Is Not The System* | [drive](https://drive.google.com/drive/folders/13w6xlluEtCFhMQGBpVoiqvvPo4Qyo1gM) | - |
+| [31 Aug – 4 Sep](./2026-09-04-agentic-design-patterns-part-2/) | Agentic Design Patterns · Part 2 | *State Is The Hard Part* | [drive](https://drive.google.com/drive/folders/1Qn7Qh_WEXj12mIUq6F8RUpesRn-fAZAu) | - |
+| [7–11 Sep](./2026-09-11-agentic-design-patterns-part-3/) | Agentic Design Patterns · Part 3 | *The Constraints Are The Design* | [drive](https://drive.google.com/drive/folders/1-T8VfuV9PZTEEDlliOZzI6VuOj_VoZHO) | - |
+| [14–18 Sep](./2026-09-18-research-assistant-part-1/) | Research Assistant · Stage 1 infrastructure | Five services wired and health-checked before any AI — *Infrastructure First, AI Second* | [drive](https://drive.google.com/drive/folders/1j0UDC0IdGHN4p1YBhjwIisUKjXqrA3-K) · [repo](https://github.com/RishabhHM/AI-Research-Assistant) | - |
+| [21–25 Sep](./2026-09-25-research-assistant-part-2/) | Research Assistant · Stage 1 design | Six design questions applied to every Stage 1 decision — *Six Questions Instead Of Sixty Patterns* | [drive](https://drive.google.com/drive/folders/16plFmboLsS9cXeln9Xs9OEbUUr9O7hN1) · [repo](https://github.com/RishabhHM/AI-Research-Assistant) | - |
+| [28 Sep – 2 Oct](./2026-10-02-research-assistant-part-3/) | Research Assistant · Stage 1 bugs | Seven bugs, each read as symptom → cause → rule — *Let The Bugs Teach You* | [drive](https://drive.google.com/drive/folders/1QOtmHi60Fr26abq6rK3c_mb0sWLQoWW7) · commit [`9849fdf`](https://github.com/RishabhHM/AI-Research-Assistant/commit/9849fdfc17981b74dbb8042edbbe6413bd191b33) | - |
+| [5–9 Oct](./2026-10-09-research-assistant-part-4/) | Research Assistant · Stage 2A metadata ingestion | Real arXiv metadata in Postgres: rate-limited client, parser designed from real responses, one idempotent upsert per day, first DAG — 527 papers. *Design From Real Data* | [drive](https://drive.google.com/drive/folders/1TcLfQncfg-LSAnTao7RW7xvedUpr2oOB) · commit [`22f9c6b`](https://github.com/RishabhHM/AI-Research-Assistant/commit/22f9c6b39ff163efd52be7e7d4a6892f5bb2aefc) | [log](./2026-10-09-research-assistant-part-4/FRICTIONAL.md) |
+| [12–16 Oct](./2026-10-16-research-assistant-part-5/) | Research Assistant · Stage 2B PDF processing | PDFs downloaded through the rate limiter, cached atomically by version, parsed by Docling in Airflow only, saved as sections; per-paper status makes the queue a query. *The Queue Is A Query* | [drive](https://drive.google.com/drive/folders/1rca04Q1xJCdidYSC3QelYdoodXrX9G1H) · commit [`10d074b`](https://github.com/RishabhHM/AI-Research-Assistant/commit/10d074b4324e2b00eb8546eefcb25f3d12509873) | [log](./2026-10-16-research-assistant-part-5/FRICTIONAL.md) |
+| [19–23 Oct](./2026-10-23-research-assistant-part-6/) | Research Assistant · Stage 2C orchestration | A daily DAG with an overlapping five-day window, retries and timeouts, cleanup that runs after failures, a report that keeps failed runs red, and a papers API that shows the pipeline. *Keep Failures Red* | [drive](https://drive.google.com/drive/folders/1L6V_ArnaUhA5H21NCZkvHcUROG6IgxBY) · commit [`cc5cdd3`](https://github.com/RishabhHM/AI-Research-Assistant/commit/cc5cdd3ac3470e7f8467be413099bec5e627f340) | [log](./2026-10-23-research-assistant-part-6/FRICTIONAL.md) |
+| [26–30 Oct](./2026-10-30-research-assistant-stage-2ab-redo/) | Research Assistant · Stage 2 redo, 2A + 2B | Stage 2 rebuilt by hand from the end of Stage 1, without Alembic (the database is a cache of arXiv): rate-limited client with tests written up front, idempotent upsert, metadata DAG, atomic versioned PDF cache, Docling in Airflow only (API image 416 MB), a per-paper PDF queue — *A Cache Needs No Migrations* | [drive](https://drive.google.com/drive/folders/17U8Ix1dKXu1yql94NNUSO13rnzT_dJ1e) · commit [`707d8a1`](https://github.com/RishabhHM/AI-Research-Assistant/commit/707d8a130c7fd876f4d5868afc0162a0f5a31ab9) | [log](./2026-10-30-research-assistant-stage-2ab-redo/FRICTIONAL.md) |
+| [2–6 Nov](./2026-11-06-research-assistant-stage-2c-redo/) | Research Assistant · Stage 2 redo, 2C | Daily DAG with an overlapping five-day window, retries and timeouts, cache pruning that runs after failures, a report that keeps failed runs red, a papers API with status, sections and stats; mypy on DAGs and scripts — 42 tests — *Make The Checks Agree* | [drive](https://drive.google.com/drive/folders/1dfBA1ilETqfPVpmvMEz6ao8sabDAeOmN) · commit [`36fac5e`](https://github.com/RishabhHM/AI-Research-Assistant/commit/36fac5e784ddfcee56ce87ebbc29166f74efd389) | [log](./2026-11-06-research-assistant-stage-2c-redo/FRICTIONAL.md) |
+| [9–13 Nov](./2026-11-13-research-assistant-stage-3a-indexing/) | Research Assistant · Stage 3A indexing | Papers copied from Postgres into a strict, versioned OpenSearch index behind an alias: an `indexed_at` queue, a bulk indexer that isolates bad documents, a DAG branch, and a blue-green rebuild that checks the count before swapping — *Count What Landed* | [drive](https://drive.google.com/drive/folders/1iL-FzEHufKBDzbFrftWNIgIHItVxWGQr) · commit [`70ba895`](https://github.com/RishabhHM/AI-Research-Assistant/commit/70ba8959134c568e32c059a60b82ca699ad62020) | [log](./2026-11-13-research-assistant-stage-3a-indexing/FRICTIONAL.md) |
+| [16–20 Nov](./2026-11-20-research-assistant-stage-3b-search/) | Research Assistant · Stage 3B search | `GET /search` with BM25, filters, date sort, highlights and 422/503 handling; a judged relevance check sets the baseline at P@5 0.62, MRR 0.89, and rejects fuzziness with numbers — 69 tests — *Measure Before You Tune* | [drive](https://drive.google.com/drive/folders/1lopNexZi4Dq6w49QvXoyxA_Vlbk94DHG) · commit [`578d8cd`](https://github.com/RishabhHM/AI-Research-Assistant/commit/578d8cd9e0a1f64b2022821bb4a7e32ab54983d5) | [log](./2026-11-20-research-assistant-stage-3b-search/FRICTIONAL.md) |
+| [23–27 Nov](./2026-11-27-research-assistant-stage-4a-embeddings/) | Research Assistant · Stage 4A chunks and embeddings | Papers split into abstract and section chunks with rules designed from a real parsed paper; a local embedding model chosen by measurement (nomic-embed-text: 3.4× faster, fits every chunk, P@5 0.64 on vectors alone); a vector chunk index (lucene HNSW, cosine); an indexer where one bad paper fails alone; a table-rule bug that showed words aren't tokens — *Words Aren't Tokens* | [drive](https://drive.google.com/drive/folders/10CHI6ptm1tL2Vmq3erSe10XdUY9swSkC) · commit [`c0e8dda`](https://github.com/RishabhHM/AI-Research-Assistant/commit/c0e8ddab0552a42a3dd539194a36e78b69d22f79) | [log](./2026-11-27-research-assistant-stage-4a-embeddings/FRICTIONAL.md) |
+| [30 Nov – 4 Dec](./2026-12-04-research-assistant-stage-4b-hybrid/) | Research Assistant · Stage 4B hybrid search | Keyword and vector search fused by rank at the paper level, after probing where fusion could run; `/search` with bm25, vector and hybrid modes, a fixed paging window and keyword search that survives a model outage; tests proven by deliberate breakage; hybrid made the default by a rule written before scoring (P@5 0.675 vs 0.625) — *Agreement Wins* (backfilled video) | [drive](https://drive.google.com/drive/folders/1DCEPyckXR0Xifu1cIT4qdHeZZn1zYrWx) · commit [`9000af0`](https://github.com/RishabhHM/AI-Research-Assistant/commit/9000af0b81aabc2029175b52cea98f1ce40c2084) | [log](./2026-12-04-research-assistant-stage-4b-hybrid/FRICTIONAL.md) |
+| [7–11 Dec](./2026-12-11-research-assistant-stage-5a-answering/) | Research Assistant · Stage 5A generation and `/ask` | Local LLMs measured on real prompts (llama3.2:3b chosen: it cites or refuses); the context-window trap confirmed and closed; Ollama moved onto the Mac's GPU, ~50× faster; a generation client with a cut-prompt safety net; a cold-load timeout bug fixed; a measured prompt; and a real `/ask` that returns only the papers it cites — *Grounded Or Silent* (backfilled video) | [drive](https://drive.google.com/drive/folders/1_8jSMEF5M7gy1OiSOKuRQtgCFNd4sh3B) · commit [`6ccae24`](https://github.com/RishabhHM/AI-Research-Assistant/commit/6ccae245b970d7d13fe2f55cfa870cb1bf79529b) | [log](./2026-12-11-research-assistant-stage-5a-answering/FRICTIONAL.md) |
+
+Each commit link is the last commit of that reporting week in [AI-Research-Assistant](https://github.com/RishabhHM/AI-Research-Assistant).
+
+## Hours and renewal
+
+- [Weekly hours](HOURS.md)
+- [Renewal request](RENEWAL.md)
 
 ## Frictional log
 

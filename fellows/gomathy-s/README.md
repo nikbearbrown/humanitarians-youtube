@@ -1,5 +1,7 @@
 # Gomathy S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Engineer  
 **Project:** Mycroft insider-trading signal agent (AI agents) and Brutalist videos  
 **Project manager:** Sanjana R.  

@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "title": "How Rate Limiters Protect APIs from Traffic Spikes",
+    "slug": "how-rate-limiters-protect-apis-from-traffic-spikes-vertical",
+    "topic": "Irreducibly Human",
+    "register": "Teardown-warm",
+    "audience": "backend engineers, software engineers, technical learners",
+    "brand": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "creator": "Akshay Chavan",
+    "engine": "kokoro",
+    "palette": "claude",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "voice_kokoro": "am_onyx",
+    "voice_policy": "fellow-selected",
+    "voice_approval": "PENDING_REVIEW",
+    "aspect_ratio": "9:16",
+    "source_resolution": "2160x3840",
+    "delivery_resolution": "2160x3840",
+    "youtube_required_min_height": 3840,
+    "fps": 24,
+    "total_estimated_duration_seconds": 80,
+    "build": {
+      "at": "2026-12-08T20:10:11",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'un-annotated' Ã¢â‚¬â€ COLD OPEN LAW wants ClaudeComposerAsk",
+        "B08: palette=claude but the outro is 'ClaudeTitleOutro916' Ã¢â‚¬â€ OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "PROBLEM",
+      "narration_text": "When a sudden traffic spike or retry storm hits an unprotected API, worker threads and database connections saturate within seconds. Legitimate users time out as the entire service collapses.",
+      "visual_intent": "Thundering herd traffic spike overwhelming unprotected API servers and exhausting database connections.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B00_ThunderingHerd",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Single API saturation flow showing traffic spike exhausting worker pool and DB."
+      },
+      "actual_duration_s": 12.16,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 12.166666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CONCEPT",
+      "narration_text": "A rate limiter sits at the edge to cap how many requests a client can send per time window. Excess traffic is rejected immediately with HTTP 429 before touching your backend.",
+      "visual_intent": "Edge rate limiter gating incoming requests, forwarding allowed traffic and returning HTTP 429 for excess.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B01_RateLimitingConcept",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Edge gating diagram comparing allowed requests vs fast HTTP 429 rejections."
+      },
+      "actual_duration_s": 11.86,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 11.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "FIXED_WINDOW",
+      "narration_text": "The simplest design is a Fixed Window Counter, incrementing a bucket per minute. However, a burst right at the end and start of adjacent windows lets twice the allowed traffic slip through.",
+      "visual_intent": "Fixed window counter timeline showing boundary burst allowing 2x traffic across adjacent minute boundaries.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B02_FixedWindowCounter",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Timeline comparison highlighting the fixed-window boundary burst flaw."
+      },
+      "actual_duration_s": 10.62,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 10.625,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SLIDING_WINDOW",
+      "narration_text": "Sliding Window algorithms eliminate boundary bursts by tracking timestamps or weighting the previous window's count. Every rolling sixty-second interval strictly enforces the exact quota.",
+      "visual_intent": "Sliding window counter weighting previous and current window counts to enforce a strict rolling limit.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B03_SlidingWindowCounter",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Rolling window calculation showing weighted overlap preventing boundary spikes."
+      },
+      "actual_duration_s": 11.24,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 11.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "TOKEN_BUCKET",
+      "narration_text": "Token Bucket is the industry favorite for balancing bursts and steady throughput. Tokens refill at a constant rate up to a cap, and each request consumes one token—rejecting only when empty.",
+      "visual_intent": "Token bucket diagram showing steady refill rate, burst capacity, token consumption, and 429 when empty.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B04_TokenBucketAlgorithm",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Token bucket mechanics illustrating refill rate, capacity, and burst handling."
+      },
+      "actual_duration_s": 11.71,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 11.75,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "LEAKY_BUCKET",
+      "narration_text": "When downstream services need a perfectly smooth stream, Leaky Bucket queues incoming bursts in a fixed-size FIFO buffer and drains them at a constant outflow rate.",
+      "visual_intent": "Leaky bucket FIFO queue absorbing bursty input and emitting constant-rate smoothed outflow.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B05_LeakyBucketShaping",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Traffic shaping pipeline contrasting bursty arrival with constant FIFO drain."
+      },
+      "actual_duration_s": 9.79,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 9.791666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "DISTRIBUTED",
+      "narration_text": "In a clustered API, local memory counters fail to coordinate across nodes. Engineers store shared counters in Redis and execute atomic Lua scripts so concurrent checks never race.",
+      "visual_intent": "Distributed rate limiting across multiple API gateway nodes sharing an atomic Redis Lua script.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B06_DistributedRedisLimiter",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Multi-node gateway topology backed by centralized atomic Redis state."
+      },
+      "actual_duration_s": 11.22,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 11.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PRODUCTION",
+      "narration_text": "Production gateways return standard rate-limit headers alongside a Retry-After delay. Pairing HTTP 429 responses with exponential backoff and jitter keeps clients from retrying in lockstep.",
+      "visual_intent": "Production rate-limit response headers and client exponential backoff with jitter.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "hold",
+        "scene_class": "B07_ProductionRateLimiting",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 11,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Production HTTP 429 header contract and jittered client backoff."
+      },
+      "actual_duration_s": 12.78,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 12.791666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-08T20:10:11"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "For more deep dives into high-performance distributed systems, subscribe to Humanitarians AI.",
+      "visual_intent": "Branded Humanitarians AI closing card.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "How Rate Limiters Protect APIs from Traffic Spikes",
+            "handle": "@HumanitariansAI",
+            "subline": "with Akshay Chavan | Distributed Systems"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-09T03:59:56.657056+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "full_bleed": true
+      },
+      "actual_duration_s": 6.14,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 6.166666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro916",
+        "at": "2026-12-08T20:10:11"
+      }
+    }
+  ]
+}

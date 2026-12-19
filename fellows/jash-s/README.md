@@ -1,5 +1,7 @@
 # Jash S.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** Associate Project Manager  
 **Project:** _to be filled in_  
 **GitHub:** [@jashshah127](https://github.com/jashshah127)

@@ -12,8 +12,8 @@ isolated venv.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1FekLe0R_V5S_4COyKirxWSYcQV31v3-K)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/110H2q2Ik9a4juNAl2kwPaqAWjIj7a0A5)
 
 This video covers a bug found and fixed this week (G1) in Project 29's regulatory intelligence
 chat backend. D1 (2026-11-03) and F1 (2026-11-19) both fixed the dashboard's severity-stats query;

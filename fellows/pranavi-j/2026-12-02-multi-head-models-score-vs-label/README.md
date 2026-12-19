@@ -16,8 +16,8 @@ an honest, historical illustration — confirmed by direct source read, never a 
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/MultiHeadDisagreement_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/MultiHeadDisagreement_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/MultiHeadDisagreement_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1elFtUx4rux-prTe-vWs-Oq8YOqTxd7Lx)
+- Vertical (4K 9:16): `deliverables/vertical/MultiHeadDisagreement_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1s4FEiLi3j7Ft12mcgAW5JORYoVnYdAq9)
 
 This video teaches a reusable 3-question test — **Name the Constraint / Trace the Logic / Gate on
 Both** — for reasoning about multi-head models and multi-signal systems: a system (classical
@@ -94,7 +94,8 @@ too via substrings inside other words, fixed by rewording them and re-running).
   slate): **0 BLOCKER, 0 MAJOR.**
 - Publishing: **ready for review, not authorized** — masters stay in this folder only; requires
   fellow/PM sign-off per `brutalist/docs/FELLOWS-SUBMISSION.md`. Drive links:
-  [pending Drive upload — publishing not authorized this session]
+  [landscape](https://drive.google.com/drive/folders/1elFtUx4rux-prTe-vWs-Oq8YOqTxd7Lx) /
+  [vertical](https://drive.google.com/drive/folders/1s4FEiLi3j7Ft12mcgAW5JORYoVnYdAq9)
 
 ## Built under the toolkit's official submission spec
 

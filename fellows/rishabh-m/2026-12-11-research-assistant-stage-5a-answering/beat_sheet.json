@@ -1,0 +1,1607 @@
+{
+  "metadata": {
+    "slug": "research-assistant-part-13",
+    "title": "Grounded Or Silent",
+    "topic": "Irreducibly Human",
+    "logline": "Part 13 of building an AI research assistant — Stage 5A: local LLMs measured, Ollama moved to the GPU, a generation client with a cut-prompt safety net, a measured prompt, and a real /ask that cites or refuses",
+    "purpose": "Part 13 — Building a Research Assistant (Stage 5A: generation and /ask)",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "Rishabh",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Yo, Rishabh",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_sarah",
+    "palette": "claude",
+    "aspect": "16:9",
+    "aspect_ratio": "16:9",
+    "clock": "narration",
+    "audience": "Students and early-career engineers building their first real AI system",
+    "playlist": "Building a Research Assistant",
+    "playlist_short": "Shorts",
+    "source": "/Users/rishabh_hm/Documents/Projects/AI-Research-Assistant — personal/Documentation/Stage 5 - Question Answering.md (Plan, Decisions, Part 5A Steps 1–4 and the cold-load fix), commits 7d0d56b..6ccae24 (Dec 7–8), src/services/ollama/client.py @c2519eb, src/services/prompt.py @c039af3",
+    "house_rules": "HOUSE-RULES.local.md — greeting/sign-off + 1.0s beat gap (pad_beats.local.py)",
+    "notes": "First person, build-log framing; no course or reference mentioned. No credit line. Only Dec 7–8 work cited. Claude credit per Rishabh: brainstorming, he wrote the code. CPU benchmark quoted as the doc's ranges only (the doc notes a render running during it). Backfilled video. LOGO LAW: OpenSearch.",
+    "build": {
+      "at": "2026-12-17T22:50:14",
+      "cut": "master",
+      "filled": 19,
+      "of": 19,
+      "slates": [],
+      "skin_warnings": [
+        "B18: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Yo — this is Rishabh for Humanitarians AI. Part thirteen, and stage five begins. Search finds the right papers. This week a local model starts answering questions from them, citing every claim, or saying plainly that the papers don't cover it.",
+      "new_visual_element": "Cold open — composer ask, answered",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "greeting 'Yo, Rishabh'; the ask types itself"
+          },
+          {
+            "at": 0.55,
+            "event": "running indicator"
+          },
+          {
+            "at": 0.78,
+            "event": "three output lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Yo, Rishabh",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Building a Research Assistant · Part 13",
+            "command": "Search finds the right papers. Can a local model answer from them, and only from them?",
+            "runningText": "reading the stage 5A log…",
+            "output": [
+              "Measure the models first.",
+              "Cite every claim, or refuse.",
+              "Return only the cited papers."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-18T03:14:20.093222+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.3,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 16.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Here's the whole video. The fastest model invented answers, so I picked the one that cites its passages or refuses. On the laptop's CPU it was far too slow, so I moved the model onto the GPU, about fifty times faster.",
+      "new_visual_element": "Executive summary — written and corrected on screen",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "writer types 'Use the fastest model.'"
+          },
+          {
+            "at": 0.3,
+            "event": "'Use the fastest model' turns terracotta"
+          },
+          {
+            "at": 0.45,
+            "event": "retyped as 'Pick the honest model'"
+          },
+          {
+            "at": 0.7,
+            "event": "the claim completes"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Use the fastest model.\nIt must cite or refuse,\nso measure quality,\nthen fix the speed.",
+            "triggerWords": "Use the fastest model",
+            "replacementWords": "Pick the honest model",
+            "seed": "research-assistant-p13",
+            "face": "serif",
+            "fontSize": 175,
+            "lineSpacing": 1.45,
+            "align": "center",
+            "charMs": 34,
+            "mistakeRate": 0,
+            "hesitateWithin": 0,
+            "hesitateBetween": 2
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-18T03:15:19.923315+00:00"
+          }
+        }
+      },
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 15.51,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 15.541666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "I — Measure First",
+      "estimated_duration_s": 20,
+      "narration_text": "Before any code, a trap. I hid a code word at the start of an eight-thousand-token prompt. With Ollama's default context, the model read only the last four thousand tokens, silently, and answered wrong. With the context set, it found the word. So the context size is always set, and as always, I worked each step out with Claude and wrote it myself.",
+      "new_visual_element": "Code word hidden at the start of an 8,452-token prompt",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the default row builds"
+          },
+          {
+            "at": 0.35,
+            "event": "'4,096 Read · start cut, silently' lights terracotta"
+          },
+          {
+            "at": 0.6,
+            "event": "the num_ctx row builds beneath it"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "The Context-Window Trap",
+            "sparkLine": "Always set num_ctx.",
+            "note": "Tokens read below tokens sent: the giveaway, in Ollama's own reply.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "Default Context",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "4,096 Read",
+                "sub": "start cut, silently",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "\"cloudy\"",
+                "sub": "wrong, no warning",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b1",
+                "label": "num_ctx 16,384",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "8,452 Read",
+                "sub": "all of it",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "\"PELICAN\"",
+                "sub": "correct",
+                "col": 2,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "a2",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-18T03:15:53.025154+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 21.5,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 21.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "I — Measure First",
+      "estimated_duration_s": 20,
+      "narration_text": "Then three small models, on real passages from my search. The smallest was fast but not honest: once it output only citation numbers, and it refused questions its passages answered. Qwen named papers instead of citing them. Llama three point two, three billion, was correct, cited its passages, and refused banana bread exactly.",
+      "new_visual_element": "Three models on real RAG prompts",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the three models build in spoken order"
+          },
+          {
+            "at": 0.75,
+            "event": "'llama3.2:3b' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Grounded Or Silent",
+            "sparkLine": "Quality first.",
+            "note": "Same passages, same strict cite-or-refuse instruction.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "llama3.2:1b",
+                "sub": "fast, unreliable",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "qwen2.5:3b",
+                "sub": "names papers, not [n]",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "llama3.2:3b",
+                "sub": "cites, refuses exactly",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-18T03:16:27.709756+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 21.89,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 21.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "I — Measure First",
+      "estimated_duration_s": 20,
+      "narration_text": "But on the CPU, the honest model took fifty to a hundred seconds per answer. The reason: Docker on a Mac can't use the GPU. So I ran Ollama natively on the Mac, and the containers call it on the host. The same benchmark: one to three seconds an answer, about fifty times faster.",
+      "new_visual_element": "CPU in Docker vs native Metal GPU",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the CPU row builds"
+          },
+          {
+            "at": 0.5,
+            "event": "the GPU row builds beneath it"
+          },
+          {
+            "at": 0.75,
+            "event": "'1–3 s' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Move It To The GPU",
+            "sparkLine": "Same model, 50× faster.",
+            "note": "Containers reach native Ollama at host.docker.internal.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "Docker CPU",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "50–100 s",
+                "sub": "per answer",
+                "col": 1,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b1",
+                "label": "Native GPU",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "1–3 s",
+                "sub": "per answer",
+                "col": 1,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b2",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-18T03:17:00.813932+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.51,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 18.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "I — Measure First",
+      "estimated_duration_s": 18,
+      "narration_text": "So the measurements set every number. The three-billion model. Five passages per question, one more second than three. A context of eight thousand tokens, always sent. Answers capped at three hundred tokens, a low temperature, and a sixty-second timeout.",
+      "new_visual_element": "Decisions from Step 1",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four settings build in spoken order"
+          },
+          {
+            "at": 0.6,
+            "event": "'num_ctx 8,192 · always sent' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Every Number Measured",
+            "sparkLine": "No guessed settings.",
+            "note": "Native Ollama 2,048-token default: the trap got worse.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "llama3.2:3b",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "5 Passages",
+                "sub": "+1 s over 3",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "num_ctx 8,192",
+                "sub": "always sent",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "300 Tokens",
+                "sub": "temp 0.1, 60 s",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-18T03:17:33.172034+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.51,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 16.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "II — The Client",
+      "estimated_duration_s": 20,
+      "narration_text": "Here's the generation client's safety net. If Ollama read about the whole context, the prompt was probably cut, and the answer is flagged. The client answers whole or streamed, and names its failures: unreachable, too slow, or rejected. Down and slow need different fixes, so they're different errors.",
+      "new_visual_element": "The real cut-prompt safety net",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real check reveals"
+          },
+          {
+            "at": 0.2,
+            "event": "the cut line lights terracotta on 'a safety net'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "A Safety Net",
+            "sparkLine": "Catch a cut prompt.",
+            "filename": "src/services/ollama/client.py   (excerpt from _result, Dec 7, comment wrapped, … = omitted)",
+            "language": "python",
+            "code": "prompt_tokens = data.get(\"prompt_eval_count\", 0)\n# A cut prompt is read as about num_ctx tokens (Step 1).\n# The prompt builder's budget should make this impossible.\ncut = prompt_tokens >= self._generation.num_ctx - self._generation.num_predict\nif cut:\n    logger.warning(…)\nreturn Generation(…, prompt_cut=cut)",
+            "highlight": [
+              4
+            ],
+            "highlightAtSeconds": 6.2,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "Errors: unreachable, timeout, rejected — each mapped to its own HTTP code.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-18T03:18:06.849166+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.54,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 18.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "II — The Client",
+      "estimated_duration_s": 18,
+      "narration_text": "Streaming has to stop when the reader leaves. I closed a stream after five pieces, and Ollama's own log showed the generation cancelled at the server, after forty-eight tokens, not just ignored by the client.",
+      "new_visual_element": "Stream closed after 5 pieces → cancelled at the server",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.75,
+            "event": "'Server Cancels · at 48 tokens' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Stop When They Leave",
+            "sparkLine": "Cancelled, not ignored.",
+            "note": "httpx's timeout is per gap between pieces, which suits streaming.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Stream Opens",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "5 Pieces",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Client Closes",
+                "sub": "",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Server Cancels",
+                "sub": "at 48 tokens",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-18T03:18:39.199359+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 13.63,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 13.666666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "III — The Cold Load",
+      "estimated_duration_s": 22,
+      "narration_text": "Tuesday, a bug the new runtime exposed. The embedding model's first load took nearly ten seconds, longer than my ten-second query timeout. My client gave up, and Ollama abandons a load when its client disconnects. So every retry would fail the same way. The fix: keep the model loaded, and give queries thirty seconds.",
+      "new_visual_element": "9.7 s cold load > 10 s timeout → load aborted, forever",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.5,
+            "event": "'Load Aborted · every retry' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "A Timeout Shorter Than A Start",
+            "sparkLine": "It never finishes.",
+            "note": "After the fix: cold search 200 in 7.7 s, then 0.3 s.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Cold Load",
+                "sub": "9.7 s",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Timeout 10 s",
+                "sub": "client gives up",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Load Aborted",
+                "sub": "every retry",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Keep Loaded",
+                "sub": "+ 30 s timeout",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-18T03:35:54.741728+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.52,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 20.541666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "IV — Prompt And Citations",
+      "estimated_duration_s": 20,
+      "narration_text": "Then the prompt, measured first. I counted the model's real tokens on forty-two real chunks: about five and a half characters a token, and three at the densest. So the budget assumes three, which never under-counts. Five passages fit easily inside the context.",
+      "new_visual_element": "Real token counts → budget at chars ÷ 3",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.7,
+            "event": "'Budget At 3' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Measure The Tokens",
+            "sparkLine": "A budget that never under-counts.",
+            "note": "Budget: num_ctx − answer − 200 ≈ 7,700 tokens.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "42 Real Chunks",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Median 5.5",
+                "sub": "chars per token",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Densest 3.3",
+                "sub": "chars per token",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Budget At 3",
+                "sub": "never too low",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-18T03:19:46.738384+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.11,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 17.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "IV — Prompt And Citations",
+      "estimated_duration_s": 22,
+      "narration_text": "Then how to ask. Rules inline cited one sentence in three. The same rules as a system prompt cited every sentence in single-paper answers. And adding an example answer backfired: the model copied the example's content into an unrelated answer. Small models imitate content, not just format.",
+      "new_visual_element": "Three prompt variants, measured",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the three variants build in spoken order"
+          },
+          {
+            "at": 0.75,
+            "event": "'+ An Example · copied its content' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "How To Ask",
+            "sparkLine": "No example with content.",
+            "note": "Rule added: refer to papers by number, never by title.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Rules Inline",
+                "sub": "cited 1 in 3",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "System Prompt",
+                "sub": "cited 2 of 2",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "+ An Example",
+                "sub": "copied its content",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-18T03:20:19.201949+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.09,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 20.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "IV — Prompt And Citations",
+      "estimated_duration_s": 20,
+      "narration_text": "Here are the rules the model gets. If the passages don't answer, it replies with one exact sentence and nothing else, so code can recognise a refusal. Otherwise it cites every factual sentence by passage number, never by title, and adds nothing from outside.",
+      "new_visual_element": "The real system prompt",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real rules reveal"
+          },
+          {
+            "at": 0.25,
+            "event": "the refusal rule lights terracotta on 'one exact sentence'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "The Rules",
+            "sparkLine": "Cite, or refuse exactly.",
+            "filename": "src/services/prompt.py   (excerpt, Dec 8, strings re-wrapped)",
+            "language": "python",
+            "code": "REFUSAL = \"The provided papers don't cover this.\"\nSYSTEM_PROMPT = (\n    \"You answer questions about AI research papers using only the numbered passages \"\n    \"the user provides.\\n\"\n    \"Rules:\\n\"\n    \"- End every sentence or list item that states a fact with the number of the passage \"\n    \"it comes from, in square brackets, like [2]. If several passages support it, \"\n    \"list them all, like [1][3].\\n\"\n    \"- Refer to papers by their passage number, never by their title.\\n\"\n    \"- Use only the passages. Do not add outside knowledge.\\n\"\n    \"- If the passages do not answer the question, reply with exactly this sentence \"\n    f\"and nothing else: {REFUSAL}\\n\"\n    \"- At most 150 words.\"\n)",
+            "highlight": [
+              11,
+              12
+            ],
+            "highlightAtSeconds": 6.0,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "Only cited papers come back as sources, numbers kept.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-18T03:20:53.254680+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.41,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 17.416666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "V — The Real /ask",
+      "estimated_duration_s": 18,
+      "narration_text": "And then the real endpoint. A question runs the same hybrid search as before, takes five papers' best passages, builds the prompt, generates, reads the citations back, and returns the answer with only the papers it cited.",
+      "new_visual_element": "question → hybrid top 5 → prompt → generate → citations → answer",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the five steps build in spoken order"
+          },
+          {
+            "at": 0.75,
+            "event": "'Cited Sources · only those' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "The Real /ask",
+            "sparkLine": "Only cited papers return.",
+            "note": "Stage 1's contract kept; fields only added.",
+            "nodes": [
+              {
+                "id": "q",
+                "label": "Question",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "s",
+                "label": "Search",
+                "sub": "hybrid, top 5",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/opensearch-01.svg"
+              },
+              {
+                "id": "p",
+                "label": "Prompt",
+                "sub": "within budget",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "g",
+                "label": "Generate",
+                "sub": "llama3.2:3b",
+                "col": 3,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Cited Sources",
+                "sub": "only those",
+                "col": 4,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "q",
+                "to": "s",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "s",
+                "to": "p",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "p",
+                "to": "g",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "g",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-18T03:44:01.003888+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 14.97,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 15.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "V — The Real /ask",
+      "estimated_duration_s": 18,
+      "narration_text": "Live: unreliable-document RAG answered in under five seconds, citing one paper. Expert skipping, the same. Hallucination detection cited all five passages. And banana bread was refused in just over a second, with no sources.",
+      "new_visual_element": "Four live questions through POST /ask",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four answers build in spoken order"
+          },
+          {
+            "at": 0.8,
+            "event": "'Banana Bread · refused' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Four Questions, Live",
+            "sparkLine": "Answer, or refuse.",
+            "note": "Times are total: retrieval plus generation.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "RAG, Unreliable",
+                "sub": "[1] · 4.9 s",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Expert Skipping",
+                "sub": "[2] · 4.6 s",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Hallucination",
+                "sub": "all five · 7.1 s",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Banana Bread",
+                "sub": "refused · 1.3 s",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-18T03:21:59.660861+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.66,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 16.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "V — The Real /ask",
+      "estimated_duration_s": 18,
+      "narration_text": "Every failure has its own answer. Ollama stopped: five-oh-three in four hundredths of a second. A model that isn't pulled: five-oh-two, with Ollama's message. Too slow: five-oh-four. And a cut prompt is a five hundred, because it's my bug, and the answer might not be grounded.",
+      "new_visual_element": "503 · 502 · 504 · 500",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four failures build in spoken order"
+          },
+          {
+            "at": 0.8,
+            "event": "'Prompt Cut · 500: our bug' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Name Every Failure",
+            "sparkLine": "Down, missing, slow, or mine.",
+            "note": "An uncited answer is returned, flagged, with no sources.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Ollama Down",
+                "sub": "503 in 0.04 s",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Model Missing",
+                "sub": "502, with its message",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Too Slow",
+                "sub": "504",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Prompt Cut",
+                "sub": "500: our bug",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-18T03:22:32.962017+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.66,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 17.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "VI — When Not To",
+      "estimated_duration_s": 16,
+      "narration_text": "When is a local model the wrong call? If you need a large model's reasoning, or a machine without a usable GPU must answer in seconds, a hosted model may fit better. Local earns its place when the data stays private and the hardware keeps up.",
+      "new_visual_element": "No usable GPU, or large-model reasoning → hosted; private + fast enough → local",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.15,
+            "event": "the hosted row builds"
+          },
+          {
+            "at": 0.5,
+            "event": "the local row builds"
+          },
+          {
+            "at": 0.7,
+            "event": "'Local Model' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "When Not To",
+            "sparkLine": "Size the model to the machine.",
+            "note": "Here: private papers, a GPU, 1–3 s answers.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "No Usable GPU",
+                "sub": "or big reasoning",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Hosted Model",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Private + Fast Enough",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "d",
+                "label": "Local Model",
+                "sub": "",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-12-18T03:23:04.975598+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.83,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 15.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 18,
+      "narration_text": "So that's stage five, part one: a local model answering from the papers, citing them, or saying they don't cover it. Next, streaming, measuring answer quality, and a page to ask from.",
+      "new_visual_element": "Verdict artifact page — seven rules",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "artifact page opens; seven rules land in order"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Building a Research Assistant — Part 13",
+            "artifactHeading": "The verdict",
+            "brandLabel": "@HumanitariansAI",
+            "artifactLines": [
+              "Always set the context size; defaults cut silently.",
+              "Pick the model that's honest, then make it fast.",
+              "Measure where the model runs before blaming it.",
+              "A timeout shorter than a cold start never finishes.",
+              "Budget tokens from real counts, rounded safe.",
+              "Don't give small models an example with content.",
+              "Return only the sources an answer cites."
+            ]
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-12-18T03:24:38.235149+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 12.09,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 12.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 36,
+      "narration_text": "Your turn. Paste this into Claude, with your question-answering prompt and three real answers underneath. Here is my answering prompt and three answers it produced, below. Don't rewrite the prompt. For each answer, mark every claim its passages don't support, and every claim with no citation. Then ask me whether I'd rather get a refusal or a guess. You're checking whether the model stays grounded, or stays silent.",
+      "new_visual_element": "Handoff — the viewer's prompt",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the prompt types itself into the composer"
+          },
+          {
+            "at": 0.75,
+            "event": "prompt sits complete while the voice discusses it"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Your turn",
+            "command": "Here is my answering prompt and three answers it produced, below. Don't rewrite the prompt. For each answer, mark every claim its passages don't support, and every claim with no citation. Then ask me whether I'd rather get a refusal or a guess.",
+            "runningText": "paste this into Claude…",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-12-18T03:26:04.094985+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.17,
+      "audio_file": "mp3/beat-B17.mp3",
+      "render_duration_s": 24.208333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-17T22:50:14"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "OUTRO",
+      "estimated_duration_s": 6,
+      "narration_text": "Cite it, or say you can't. Rishabh, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "title restates with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; handle and subline land"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Grounded Or Silent",
+            "handle": "@HumanitariansAI",
+            "subline": "Building a Research Assistant · Part 13",
+            "credit": "",
+            "titleSize": 260
+          },
+          "rendered": {
+            "out": "media/B18.mp4",
+            "at": "2026-12-18T03:26:25.170645+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 4.88,
+      "audio_file": "mp3/beat-B18.mp3",
+      "render_duration_s": 4.916666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-17T22:50:14"
+      }
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "title": "Why Are Some AI Results Too Good to Be True?",
+    "slug": "ai-explainer-data-leakage",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "HAI",
+    "topic": "Irreducibly Human",
+    "folder_chip": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "register": "Plain",
+    "aspect": "16:9",
+    "note": "STEM/AI topic-of-interest video on data leakage: when information from the test set or the future leaks into training, common causes, and how to prevent it. Built from the proven ai-explainer-agent-orchestration pattern set: folderLabel set on ClaudeComposerAsk beats, OutroCTA instead of ClaudeTitleOutro, BLUF lines under 50 chars, sparse_by_design only on the BrutalistHesitantWriter beat.",
+    "total_estimated_duration_seconds": 122
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "COLD OPEN",
+      "role_note": "ClaudeComposerAsk — HAI persona, world-language hello (short form only)",
+      "narration_text": "Hi. What does it mean when a model's results look a little too good?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"explain data leakage in machine learning, its common causes, and how to prevent it\"",
+            "topic": "Irreducibly Human",
+            "segment": "Data Leakage",
+            "greeting": "Hi, HAI",
+            "runningText": "checking the pipeline…",
+            "output": [
+              "model evaluated",
+              "score: suspiciously high",
+              "checking for leakage",
+              "leak found in preprocessing"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B00.mp3"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "MANDATORY — BrutalistHesitantWriter, executive summary, hesitation = the pedagogy",
+      "narration_text": "Here's the idea. A model with an exceptional test score feels like a breakthrough. That sounds exciting. Often it's a warning — the model may have seen information during training that it shouldn't have had.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "none",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "An exceptional score is a breakthrough.\nThat sounds exciting.\nOften it's a warning sign instead.",
+            "triggerWords": "is a breakthrough",
+            "replacementWords": "needs checking",
+            "seed": "2951",
+            "lead_silence_s": 0.8
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "hesitant-writer typing bookend accumulates one line token by token — mid-beat frames are mostly cream by design (documented exemption case in final_frame_check.py)"
+      },
+      "audio_file": "mp3/beat-B01.mp3"
+    },
+    {
+      "beat_id": "B02",
+      "act": "CONCEPT — a fair test vs. a leaky one",
+      "role_note": "vox-style illustration (C2/C3), NOT a build-loop beat",
+      "narration_text": "In a fair test, the model never sees anything about the test data until it's evaluated. In a leaky test, some information slips through — like a student who saw part of the answer key. The score goes up, but it no longer means what you think.",
+      "visual_intent": "two cards contrasting fair and leaky evaluation",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Fair Test vs. Leaky Test",
+            "items": [
+              {
+                "label": "Fair Test",
+                "sub": "no test information reaches training"
+              },
+              {
+                "label": "Leaky Test",
+                "sub": "answer-key information slips into training"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 15,
+      "audio_file": "mp3/beat-B02.mp3"
+    },
+    {
+      "beat_id": "B03",
+      "act": "CONCEPT — common ways leakage happens",
+      "role_note": "C3 concept illustration",
+      "narration_text": "Leakage usually isn't deliberate. Common causes: scaling or filling missing values using the full dataset before splitting, duplicate records landing on both sides of the split, or a feature that's only known after the outcome happened.",
+      "visual_intent": "description card listing common leakage sources",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Preprocessing on the full data before splitting.",
+              "Duplicates on both sides of the split.",
+              "Features known only after the outcome.",
+              "Usually accidental, rarely obvious."
+            ],
+            "meta": [
+              "data leakage"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE PIPELINE — a leak-safe workflow",
+      "role_note": "SourceFlow-style diagram beat",
+      "narration_text": "As a pipeline: split the data first, before doing anything else. Fit any cleaning or scaling steps only on the training portion. Apply those same fitted steps to the test set. Then evaluate once — so nothing about the test data shaped the model.",
+      "visual_intent": "four-stage leak-safe workflow",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "drawon",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE SYSTEM",
+            "title": "A Leak-Safe Workflow",
+            "inputLabel": "Raw Data",
+            "outputLabel": "Trustworthy Score",
+            "phases": [
+              {
+                "label": "Split First"
+              },
+              {
+                "label": "Fit Preprocessing on Train Only"
+              },
+              {
+                "label": "Apply Same Steps to Test"
+              },
+              {
+                "label": "Evaluate Once"
+              }
+            ],
+            "footerNote": "every step learns only from training data",
+            "sparkLine": "Split first. Then everything else."
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B04.mp3"
+    },
+    {
+      "beat_id": "B05",
+      "act": "HOW TO SPOT IT",
+      "role_note": "ILLUSTRATE LAW: UI appears because the interface IS the subject here",
+      "narration_text": "Here's how to spot it. Be suspicious of scores that beat published benchmarks by a wide margin. And check feature importance — if one feature dominates and it seems too closely tied to the answer, it may be leaking the outcome.",
+      "visual_intent": "two warning signs",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "kinetic",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Signs of Possible Leakage",
+            "items": [
+              {
+                "label": "Too-Good Scores",
+                "sub": "far above comparable published work"
+              },
+              {
+                "label": "One Dominant Feature",
+                "sub": "suspiciously tied to the answer"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B05.mp3"
+    },
+    {
+      "beat_id": "B06",
+      "act": "THE HONEST RISK",
+      "role_note": "the lesson, honest about scope — this is where the real limitation lives",
+      "narration_text": "But here's the catch that matters. Leakage doesn't show up as an error. The code runs, the metrics look great, and nothing fails until the model meets real data. That's why the check has to be deliberate — it won't announce itself.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Leakage doesn't throw an error.",
+              "The code runs and the metrics look great.",
+              "It fails only on real-world data.",
+              "The check has to be deliberate."
+            ],
+            "meta": [
+              "the honest risk"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B06.mp3"
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — ClaudeComposerAsk, greeting fixed to 'Your turn.', prompt read and discussed aloud",
+      "narration_text": "Your turn. If you have a model with a surprisingly strong result, describe your preprocessing steps to Claude and ask it to look for any point where test information could have leaked into training.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"here are my preprocessing and split steps,\npoint out anywhere test data could leak into training\"",
+            "topic": "Irreducibly Human",
+            "segment": "Data Leakage",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B07.mp3"
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — title restate, HAI folder chip via OutroCTA (ClaudeTitleOutro is hardcoded to @NikBearBrown, cannot be used)",
+      "narration_text": "Why Are Some AI Results Too Good to Be True? At Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Why Are Some AI Results Too Good to Be True?",
+            "handle": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B08.mp3"
+    }
+  ]
+}
