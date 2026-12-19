@@ -11,11 +11,11 @@
 - **Channel:** [youtube.com/@MedhavyAI](https://www.youtube.com/@MedhavyAI)
 - **Shorts (all published video):** [youtube.com/@MedhavyAI/shorts](https://www.youtube.com/@MedhavyAI/shorts)
 - **Weeks 26–27 batch:** [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) — the 14 QC&I videos
-- **Week 28 batch:** [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0)
+- **Weeks 28–29 batch (Theme 2):** [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) — all 15 Shorts
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1f7r-1Iq3WEzqcWCu6B8TVNQvqt6fBLGo)
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared in every `claude-sri` beat sheet as `voice_kokoro`.
   See [voice note](#voice) below.
-- **Reporting period covered here:** 17 Aug – 13 Dec 2026
+- **Reporting period covered here:** 17 Aug – 20 Dec 2026
 
 ## What this folder is
 
@@ -51,6 +51,7 @@ live in Drive and are linked per week below, per the repo's
 | [23–29 Nov](./2026-11-26-automation-skill-built/) | **Physics-topic automation skill built** — input the topic, get a video — plus ~7 QC&I videos | Skill and videos confirmed by the professor, verbally in the team sync. The Week 25 plan built in one week. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-11-26-automation-skill-built/) | [log](./2026-11-26-automation-skill-built/FRICTIONAL.md) |
 | [30 Nov – 6 Dec](./2026-12-03-fourteen-shorts-published/) | ~7 more videos made using the skill; the 14-video batch uploaded | **Published.** Confirmed by the professor, verbally in the team sync. First production run of the new capability. | [Quantum Computing & Information playlist](https://www.youtube.com/playlist?list=PLKuYyrSS61G0) · [folder](./2026-12-03-fourteen-shorts-published/) | [log](./2026-12-03-fourteen-shorts-published/FRICTIONAL.md) |
 | [7–13 Dec](./2026-12-10-spin-angular-momentum/) | **Spin & Angular Momentum** — a second topic through the automation skill; videos analysed, uploaded, and the skill refined on what the run showed | **Published and self-reviewed. No external confirmation claimed.** First week where output fed back into the tool. | [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) · [folder](./2026-12-10-spin-angular-momentum/) | [log](./2026-12-10-spin-angular-momentum/FRICTIONAL.md) |
+| [14–20 Dec](./2026-12-17-theme2-complete-and-channel-data/) | **Theme 2 completed** — Shorts #11–15 in 4K, all 15 live · Theme 3 planned · `youtube-seo` run on 90 days of channel data | **Published and self-reviewed.** Two recommendations made, not acted on; one tool defect filed, not fixed. No external confirmation claimed. | [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) · [folder](./2026-12-17-theme2-complete-and-channel-data/) | [log](./2026-12-17-theme2-complete-and-channel-data/FRICTIONAL.md) |
 
 ## `sri-explainer` — chapter-to-video skill
 
@@ -110,7 +111,7 @@ and are not backdated onto weeks they did not apply to.
 
 ## Scope and notes
 
-- **Period.** This package covers 17 Aug – 13 Dec 2026 (Weeks 14–28). Weeks 4–11 are
+- **Period.** This package covers 17 Aug – 20 Dec 2026 (Weeks 14–29). Weeks 4–11 are
   referenced in the weekly reports but predate it.
 - **Attribution.** The Week 18–20 reports credit "the skill I created" for the branding.
   The skill is [`logo-motion`](./2026-10-01-intro-outro-brutalist-pass/#attribution--correcting-the-weekly-reports),
