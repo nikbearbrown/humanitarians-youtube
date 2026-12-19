@@ -21,16 +21,18 @@ Finishing Part 6, which asks whether a cheap, error-prone checker is better or w
 - 2026-12-18: wrote `V_REPORT.md`, added Part 6 to the practitioner guide (`VERIFIER_GUIDE.md`) and to the dashboard, and added the Part 6 results to pull request #56.
 - 2026-12-18: drafted Part 7 (`METHOD_K.md`). An independent audit of the first draft found 7 blocking problems. The most useful: because the cheap checker never rejects a correct answer, a filter that retries after an exact rejection gives exactly the exact checker's data, so the filter question had to be reframed as "what does not retrying cost". I fixed all 7 in draft 0.2 and added an arm that separates damage left after wrong data is removed from the effect of the last round.
 
+- 2026-12-18: a code review of the Part 7 code against draft 0.2 found no blocking problems; its 7 smaller findings were fixed. I froze the plan (`METHOD_K.md` 1.0) and committed it before the first registered run.
+
 ## Running now
 
-Code review of the Part 7 runner and analysis against draft 0.2. No Part 7 run has started.
+Part 7 runs (720), started 2026-12-18 at 22:16 EST. Part 7 asks what to do with a cheap checker's output at a 20 percent false-accept rate, and what each option costs in exact checks. No outcome is reported here.
 
 ## Evidence
 
 All items are in the team repository (Nenyax-AI/team-work, private; the project manager has access).
 
 - Part 6 plan, results, report and independent check: pull request #56; files `METHOD_V.md`, `V_REPORT.md`, `signoff_v.md`, `scripts/reimpl_v.py`.
-- Part 7 draft: `METHOD_K.md` on the same branch once frozen; dated entries in `WORK_PROGRESS.md` for 2026-12-17 and 2026-12-18.
+- Part 7 pre-registration and code: `METHOD_K.md`, `scripts/train_p7.py`, `scripts/run_k.py`, `scripts/analyze_k.py` on the same branch; dated entries in `WORK_PROGRESS.md` for 2026-12-17 and 2026-12-18.
 
 ## Hours
 
@@ -46,7 +48,7 @@ No deck saved for this week yet. It will be added as `slides.html` in a follow-u
 
 ## What was not done
 
-- Part 7 is not frozen and has no runs.
+- No Part 7 result exists yet.
 
 ## Frictional log
 
