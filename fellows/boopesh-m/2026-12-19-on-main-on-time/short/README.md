@@ -9,9 +9,13 @@ portrait scenes (`scenes.py`), not a crop of the landscape film. Same data: `../
 
 Key facts: PR #605 (week 9 report, slides, videos, corrections) open 4.8 days, merged into main Thu 17 Dec,
 3:47 pm New York; the 6–12 Dec report is marked backfill; this week's report reached main Fri 18 Dec, 9:22 pm
-(#650); 47 pull requests merged into main so far this week. My own account: reviews, presented my work, no
-meeting with my new PM. Narration: AI voice (Kokoro `am_onyx`), approved by Boopesh in chat on 18 Dec 2026
+(#650); 47 pull requests merged into main so far this week. My own account: reviews; no
+meeting with my new PM, so no presentation this week. Narration: AI voice (Kokoro `am_onyx`), approved by Boopesh in chat on 18 Dec 2026
 (recorded by the coordinator).
+
+> **Correction (18 Dec, 11 pm New York time):** the first render's narration and cards say "I presented my work this
+> week". That is wrong: I did not present this week, because I had no meeting with my new PM. A corrected render
+> replaces it; until then, do not use the first render.
 
 ## Watch and review
 | File | Duration | SHA-256 |
