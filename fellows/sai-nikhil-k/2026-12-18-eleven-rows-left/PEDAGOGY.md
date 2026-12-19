@@ -1,0 +1,154 @@
+# PEDAGOGY — Eleven Rows Left
+
+**Reel** `weekly_updates/2026-12-18-eleven-rows-left/` · **slug** `claude-sai-eleven-rows-left`
+**Subject** The plan to finish testing Gavia, from Sai's checklist `Gavia-test-checklist-2026-12-14.xlsx` · **week of** 2026-12-18
+**Host** Sai, in his own name · **Voice** Kokoro `am_onyx` · **Length** ~2:05
+**Chassis** Remotion + four plates of Gavia's own images, no Manim, nothing paid
+
+## The ONE idea
+
+**Eleven of Gavia's 67 hand checks are left. Finish them in an order with a reason: fix what touches
+people's data first, measure the model before changing it, ship the small fixes together, and then
+re-run every check, not just the ones that changed.**
+
+Sai's brief (2026-12-18): "lets discuss the plan to complete these testing of gavia, what is planned to do
+and why. [...] use [the testing excel sheet], and also images from gavia too". The plan is his 12-11 "Next
+steps"; each "why" is the workbook's Issues sheet. Title and ONE idea are proposed here; he can overrule.
+
+## Act structure
+
+| Beat | Act | Pattern | Why |
+|---|---|---|---|
+| B00 | ASK | `ClaudeComposerAsk` | 56 of 67 passed; what's the plan for the eleven left, and why in that order? |
+| B01 | WHERE IT STANDS | `ExecutedData` (4 rows) | The workbook, re-tallied: 56 / 3 / 2 / 6; 15 of 15 suites. |
+| B02 | ELEVEN LEFT | `TypesetMath` (2 rows) | 67 − 56 = 11 = 2 + 3 + 6; "done" defined. |
+| B03 | FIRST: STORAGE | plate · hero | Issue #1: `.DS_Store` makes the default folder look full → library nested. Data first. |
+| B04 | SECOND: VEGNET | plate · pair | The drone photo + Vegnet's "common reed" boxes; cutoff 25 %. Measure, then retrain or raise. |
+| B05 | THEN: THREE CATCHES | plate · hero | Checklist rows 19–29; three small fixes shipped with #1 as 0.7.1. |
+| B06 | THE LAST SIX | `ClaudeScienceChipGrid` | Update banner (needs 0.7.1), four by hand, one covered by its unit test. |
+| B07 | LAST: RE-RUN EVERYTHING | plate · hero | The 15 suites; all 67 checks again on the new version. |
+| B08 | VERDICT | `ClaudeVerdictArtifact` | The order, in four lines. |
+| B09 | HANDOFF | `ClaudeComposerAsk` | Paste your checklist; ask an assistant to order what's left, with reasons. |
+| B10 | OUTRO | `LogoOutro` | `@HumanitariansAI`. |
+
+## ILLUSTRATE LAW check
+
+Claude UI at B00, B09 and the verdict only. Body: `ExecutedData → TypesetMath → plate → plate → plate →
+ChipGrid → plate`. B03–B05 are three plates in a row, but each is a different image in a different layout
+(diagram hero, photo + app pair, checklist hero). Gavia is shown as itself (its own screens and sample
+photo); its mark sits on every plate's kicker line.
+
+Math: one `TypesetMath` beat of two arithmetic rows (subtraction and the 2 + 3 + 6 split). No other notation.
+
+## 9:16
+
+All Remotion patterns have `*916` siblings; the four plates have re-composed portrait plates in `pantry/`.
+Portrait-only edit: B05's `qc.contrast_regions` (portrait boxes, `fix_vertical.py`; run it after every
+`shorts.py --vertical`). The wide images (B04's photo and screen, B07's terminal) sit smaller in portrait; the
+narration carries their numbers.
+
+**Vertical status (2026-12-18): built, not exported.** `vertical/` is rendered and the slate compiled (GATE V
+MAJOR=0; its 22 BLOCKERs are the slate's own timecode burn-in, guide §9 #13). `./art final --height 3840`
+exits 2 on GATE T §8.1 (72 px floor at 2160×3840): B01 `ExecutedData916` 36 px, B02 `TypesetMath916` 30 px,
+B06 `ClaudeScienceChipGrid916` 48 px, B10 `LogoOutro916` 29 px, all stock portrait components. Same block as
+the 12-04, 12-11 and reel-1 verticals; waiting on Sai's call.
+
+## Evidence and honesty
+
+- **The counts are re-tallied, not quoted.** `evidence/tally.py` counts the workbook's Status cells itself
+  (`tally.out`): 67 rows, Pass 56, Partial 3, Fail 2, Not tested 6; 15 of 15 suites.
+- **The source facts are re-read.** `evidence/repo_state.sh` reads Gavia at `aba90fa` (0.7.0 + serde_json
+  bump, the tested build): `is_empty` counts any entry (no `.DS_Store` exception); `veg_v1.json` cutoff 0.25;
+  the model menu's `show()` never moves focus; `navigate()` never resets scroll; window min width 960 >
+  menu breakpoint 680. No commits since 2026-12-14, so nothing in the plan is done yet; the narration never
+  says it is.
+- **Two plan steps are mine, flagged to Sai** (SOURCES honesty log): Issue #4 as the third catch, and the
+  final full re-run. "Ship as 0.7.1" follows his "the update banner after 0.7.1".
+- **"I try the rest by hand"** — Sai's own next step ("test the six untested rows by hand").
+- Not covered (for length): Issue #6 (a Nit with no failing row), the automated-suite details (last week's reel).
+
+## Review checklist
+
+- [ ] The two plan additions (Issue #4, full re-run) OK with Sai
+- [ ] "Ship the small fixes as 0.7.1" matches his release plan
+- [ ] Vegnet labels legible on B04 at 1080p
+- [ ] Title "Eleven Rows Left" OK with Sai
+
+## Narration (spoken, with measured timings)
+
+<!-- NARRATION:BEGIN (generated by fill_narration.py) -->
+
+### B00 · ASK — `ClaudeComposerAsk` · 8.7s measured (27 words)
+
+> Last week, Gavia passed fifty-six of its sixty-seven hand checks. This is Sai.
+> Eleven are left. What's the plan to finish them, and why in this order?
+
+### B01 · WHERE IT STANDS — `ExecutedData` · 11.7s measured (31 words)
+
+> Here is the checklist from December fourteenth, on Gavia zero point seven.
+> Fifty-six features passed. Three worked with a catch. Two failed. Six weren't
+> tested yet. All fifteen automated suites passed.
+
+### B02 · ELEVEN LEFT — `TypesetMath` · 10.5s measured (30 words)
+
+> So eleven rows are left: sixty-seven minus fifty-six. That's two failures to
+> fix, three catches to clean up, and six to try. Done means every row checked,
+> and none failing.
+
+### B03 · FIRST: STORAGE — `image plate · hero` · 16.5s measured (52 words)
+
+> The failures come first, because they touch people's data and results. Opening
+> the library folder in Finder leaves a hidden file. After that, choosing the
+> default location again finds a folder that isn't empty, and nests the library
+> one level deeper. The fix: ignore that file, and add a test for it.
+
+### B04 · SECOND: VEGNET — `image plate · pair` · 16.8s measured (51 words)
+
+> Second, in this drone photo of open water, the plant model, Veg Net, finds
+> common reed, at forty-three and thirty percent. Its cutoff is twenty-five
+> percent, so weak boxes pass. The plan: measure it on open-water photos first,
+> then either train it with water as a negative, or raise the cutoff.
+
+### B05 · THEN: THREE CATCHES — `image plate · hero` · 14.5s measured (49 words)
+
+> Then the three catches: the model menu ignores arrow keys after a click, a new
+> page keeps the old scroll position, and the audio player needs a clearer
+> message when its file has moved. All small. They ship with the storage fix as
+> version zero point seven point one.
+
+### B06 · THE LAST SIX — `ClaudeScienceChipGrid` · 16.9s measured (55 words)
+
+> That release also unlocks a test: the update banner only appears when there's
+> a newer version. Then I try the rest by hand: dragging in photos and a
+> recording, the empty-history button, and storage locked at launch. The narrow-
+> window menu can't appear, because the window never gets that narrow, so its
+> unit test covers it.
+
+### B07 · LAST: RE-RUN EVERYTHING — `image plate · hero` · 9.4s measured (29 words)
+
+> Last, run all sixty-seven checks and all fifteen suites again on the new
+> version, not just the rows that changed, because a fix in one place can break
+> another.
+
+### B08 · VERDICT — `ClaudeVerdictArtifact` · 9.1s measured (26 words)
+
+> So: fix what touches data first, measure the model before changing it, ship
+> the small fixes together, and then test everything again, not just what
+> changed.
+
+### B09 · HANDOFF — `ClaudeComposerAsk` · 8.0s measured (29 words)
+
+> Your turn. Paste your own test checklist into an assistant, and ask it to put
+> what's left in order: what to fix first, what to test next, and why.
+
+### B10 · OUTRO — `LogoOutro` · 2.5s measured (4 words)
+
+> Eleven rows left. Sai.
+
+**Total: 383 words** → 124.5s measured (2:04). Audio remains the master clock.
+
+<!-- NARRATION:END -->
+
+---
+
+VERDICT: __________ — reviewer: ___ date: ___

@@ -16,11 +16,12 @@ week's update is its two dated reel folders, listed below.
 |---|---|---|---|---|
 | December 4, 2026 | Nov 28 – Dec 4 | [REPORT.md](2026-12-04-test-it-before-apple-does/REPORT.md) | [slides](2026-12-04-test-it-before-apple-does/test-it-before-apple-does-2026-12-04-slides.html) | Backfilled 2026-12-18 (first submitted in PR #547) |
 | December 11, 2026 | Dec 5 – 11 | [REPORT.md](2026-12-11-click-every-button/REPORT.md) | [slides](2026-12-11-click-every-button/click-every-button-2026-12-11-slides.html) | Backfilled 2026-12-18 |
+| December 18, 2026 | Dec 12 – 18 | [REPORT.md](2026-12-18-eleven-rows-left/REPORT.md) | [slides](2026-12-18-eleven-rows-left/eleven-rows-left-2026-12-18-slides.html) | Current |
 <!-- weekly-reports:end -->
 
 ## What's in this folder
 
-34 work folders, one per report or video:
+36 work folders, one per report or video:
 
 - `2026-08-21-every-image-earns-its-place/` — every image earns its place (2026-08-21)
 - `2026-08-21-model-to-the-bill/` — model to the bill (2026-08-21)
@@ -56,6 +57,8 @@ week's update is its two dated reel folders, listed below.
 - `2026-12-04-check-the-shape-first/` — check the shape first: what LeetCode patterns assume, broken on purpose (2026-12-04)
 - `2026-12-11-click-every-button/` — click every button: Gavia 0.7.0 tested by hand in the real app and by machine (2026-12-11)
 - `2026-12-11-replay-before-you-switch/` — replay before you switch: how Netflix tests a migration with replayed traffic (2026-12-11)
+- `2026-12-18-eleven-rows-left/` — eleven rows left: the plan to finish testing Gavia, and why in this order (2026-12-18)
+- `2026-12-18-one-file-four-services/` — one file, four services: Amazon S3, Lambda, SQS and Step Functions (2026-12-18)
 
 ## Frictional log
 
