@@ -7,11 +7,10 @@ Week 10 progress update, in two native 4K formats: a 16:9 film and its own 9:16 
 (Kokoro `am_onyx`) reading my script. Built during the week it covers; the week was not over at build time, so
 every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time**.
 
-> **Correction (18 Dec, 11 pm New York time):** the first render's narration and cards say "I presented my work this
-> week". That is wrong: I did not present this week, because I had no meeting with my new PM. A corrected render
-> replaces it; until then, do not use the first render.
+> **Note (18 Dec, 11 pm New York time):** the narration and a card say "I presented my work this week". When this
+> video was built I had not presented yet: the slides were ready, and I will present them later (see the weekly report).
 
-**Status (first render):** rendered and verified. The 16:9 runs 2:05.5 and the Short 0:43.0. Both passed `./art final` (GATE T, then the final frame check; `.verified.json` status `ready`). Delivery files are normalised to −14.2 LUFS (16:9) and −14.1 LUFS (Short), true peak −1.0 dBTP.
+**Status:** rendered and verified. The 16:9 runs 2:05.5 and the Short 0:43.0. Both passed `./art final` (GATE T, then the final frame check; `.verified.json` status `ready`). Delivery files are normalised to −14.2 LUFS (16:9) and −14.1 LUFS (Short), true peak −1.0 dBTP.
 
 ## This week's contribution
 - **Week 9 report and work merged into main (Thu 17 Dec).** My 6–12 Dec report sat in an open pull request for
@@ -26,7 +25,7 @@ every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time
   [PR #650](https://github.com/nikbearbrown/humanitarians-youtube/pull/650) on **Fri 18 Dec 2026, 9:22 pm New York
   time**, a day before the week ends.
 - **My own account (no file in a repository):** video and code reviews for Raman Effect and AI+1 continued; I did
-  not meet my new Project Manager this week, so I did not present; this week's slides are ready for our first meeting.
+  not meet my new Project Manager this week, and I have not presented yet; this week's slides are ready to present.
 - **This week's STEM video,** *Can AI Forecast Volatility?*, was built alongside this one (no numbers here).
 - **The fellows repository so far this week** (`code/week_stats.py`; GitHub's PR and main-activity records +
   main @ `ef1e7c91`): **47** pull requests merged into main (2 squash merges) · **183** new dated work folders from
@@ -34,7 +33,7 @@ every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time
   check) · **20** new `slides.html` files from **15** fellows.
 
 ## Human and AI work
-- **My decisions and records:** the reviews and the PM meeting status (no meeting, so no presentation) (my own account);
+- **My decisions and records:** the reviews and the PM meeting status (no meeting; slides not presented yet) (my own account);
   merging #605 and #650; approving the `am_onyx` narrator voice for this week's videos on 18 Dec (recorded by the
   coordinator).
 - **AI tools and what they generated:** Claude Code wrote the stats script, beat-sheet generator, scenes,

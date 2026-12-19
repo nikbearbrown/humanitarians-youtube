@@ -5,7 +5,7 @@
 **Fellow:** Boopesh M. ([@BoopeshMohanraj](https://github.com/BoopeshMohanraj))  
 **Reporting period:** 13–19 Dec 2026  
 **Written:** 18 Dec 2026 (New York time), during the week it covers, and updated as the week's work is finished.  
-**Correction (18 Dec, 11 pm New York time):** an earlier version of this report said I presented my work this week. That was wrong: I did not present. Corrected the same evening (see the [Frictional log](FRICTIONAL.md)).
+**Correction (18 Dec, 11 pm New York time):** an earlier version of this report said I presented my work this week. I have not presented yet; the slides are ready and I will present them later. Corrected the same evening (see the [Frictional log](FRICTIONAL.md)).
 
 Items with a link can be opened; items marked *(stated by me)* have no file in a repository.
 
@@ -27,12 +27,12 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
     [Short](../2026-12-19-on-main-on-time/short/README.md)
   - The MP4 files go on Google Drive; the Drive link is added here once uploaded.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
-- **No presentation this week.** I did not meet my new Project Manager, Tanmay, this week, so I did not present
-  *(stated by me)*. This week's slides (below) are ready for our first meeting.
+- **Presentation: not yet.** I did not meet my new Project Manager, Tanmay, this week. The slides below are ready, and
+  I will present them later *(stated by me)*.
 
 ## Slides
 
-[slides.html](slides.html) · [slides.pdf](slides.pdf): five slides (summary, literature, what it means, the STEM video's results, plan for 20–26 Dec), prepared on 18 Dec, during the week. **Not presented this week**: there was no meeting with my PM.
+[slides.html](slides.html) · [slides.pdf](slides.pdf): five slides (summary, literature, what it means, the STEM video's results, plan for 20–26 Dec), prepared on 18 Dec, during the week. **Not presented yet**: I will present them later.
 
 ## Hours
 
