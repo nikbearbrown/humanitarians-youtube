@@ -51,12 +51,14 @@ drags the model down to meet that cap after it already knew better.
 [Gate V, Short](../2026-12-18-ai-cant-beat-your-labels/qc/gate-v-report.short.md) ·
 [Frictional log](../2026-12-18-ai-cant-beat-your-labels/FRICTIONAL.md)
 
-**Renders:** [master 16:9](https://drive.google.com/drive/folders/1TE1Tsb9a2cinvKQfFg5C7Pj_7idTJWQr) · see the dated Drive folder for this week
+**Renders:** [master 16:9](https://drive.google.com/file/d/1xGZoHVMuCtarm4p1Vtsvw7cJD6trXXvc/view) · [Short 9:16](https://drive.google.com/file/d/1ulEIM8bors2E4z2VGRo5jTWNChpitaAm/view)
 
 ### 3. Delivered one progress report video — *Not Convinced Yet*
 
 3840×2160 at 2:41.3 and 2160×3840 at 2:45.8, both clean through Gate V. Not
 archived as a work folder.
+
+**Renders:** [master 16:9](https://drive.google.com/file/d/1CFgsVuiVqnN5mIytsnTPy-p-3DUDhK7C/view) · [Short 9:16](https://drive.google.com/file/d/1wnP05dqnJ2yDVlBYk-WKShyPUOAmP00x/view)
 
 ### 4. Brought this reporting folder up to date
 
@@ -102,6 +104,8 @@ beyond its existence is reported here.)*
 Wrote a preflight that validates every beat's props against the component
 schema before a render is spent, and that errors when a handle prop is left at
 its default. *(Stated by me — the toolkit is not in this repository.)*
+
+**All four cuts for this week:** [Drive folder](https://drive.google.com/drive/folders/16YZ25nzUzGvFHPOSDsBKhusk97krD7cl)
 
 ## Where it resisted
 
