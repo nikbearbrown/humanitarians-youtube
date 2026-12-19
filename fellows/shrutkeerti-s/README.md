@@ -9,6 +9,6 @@
 ## Weekly evidence index
 
 | Week | Dates | Hours | Report | Frictional log | 
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | 
 | 1 | Nov 11–13, 2026 (backfill) | 10 | [README](2026-11-11-week1-onboarding/README.md) | [log](2026-11-11-week1-onboarding/FRICTIONAL.md) | 
 | 2 | Nov 16–20, 2026 (backfill) | 15 | [README](2026-11-16-week2-openstax-ai-readiness/README.md) | [log](2026-11-16-week2-openstax-ai-readiness/FRICTIONAL.md) |
