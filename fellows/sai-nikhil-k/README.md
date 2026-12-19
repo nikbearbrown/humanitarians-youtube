@@ -3,8 +3,19 @@
 **Agreement end date (per Fellows roster):** February 20, 2027
 
 **Role:** AI Engineer  
-**Project:** _to be filled in_  
+**Project:** Madison (project manager: Komal)  
 **GitHub:** [@nikhil-kunapareddy](https://github.com/nikhil-kunapareddy)
+
+## Weekly reports
+
+From the week of December 4, 2026, each week has a `REPORT.md` (period covered, what was done, links to the
+evidence) and the slides presented that week, at the top of that week's project reel folder. Before that, each
+week's update is its two dated reel folders, listed below.
+
+| Week | Period covered | Report | Slides | Status |
+|---|---|---|---|---|
+| December 4, 2026 | Nov 28 – Dec 4 | [REPORT.md](2026-12-04-test-it-before-apple-does/REPORT.md) | [slides](2026-12-04-test-it-before-apple-does/test-it-before-apple-does-2026-12-04-slides.html) | Backfilled 2026-12-18 (first submitted in PR #547) |
+<!-- weekly-reports:end -->
 
 ## What's in this folder
 

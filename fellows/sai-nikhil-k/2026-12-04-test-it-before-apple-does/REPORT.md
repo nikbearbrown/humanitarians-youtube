@@ -3,6 +3,9 @@
 
 # Weekly Report: week of December 4, 2026
 
+**Period covered:** November 28 – December 4, 2026 (both reels finished December 7–8)  
+**Backfilled:** added to the Fellows folder on December 18, 2026. Written December 7 and first submitted in [PR #547](https://github.com/nikbearbrown/humanitarians-youtube/pull/547) on December 8, which had not reached main.
+
 ## Test It Before Apple Does
 
 **Fellow:** Sai Nikhil Kunapareddy
