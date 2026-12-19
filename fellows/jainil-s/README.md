@@ -11,7 +11,7 @@
 - **Channel:** [@HumanitariansAI](https://www.youtube.com/@HumanitariansAI)
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1TE1Tsb9a2cinvKQfFg5C7Pj_7idTJWQr) — the mp4s are not in this repository, per the GitHub-for-source / Drive-for-renders rule.
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared as `voice_kokoro` in every beat sheet here.
-- **Reporting period covered here:** 18 Sep – 11 Dec 2026
+- **Reporting period covered here:** 18 Sep – 18 Dec 2026
 
 ## Weekly reports
 
@@ -20,6 +20,7 @@ evidence, and points to the Frictional log of the work it covers.
 
 | Week ending | Report | Deck | Status |
 |---|---|---|---|
+| [18 Dec 2026](./2026-12-18-weekly-report/) | [report](./2026-12-18-weekly-report/README.md) | [slides](./2026-12-18-weekly-report/slides.html) | Posted in-week |
 | [11 Dec 2026](./2026-12-11-weekly-report/) | [report](./2026-12-11-weekly-report/README.md) | [slides](./2026-12-11-weekly-report/slides.html) | **Backfilled** — posted 18 Dec 2026 |
 | [4 Dec 2026](./2026-12-04-weekly-report/) | [report](./2026-12-04-weekly-report/README.md) | [slides](./2026-12-04-weekly-report/slides.html) | **Backfilled** — posted 18 Dec 2026 |
 
@@ -74,6 +75,7 @@ build assets.
 | [`2026-11-27-ai-confidently-out-of-date`](2026-11-27-ai-confidently-out-of-date) | educational (STEM / AI) | A stale retrieval index does not fail loudly — a word whose meaning moved returns confident results from the wrong neighbourhood at a similarity score that barely drops |
 | [`2026-12-04-ai-ten-dimensions-in-a-thousand`](2026-12-04-ai-ten-dimensions-in-a-thousand) | educational (STEM / AI) | Distance concentration follows the intrinsic dimension of the data, not the number of columns it is stored in — so the famous curse is true for random data and misleading for real embeddings |
 | [`2026-12-11-ai-every-step-worked`](2026-12-11-ai-every-step-worked) | educational (STEM / AI) | End-to-end success is the product of per-step success, so a hundred steps that each work 99% of the time give a pipeline that works 37% of the time — and retries help only in proportion to how many failures are transient |
+| [`2026-12-18-ai-cant-beat-your-labels`](2026-12-18-ai-cant-beat-your-labels) | educational (STEM / AI) | Wrong labels cap what your evaluation can report, and training to convergence drags the model down to meet that cap — after it already reached fourteen points above it |
 
 **Video files are not in this repo.** They are delivered separately. Everything
 here is the record of how they were built and why each claim in them holds.
