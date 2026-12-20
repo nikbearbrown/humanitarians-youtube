@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL Autoscaler: one agent per app</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --ink: #14213D; --paper: #F6F5F1; --card: #FBFAF6; --line: #DDD9CF; --body: #3D4A5C;
+    --accent: #B8541F; --accent-bg: #E8915B; --blue: #2F5F98; --green: #2E7D5B; --soft: #BFD0E0;
+    --scale: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0B1222; overflow: hidden; }
+  body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); }
+
+  .stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale)); }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; gap: 48px;
+    padding: 128px; background: var(--paper); color: var(--ink); }
+  .slide.active { display: flex; }
+  .slide.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+  .slide.statement { background: var(--accent-bg); justify-content: center; }
+  .slide.tight { gap: 28px; padding-top: 88px; padding-bottom: 88px; }
+  aside { display: none; }
+
+  h1 { font-size: 96px; font-weight: 700; line-height: 1.08; margin: 0; }
+  h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+  h3 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  .eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+  .dark .eyebrow { color: var(--accent-bg); }
+  .lead { font-size: 40px; line-height: 1.35; color: var(--body); }
+  .dark .lead { color: var(--soft); }
+  .text { font-size: 34px; line-height: 1.4; color: var(--body); }
+  .small { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .dark .small { color: var(--soft); }
+  .big-statement { font-size: 72px; font-weight: 600; line-height: 1.2; }
+
+  .cards { display: flex; gap: 32px; }
+  .card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .card-text { font-size: 30px; line-height: 1.4; color: var(--body); }
+  .num { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 80px; font-weight: 700; line-height: 1.05; color: var(--accent); }
+  .num.mid { font-size: 56px; }
+  .blue { color: var(--blue); } .green { color: var(--green); }
+
+  .steps { display: flex; flex-direction: column; gap: 32px; }
+  .step { display: flex; gap: 32px; align-items: flex-start; }
+  .step-n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 44px; font-weight: 700; color: var(--accent); width: 64px; flex: none; }
+  .step-text { font-size: 38px; line-height: 1.35; }
+  .step-text .small { display: block; margin-top: 6px; }
+
+  .flow { display: flex; align-items: stretch; gap: 20px; }
+  .box { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 36px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .box.key { background: var(--ink); border-color: var(--ink); }
+  .box-title { font-size: 34px; font-weight: 600; line-height: 1.25; }
+  .box-text { font-size: 26px; line-height: 1.4; color: var(--body); }
+  .box.key .box-title { color: var(--paper); }
+  .box.key .box-text { color: var(--soft); }
+  .arrow { flex: none; align-self: center; width: 0; height: 0; border-top: 18px solid transparent; border-bottom: 18px solid transparent; border-left: 30px solid var(--accent); }
+
+  .formula { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 30px; font-weight: 500; line-height: 1.4; background: #ECEAE3; border-radius: 12px; padding: 20px 24px; }
+
+  table.data { font-size: 28px; border-collapse: collapse; width: 100%; }
+  .data th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 3px solid var(--ink); vertical-align: bottom; }
+  .data td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--body); vertical-align: top; }
+  .data td:first-child { color: var(--ink); font-weight: 600; }
+  .data tr.weak td { background: #F3E6DC; }
+  .data.compact th, .data.compact td { padding: 9px 16px; }
+  .data.results { font-size: 25px; }
+  .data.results td, .data.results th { padding-top: 6px; padding-bottom: 6px; }
+  .data.results td:not(:first-child) { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 23px; white-space: nowrap; }
+  .data .group td { background: #ECEAE3; color: var(--ink); font-weight: 600; font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 22px; letter-spacing: 1px; padding: 6px 16px; }
+  .pass { color: var(--green); font-weight: 700; }
+  .sub { font-weight: 400; color: var(--body); font-size: 22px; }
+
+  .stats { display: flex; gap: 32px; }
+  .stat { flex: 1; border-top: 4px solid var(--accent); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .link { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; color: var(--accent-bg); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .slide.active .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+  .hud { position: fixed; right: 20px; bottom: 14px; font: 14px 'JetBrains Mono', monospace; color: #8A94A6; }
+  .notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34vh; overflow: auto; display: none;
+    background: rgba(11, 18, 34, 0.94); color: #E7ECF3; font: 18px/1.5 'IBM Plex Sans', Arial, sans-serif; padding: 18px 28px 40px; }
+  .notes.show { display: block; }
+</style>
+</head>
+<body>
+<div class="stage">
+
+<section class="slide dark">
+  <p class="eyebrow">HUMANITARIANS AI · RL ENVIRONMENTS</p>
+  <h1>One agent per app: fine-tuning</h1>
+  <p class="lead">Predictive Autoscaling with Reinforcement Learning</p>
+  <p class="small">Laksh D. · 17 December 2026</p>
+  <aside>Last week, one shared agent beat HPA only on Huawei 2023. This week, each app gets its own copy of the agent, trained a little more on that app's own past.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">THE RESULT IN ONE SENTENCE</p>
+  <p class="big-statement">Fine-tuning a copy for each app helps on all three data sets. It beats HPA on Huawei 2023 by 11 to 16%, and brings Azure and Huawei 2025 closer to HPA.</p>
+  <aside>Last week the shared agent beat HPA on Huawei 2023 by 3 to 9 percent. Fine-tuned copies beat HPA there by 11 to 16 percent, at boot delays of 0, 3 and 6 minutes, and they pass our test at all three. On Azure and Huawei 2025, the copies get much closer to HPA, but they still have more late requests than HPA.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE IDEA</p>
+  <h2>Each app gets its own copy of the agent</h2>
+  <div class="flow">
+    <div class="box rise" style="--i:0"><p class="box-title">Shared agent</p><p class="box-text">Trained on the training apps. It never saw the validation apps.</p></div>
+    <div class="arrow"></div>
+    <div class="box key rise" style="--i:1"><p class="box-title">One copy per app</p><p class="box-text">15 agents × 27 validation apps = 405 copies.</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:2"><p class="box-title">Train on the app's past</p><p class="box-text">Days 2 to 7 of that app, 300,000 more steps.</p></div>
+    <div class="arrow"></div>
+    <div class="box rise" style="--i:3"><p class="box-title">Score on its later days</p><p class="box-text">Days 8 onward, against HPA at the same cost on the same days.</p></div>
+  </div>
+  <p class="lead">An operator tunes the autoscaler for each service. This gives the agent the same chance.</p>
+  <aside>The shared agent learns one rule for all apps. A copy for one app can learn that app's own pattern, for example a burst at 9:00 every morning. Each copy trains on days 2 to 7 of its app, and we score it on days 8 onward. Those are the same days as every result last week, so the numbers compare directly. HPA gets the same chance: for each app, we run HPA at every target from 20% to 95% on the same days, and compare at the copy's own cost.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">WHICH AGENT WE FINE-TUNE</p>
+  <h2>The agent that reads only yesterday</h2>
+  <div class="cards">
+    <div class="card rise" style="--i:0"><h3>Plain PPO reads last week</h3><p class="card-text">On Azure, the training days are days 1 to 10. Plain PPO can act only from day 8, so there are no earlier days to fine-tune on.</p></div>
+    <div class="card rise" style="--i:1"><h3>The Forecast agent reads only yesterday</h3><p class="card-text">It can train on days 2 to 7 and be scored on days 8 onward. Last week it scored about the same as plain PPO.</p></div>
+  </div>
+  <aside>Plain PPO looks at the same time last week. On Azure, the training days are 1 to 10, so the first day it can act on is day 8. Days 8 to 10 are the days we score on, so plain PPO has no earlier days to fine-tune on. The Forecast agent, the 1-day version, reads only yesterday. It can act from day 2, so it trains on days 2 to 7 and we score it on days 8 onward. Last week it scored minus 8.7, minus 5.6 and minus 3.5 percent on Huawei 2023, about the same as plain PPO.</aside>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">THE RESULTS ON VALIDATION</p>
+  <h2>Late requests against HPA, boot 0 / 3 / 6 min</h2>
+  <table class="data results">
+    <tr><th>Agent</th><th>Huawei 2023</th><th>Azure</th><th>Huawei 2025</th></tr>
+    <tr><td>Shared agent</td><td>-8.7 / -5.6 / -3.5</td><td>+2.9 / +9.1 / +10.1</td><td>+21.3 / +29.2 / +13.7</td></tr>
+    <tr><td>Shared + 300,000 steps <span class="sub">(training apps)</span></td><td>-6.8 / -6.9 / -3.6</td><td>+2.8 / +6.9 / +6.8</td><td>+29.0 / +28.0 / +9.5</td></tr>
+    <tr><td>Fine-tuned copies <span class="sub">(each app)</span></td><td><span class="pass">-16.3</span> / <span class="pass">-15.2</span> / <span class="pass">-11.0</span></td><td>+0.9 / +2.9 / +3.6</td><td>+13.9 / +10.1 / +3.1</td></tr>
+  </table>
+  <p class="small">In %, lower is better. 0 is HPA at the same cost, on the same app and days. <span class="pass">Green</span>: clearly better than HPA. Huawei 2023 agents better than HPA, out of 15: 14 / 15 / 14 after fine-tuning, 13 / 12 / 11 before.</p>
+  <aside>Each cell shows three numbers, for boot delays of 0, 3 and 6 minutes. A number below 0 means fewer late requests than HPA at the same cost, on the same app and the same days. The first row is the shared agent. The second row is a check: the same agent, trained 300,000 more steps on the training apps instead of one app. It barely changes, so the gain does not come from more training. The third row is the fine-tuned copies. On Huawei 2023 they pass at every boot delay: at least 12 of 15 agents are better than HPA, and the gain holds when we resample the apps and agents. On Azure they come to within 1 to 4 percent of HPA. On Huawei 2025 they improve from 14 to 29 percent worse down to 3 to 14 percent worse.</aside>
+</section>
+
+<section class="slide tight">
+  <p class="eyebrow">THE RESULTS AS A GRAPH</p>
+  <h2>Each dot is one agent, before and after fine-tuning</h2>
+  <div class="rise" style="--i:0"><!--GRAPH--><svg viewBox="0 0 1664 640" width="1664" height="640" role="img" aria-label="Each agent before and after fine-tuning, against HPA">
+<text x="84.0" y="475.4" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">-20%</text>
+<text x="84.0" y="372.3" font-size="20" fill="#14213D" text-anchor="end" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">HPA</text>
+<text x="84.0" y="269.2" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+20%</text>
+<text x="84.0" y="166.1" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+40%</text>
+<text x="84.0" y="63.0" font-size="20" fill="#8A94A6" text-anchor="end" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">+60%</text>
+<line x1="96.0" x2="592.0" y1="468.4" y2="468.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="592.0" y1="365.3" y2="365.3" stroke="#14213D" stroke-width="3"/>
+<line x1="96.0" x2="592.0" y1="262.2" y2="262.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="592.0" y1="159.1" y2="159.1" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="96.0" x2="592.0" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<text x="344.0" y="30.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Huawei 2023</text>
+<text x="178.7" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="131.9" cy="418.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="137.9" cy="385.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="143.9" cy="401.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="149.9" cy="420.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="155.9" cy="422.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="131.9" cy="397.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="137.9" cy="424.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="143.9" cy="418.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="149.9" cy="437.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="155.9" cy="416.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="131.9" cy="415.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="137.9" cy="389.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="143.9" cy="270.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="149.9" cy="412.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="155.9" cy="327.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="119.9" x2="167.9" y1="410.1" y2="410.1" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="201.4" cy="438.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="207.4" cy="413.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="213.4" cy="422.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="219.4" cy="467.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="225.4" cy="482.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="201.4" cy="491.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="207.4" cy="490.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="213.4" cy="468.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="219.4" cy="495.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="225.4" cy="473.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="201.4" cy="457.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="207.4" cy="418.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="213.4" cy="351.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="219.4" cy="415.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="225.4" cy="377.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="189.4" x2="237.4" y1="449.5" y2="449.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="344.0" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="297.3" cy="376.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="303.3" cy="376.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="309.3" cy="365.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="315.3" cy="397.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="321.3" cy="421.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="297.3" cy="438.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="303.3" cy="401.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="309.3" cy="438.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="315.3" cy="429.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="321.3" cy="409.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="297.3" cy="419.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="303.3" cy="363.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="309.3" cy="328.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="315.3" cy="381.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="321.3" cy="329.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="285.3" x2="333.3" y1="394.2" y2="394.2" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="366.7" cy="433.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="372.7" cy="413.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="378.7" cy="416.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="384.7" cy="486.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="390.7" cy="465.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="366.7" cy="480.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="372.7" cy="466.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="378.7" cy="464.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="384.7" cy="493.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="390.7" cy="446.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="366.7" cy="460.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="372.7" cy="425.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="378.7" cy="378.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="384.7" cy="396.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="390.7" cy="376.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="354.7" x2="402.7" y1="443.5" y2="443.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="509.3" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<circle cx="462.6" cy="352.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="468.6" cy="389.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="474.6" cy="376.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="480.6" cy="402.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="486.6" cy="399.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="462.6" cy="428.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="468.6" cy="378.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="474.6" cy="377.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="480.6" cy="408.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="486.6" cy="389.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="462.6" cy="407.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="468.6" cy="359.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="474.6" cy="377.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="480.6" cy="335.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="486.6" cy="352.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="450.6" x2="498.6" y1="383.5" y2="383.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="532.1" cy="408.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="538.1" cy="410.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="544.1" cy="420.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="550.1" cy="479.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="556.1" cy="454.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="532.1" cy="457.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="538.1" cy="439.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="544.1" cy="415.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="550.1" cy="449.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="556.1" cy="425.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="532.1" cy="425.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="538.1" cy="404.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="544.1" cy="381.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="550.1" cy="361.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="556.1" cy="377.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="520.1" x2="568.1" y1="422.2" y2="422.2" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<line x1="632.0" x2="1128.0" y1="468.4" y2="468.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="632.0" x2="1128.0" y1="365.3" y2="365.3" stroke="#14213D" stroke-width="3"/>
+<line x1="632.0" x2="1128.0" y1="262.2" y2="262.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="632.0" x2="1128.0" y1="159.1" y2="159.1" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="632.0" x2="1128.0" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<text x="880.0" y="30.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Azure</text>
+<text x="714.7" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="667.9" cy="354.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="673.9" cy="368.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="679.9" cy="365.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="685.9" cy="368.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="691.9" cy="351.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="667.9" cy="367.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="673.9" cy="333.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="679.9" cy="344.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="685.9" cy="357.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="691.9" cy="328.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="667.9" cy="349.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="673.9" cy="305.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="679.9" cy="178.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="685.9" cy="376.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="691.9" cy="305.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="655.9" x2="703.9" y1="350.3" y2="350.3" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="737.4" cy="364.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="743.4" cy="360.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="749.4" cy="362.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="755.4" cy="374.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="761.4" cy="356.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="737.4" cy="384.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="743.4" cy="355.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="749.4" cy="352.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="755.4" cy="376.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="761.4" cy="342.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="737.4" cy="363.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="743.4" cy="356.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="749.4" cy="318.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="755.4" cy="349.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="761.4" cy="380.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="725.4" x2="773.4" y1="360.9" y2="360.9" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="880.0" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="833.3" cy="310.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="839.3" cy="305.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="845.3" cy="317.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="851.3" cy="328.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="857.3" cy="339.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="833.3" cy="309.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="839.3" cy="311.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="845.3" cy="351.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="851.3" cy="280.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="857.3" cy="360.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="833.3" cy="329.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="839.3" cy="313.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="845.3" cy="260.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="851.3" cy="346.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="857.3" cy="307.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="821.3" x2="869.3" y1="318.5" y2="318.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="902.7" cy="348.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="908.7" cy="349.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="914.7" cy="351.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="920.7" cy="370.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="926.7" cy="341.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="902.7" cy="357.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="908.7" cy="361.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="914.7" cy="343.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="920.7" cy="382.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="926.7" cy="384.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="902.7" cy="326.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="908.7" cy="336.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="914.7" cy="356.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="920.7" cy="335.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="926.7" cy="344.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="890.7" x2="938.7" y1="350.4" y2="350.4" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="1045.3" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<circle cx="998.6" cy="319.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1004.6" cy="312.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1010.6" cy="283.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1016.6" cy="337.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1022.6" cy="322.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="998.6" cy="276.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1004.6" cy="336.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1010.6" cy="269.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1016.6" cy="245.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1022.6" cy="358.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="998.6" cy="286.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1004.6" cy="314.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1010.6" cy="327.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1016.6" cy="317.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1022.6" cy="357.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="986.6" x2="1034.6" y1="313.3" y2="313.3" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1068.1" cy="353.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1074.1" cy="369.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1080.1" cy="346.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1086.1" cy="347.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1092.1" cy="352.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1068.1" cy="337.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1074.1" cy="375.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1080.1" cy="320.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1086.1" cy="327.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1092.1" cy="391.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1068.1" cy="285.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1074.1" cy="315.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1080.1" cy="364.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1086.1" cy="333.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1092.1" cy="360.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1056.1" x2="1104.1" y1="346.9" y2="346.9" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<line x1="1168.0" x2="1664.0" y1="468.4" y2="468.4" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1168.0" x2="1664.0" y1="365.3" y2="365.3" stroke="#14213D" stroke-width="3"/>
+<line x1="1168.0" x2="1664.0" y1="262.2" y2="262.2" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1168.0" x2="1664.0" y1="159.1" y2="159.1" stroke="#DDD9CF" stroke-width="1"/>
+<line x1="1168.0" x2="1664.0" y1="56.0" y2="56.0" stroke="#DDD9CF" stroke-width="1"/>
+<text x="1416.0" y="30.0" font-size="26" fill="#14213D" text-anchor="middle" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Huawei 2025</text>
+<text x="1250.7" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 0 min</text>
+<circle cx="1203.9" cy="246.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1209.9" cy="219.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1215.9" cy="334.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1221.9" cy="263.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1227.9" cy="367.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1203.9" cy="253.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1209.9" cy="133.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1215.9" cy="274.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1221.9" cy="317.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1227.9" cy="381.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1203.9" cy="142.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1209.9" cy="132.5" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1215.9" cy="56.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1221.9" cy="303.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1227.9" cy="277.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1191.9" x2="1239.9" y1="255.6" y2="255.6" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1273.4" cy="160.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1279.4" cy="254.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1285.4" cy="305.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1291.4" cy="256.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1297.4" cy="342.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1273.4" cy="202.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1279.4" cy="250.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1285.4" cy="247.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1291.4" cy="327.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1297.4" cy="411.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1273.4" cy="335.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1279.4" cy="321.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1285.4" cy="170.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1291.4" cy="367.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1297.4" cy="372.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1261.4" x2="1309.4" y1="293.5" y2="293.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="1416.0" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 3 min</text>
+<circle cx="1369.3" cy="266.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1375.3" cy="187.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1381.3" cy="288.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1387.3" cy="114.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1393.3" cy="205.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1369.3" cy="189.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1375.3" cy="107.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1381.3" cy="330.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1387.3" cy="209.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1393.3" cy="375.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1369.3" cy="76.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1375.3" cy="305.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1381.3" cy="56.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1387.3" cy="361.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1393.3" cy="167.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1357.3" x2="1405.3" y1="214.8" y2="214.8" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1438.7" cy="238.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1444.7" cy="300.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1450.7" cy="355.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1456.7" cy="299.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1462.7" cy="320.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1438.7" cy="221.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1444.7" cy="281.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1450.7" cy="239.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1456.7" cy="288.0" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1462.7" cy="365.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1438.7" cy="400.4" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1444.7" cy="323.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1450.7" cy="305.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1456.7" cy="366.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1462.7" cy="347.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1426.7" x2="1474.7" y1="313.5" y2="313.5" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<text x="1581.3" y="560.0" font-size="20" fill="#3D4A5C" text-anchor="middle" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">boot 6 min</text>
+<circle cx="1534.6" cy="272.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1540.6" cy="263.8" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1546.6" cy="407.1" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1552.6" cy="269.4" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1558.6" cy="230.6" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1534.6" cy="271.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1540.6" cy="307.9" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1546.6" cy="311.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1552.6" cy="226.2" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1558.6" cy="362.7" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1534.6" cy="228.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1540.6" cy="361.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1546.6" cy="304.0" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1552.6" cy="292.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1558.6" cy="365.3" r="6" fill="#8A94A6" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1522.6" x2="1570.6" y1="294.9" y2="294.9" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1604.1" cy="330.9" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1610.1" cy="339.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1616.1" cy="438.6" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1622.1" cy="266.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1628.1" cy="368.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1604.1" cy="294.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1610.1" cy="247.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1616.1" cy="396.2" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1622.1" cy="188.5" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1628.1" cy="389.7" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1604.1" cy="357.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1610.1" cy="376.1" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1616.1" cy="355.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1622.1" cy="364.8" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<circle cx="1628.1" cy="360.3" r="6" fill="#B8541F" stroke="#F6F5F1" stroke-width="2"/>
+<line x1="1592.1" x2="1640.1" y1="349.6" y2="349.6" stroke="#14213D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="104" cy="606" r="8" fill="#8A94A6"/>
+<text x="120.0" y="613.0" font-size="20" fill="#14213D" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Shared agent</text>
+<circle cx="364" cy="606" r="8" fill="#B8541F"/>
+<text x="380.0" y="613.0" font-size="20" fill="#14213D" text-anchor="start" font-weight="600" font-family="'IBM Plex Sans', Arial, sans-serif">Fine-tuned copies</text>
+<text x="636.0" y="613.0" font-size="20" fill="#3D4A5C" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">Below 0: fewer late requests than HPA at the same cost. Bar: mean of the middle half.</text>
+<text x="636.0" y="638.0" font-size="20" fill="#3D4A5C" text-anchor="start" font-weight="400" font-family="'IBM Plex Sans', Arial, sans-serif">2 dots above +60% are drawn at the top.</text>
+</svg>
+<!--/GRAPH--></div>
+  <aside>Each grey dot is one of the 15 shared agents. Each orange dot is the same agent after fine-tuning on each app. The line at 0 is HPA. A dot below the line has fewer late requests than HPA at the same cost. On Huawei 2023, every orange group sits well below the grey one. On Azure, the orange dots move down to about HPA. On Huawei 2025, they move down, but most stay above HPA. Two shared agents on Huawei 2025 are far above the scale, so we draw them at the top.</aside>
+</section>
+
+<section class="slide statement">
+  <p class="eyebrow" style="color: var(--ink);">WHAT IT MEANS</p>
+  <p class="big-statement">The gain comes from learning each app's own past. More of the same shared training does not help.</p>
+  <aside>The check row shows that extra training on the training apps changes almost nothing. Only training on the app's own earlier days helps. This is also how an operator works: each service gets its own settings. Next, we can try longer fine-tuning or more days per app on validation. When the design is final, we open the locked test set once.</aside>
+</section>
+
+</div>
+<div class="hud" id="hud"></div>
+<div class="notes" id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const hud = document.getElementById('hud');
+  const notes = document.getElementById('notes');
+  let i = 0;
+  function fit() { document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    hud.textContent = `${i + 1} / ${slides.length}  ·  arrows to move, N for notes, F for full screen`;
+    const a = slides[i].querySelector('aside');
+    notes.textContent = a ? a.textContent : '';
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('resize', fit);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+    else if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.querySelector('.stage').addEventListener('click', () => show(i + 1));
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

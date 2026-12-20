@@ -11,7 +11,8 @@ Reconstructed after each week from dated work records (commits, documents, messa
 | 23–29 Nov | [Project week 4: web traffic the agents never saw](2026-11-29-tested-on-web-traffic/README.md) | 16.0 | [When test data looks different](2026-11-29-when-test-data-looks-different/README.md) | 4.0 | 20.0 |
 | 30 Nov – 6 Dec | [Project week 5: calibrated servers, honest tests](2026-12-06-real-servers-honest-tests/README.md) | 16.0 | [Look at the test set only once](2026-12-06-test-set-once/README.md) | 4.0 | 20.0 |
 | 7–13 Dec | [Project week 6: what we tried, and what we found](2026-12-13-what-we-tried/README.md) | 16.0 | [Compare at the same cost](2026-12-13-compare-at-the-same-cost/README.md) | 4.0 | 20.0 |
-| **To date** | | **114.0** | | **24.0** | **138.0** |
+| 14–20 Dec | [Project week 7: a copy for each app](2026-12-20-a-copy-for-each-app/README.md) | 16.0 | [What fine-tuning is](2026-12-20-what-fine-tuning-is/README.md) | 4.0 | 20.0 |
+| **To date** | | **130.0** | | **28.0** | **158.0** |
 
 **Eng. hrs** is engineering, research and onboarding for the predictive autoscaling project. **Reporting hrs** is the weekly progress video, explainer production and documentation.
 
@@ -102,5 +103,16 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Removing unused code and data | 1.0 | [rl-autoscaler commit aea2690](https://github.com/lakshdhamija/rl-autoscaler/commit/aea2690) |
 | Research: fine-tuning for each app, and possible next environments | 2.0 | |
 | Weekly RL meeting and preparation | 2.5 | [slides](2026-12-10-weekly-presentation/slides.html) |
+| Progress video and topic explainer, weekly report | 4.0 | week folders |
+| **Total** | **20.0** | |
+
+### 14–20 Dec (project week 7)
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Fine-tuning a copy of each agent for each validation app, and the longer-training check, on Modal | 5.0 | [rl-autoscaler commit 1cc0a23](https://github.com/lakshdhamija/rl-autoscaler/commit/1cc0a23) |
+| Scoring the copies against HPA for each app; results in the code README | 2.0 | `results/evaluate-val-ppo-forecast-1d+ppo-forecast-1d-more+ppo-forecast-1d-finetuned.json` |
+| Research: next environment (data sources, earlier work, agent environments) | 6.5 | |
+| Weekly RL meeting and preparation | 2.5 | [slides](2026-12-17-weekly-presentation/slides.html) |
 | Progress video and topic explainer, weekly report | 4.0 | week folders |
 | **Total** | **20.0** | |
