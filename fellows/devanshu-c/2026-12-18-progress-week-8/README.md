@@ -3,7 +3,7 @@
 **Project:** Verifier Frontier (vertical: Intelligence Measurement)
 **Project Manager:** Shilpa V., under Dhruv and Dev supervision
 **Week covered:** Friday 2026-12-18 to Thursday 2026-12-24
-**Status:** written on 2026-12-18, early in the week. It will be updated as the week goes on.
+**Status:** written on 2026-12-18, updated on 2026-12-19 after the Part 7 runs finished and were checked.
 **Reviewer who merges pull requests:** Dhruv
 
 ## What I worked on
@@ -23,15 +23,24 @@ Finishing Part 6, which asks whether a cheap, error-prone checker is better or w
 
 - 2026-12-18: a code review of the Part 7 code against draft 0.2 found no blocking problems; its 7 smaller findings were fixed. I froze the plan (`METHOD_K.md` 1.0) and committed it before the first registered run.
 
+- 2026-12-19: the Part 7 runs finished (720 runs, all with integrity ok, 18.2 process-hours against a pinned 22). I ran the frozen analysis once, and a separate reviewer reimplemented it without reading my code. Every number matched. With a cheap checker that accepts 20 percent of wrong answers and every correct one:
+  - Exact-checking what the cheap checker accepts, before training, and sampling again when the exact check says no, gives exactly the exact checker's training data, at 38 percent of its exact checks. This follows by construction; the cost is measured.
+  - Without the retry, the filter reached 0.77 of the exact checker's gain above the floor, at 28 percent of its exact checks ("falls short", interval -0.29 to -0.17 against the exact checker).
+  - Wrong examples trained on for one round and then removed, with a clean last round, left the learner 0.18 lower than never training on them (interval 0.13 to 0.24).
+  - Checking one round late cost 0.26 (interval 0.20 to 0.33).
+  - Keeping data for two rounds instead of one came out "not resolved": -0.099 against a -0.10 line. Shorter retention was better in every domain.
+- 2026-12-19: wrote `K_REPORT.md`, added Part 7 to the practitioner guide and the dashboard, and added the Part 7 results to pull request #56.
+
 ## Running now
 
-Part 7 runs (720), started 2026-12-18 at 22:16 EST. Part 7 asks what to do with a cheap checker's output at a 20 percent false-accept rate, and what each option costs in exact checks. No outcome is reported here.
+Nothing is running. No Part 8 is registered.
 
 ## Evidence
 
 All items are in the team repository (Nenyax-AI/team-work, private; the project manager has access).
 
 - Part 6 plan, results, report and independent check: pull request #56; files `METHOD_V.md`, `V_REPORT.md`, `signoff_v.md`, `scripts/reimpl_v.py`.
+- Part 7 results, report and independent check: pull request #56; files `K_REPORT.md`, `signoff_k.md`, `scripts/reimpl_k.py`.
 - Part 7 pre-registration and code: `METHOD_K.md`, `scripts/train_p7.py`, `scripts/run_k.py`, `scripts/analyze_k.py` on the same branch; dated entries in `WORK_PROGRESS.md` for 2026-12-17 and 2026-12-18.
 
 ## Hours
@@ -48,7 +57,7 @@ No deck saved for this week yet. It will be added as `slides.html` in a follow-u
 
 ## What was not done
 
-- No Part 7 result exists yet.
+- One Part 7 rule ended "not resolved" by 0.001; I report it as registered.
 
 ## Frictional log
 

@@ -22,8 +22,11 @@ evidences it. Attach supervisor verification where available.
 - [2026-11-24-weekly-hours.md](2026-11-24-weekly-hours.md) — Optimus week 4: Part 3. **20.0 h.**
 - [2026-12-01-weekly-hours.md](2026-12-01-weekly-hours.md) — Optimus week 5: Part 4. **20.0 h.**
 
-- **[TODO] 2026-12-08-weekly-hours.md** — not yet written. Covers Optimus week 6: Part 5, and the
-  eight reels put on the shared Drive.
+- [2026-12-08-weekly-hours.md](2026-12-08-weekly-hours.md) — Optimus week 6: Part 5, and the eight
+  reels put on the shared Drive. **20.0 h.**
+
+- **[TODO] 2026-12-15-weekly-hours.md** — not yet written. Covers Optimus week 7: the finished
+  control arm, the two tool fixes, and clearing the explainer factchecks. A short working week.
 
 The two October records above remain outstanding. Supervisor verification is not yet attached to
 any week.
