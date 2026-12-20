@@ -2,7 +2,9 @@
 
 **Role:** Data Analyst
 **Project:** Medhavy Cancer Textbook Fact-Checking 
-**Project Manager:** to be filled in
+
+**Project Manager:** Pooja Bernice Janarathinam
+
 **GitHub:** @maithwade25
 
 Fact-checking the Medhavi cancer textbook for Humanitarians AI: first the chapter text, then the AI-generated figures and their captions.
