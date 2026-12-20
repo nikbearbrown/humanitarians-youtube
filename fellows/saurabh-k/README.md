@@ -10,7 +10,7 @@
 **Group:** Brutalist team (through 2026-10)  
 **Reports to:** Shilpa V. (Iacon Optimus, from 2026-11)  
 **Kokoro voice:** `am_onyx` — chosen for this series and kept across every episode  
-**Last updated:** 2026-12-14
+**Last updated:** 2026-12-20
 
 ## Status
 
@@ -79,6 +79,11 @@ week where slides were presented:
   0 of 55 and 0 of 56. The two models separate on the easy condition and are indistinguishable on
   the hard one. Also found that week 5's tasks could not be rebuilt, and fixed the sampler. The
   eight reels covering Parts 1 to 4 went up on the shared Drive this week.
+- [`2026-12-15-optimus-week-7-closing-part-5/`](2026-12-15-optimus-week-7-closing-part-5/README.md) —
+  15–21 Dec. No new result, by choice: finished the `k = 0` control arm Part 5 had left at 14 tasks
+  and the figures held, 0.532 to 0.533. Finishing it turned up two tools that could not reopen their
+  own committed files, which is Part 5's lesson one layer down. Cleared the last factcheck rows on
+  the four explainers, so the reels can go out. A short working week.
 
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).
@@ -97,6 +102,8 @@ Per the collection rule, rendered media is not committed here. Everything is on 
   explainers (Confidently Wrong, The Average That Lies, Who Grades the Grader?, What a Zero Means)
   and four weekly progress reels, one pair for each of research Parts 1 to 4. Every figure on
   screen is my own measurement, and the responses behind it are committed in the project folder.
+  Their sources — beat sheets, shot lists, factchecks and gate reports, landscape and vertical —
+  are in [`known-unknowns-videos/`](known-unknowns-videos/README.md).
 
 Each video README still carries a per-video viewing-link slot marked NOT PROVIDED; those are
 pending the PM's pre-approval of the individual links.
