@@ -21,7 +21,7 @@
 2. **Onboarding session with Shilpa V.** Covered the platforms, the Thursday team sync, and the Sunday reporting workflow (report, PR, slides, two Brutalist videos).
 3. **Got access to Arcane OS** and explored the agents on it, starting with Optimus, to understand what the team's research agent does and what an RL environment for it would need.
 
-**Week total: TODO hrs** (see [HOURS.md](../HOURS.md)).
+**Hours:** I have no dated hour record written down here yet. It will be added in a follow-up commit.
 
 ## What I explored on Arcane OS
 
