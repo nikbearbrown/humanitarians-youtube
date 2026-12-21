@@ -2,14 +2,19 @@
 
 **Agreement end date (per Fellows roster):** January 31, 2027
 
-**Role:** AI Engineer  
-**Project:** Youtube   
+**Role:** Project Manager, YouTube Agents · AI Engineer  
+**Individual project:** Weekly explainer videos made with the Brutalist toolkit (the dated video folders listed below)  
+**Group project:** [Drive-to-YouTube publishing pipeline: upload and format checks](2026-12-07-drive-to-youtube-pipeline/README.md), with Likhith R.  
+**Projects supervised:** [YouTube Agents](https://github.com/nikbearbrown/youtube-seo) (video intake, quality checks and publishing automation); team: Likhith R.  
+**Project manager:** Self (Vikhyat R.) for YouTube Agents  
 **GitHub:** [@Vikhyat-2001](https://github.com/Vikhyat-2001)
 
 ## What's in this folder
 
 Each piece of work has its own dated subfolder holding its beat sheet, fact-check,
 Frictional log and Manim scenes (16:9 and 9:16). Finished 4K videos are on the Google Drive.
+
+The topic videos, from `2026-09-27-ai-weather/` onward, are explainers of published research, not my own experiments: every result shown is the original authors', with the paper and page linked in that folder's `FACTCHECK.md`. My own project work is the [Drive-to-YouTube publishing pipeline](2026-12-07-drive-to-youtube-pipeline/README.md), which grew out of the three September folders on the 4K review problem.
 
 - `2026-09-04-automating-the-review-pipeline/` — automating the 4K review pipeline
 - `2026-09-17-4k-five-packages/` — five packages for the 4K problem
@@ -41,6 +46,10 @@ Frictional log and Manim scenes (16:9 and 9:16). Finished 4K videos are on the G
 - `2026-12-07-weekly-report/` — weekly report, week of December 7
 - `2026-12-08-ai-pc/` — "What's Inside an AI PC": the parts of a computer for running AI at home
 - `2026-12-08-small-patch/` — "The Small Patch": LoRA (Hu et al., 2021)
+- `2026-12-14-pm-report/` — PM report, week of December 14 (YouTube Agents)
+- `2026-12-14-weekly-report/` — weekly report, week of December 14
+- `2026-12-15-memory-traffic/` — "The Memory Traffic Jam": FlashAttention (Dao et al., 2022)
+- `2026-12-15-residual-shortcut/` — "The Shortcut That Helps": residual networks (He et al., 2016)
 - `weekly-hours/` — weekly hours records
 
 ## Frictional log
