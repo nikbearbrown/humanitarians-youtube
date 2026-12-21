@@ -13,6 +13,7 @@
 - **Presentation:** **No slides this week.** No project was assigned yet.
 - **Videos:** uploaded to the shared Google Drive folder `hritik-h`
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
+- **Next week:** [DxGym research](../2026-12-20-week-2-dxgym-research/README.md)
 
 ## Summary
 
