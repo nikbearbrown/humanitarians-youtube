@@ -6,7 +6,7 @@
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
 **Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-21
 
 ## Quick Review
 
@@ -29,6 +29,11 @@
 | [2026-12-13-progress-week-of-12-07/](2026-12-13-progress-week-of-12-07/README.md) | Brutalist video: progress update, week of 2026-12-07 (16:9 + 9:16) |
 | [2026-12-13-what-are-hallucinations/](2026-12-13-what-are-hallucinations/README.md) | Brutalist video: what are hallucinations, and can one be true? (16:9 + 9:16) |
 | [2026-12-13-weekly-report/](2026-12-13-weekly-report/REPORT.md) | Weekly report and deck for the week of 2026-12-07 |
+| [2026-12-18-claimcheck-exploration/](2026-12-18-claimcheck-exploration/README.md) | Claim-check exploration on RAGTruth train: how four checkers treat "true but not in the source" spans, and an AI-judged check of 60 labels (code in the research repo) |
+| [2026-12-20-progress-week-of-12-14/](2026-12-20-progress-week-of-12-14/README.md) | Brutalist video: progress update, week of 2026-12-14 (16:9 + 9:16) |
+| [2026-12-20-checking-a-fact-checker/](2026-12-20-checking-a-fact-checker/README.md) | Brutalist video: how do you check a fact-checker? (16:9 + 9:16) |
+| [2026-12-20-weekly-presentation/](2026-12-20-weekly-presentation/README.md) | Weekly presentation slides for the week of 2026-12-14 |
+| [2026-12-20-weekly-report/](2026-12-20-weekly-report/REPORT.md) | Weekly report for the week of 2026-12-14 |
 
 ## Frictional Logs
 
