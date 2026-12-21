@@ -4,7 +4,7 @@
 **PM:** Tanmay Sangam
 **Fellow:** Nilay R. ([@NilayRaut](https://github.com/NilayRaut))
 **Week:** December 14 – December 20, 2026
-**Total hours:** 21.88 ([hours file](../weekly-hours/2026-12-14-weekly-hours.md))
+**Total hours:** 22.88 ([hours file](../weekly-hours/2026-12-14-weekly-hours.md))
 
 ---
 
