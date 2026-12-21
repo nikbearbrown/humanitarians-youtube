@@ -4,14 +4,15 @@
 
 - **Group project:** RL Environment Project
 - **Individual project:** not assigned yet (see week 2)
-- **Project manager:** [Dev S.](../../project-managers/README.md) · **Supervisor:** [Dhruv P.](../../project-managers/README.md)
-- **Reviewer who merges pull requests:** Dhruv P.
-- **Role:** Software Engineer · **GitHub:** [@GITHUB_HANDLE](https://github.com/hritikhassaniNU)
-- **Pull request for this work:** PR_LINK
+- **Project manager:** Shilpa V., under Dhruv and Dev supervision
+- **Reviewer who merges pull requests:** Dhruv
+- **Week covered:** Tuesday 2026-11-24 to Sunday 2026-12-13
+- **Status:** BACKFILL. Written on 2026-12-20 from onboarding emails and Discord messages. It was not written during the week.
+- **Role:** Software Engineer · **GitHub:** [@hritikhassaniNU](https://github.com/hritikhassaniNU)
+- **Pull request for this work:** [humanitarians-youtube #664](https://github.com/nikbearbrown/humanitarians-youtube/pull/664)
 - **Presentation:** **No slides this week.** No project was assigned yet.
-- **Videos:** PROGRESS_VIDEO_LINK · STEM_VIDEO_LINK
+- **Videos:** uploaded to the shared Google Drive folder `hritik-h`
 - **Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
-- **Next week:** [DxGym research](../2026-12-20-week-2-dxgym-research/README.md)
 
 ## Summary
 
@@ -23,8 +24,8 @@
 
 ## What I explored on Arcane OS
 
-- How Optimus is set up and what tasks it runs: TODO
-- What I would need from an environment to train or evaluate an agent like it: TODO
+- Looked at how Optimus is set up on Arcane OS and how tasks are given to it and run.
+- Noted what an environment would need to give an agent like it to train on or be evaluated in: a clear task, the actions it can take, and a way to score the result.
 
 ## Evidence for each claim
 
@@ -33,6 +34,12 @@
 | Onboarded with Dhruv P., Dev S. and Shilpa V. | Email and Discord messages | Ask any of them | **Reported by me** |
 | Access to Arcane OS | Account invite | Ask Shilpa V. | **Reported by me** |
 | Explored Optimus | Notes above · [FRICTIONAL.md](FRICTIONAL.md) | Read the log | **Reported by me** |
+
+## What was not done
+
+- No project was assigned or approved yet.
+- No code was committed; Nenyax-AI access was still pending.
+- No slides were presented.
 
 ## Blockers
 

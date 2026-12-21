@@ -1,13 +1,12 @@
 # Hritik H.
 
 **Role:** Software Engineer
-**GitHub:** [@GITHUB_HANDLE](https://github.com/GITHUB_HANDLE)
+**GitHub:** [@hritikhassaniNU](https://github.com/hritikhassaniNU)
 **Individual project:** DxGym, RL environment for cost-aware sequential diagnosis (proposed, pending approval)
 **Group project:** [RL Environment Project](../project-managers/README.md)
-**Project manager:** [Dev S.](../project-managers/README.md)
+**Project manager:** Shilpa V., under Dhruv and Dev supervision
 
-**Supervisor:** [Dhruv P.](../project-managers/README.md)
-**Narration voice:** TODO (Kokoro voice, for example `am_adam`)
+**Narration voice:** am_adam (Kokoro)
 
 ## Weekly reports
 
@@ -20,4 +19,4 @@
 - [Hours, every week](HOURS.md)
 - Frictional log: [week 1](2026-12-13-week-1-onboarding/FRICTIONAL.md)
 
-Videos: renders are in the shared Drive folder `hritik-h`, linked from each weekly report.
+Videos: uploaded to the shared Google Drive folder `hritik-h`.
