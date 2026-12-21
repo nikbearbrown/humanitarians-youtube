@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Relief Dispatch · A check before closing</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#183d34;background:#f5f3e9;--green:#106c5a;--rust:#ad442a;--rule:#bbd2c7}
+*{box-sizing:border-box}a{color:var(--green)}body{margin:0}main{width:min(91vw,162vh);margin:4vh auto 0;font-size:clamp(16px,min(1.85vw,3.25vh),44px)}
+header,footer,.buttons{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{color:var(--rust);text-transform:uppercase;font-size:.71em;font-weight:bold}
+h1,h2{font-family:Georgia,serif}h1{margin:.46em 0 .3em;font-size:2em}h2{margin:0 0 .3em;font-size:1.43em}
+p{line-height:1.32;margin:.42em 0}strong{color:var(--green)}.intro{margin-bottom:1.3em}
+nav{display:flex;border-bottom:2px solid var(--rule)}
+button{font:inherit;cursor:pointer;border:none;background:transparent;color:var(--green);font-weight:bold;padding:.55em .86em;border-bottom:4px solid transparent}
+button[aria-current=true]{border-color:var(--green);background:#dee8df;color:#183d34}button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+article{display:grid;grid-template-columns:38% 62%;align-items:center;min-height:11.4em}
+section{padding-left:1.7em;border-left:2px solid var(--rule)}
+.large{font:bold 3.3em Georgia,serif;letter-spacing:-.03em;line-height:1.3;color:var(--green)}
+.loss{color:var(--rust)}small{font-size:.8em;line-height:1.45}#guard{font-weight:bold;color:var(--rust);margin-top:.7em}footer{border-top:1px solid var(--rule);padding-top:.58em;font-size:.78em}
+#next{background:var(--green);color:white;min-width:8em}#back:disabled{opacity:.45;cursor:default}
+@media(max-aspect-ratio: 5/4){main{width:92vw;font-size:clamp(16px,2.4vw,24px)}article{display:block;padding:1em 0;min-height:0}section{margin:1em 0;border:none;padding:0}header,footer,nav{flex-wrap:wrap}button{padding:.48em .65em}}
+@media(min-aspect-ratio: 5/4) and (max-height:540px){main{margin-top:2vh;font-size:clamp(12px,min(1.9vw,3.3vh),16px)}}
+</style></head>
+<body><main>
+<header><span>Relief Dispatch &nbsp; / &nbsp; Public demo</span><span>Hypothetical example</span></header>
+<h1>When does a status check go stale?</h1>
+<p class="intro">Imagine the agent tries to close requests A and B in the same reply. The proposed rule requires an up-to-date check before each close.</p>
+<nav aria-label="Illustration steps"><button data-i="0" aria-current="true">Status check</button><button data-i="1">Close A</button><button data-i="2">Close B</button></nav>
+<article aria-live="polite" aria-atomic="true">
+<div><strong>Status report</strong><div class="large" id="value">Current</div><small>Has anything changed<br>since the last check?</small></div>
+<section><h2 id="event">The agent checks status</h2><p id="detail">A delivery attempt fails. The truck stays free and stock stays in place.</p><p id="guard">The report still describes the current situation.</p></section>
+</article>
+<footer><span>Poojith K. &nbsp; · &nbsp; <a href="slides.html#6">Back to slides</a> &nbsp; · &nbsp; PR #464 &amp; #523</span><div class="buttons"><button id="back" disabled>Back</button><button id="next">Close A</button></div></footer>
+<noscript>A status check is current when the agent asks to close request A. After that close, the report is stale. The proposed rule requires another check before closing B.</noscript>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const steps=[
+['Current','The agent checks status','A delivery attempt fails. The truck stays free and stock stays in place.','The report still describes the current situation.'],
+['Current','The agent asks to close A','The check is fresh. The proposed rule allows this close. That changes the list of open requests.','A fresh check alone cannot tell us whether closing A is wise.'],
+['Stale','The agent asks to close B','The same report still lists A as open. The proposed rule would pause the second close.','Check status again before deciding about B.']
+];
+let current=0;
+const buttons=[...document.querySelectorAll('nav button')];
+function show(index){
+ current=Math.min(2,Math.max(0,index));
+ const [v,t,p,g]=steps[current];
+ el('value').textContent=v;el('value').classList.toggle('loss',current===2);
+ el('event').textContent=t;el('detail').textContent=p;el('guard').textContent=g;
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+ el('back').disabled=current===0;el('next').textContent=['Close A','Close B','Reset'][current];
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+el('back').onclick=()=>show(current-1);el('next').onclick=()=>show((current+1)%3);
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')show(current+1);else if(e.key==='ArrowLeft')show(current-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(2);else return;
+ e.preventDefault()
+});
+show(0);
+</script></body></html>
