@@ -1,6 +1,6 @@
 # DxGym research: an RL environment for cost-aware diagnosis
 
-**Report by Hritik H. · written 21 Dec 2026 · for Week 2, 14 – 20 Dec 2026**
+**Report by Hritik H · for Week 2, 14 – 20 Dec 2026**
 
 - **Group project:** RL Environment Project
 - **Individual project:** DxGym (approved by Dhruv)
