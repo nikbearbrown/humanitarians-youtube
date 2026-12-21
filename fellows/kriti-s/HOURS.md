@@ -1,6 +1,6 @@
 # Weekly hours — Kriti S.
 
-Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Week 11 and Week 12 has 20 hours: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
+Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Weeks 11 to 13 have 20 hours each: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
 
 | Week | Project work | Eng. hrs | Topic explainer | Reporting hrs | Total |
 |---|---|---|---|---|---|
@@ -16,9 +16,10 @@ Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on e
 | 23–29 Nov | [Week 10 — solid walls, route reward, v16, zero-shot team-size transfer](2026-11-29-week-10-project-update/README.md) | 16 | [Zero-shot, few-shot and streaming RL](2026-11-29-zero-few-streaming-rl/README.md) | 4 | 20 |
 | 30 Nov – 6 Dec | [Week 11 — Milestone 3 close-out (3D demo, role analysis) and the first step of a production simulation service](2026-12-06-week-11-project-update/README.md) | 15 | [KubeRay](2026-12-06-kuberay/README.md) | 5 | 20 |
 | 7–13 Dec | [Week 12 — Phase 1 of the production simulation service: job queue, Ray execution, live 3D web page, containers](2026-12-13-week-12-project-update/README.md) | 15 | [Ray autoscaler](2026-12-13-ray-autoscaler/README.md) | 5 | 20 |
-| **To date** | | **190** | | **50** | **240** |
+| 14–20 Dec | [Week 13 — Phase 2 of the production simulation service: Kubernetes, autoscaling, monitoring, load test, one-command checks](2026-12-20-week-13-project-update/README.md) | 15 | [Prometheus](2026-12-20-prometheus/README.md) | 5 | 20 |
+| **To date** | | **205** | | **55** | **260** |
 
-**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, in weeks 11 and 12, the Frictional tool audit.
+**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, in weeks 11 to 13, the Frictional tool audit.
 
 Evidence for each week's work (reports, videos, Frictional logs) is in [README.md](README.md).
 
@@ -169,4 +170,16 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Put the service into six containers and run the final six-job check | 1 | [Containers](2026-12-13-week-12-project-update/README.md#47-containers-step-4) |
 | Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-13-week-12-project-update/beat_sheet.json) · [Ray autoscaler](2026-12-13-ray-autoscaler/README.md) |
 | Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-13-week-12-project-update/README.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |
+
+### Week 13 · 14–20 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Plan Phase 2 in four steps; set up the kind cluster with KubeRay and run its four checks | 5 | [Phase 2 status](2026-12-20-week-13-project-update/README.md#41-phase-2-status) · [Cluster](2026-12-20-week-13-project-update/README.md#42-the-cluster-step-1) |
+| Move the whole service onto the cluster with one Helm chart, fix the memory and start-up problems, and confirm autoscaling | 4 | [Whole service](2026-12-20-week-13-project-update/README.md#43-the-whole-service-on-the-cluster-step-2) · [Two problems](2026-12-20-week-13-project-update/README.md#44-two-problems-found-in-the-first-run) · [Autoscaling](2026-12-20-week-13-project-update/README.md#45-autoscaling) |
+| Set up Prometheus and the Grafana dashboard, write the k6 test, and run the smoke and load tests | 4 | [Monitoring](2026-12-20-week-13-project-update/README.md#46-monitoring-step-3) · [Load test](2026-12-20-week-13-project-update/README.md#47-load-test) |
+| Build the one-command checks (`make ci`) and run all four checks | 2 | [Checks](2026-12-20-week-13-project-update/README.md#48-one-command-checks-step-4) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-20-week-13-project-update/beat_sheet.json) · [Prometheus](2026-12-20-prometheus/README.md) |
+| Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-20-week-13-project-update/README.md) |
 | **Total** | **20** | **15 engineering + 5 reporting hours** |
