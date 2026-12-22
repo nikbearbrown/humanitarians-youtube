@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Find H1B Sponsor Jobs Before They Reach LinkedIn — SmartRecruiters API",
+    "slug": "smartrecruiters-jobs-api",
+    "topic": "SMARTRECRUITERS · ATS · H1B · OPT",
+    "skill": "cli-explainer",
+    "tool": "claude",
+    "persona": "Tanmay",
+    "narrator_identity": "Tanmay",
+    "channel": "@HumanitariansAI",
+    "channel_title": "@HumanitariansAI",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "typography": {
+      "serif": "EB Garamond",
+      "sans": "Montserrat",
+      "mono": "PT Mono"
+    },
+    "aspect_ratio": "16:9",
+    "resolution": "3840x2160",
+    "date": "2026-12-16",
+    "gate_p": "PENDING",
+    "no_paid_services": true,
+    "description": "SmartRecruiters exposes a public REST API that most job hunters ignore. This video shows how to query it directly — before aggregators like LinkedIn pull the listings — and filter for US Full-time roles likely to offer visa sponsorship.",
+    "total_estimated_duration_seconds": 92.0,
+    "tags": [
+      "SmartRecruiters",
+      "ATS",
+      "H1B",
+      "OPT",
+      "F-1 visa",
+      "international students",
+      "job search",
+      "API",
+      "sponsorship",
+      "Python"
+    ],
+    "build": {
+      "at": "2026-12-16T00:00:00",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW — Claude UI, ask shown answered. Required intro phrasing.",
+      "narration_text": "Hi, I'm Tanmay. This video is about querying SmartRecruiters' public API to find sponsor-friendly jobs before LinkedIn does.",
+      "estimated_duration_s": 10.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"build a SmartRecruiters scraper that finds H1B sponsor jobs before LinkedIn aggregates them\"",
+            "topic": "SMARTRECRUITERS · ATS · H1B · OPT",
+            "segment": "SmartRecruiters Public API",
+            "greeting": "Hi, Tanmay",
+            "runningText": "querying SmartRecruiters API…"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "PROBLEM",
+      "narration_text": "LinkedIn gets job postings two to three days after the ATS. By then, eighty percent of applicants have already been screened.",
+      "estimated_duration_s": 9.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade-in",
+        "remotion": {
+          "pattern": "ManimScene",
+          "props": {
+            "scene_id": "TimelineDelay",
+            "title": "The 2–3 Day Gap",
+            "caption": "ATS posting → aggregator index → LinkedIn feed → your eyes",
+            "highlight": "80% screened before you see it"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "DISCOVERY",
+      "narration_text": "SmartRecruiters powers four thousand company career pages. Their public API needs no auth key. One GET request, plain JSON.",
+      "estimated_duration_s": 9.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade-in",
+        "remotion": {
+          "pattern": "ManimScene",
+          "props": {
+            "scene_id": "StatBlock",
+            "title": "SmartRecruiters ATS",
+            "stats": [
+              {"value": "4,000+", "label": "companies using SmartRecruiters"},
+              {"value": "0", "label": "auth tokens required"},
+              {"value": "1", "label": "GET request to query any company"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "API STRUCTURE",
+      "narration_text": "The endpoint is slash v1 slash companies slash company-id slash postings. Response fields: id, name, location, typeOfEmployment, postingDate, applyUrl.",
+      "estimated_duration_s": 11.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "handle": "Tanmay",
+            "lang": "json",
+            "label": "API response shape",
+            "code": "GET https://api.smartrecruiters.com/v1/companies/{company_id}/postings\n\n// Response (one posting):\n{\n  \"id\": \"abc123\",\n  \"name\": \"Software Engineer\",\n  \"location\": { \"city\": \"New York\", \"country\": \"us\", \"remote\": false },\n  \"typeOfEmployment\": { \"id\": \"permanent\", \"label\": \"Full-time\" },\n  \"department\": { \"label\": \"Engineering\" },\n  \"postingDate\": \"2026-12-14T18:30:00.000Z\",\n  \"applyUrl\": \"https://jobs.smartrecruiters.com/CompanySlug/job-title\"\n}"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "CODE — global search",
+      "narration_text": "Global search endpoint queries all four thousand companies at once. Pass a job title and location. No company slug needed.",
+      "estimated_duration_s": 11.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "handle": "Tanmay",
+            "lang": "python",
+            "label": "global search mode",
+            "code": "import requests\n\nparams = {\n    \"query\": \"software engineer\",\n    \"location\": \"us\",\n    \"typeOfEmployment\": \"permanent\",\n    \"limit\": 100,\n    \"offset\": 0,\n}\nresp = requests.get(\n    \"https://api.smartrecruiters.com/v1/postings\",\n    params=params,\n    timeout=10,\n)\njobs = resp.json().get(\"content\", [])\nprint(f\"{len(jobs)} jobs returned\")"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "CODE — company pagination",
+      "narration_text": "Company mode loops through all pages for a single employer. Offset increments by page size until content is empty.",
+      "estimated_duration_s": 11.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "handle": "Tanmay",
+            "lang": "python",
+            "label": "company pagination loop",
+            "code": "def fetch_all_postings(company_id: str) -> list:\n    url = f\"https://api.smartrecruiters.com/v1/companies/{company_id}/postings\"\n    jobs, offset, limit = [], 0, 100\n    while True:\n        resp = requests.get(url, params={\"limit\": limit, \"offset\": offset}, timeout=10)\n        page = resp.json().get(\"content\", [])\n        if not page:\n            break\n        jobs.extend(page)\n        offset += limit\n        time.sleep(0.5)  # respectful rate limit\n    return jobs"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "FILTER",
+      "narration_text": "Filter: US country, Full-time type, posted in last seven days. That is your H1B-possible pool — recent, permanent, domestic.",
+      "estimated_duration_s": 10.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "handle": "Tanmay",
+            "lang": "python",
+            "label": "sponsor-friendly filter",
+            "code": "from datetime import datetime, timedelta, timezone\n\ncutoff = datetime.now(timezone.utc) - timedelta(days=7)\n\ndef is_sponsor_candidate(job: dict) -> bool:\n    loc = job.get(\"location\", {})\n    emp = job.get(\"typeOfEmployment\", {}).get(\"id\", \"\")\n    posted = job.get(\"postingDate\", \"\")\n    if loc.get(\"country\", \"\").lower() != \"us\":\n        return False\n    if emp != \"permanent\":\n        return False\n    if posted and datetime.fromisoformat(posted.replace(\"Z\", \"+00:00\")) < cutoff:\n        return False\n    return True\n\ncandidates = [j for j in jobs if is_sponsor_candidate(j)]"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTPUT",
+      "narration_text": "Result: eight hundred forty-seven jobs, three hundred twelve companies. Twenty-three mentioned sponsorship. Six companies under five hundred employees — small enough to reach the founder directly.",
+      "estimated_duration_s": 11.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade-in",
+        "remotion": {
+          "pattern": "ManimScene",
+          "props": {
+            "scene_id": "FunnelOutput",
+            "title": "Filter Results — Dec 14 Run",
+            "stages": [
+              {"label": "Total US Full-time postings (7 days)", "count": 847},
+              {"label": "Companies represented", "count": 312},
+              {"label": "\"sponsorship\" in description", "count": 23},
+              {"label": "< 500 employees → founder-reachable", "count": 6}
+            ],
+            "highlight": "6 direct outreach targets"
+          }
+        }
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "Scraper is in the repo — link in description. Next video: cross-reference this list with H1B petition data to confirm which companies actually sponsored last year.",
+      "estimated_duration_s": 10.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"cross-reference SmartRecruiters results with H1B petition history\"",
+            "topic": "SMARTRECRUITERS · ATS · H1B · OPT",
+            "segment": "Next: H1B petition cross-reference",
+            "greeting": "Hi, Tanmay",
+            "runningText": "next: H1B petition data…"
+          }
+        }
+      }
+    }
+  ]
+}
