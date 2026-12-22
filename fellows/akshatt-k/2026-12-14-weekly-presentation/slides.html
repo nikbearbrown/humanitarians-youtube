@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly presentation · 2026-12-14 · Akshatt K. · Retraction Exposure in Medical RAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --soft:#555; --accent:#C8102E; --panel:#F5F5F2; --line:#DDDDD6; --bg:#E4E4DF; --paper:#fff; --ok:#1F6F43; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); font-family:Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); overflow:hidden; }
+  code, .mono { font-family:"JetBrains Mono", Consolas, monospace; font-size:0.9em; white-space:nowrap; }
+  .slide { position:absolute; inset:0; margin:auto; width:min(100vw, 177.78vh); height:min(56.25vw, 100vh); overflow:hidden;
+           background:var(--paper); padding:4.5% 6% 5.5%; display:none; flex-direction:column; font-size:min(1.6vw, 2.85vh);
+           border-top:0.45em solid var(--ink); }
+  .slide.active { display:flex; }
+  .kick { font-size:0.72em; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:2.7em; font-weight:800; line-height:1.05; margin-top:0.45em; letter-spacing:-0.02em; }
+  h2 { font-size:1.8em; font-weight:800; line-height:1.15; margin-top:0.3em; letter-spacing:-0.01em; }
+  .sub { font-size:1.05em; color:var(--soft); margin-top:0.6em; line-height:1.45; max-width:48em; }
+  .rule { height:4px; width:3.5em; background:var(--accent); margin-top:1em; }
+  .meta { margin-top:auto; display:grid; grid-template-columns:auto 1fr; gap:0.4em 1.4em; font-size:0.95em; }
+  .meta b { font-weight:600; color:var(--soft); }
+  ul.bul { margin-top:0.9em; padding-left:1.1em; }
+  ul.bul li { line-height:1.45; margin-top:0.45em; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2em; margin-top:1.1em; flex:1; min-height:0; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:0.3em solid var(--ink); padding:0.8em 1em; }
+  .card.bad { border-left-color:var(--accent); }
+  .card.good { border-left-color:var(--ok); }
+  .card h3 { font-size:0.95em; font-weight:700; margin-bottom:0.35em; }
+  .card p { font-size:0.88em; line-height:1.45; }
+  .card + .card { margin-top:0.7em; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8em; margin-top:1.1em; }
+  .stat { background:var(--panel); border:1px solid var(--line); padding:0.7em 0.85em; }
+  .stat .n { white-space:nowrap; font-size:1.9em; font-weight:800; color:var(--accent); line-height:1.05; }
+  .stat .l { font-size:0.74em; color:var(--soft); margin-top:0.4em; line-height:1.35; }
+  .big { margin-top:1.2em; font-size:1.25em; font-weight:700; line-height:1.35; max-width:40em; }
+  .big em { font-style:normal; color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:0.9em; margin-top:0.6em; }
+  th, td { text-align:left; padding:0.45em 0.6em; border-bottom:1px solid var(--line); }
+  th { font-size:0.78em; letter-spacing:0.08em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; }
+  tr.win td { color:var(--accent); }
+  .bar { height:0.7em; background:var(--ink); display:block; }
+  tr.win .bar { background:var(--accent); }
+  .note { margin-top:auto; font-size:0.72em; color:var(--soft); line-height:1.4; }
+  .foot { position:absolute; left:6%; right:6%; bottom:2.2%; display:flex; justify-content:space-between; font-size:0.62em; color:var(--soft); letter-spacing:0.04em; }
+  .hint { position:fixed; right:1em; top:0.8em; font-size:12px; color:#666; font-family:Inter, sans-serif; }
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html, body { overflow:visible; height:auto; background:#fff; }
+    .slide { display:flex !important; position:relative; width:1600px; height:900px; font-size:25.6px; page-break-after:always; break-after:page; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide active">
+  <div class="kick">Weekly presentation</div>
+  <h1>Do the answers change when a retracted paper is removed?</h1>
+  <div class="rule"></div>
+  <p class="sub">First answer-change test for the retraction exposure pilot: one small model, 81 questions, and a random-paper control.</p>
+  <div class="meta">
+    <b>Project</b><span>Retraction Exposure in Medical RAG</span>
+    <b>Fellow</b><span>Akshatt K. (@Akshattkain)</span>
+    <b>Reporting period</b><span>8 – 14 Dec 2026</span>
+  </div>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">The project</div>
+  <h2>How often does medical AI search hand over retracted papers?</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Direct exposure</h3><p>A retrieved paper is itself retracted.</p></div>
+      <div class="card"><h3>One-hop exposure</h3><p>A retrieved paper is not retracted but cites a retracted one. A risk flag, not proof the paper is wrong.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>The setup</h3>
+        <p>A 5% sample of PubMed (1,224,889 abstracts), 7,663 medical questions, BM25 keyword search returning up to 32 results, and 37,201 retracted papers from Retraction Watch and PubMed's tag.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Where the pilot stood</div>
+  <h2>Exposure is measured. Whether it matters was open.</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">3.4%</div><div class="l">of questions got a retracted paper in the top 32 (0.5% in the top 5)</div></div>
+    <div class="stat"><div class="n">31.4%</div><div class="l">got a paper citing a retracted one in the top 32</div></div>
+    <div class="stat"><div class="n">0.97</div><div class="l">rate of retracted papers in the top 32 against the rest of the top 1,000</div></div>
+    <div class="stat"><div class="n">15–48</div><div class="l">questions still exposed after an index-time filter, down from 262</div></div>
+  </div>
+  <p class="big">All of this counts what the model is <em>handed</em>. None of it shows that an answer changes.</p>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">The test</div>
+  <h2>Remove the retracted paper, then remove a random one</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Questions</h3><p>The 81 questions with a retracted paper in the top 10. Each has exactly one.</p></div>
+      <div class="card"><h3>Model</h3><p>Llama 3.1 8B, run locally. Temperature 0, fixed seed, answer letter only.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>Four runs per question</h3>
+        <p><b>base</b>: the top 10 as retrieved.<br><b>no_retracted</b>: the retracted paper dropped, next-ranked paper added.<br><b>random_control</b>: one non-retracted paper dropped instead.<br><b>base_repeat</b>: base again, to check steadiness.</p></div>
+    </div>
+  </div>
+  <p class="note">A change rate alone proves nothing, because dropping any paper can change an answer. The number that counts is the difference from the control.</p>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Getting it to run</div>
+  <h2>Three limits had to be handled before the run</h2>
+  <ul class="bul">
+    <li><b>Free hosted models.</b> The ones I looked at needed a payment method or had tight daily limits, so I used a local model.</li>
+    <li><b>Context.</b> The server's default of 4,096 tokens would have cut prompts off silently. I set 8,192 and made the script stop if any prompt reaches 8,000 tokens. The longest was 5,145.</li>
+    <li><b>Speed.</b> The model reads about 169 tokens a second. A call took about 24–27 seconds, and the full run about 2 hours 21 minutes.</li>
+    <li><b>Checks first.</b> The script asserts the 81 questions and that the control drops the same number of papers as the retracted condition. A dry run and a three-question trial came before the full run.</li>
+  </ul>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Result</div>
+  <h2>Removing the retracted paper changed no more answers than a random one</h2>
+  <table>
+    <tr><th>Condition</th><th>Answers changed</th><th>Share</th><th style="width:34%"></th></tr>
+    <tr class="win"><td>Retracted paper removed</td><td class="num">6 of 75</td><td class="num">8.0%</td><td><span class="bar" style="width:67%"></span></td></tr>
+    <tr><td>Random paper removed</td><td class="num">9 of 75</td><td class="num">12.0%</td><td><span class="bar" style="width:100%"></span></td></tr>
+  </table>
+  <p class="big">Difference: <em>−4.0 points</em>, 95% interval −10.7 to +2.7. The interval includes zero.</p>
+  <table>
+    <tr><th>By question set</th><th>Complete cases</th><th>Retracted removed</th><th>Random removed</th></tr>
+    <tr><td>MedMCQA</td><td class="num">52</td><td class="num">6 (11.5%)</td><td class="num">8 (15.4%)</td></tr>
+    <tr><td>BioASQ</td><td class="num">13</td><td class="num">0</td><td class="num">1 (7.7%)</td></tr>
+    <tr><td>MedQA, PubMedQA, MMLU</td><td class="num">10</td><td class="num">0</td><td class="num">0</td></tr>
+  </table>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Reading the result</div>
+  <h2>The setup is steady, and the accuracy numbers are not findings</h2>
+  <div class="cols">
+    <div>
+      <div class="card good"><h3>Steadiness</h3><p>Base and base_repeat gave the same answer on 77 of 77 questions, so every change came from the papers, not from randomness.</p></div>
+    </div>
+    <div>
+      <div class="card bad"><h3>Accuracy</h3><p>59.3% (base), 58.0% (retracted removed) and 56.8% (random removed). These differ by one or two questions, so I report them as descriptive only.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Limits</div>
+  <h2>This is a pilot</h2>
+  <ul class="bul">
+    <li>81 questions, 55 of them from MedMCQA and 1 from MedQA, so the per-set rows are too small to read.</li>
+    <li>Six questions had an answer that could not be read and are left out, which leaves 75 complete cases.</li>
+    <li>One small model. A larger model may use the papers differently.</li>
+    <li>Only about 5% of the benchmark's gold evidence papers are in the sample, so the retrieved papers are mostly topical neighbors. The model may be answering from what it already knows and ignoring them.</li>
+  </ul>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<section class="slide">
+  <div class="kick">Next</div>
+  <h2>Find out whether the model reads the papers at all</h2>
+  <ul class="bul">
+    <li><b>No-papers check.</b> Ask the same 81 questions with no papers. If the answers barely change, this test cannot say anything about retracted sources.</li>
+    <li><b>A larger share of PubMed</b> (about 25%), to see whether the rates hold and whether the repeated papers matter less.</li>
+    <li><b>A stronger model</b>, on the same 81 questions.</li>
+    <li><b>A second search method</b> based on embeddings, in addition to keyword search.</li>
+  </ul>
+  <div class="foot"><span>Weekly presentation · 2026-12-14 · Akshatt K.</span><span class="pg"></span></div>
+</section>
+
+<div class="hint">arrow keys, space or click</div>
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var n = slides.length, i = 0;
+    slides.forEach(function (s, k) { var p = s.querySelector('.pg'); if (p) p.textContent = (k + 1) + ' / ' + n; });
+    function show(k) {
+      i = Math.max(0, Math.min(n - 1, k));
+      slides.forEach(function (s, j) { s.classList.toggle('active', j === i); });
+      if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+    }
+    var h = parseInt((location.hash || '').slice(1), 10);
+    if (h >= 1 && h <= n) show(h - 1);
+    document.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); show(i + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); show(i - 1); }
+      else if (e.key === 'Home') show(0);
+      else if (e.key === 'End') show(n - 1);
+    });
+    document.addEventListener('click', function (e) { show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1); });
+  })();
+</script>
+</body>
+</html>

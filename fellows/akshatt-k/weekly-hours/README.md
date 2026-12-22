@@ -1,6 +1,6 @@
 # Weekly Hours Index
 
-Six weeks, 2026-10-27 through 2026-12-07: **123 hours**. No average replaces an individual weekly record.
+Seven weeks, 2026-10-27 through 2026-12-14: **144 hours**. No average replaces an individual weekly record.
 
 | Week | Hours | Work | Frictional log | Time record |
 |---|---:|---|---|---|
@@ -10,3 +10,4 @@ Six weeks, 2026-10-27 through 2026-12-07: **123 hours**. No average replaces an 
 | 2026-11-17 to 2026-11-23 | 20 | [Researching retraction filters](../2026-11-17-researching-retraction-filters/README.md) | [Log](../2026-11-17-researching-retraction-filters/FRICTIONAL.md) | [Hours](2026-11-17-weekly-hours.md) |
 | 2026-11-24 to 2026-11-30 | 20 | [Retraction reasons, timing and figures](../2026-11-24-reasons-timing-and-figures/README.md) | [Log](../2026-11-24-reasons-timing-and-figures/FRICTIONAL.md) | [Hours](2026-11-24-weekly-hours.md) |
 | 2026-12-01 to 2026-12-07 | 21 | [Checking that the results hold up](../2026-12-01-checking-the-results-hold-up/README.md) | [Log](../2026-12-01-checking-the-results-hold-up/FRICTIONAL.md) | [Hours](2026-12-01-weekly-hours.md) |
+| 2026-12-08 to 2026-12-14 | 21 | [Testing whether answers change](../2026-12-08-answer-change-test/README.md) | [Log](../2026-12-08-answer-change-test/FRICTIONAL.md) | [Hours](2026-12-08-weekly-hours.md) |
