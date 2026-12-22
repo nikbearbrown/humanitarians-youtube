@@ -22,6 +22,16 @@ week's video is linked from its folder README.
 | 6 (Sep 5-11) | [2026-09-11-progress-a-holiday-week](2026-09-11-progress-a-holiday-week/) |
 | 7 (Sep 12-18) | [2026-09-18-progress-rejected-and-reframed](2026-09-18-progress-rejected-and-reframed/) |
 | 8 (Sep 19-25) | [2026-09-25-progress-format-approved](2026-09-25-progress-format-approved/) |
+| 9 (Sep 26-Oct 2) | [2026-10-02-progress-six-shorts-live](2026-10-02-progress-six-shorts-live/) |
+| 10 (Oct 3-9) | [2026-10-09-progress-intro-outro-approved](2026-10-09-progress-intro-outro-approved/) |
+| 11 (Oct 10-16) | [2026-10-16-progress-chapter-six-rebuilt](2026-10-16-progress-chapter-six-rebuilt/) |
+| 12 (Oct 17-23) | [2026-10-23-progress-thirty-of-thirty](2026-10-23-progress-thirty-of-thirty/) |
+| 13 (Oct 24-30) | [2026-10-30-progress-asking-for-a-task](2026-10-30-progress-asking-for-a-task/) |
+| 14 (Oct 31-Nov 6, backfilled) | [2026-11-06-progress-all-shorts-live](2026-11-06-progress-all-shorts-live/) |
+| 15 (Nov 7-13, backfilled) | [2026-11-13-progress-sharing-the-setup](2026-11-13-progress-sharing-the-setup/) |
+| 17 (Nov 21-27, backfilled) | [2026-11-27-progress-electron-microscopy-begins](2026-11-27-progress-electron-microscopy-begins/) |
+| 18 (Nov 28-Dec 4, backfilled) | [2026-12-04-progress-three-em-chapters](2026-12-04-progress-three-em-chapters/) |
+| 19 (Dec 5-11, backfilled) | [2026-12-11-progress-overlaps-fixed](2026-12-11-progress-overlaps-fixed/) |
 
 Each piece of work gets its own dated,
 lowercase-kebab subfolder — `YYYY-MM-DD-short-slug/` — holding its
