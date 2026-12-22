@@ -15,7 +15,8 @@ Logged weekly. These are hours worked, approximate (~).
 | 23–27 Nov | Stage 4A — chunks and embeddings: chunker, model benchmark + client, chunk index, chunk indexer, decision-point run | ~13 | ~14 | ~27 |
 | 30 Nov – 4 Dec | Stage 4B — hybrid search: vector query + RRF, search modes, mode tests, relevance check, README | ~11 | ~10 | ~21 |
 | 7–11 Dec | Stage 5A — generation and `/ask`: LLM measurement, native-Ollama switch, generation client, embedding fix, prompt + citations, real `/ask` | ~11.5 | ~10 | ~21.5 |
-| **To date** | | **~139** | **~118** | **~257** |
+| 14–18 Dec | Stage 5B — streaming, quality and UI: off-topic threshold measured and rejected, `/ask/stream`, `/ask` and stream tests, answer-quality evaluation, minimal page, README | ~11.5 | ~10 | ~21.5 |
+| **To date** | | **~150.5** | **~128** | **~278.5** |
 
 **Sprint hrs** : Technical work on different projects: design, code, tests and documentation. 
 <br>
