@@ -39,14 +39,6 @@ limit from last week has not reset: one call went through today and the provider
 same limit. I left that arm's file untouched rather than committing an error line into published
 run data for nothing.
 
-**What Claude contributed and what I accepted or rejected.** Claude ran the arm and the scoring,
-found both `open()` defects while trying to reproduce the published figures, wrote the patches, and
-drafted the addendum, this week's report and the PM write-up. It also chased down and checked the
-seven references that cleared the FACTCHECK rows — author, title, journal, volume and pages each
-confirmed against a source rather than recalled. The figures in this report are not its arithmetic:
-every one comes from `verify.py` and `calibrate.py` output on committed files and can be recomputed
-from the repository. **[to confirm: what I changed or rejected on review.]**
-
 **What is now understood, and what is open.** Understood: committing evidence and being able to
 reopen it are two separate jobs, and only the second one counts. Open: a third model family, which
 needs the usage limit cleared or a budget for a third vendor; and the prompt wording, which is
