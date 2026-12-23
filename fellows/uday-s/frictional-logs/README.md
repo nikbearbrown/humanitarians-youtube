@@ -33,6 +33,7 @@ These cover the six steps of `market-sentiment-analysis-part-1` in
 | 2026-12-01 | [Gate tests that cannot fail](./2026-12-01-gate-tests-that-cannot-fail.md) | `3afab8c`, on `feat/check-gate-tests-that-cannot-fail` |
 | 2026-12-08 | [Retail anxiety index, week 1](./2026-12-08-retail-anxiety-week1.md) | `2aa82a3`, on `feat/retail-anxiety-index-week1` |
 | 2026-12-15 | [Retail anxiety index, step 2 — ingest](./2026-12-15-retail-anxiety-step2.md) | `fc94c49`, on `feat/retail-anxiety-index-step2` |
+| 2026-12-23 | [Retail anxiety index, step 3 — validate data shape](./2026-12-23-retail-anxiety-step3.md) | `5cbdda6`, on `feat/retail-anxiety-index-step3` |
 
 ## Where the video work's logs are
 
