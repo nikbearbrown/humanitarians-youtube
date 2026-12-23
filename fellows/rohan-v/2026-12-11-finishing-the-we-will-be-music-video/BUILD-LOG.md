@@ -82,3 +82,10 @@ All 12 HyperFrames clips rendered at 4K (`render_hf.sh`), B00/B07/B08 by `remoti
 GATE F (`factcheck_check.py`): clean. GATE T: PASS on both cuts ([TYPECHECK.md](./TYPECHECK.md)). Gate V: passed
 (receipt `ready`; phone 0 BLOCKER, 0 MAJOR); phone B07 is declared sparse by design (`qc.sparse_by_design`, reason in the beat sheet). QC sheets (one frame per beat at 85% of the beat):
 [`qc-sheet-16x9.png`](./qc-sheet-16x9.png), [`qc-sheet-9x16.png`](./qc-sheet-9x16.png).
+
+## 8 — Correction (2026-12-23)
+
+Section 7 says `factcheck_check.py` came back clean. That was wrong. `./art final` only checks that FACTCHECK.md exists;
+run on its own, the checker refused this file because its claims table had no Verdict column. The column was added on
+2026-12-23, after comparing the measured rows with the evidence files again. No claim changed, and the check is now clean.
+The videos are unaffected.
