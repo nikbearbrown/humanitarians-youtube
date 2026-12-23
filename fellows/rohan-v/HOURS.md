@@ -25,7 +25,8 @@ reports I wrote at the time). From 28 Sep each week also has its own file in
 | 23–27 Nov | How QR Codes Work and How MIDI Works (late: built Thu 3 Dec) | 20 |
 | 30 Nov – 4 Dec | How Passwords Are Stored and How Vinyl Records Store Sound (built Thu 3 Dec) | 20 |
 | 7–11 Dec | We Will Be finished; Finishing the We Will Be Music Video and How Green Screens Work (built Fri 11 Dec) | 20 |
-| **Total** | | **374** |
+| 14–18 Dec | How Touchscreens Work and How ZIP Files Work (late: built Wed 23 Dec) | 20 |
+| **Total** | | **394** |
 
 Hours include video research and production, reviewing Brutalist videos, Lyrical
 Literacy meetings and coordination, and tool testing. Evidence for each week (videos,

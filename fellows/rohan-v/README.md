@@ -22,7 +22,7 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 - [Renewal request](./RENEWAL.md) (sent 2026-09-28, approved) · [renewal index](./renewal-requests/README.md)
 - [Weekly hours](./weekly-hours/README.md): one file per week · [summary table](./HOURS.md)
 - [Research and project plan](./research-plan.md), with status
-- Latest week: [2026-12-11](#week-of-2026-12-11)
+- Latest week: [2026-12-18](#week-of-2026-12-18-late) (late)
 
 ## How this folder is built
 
@@ -33,6 +33,18 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Renders (narration, beat clips and the 4K masters) go to Google Drive, one dated folder per week, and each work folder's README links its own. Anything used to *build* a video (captures, pantry stills, sfx, evidence data) is committed beside it, per the [fellows README](../README.md).
 
 Every master is 4K: `./art final <reel>` (3840×2160) and `./art final <reel>/vertical --height 3840` (2160×3840).
+
+## Week of 2026-12-18 (late)
+
+Late submission: these two were built on Wed 23 Dec, after the week ended. The folders carry their real build date
+(2026-12-23), not the week's. Two explainers, no progress video this week. Both 16:9 (3840×2160) and native 9:16
+(2160×3840), in HyperFrames with three.js scenes, each built on a program written and run for it.
+Masters in Drive, [`2026-12-18/`](https://drive.google.com/drive/folders/1z8Xc_Hv-Oh6oIuLd0WeZNgaLNsXFTJmQ) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-14-weekly-hours.md).
+Weekly presentation: [2026-12-23-weekly-presentation/](./2026-12-23-weekly-presentation/).
+
+- [How Touchscreens Work](./2026-12-23-how-touchscreens-work/): a hidden grid of wires, how a finger lowers the signal at a crossing, how a weighted average beats the grid, why two fingers need every crossing, and why gloves fail, on a screen simulated from a 3D field solve (`Touchscreens_RohanV.mp4`)
+- [How ZIP Files Work](./2026-12-23-how-zip-files-work/): "go back and copy" notes, short codes for common letters, what shrinks and what can't, measured with a ZIP maker written from the specification and checked by three other programs (`ZIPFiles_RohanV.mp4`)
 
 ## Week of 2026-12-11
 
