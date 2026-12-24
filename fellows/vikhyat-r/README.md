@@ -50,6 +50,10 @@ The topic videos, from `2026-09-27-ai-weather/` onward, are explainers of publis
 - `2026-12-14-weekly-report/` — weekly report, week of December 14
 - `2026-12-15-memory-traffic/` — "The Memory Traffic Jam": FlashAttention (Dao et al., 2022)
 - `2026-12-15-residual-shortcut/` — "The Shortcut That Helps": residual networks (He et al., 2016)
+- `2026-12-21-pm-report/` — PM report, week of December 21 (YouTube Agents)
+- `2026-12-21-weekly-report/` — weekly report, week of December 21
+- `2026-12-22-test-dont-guess/` — "Test, Don't Guess": YouTube's title and thumbnail A/B testing guidance
+- `2026-12-23-drive-to-data/` — "From Drive to Data": progress update on the YouTube Agents project
 - `weekly-hours/` — weekly hours records
 
 ## Frictional log
