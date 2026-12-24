@@ -5,7 +5,7 @@
 - **Project Manager:** Shilpa V.
 - **Supervisor:** Dev S.
 - **Hours:** 24
-- **Brutalist progress video:** (link to be added)
+- **Brutalist progress video:** [Watch on Drive](https://drive.google.com/file/d/1zl-PYkri3UXtxpRk8X2PSBE6HoC4MXu4/view?usp=sharing)
 
 ## What I worked on
 
@@ -46,4 +46,4 @@ n = 30 episodes per row, roughly ±15 percentage points (95% interval). Chance (
 
 ## Status
 
-Beat sheet ready; not yet rendered. Brutalist progress video: (link to be added).
+Rendered with Brutalist (Kokoro am_onyx); video linked above.
