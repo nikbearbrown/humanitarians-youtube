@@ -22,7 +22,7 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 - [Renewal request](./RENEWAL.md) (sent 2026-09-28, approved) · [renewal index](./renewal-requests/README.md)
 - [Weekly hours](./weekly-hours/README.md): one file per week · [summary table](./HOURS.md)
 - [Research and project plan](./research-plan.md), with status
-- Latest week: [2026-12-18](#week-of-2026-12-18-late) (late)
+- Latest week: [2026-12-25](#week-of-2026-12-25)
 
 ## How this folder is built
 
@@ -33,6 +33,17 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Renders (narration, beat clips and the 4K masters) go to Google Drive, one dated folder per week, and each work folder's README links its own. Anything used to *build* a video (captures, pantry stills, sfx, evidence data) is committed beside it, per the [fellows README](../README.md).
 
 Every master is 4K: `./art final <reel>` (3840×2160) and `./art final <reel>/vertical --height 3840` (2160×3840).
+
+## Week of 2026-12-25
+
+Two explainers about AI agents, built Wed 23 Dec. Both 16:9 (3840×2160) and native 9:16 (2160×3840), in HyperFrames with three.js
+scenes, each built on a test run for it with a small open model on my own computer.
+Masters in Drive, [`2026-12-25/`](https://drive.google.com/drive/folders/1pgdfqKC4GDC63iwHS8tIN-djRS9CIQ5D) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-21-weekly-hours.md).
+Weekly presentation: [2026-12-25-weekly-presentation/](./2026-12-25-weekly-presentation/).
+
+- [How Prompt Injection Works](./2026-12-23-how-prompt-injection-works/): one line planted in an email got a small model to write to a stranger in 86 of 200 tries; marking the email, a phrase filter and a check outside the AI, compared on the same emails (`PromptInjection_RohanV.mp4`)
+- [How AI Agents Are Scored](./2026-12-23-how-ai-agents-are-scored/): the same 400 runs scored by the agent's steps, by what it says and by the result it left, and why one good run or a short test can mislead (`AgentScoring_RohanV.mp4`)
 
 ## Week of 2026-12-18 (late)
 
