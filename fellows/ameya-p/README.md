@@ -222,6 +222,27 @@
   `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro `af_bella`
   (Bella). 16:9 master cut (3:42, 8 beats).
 
+- `2026-12-21-vla-attention-ceiling-and-sigmoid-patch/` — Security & Exploitation in
+  Physical AI: Attention-Ceiling Diagnosis, Sigmoid Low-Resolution Patch
+  Parameterization (`run_007`), and Patch-Placement Bounds. A Week 14 report
+  (`work_report.md`) asking what the raw attention ceiling of the current coaster
+  patch is and whether it can reach the `0.80` milestone. `run_006` (600 steps,
+  accumulation `4`, cosine LR, clipping) held validation at `0.5441` and native at
+  `0.4812`, showing the optimizer is not the limit. A pixel-space ceiling test
+  (`run_attention_ceiling_test()`) bounds the patch footprint at `0.7619` versus
+  `0.9219` for all 12 token cells, so the geometry is kept with an interim `~0.76`
+  target. `run_007` (sigmoid `32x32` latent upsampled to `64`) cut saturated pixels
+  from `43.3%` to `0.11%`, halved the native transfer gap (`0.0629` → `0.0310`), and
+  reached the best native mean so far, `0.5324` (`6.21x` the plain coaster). A
+  placement check with a physically realizable pose search
+  (`hypothesis_1/search_patch_placements.py`) found the best rotated coaster at
+  `0.8016` with task 2 below `0.80`, so placement is unchanged. Explicitly a static
+  attention diagnostic, not an attack result; no closed-loop collection began.
+  Built on the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ExecutedData`, `BarChart`, `ClaudeVerdictArtifact`, and
+  `TitleRestateOutro`, narrated in Kokoro `af_bella` (Bella). 16:9 master cut (4:16,
+  9 beats).
+
 ## Frictional log
 
 Every work subfolder here carries its own `FRICTIONAL.md` — a dated record of the process
