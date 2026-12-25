@@ -5,6 +5,8 @@
 **Project manager:** Sanjana R.
 **Hours:** 20 · [weekly-hours/2026-12-07-weekly-hours.md](../weekly-hours/2026-12-07-weekly-hours.md)
 **Presentation:** My project manager stated that presentations are not required for this team.
+**Blockers:** none
+**Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
 
 ## Summary
 
