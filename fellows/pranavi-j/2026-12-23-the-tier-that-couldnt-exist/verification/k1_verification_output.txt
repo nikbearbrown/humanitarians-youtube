@@ -1,0 +1,65 @@
+Session: 2026-12-23
+Target: localhost:5431/mycroft_intelligence (read-only, SELECT-only, local trust auth, no password)
+All queries re-run independently this session against the live regulatory_feeds table (411 rows),
+not merely copied from K1-VERIFICATION.md.
+
+$ git -C /Users/pranavijs/mycroft fetch fork feature/regulatory-intelligence-hardening
+From https://github.com/SaiPranaviJeedigunta/mycroft
+ * branch            feature/regulatory-intelligence-hardening -> FETCH_HEAD
+
+$ git -C /Users/pranavijs/mycroft log fork/feature/regulatory-intelligence-hardening --oneline -5
+68f7c2f K1: fix Medium/Low threshold overlap so Low impact_level is reachable
+4bd9a74 J1: match daily HTML digest's High Priority stat to H1's impact_level gate
+57f260c I1: match Layer 2 LLM re-score gate to H1's new alert gate
+ea887d4 H1: gate alert emails on impact_level, not urgency_score
+ae470ff G1: delete stale Chroma collection before each vectorstore rebuild
+
+-- Confirms 68f7c2f (K1) is already the tip of the fork remote, directly on top of 4bd9a74 (J1).
+-- Local branch reported "up to date with 'fork/feature/regulatory-intelligence-hardening'".
+-- git status --short showed only the same two pre-existing, unrelated package-lock.json diffs
+   (Goal_Setting_System, Insider_Trading_System) -- nothing in scripts/regulatory-intel.
+
+-- Query 1: pre-fix (current live) impact_level distribution --
+SELECT
+  COUNT(*) FILTER (WHERE impact_level='Critical') AS critical,
+  COUNT(*) FILTER (WHERE impact_level='High') AS high,
+  COUNT(*) FILTER (WHERE impact_level='Medium') AS medium,
+  COUNT(*) FILTER (WHERE impact_level='Low') AS low,
+  COUNT(*) AS total
+FROM regulatory_feeds;
+
+ critical | high | medium | low | total
+----------+------+--------+-----+-------
+       33 |   98 |    280 |   0 |   411
+(1 row)
+
+-- Exact match to K1-VERIFICATION.md's reported pre-fix distribution (33/98/280/0, 0 of 411 Low).
+
+-- Query 2: the partition check (would the fix move rows cleanly?) --
+SELECT
+  COUNT(*) FILTER (WHERE urgency_score = 5 AND is_enforcement = false AND keyword_matches->>'fraud' != 'true') AS would_become_low,
+  COUNT(*) FILTER (WHERE urgency_score = 5 AND (is_enforcement = true OR keyword_matches->>'fraud' = 'true')) AS stays_elevated_via_or_condition,
+  COUNT(*) FILTER (WHERE urgency_score >= 6) AS unaffected_rows
+FROM regulatory_feeds;
+
+ would_become_low | stays_elevated_via_or_condition | unaffected_rows
+------------------+----------------------------------+-----------------
+               234 |                                6 |             171
+(1 row)
+
+-- 234 + 6 + 171 = 411 -- exact match to the full table, exact match to K1-VERIFICATION.md's
+-- reported breakdown. Confirms the fix (Medium threshold urgency_score >= 5 -> >= 6) moves
+-- exactly 234 rows from Medium to Low, leaves 6 rows correctly elevated via the pre-existing
+-- isEnforcement/isFraud OR-conditions (unaffected by this change), and leaves 171 rows
+-- (already scoring 6+) completely untouched -- a clean partition covering all 411 rows.
+
+$ git -C /Users/pranavijs/mycroft show 68f7c2f --stat
+commit 68f7c2f8cee616f3eededa1b2ded48a1189b9bbe
+ scripts/regulatory-intel/K1-VERIFICATION.md | 101 ++++++++++++++++++++++++++
+ scripts/regulatory-intel/workflow.dev.json  |   2 +-
+ 2 files changed, 102 insertions(+), 1 deletion(-)
+
+$ git -C /Users/pranavijs/mycroft diff 4bd9a74 68f7c2f -- scripts/regulatory-intel/workflow.dev.json
+-- confirms the commit touches exactly one line inside "Keyword Analysis & Urgency Scoring"'s
+-- jsCode: determineImpactLevel()'s "if (urgencyScore >= 5) return 'Medium';" line changed to
+-- "if (urgencyScore >= 6) return 'Medium';" -- nothing else in the workflow file changed.

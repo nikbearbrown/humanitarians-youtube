@@ -7,7 +7,7 @@
 
 ## What the current period produced
 
-Thirty-six reports over twenty-one weeks as of 15 Dec 2026 (see [HOURS.md](HOURS.md) for the full
+Thirty-eight reports over twenty-two weeks as of 23 Dec 2026 (see [HOURS.md](HOURS.md) for the full
 week-by-week breakdown — 20 hours every week, confirmed, no week fell short).
 The first four weeks (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16
 rebuild of the first three videos; every week since has held a steady cadence — each
@@ -66,6 +66,8 @@ explains it. (H1, `ea887d4`, was pushed 2026-12-04 — the fork's remote HEAD no
 |  |  | STEM | Duplicated Gates: When the Same Rule Lives in Two Places | — | [landscape](https://drive.google.com/drive/folders/1CEOHpGbRn3Emcw7lTBi6FmzmsYSFRqjT) · [vertical](https://drive.google.com/drive/folders/1s8a8j_KtHv4FvPiCOncJYgLw34aBBswA) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-07-duplicated-gates-two-places-one-rule) |
 | 15 Dec | 20 | Work | The Daily Digest That Lost Count | [`4bd9a74`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/4bd9a74) — J1: match daily HTML digest's High Priority stat to H1's impact_level gate | [landscape](https://drive.google.com/drive/folders/17aN-0SV7ER-8HbL5a01AXCBfiEBcMQVk) · [vertical](https://drive.google.com/drive/folders/1cmek1tis658w6aKh44s40SAkuubh2Il-) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-15-the-daily-digest-that-lost-count) |
 |  |  | STEM | Training-Serving Skew: When Two Copies of the Same Logic Quietly Disagree | — | [landscape](https://drive.google.com/drive/folders/17y50Wp9WLeUXaNkBBEF-ypcs8K8DAzeW) · [vertical](https://drive.google.com/drive/folders/1ZkpMMFgBnpHM8Q0NhijxlB1TBSOZaMtn) | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-15-training-serving-skew) |
+| 23 Dec | 20 | Work | The Tier That Couldn't Exist | [`68f7c2f`](https://github.com/SaiPranaviJeedigunta/mycroft/commit/68f7c2f) — K1: fix Medium/Low threshold overlap so Low impact_level is reachable | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-23-the-tier-that-couldnt-exist) |
+|  |  | STEM | Floor Effects: When a Measurement's Minimum Erases the Category Below It | — | pending Drive upload | [folder](https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/pranavi-j/2026-12-23-floor-effects) |
 
 Weekly hours: [HOURS.md](HOURS.md) — 20 hours every week, no week fell short. Tracked on the
 org-wide "Humanitarians AI" [sprint tracker](https://docs.google.com/spreadsheets/d/1G36Cfm9-qoAeuKdmpuyrv4pqIeGP099wg4ffhGmP1fs/edit?gid=314844973#gid=314844973)
