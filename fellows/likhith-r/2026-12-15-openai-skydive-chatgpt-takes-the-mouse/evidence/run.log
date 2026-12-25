@@ -1,0 +1,17 @@
+(a) TOY MODEL — assumed timings, not OpenAI's measurements
+    screenshot loop per step {'capture': 0.3, 'upload': 0.4, 'model': 2.0, 'act': 0.2, 'app': 0.6} = 3.50 s
+    streaming agent per step {'next frame': 0.05, 'model': 0.25, 'act': 0.2, 'app': 0.6} = 1.10 s
+    30 actions: loop 105.0 s, streaming 33.0 s, ratio 3.18x
+    app wait share: loop 17.1%, streaming 54.5%
+    10,000 jittered runs (log-normal sigma 0.3): loop median 109.8 s, streaming median 34.5 s, ratio median 3.18x (5th-95th pct 2.94-3.45x)
+
+(b) AMDAHL from OpenAI's numbers: 11 min -> 2 min overall, actions 17x faster (Default)
+    s =   17x: p = 0.8693 (86.9% of the old time was the agent's own steps), wait = 13.1% = 1.44 min; new = 0.56 min actions + 1.44 min wait = 2.00 min; ceiling with instant actions = 7.7x
+    s =   26x: p = 0.8509 (85.1% of the old time was the agent's own steps), wait = 14.9% = 1.64 min; new = 0.36 min actions + 1.64 min wait = 2.00 min; ceiling with instant actions = 6.7x
+    wait 5%: S(17) = 9.44x, S(30) = 12.24x, ceiling 20.0x
+    wait 13%: S(17) = 5.52x, S(30) = 6.29x, ceiling 7.7x
+    wait 25%: S(17) = 3.40x, S(30) = 3.64x, ceiling 4.0x
+    wait 50%: S(17) = 1.89x, S(30) = 1.94x, ceiling 2.0x
+
+wrote <toolkit>/youtube/brutalist/claude-hai-openai-skydive/evidence/skydive.json
+wrote <toolkit>/youtube/brutalist/claude-hai-openai-skydive/evidence/amdahl_chart.png

@@ -20,6 +20,15 @@ Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Ren
 - [weekly-hours/](weekly-hours/README.md) — weekly hours records
 - [renewal-requests/](renewal-requests/2026-09-28-renewal-request.md) — renewal request
 
+## Week of 2026-12-14
+
+[Weekly report](weekly-reports/2026-12-14-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-14-weekly-hours.md)
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [OpenAI Skydive: ChatGPT Takes the Mouse](./2026-12-15-openai-skydive-chatgpt-takes-the-mouse/) — how ChatGPT now operates your computer from live desktop video, and why 17× faster actions make tasks about 5× faster (`OpenAISkydiveChatGPTTakesTheMouse_LikhithR.mp4`)
+- [ARTEX: Faster Attacks, Same Fixes](./2026-12-18-artex-faster-attacks-same-fixes/) — how an AI agent framework speeds up old attacks, and the precautions that still stop them (`ARTEXFasterAttacksSameFixes_LikhithR.mp4`)
+
 ## Week of 2026-12-07
 
 [Weekly report](weekly-reports/2026-12-07-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-07-weekly-hours.md)

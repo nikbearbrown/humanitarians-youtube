@@ -1,11 +1,12 @@
 # Weekly Reports
 
-**Name:** Likhith R. · **Team:** YouTube team · **Project manager:** Sanjana R.
+**Name:** Likhith R. · **Team:** YouTube team · **Project manager:** Vikhyat R. (from 2026-12-14; Sanjana R. before)
 
 One report per week, Monday to Sunday (the first week runs from the agreement start, Wednesday 2026-09-09, to Sunday 2026-09-13). Each report links every video (Drive, 16:9 and 9:16), its work folder, fact-check, sources, evidence and logs, plus pipeline work and meetings. Reports from 2026-09-09 to 2026-12-06 are backfills, written on 2026-12-10 from each week's hours record. Presentations: my project manager stated that presentations have not been required for this team to date.
 
 | Week | Hours | Report | Work |
 |---|---:|---|---|
+| 2026-12-14–2026-12-20 | 22 | [2026-12-14-weekly-report](./2026-12-14-weekly-report/REPORT.md) | [OpenAI Skydive: ChatGPT Takes the Mouse](../2026-12-15-openai-skydive-chatgpt-takes-the-mouse/README.md) · [ARTEX: Faster Attacks, Same Fixes](../2026-12-18-artex-faster-attacks-same-fixes/README.md) · Meeting with Vikhyat (new PM) · Preflight plan |
 | 2026-12-07–2026-12-13 | 21 | [2026-12-07-weekly-report](./2026-12-07-weekly-report/REPORT.md) | [RSA: The Math Behind the Padlock](../2026-12-09-rsa-the-math-behind-the-padlock/README.md) · [Merkle Trees: One Hash to Check Them All](../2026-12-10-merkle-trees-one-hash-to-check-them-all/README.md) · Testing the Part 2 pipeline (YouTube publishing script) |
 | 2026-11-30–2026-12-06 (backfill) | 23 | [2026-11-30-weekly-report-backfill](./2026-11-30-weekly-report-backfill/REPORT.md) | [Constrained Decoding: Forcing Valid JSON](../2026-12-04-constrained-decoding-forcing-valid-json/README.md) · [How Google Flow Makes Realistic Video](../2026-12-05-how-google-flow-makes-realistic-video/README.md) · Setting up Part 2 (YouTube publishing script) with Sanjana · Meeting about the review pipeline |
 | 2026-11-23–2026-11-29 (backfill) | 28 | [2026-11-23-weekly-report-backfill](./2026-11-23-weekly-report-backfill/REPORT.md) | [BERT: Reading a Sentence in Both Directions](../2026-11-26-bert-reading-a-sentence-in-both-directions/README.md) · [Project update: The Fellows YouTube Publishing Script](../2026-11-29-fellows-youtube-publishing-script/README.md) · Project work on the pipeline · Meetings with Vikhyat and Sanjana |
@@ -20,6 +21,6 @@ One report per week, Monday to Sunday (the first week runs from the agreement st
 | 2026-09-21–2026-09-27 (backfill) | 23 | [2026-09-21-weekly-report-backfill](./2026-09-21-weekly-report-backfill/REPORT.md) | [System One Models and Jev](../2026-09-26-system-one-models-and-jev/README.md) · [Spec-Driven Development](../2026-09-26-spec-driven-development/README.md) · Meeting with Sanjana and Vikhyat on YouTube review-pipeline automation |
 | 2026-09-14–2026-09-20 (backfill) | 21 | [2026-09-14-weekly-report-backfill](./2026-09-14-weekly-report-backfill/REPORT.md) | [How KV Caching Speeds Up LLMs](../2026-09-17-how-kv-caching-speeds-up-llms/README.md) · [Mixture of Experts](../2026-09-18-mixture-of-experts/README.md) |
 | 2026-09-09–2026-09-13 (backfill) | 22 | [2026-09-09-weekly-report-backfill](./2026-09-09-weekly-report-backfill/REPORT.md) | [Why MCP Exists](../2026-09-10-why-mcp-exists/README.md) · [RAG Pipelines, End to End](../2026-09-11-rag-pipelines-end-to-end/README.md) · Understanding the Brutalist toolkit |
-| **Total** | **316** | | |
+| **Total** | **338** | | |
 
 Each folder holds `REPORT.md` (the report) and `FRICTIONAL.md` (how it was put together). Hours detail: [../weekly-hours/](../weekly-hours/README.md).
