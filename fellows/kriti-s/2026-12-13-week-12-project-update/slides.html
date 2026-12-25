@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry the Couch weekly update</title>
+<meta name="claude:search" content="A weekly progress update for the Carry the Couch simulation-as-a-service project, covering December 7 to 12. It shows the build roadmap as a metro-line diagram with Phase 1 complete, the finished API, queue and Ray step, the 3D web page, the containers, the tests and run results, and the design decisions taken during the week. Styled like a soft transit map with thin green, blue and yellow lines and light type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a status report for the team, finding first, every fact kept
+   IDEA a transit map: the build plan is one line, each step a station
+   PICTURE the roadmap drawn as a metro line, done / in progress / planned stations
+   COLOUR white and light grey bands, soft grey ink, pastel coral, blue, amber lines, mint for done
+   TYPE Figtree 300-500 throughout, no heavy weights
+   LAYOUT title and four figures across the top, the line full width beneath; phone: line turns vertical */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111418;--head:#111418;--mute:#111418;--rule:light-dark(#eceef0,#252a31);--soft:#f4f6f8;--red:#d93a32;--blue:#1f6feb;--amber:#f2b705;--green:#16a34a;--tagink:#111418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:#ffffff}
+body{margin:0;background:#ffffff;color:var(--ink);font:16px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{background:#ffffff;padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:500;color:var(--head);letter-spacing:-.01em;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:14px}
+h3{font-size:18px;font-weight:500;margin-bottom:6px}
+b{font-weight:500}
+p{margin:0 0 12px;max-width:70ch}
+.meta{color:var(--mute);margin-bottom:14px;font-weight:400}
+.lede{font-size:17px;margin-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.fg{padding:12px 4px 12px 0;border-bottom:1px solid var(--rule)}
+.fg b{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:300;color:var(--head);line-height:1.1}
+.fg span{color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:300px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-family:Figtree,system-ui,sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:14px;margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.nav{display:flex;gap:6px 20px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:10px max(5vw,16px);font-weight:400;font-size:15px;background:var(--bg)}
+.nav a{color:var(--ink);text-decoration:none;flex:none}
+.nav a:hover{color:var(--mute)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+.alt{background:#f4f6f8}
+.days{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 24px}
+.days>div{padding:14px 0;border-top:1px solid var(--rule)}
+.d{font-weight:400;font-size:19px;color:var(--head);white-space:nowrap}
+.d small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0;max-width:70ch}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.alt code{background:var(--bg)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:8px 0 22px}
+.st{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--bg);flex:1 1 130px}
+.st b{display:block;font-size:15px;font-weight:500;color:var(--head)}
+.st span{font-size:13px;color:var(--mute)}
+.ar{align-self:center;padding:0 6px;font-weight:300;color:var(--mute)}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pill{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:400;color:var(--ink)!important;border:1px solid var(--rule);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--tagink)}
+.t-done{background:var(--green);color:#fff}
+.t-wip{background:var(--amber)}
+.t-next{background:transparent;color:var(--mute);border:1px solid var(--rule)}
+.t-ready{background:var(--blue);color:#fff}
+.wip h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tasks td:first-child{width:62%}
+.dec td:first-child{width:28%}.dec td:nth-child(2){width:32%}
+.note{border-left:2px solid var(--amber);padding:6px 0 6px 14px;color:var(--ink);margin:14px 0 0;max-width:80ch}
+footer{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 1.8s ease-in-out infinite}}
+@keyframes pl{0%,100%{opacity:.15}50%{opacity:.45}}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;width:auto!important}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}.days{grid-template-columns:minmax(0,1fr)}.days>div:nth-child(even){border-top:0;padding-top:0}.ar{transform:rotate(90deg);width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <p class="meta">Carry the Couch · Simulation as a service · Weekly update, Dec 7 – 12, 2026</p>
+  <div class="top">
+   <div>
+    <h1>Phase 1 is complete: the whole simulation service starts with one command</h1>
+    <p class="lede">Steps 2 (API, queue and Ray), 3 (3D web page) and 4 (containers) were built this week, along with the I1 reliability work. The service passed the plan's final check: six jobs finished while one of them was watched live in the browser.</p>
+   </div>
+   <div class="figs">
+    <div class="fg"><b>34</b><span>simulation jobs completed</span></div>
+    <div class="fg"><b>97%</b><span>of episodes reached the goal</span></div>
+    <div class="fg"><b>6</b><span>containers, started with one command</span></div>
+    <div class="fg"><b>8</b><span>API endpoints, incl. live WebSocket</span></div>
+   </div>
+  </div>
+  <div class="fig" id="mapbox"><svg id="map" role="img" aria-label="Roadmap drawn as a metro line: Steps 1 to 4 done, Phase 2 planned, I1 built with Step 2, I2 to I7 planned"></svg></div>
+  <div class="key"><span><i style="background:var(--green)"></i>Done</span><span><i style="border:2px solid;border-color:var(--blue) var(--amber) var(--amber) var(--blue)"></i>Planned</span><span>Lines: <i style="background:var(--green);border-radius:2px;height:3px;width:18px;vertical-align:3px"></i>Phase 1 (this week) <i style="background:var(--blue);border-radius:2px;height:3px;width:18px;vertical-align:3px;margin-left:10px"></i>Phase 2 <i style="background:var(--amber);border-radius:2px;height:3px;width:18px;vertical-align:3px;margin-left:10px"></i>Improvement stages</span></div>
+ </div>
+</header>
+
+<nav class="nav scroll"><a href="#week">The week</a><a href="#step2">Step 2 in detail</a><a href="#decisions">Decisions</a><a href="#tests">Tests</a><a href="#step3">Step 3</a><a href="#step4">Step 4</a><a href="#results">Results</a><a href="#next">Next</a></nav>
+
+<section class="band" id="week">
+ <div class="wrap">
+  <h2>The week, day by day</h2>
+  <div class="days">
+   <div class="d">Dec 9 <small>Wednesday</small></div>
+   <div><ul>
+    <li><b>Step 2 built:</b> FastAPI app, PostgreSQL job store and queue, dispatcher, <code>SimulationActor</code> on Ray, Valkey live frames, Alembic migrations and settings.</li>
+    <li><b>Contracts written:</b> <code>service/contracts.md</code> (request, states, messages, keys, replays).</li>
+    <li><b>Tests added</b> for the executor, job store, API and dispatcher, plus a how-to in <code>docs/service_step2_howto.md</code>.</li>
+   </ul></div>
+   <div class="d">Dec 10 <small>Thursday</small></div>
+   <div><ul>
+    <li><b>Tests run with Docker:</b> all 13 job-store and 13 API tests pass against throwaway PostgreSQL and Valkey containers, plus the 5 executor tests: 31 of 38.</li>
+    <li><b>Docker on macOS fixed for tests:</b> Testcontainers' cleanup container now mounts the right Docker socket (<code>tests/service_infra.py</code>).</li>
+    <li><b>Ray worker bug found and fixed:</b> the dispatcher tests hung because the space in the project path (<code>Humanitarians AI</code>) broke Ray's worker start-up when a <code>runtime_env</code> was used. The dispatcher now sets the path itself, and fails with a clear error within 120 s instead of hanging. A real <code>SimulationActor</code> now starts and loads v16.</li>
+    <li><b>End-to-end run started:</b> PostgreSQL and Valkey up with Compose, and the API and dispatcher running locally.</li>
+   </ul></div>
+   <div class="d">Dec 11 <small>Friday</small></div>
+   <div><ul>
+    <li><b>The service run end to end:</b> I worked through a list of manual checks, from a single job to cancelling, restarting the dispatcher and killing an actor. The results are under <a href="#tests" style="color:inherit">Tests</a>.</li>
+    <li><b>Live streaming confirmed:</b> a live viewer received all 485 messages, the same number as in the saved replay.</li>
+    <li><b>Two queue bugs found</b> in the job store: retried jobs could expire too early, and an old error message stayed on a job that was running again.</li>
+   </ul></div>
+   <div class="d">Dec 12 <small>Saturday</small></div>
+   <div><ul>
+    <li><b>Both queue bugs fixed,</b> with a new test for each. Expiry now counts from when a job last entered the queue.</li>
+    <li><b>Step 3 built:</b> a web page with a job form, live 3D view and result panel.</li>
+    <li><b>Step 4 built:</b> every part runs in a container, and <code>docker compose up</code> starts them all.</li>
+    <li><b>Final check passed:</b> one job started in the browser and five more submitted while it played. All six succeeded, which completes Phase 1.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="step2">
+ <div class="wrap">
+  <h2>Step 2 in detail: API, queue and Ray <span class="tag t-done">Done</span></h2>
+  <p>A job travels through the system like this. About 1,800 lines of new service and test code.</p>
+  <div class="flow">
+   <div class="st"><b>FastAPI</b><span>validates and inserts the job</span></div><div class="ar">→</div>
+   <div class="st"><b>PostgreSQL</b><span>job store and queue</span></div><div class="ar">→</div>
+   <div class="st"><b>Dispatcher</b><span>claims with SKIP LOCKED, holds a lease</span></div><div class="ar">→</div>
+   <div class="st"><b>Ray actor</b><span>runs v16, 1 CPU, kept warm</span></div><div class="ar">→</div>
+   <div class="st"><b>Valkey</b><span>frames on <code>job:{id}</code></span></div><div class="ar">→</div>
+   <div class="st"><b>WebSocket</b><span>streams to the viewer</span></div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>Endpoints</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+     <tbody>
+      <tr><td><code>POST /jobs</code></td><td>Layout 1–5, team 2–12, episode cap; 429 when the queue is full</td></tr>
+      <tr><td><code>GET /jobs</code></td><td>List, filter by status</td></tr>
+      <tr><td><code>GET /jobs/{id}</code></td><td>Status, progress and result</td></tr>
+      <tr><td><code>POST /jobs/{id}/cancel</code></td><td>Queued: at once; running: actor stops within 0.2 s</td></tr>
+      <tr><td><code>WS /jobs/{id}/stream</code></td><td>Live frames; late viewers get the stored start and result</td></tr>
+      <tr><td><code>/healthz</code>, <code>/readyz</code></td><td>Alive; database and Valkey reachable</td></tr>
+      <tr><td><code>/metrics</code></td><td>Prometheus counters and queue length</td></tr>
+     </tbody></table></div>
+   </div>
+   <div>
+    <h3>Job states</h3>
+    <div class="states">
+     <span class="pill" style="color:var(--mute)">queued</span><span class="pill" style="color:var(--blue)">starting</span><span class="pill" style="color:var(--amber)">running</span><span class="pill" style="color:var(--green)">succeeded</span><span class="pill" style="color:var(--red)">failed</span><span class="pill" style="color:var(--mute)">cancelled</span><span class="pill" style="color:var(--mute)">expired</span>
+    </div>
+    <p style="font-size:15px;color:var(--mute)">A job is <i>running</i> only once the actor confirms the simulation started. Every change is one guarded update (expected state, owner, attempt), so two dispatchers can never both finish a job.</p>
+    <h3 style="margin-top:18px">Reliability pulled forward from I1</h3>
+    <ul>
+     <li>Leases with heartbeats; a crashed job is retried up to 3 attempts</li>
+     <li>Start timeout, per-job time limit, queue expiry, queue-length limit</li>
+     <li>Cancellation, warm actor pool, clean hand-back on shutdown</li>
+     <li>Alembic migrations with <code>jobs</code> and <code>job_metrics</code> tables</li>
+     <li>Replays saved as <code>{id}.msgpack.zst</code>, partial files cleaned up</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="decisions">
+ <div class="wrap">
+  <h2>Decisions I made this week</h2>
+  <p>Taken while Steps 2, 3 and 4 were designed, built and tested.</p>
+  <div class="scroll"><table class="stack dec">
+   <thead><tr><th>Decision</th><th>Why</th><th>What it changed</th></tr></thead>
+   <tbody>
+    <tr><td><b>Plan Step 2 before building it</b></td><td>Review the design first, rather than go straight to code.</td><td>A written plan for the API, queue, dispatcher and tests was agreed before any code.</td></tr>
+    <tr><td><b>Add a separate <code>starting</code> state</b></td><td>A job was marked running as soon as it was claimed, before the simulation had begun.</td><td>States are now queued → starting → running. A job is running only once the actor reports that the simulation began.</td></tr>
+    <tr><td><b>The actor reports "started" as an event over Valkey</b></td><td>Keeps the dispatcher as the only process writing to PostgreSQL, so Ray workers need no database password.</td><td>The actor publishes a started event on <code>jobs:events</code>; the dispatcher listens and updates the job.</td></tr>
+    <tr><td><b>If the started event is lost, the job fails</b></td><td>A job whose start was never confirmed should not count as succeeded.</td><td>A result with no started event, after a 2 s grace period, ends the job as failed ("started event lost"), and its replay is deleted.</td></tr>
+    <tr><td><b>Read a finished result from Valkey before PostgreSQL</b></td><td>The result reaches Valkey before the database, so a viewer joining in between could wait forever.</td><td>The actor stores <code>job:{id}:result</code> before publishing it; the WebSocket checks Valkey first and uses PostgreSQL only once the key expires.</td></tr>
+    <tr><td><b>Build all of I1 together with Step 2</b></td><td>More robust, and covers every failure case now rather than later.</td><td>Leases and retries, time limits, cancellation, expiry, queue limit, warm actors, replays, Alembic migrations and contracts went in with Step 2.</td></tr>
+    <tr><td><b>Run the tests</b></td><td>Check the build against real PostgreSQL and Valkey.</td><td>26 job store and API tests passed; the dispatcher tests exposed the Ray path bug, now fixed.</td></tr>
+    <tr><td><b>Keep Docker under my control</b></td><td>Privacy: I run anything that needs Docker myself.</td><td>Claude stopped using Docker and gave step-by-step commands instead; background processes also need my OK first.</td></tr>
+    <tr><td><b>Approve changes before they are made</b></td><td>Two fixes were made before I had reviewed them. I want control over the direction of the project.</td><td>The fixes were reverted, and made again only after I had the issues explained. Changes now need my clear yes first.</td></tr>
+    <tr><td><b>Fix both queue bugs</b></td><td>A retried job could expire instead of running again, and a healthy job could show an old error.</td><td>A new <code>queued_at</code> column (migration <code>0002</code>), and the old error is cleared when a job is claimed.</td></tr>
+    <tr><td><b>Show the simulation in 3D</b></td><td>The quick plan had a flat view, but my architecture document asks for 3D like the demo.</td><td>The demo's Three.js scene was reused for the live view. Its Top camera still gives the flat view.</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<section class="band alt" id="tests">
+ <div class="wrap">
+  <h2>Tests</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Test file</th><th>Covers</th><th class="n">Tests</th><th>Status (Dec 12)</th></tr></thead>
+   <tbody>
+    <tr><td><code>test_service_executor.py</code></td><td>Messages, replay file, cancel, errors</td><td class="n">5</td><td><span class="tag t-done">No failures</span></td></tr>
+    <tr><td><code>test_service_jobstore.py</code></td><td>Claim race, leases, retries, expiry, cancel</td><td class="n">15</td><td><span class="tag t-done">No failures</span></td></tr>
+    <tr><td><code>test_service_api.py</code></td><td>Validation, queue limit, stream, late viewers</td><td class="n">13</td><td><span class="tag t-done">No failures</span></td></tr>
+    <tr><td><code>test_service_dispatcher.py</code></td><td>End to end on Ray: success, killed actor retried, cancel within 1 s, time limits</td><td class="n">7</td><td><span class="tag t-done">No failures</span></td></tr>
+    <tr><td><code>playback.test.ts</code></td><td>Web page: buffering, retries, end of a job</td><td class="n">12</td><td><span class="tag t-done">12 passed</span></td></tr>
+   </tbody></table></div>
+  <p class="note">The service has 40 automated tests and the web page has 12. No failures were recorded after the queue fixes, and I reviewed the outputs of all the tests run on Dec 11–12.</p>
+  <h3 style="margin-top:28px">Manual checks on the running service</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Check</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr><td>A: one job from submit to result</td><td>Passed</td></tr>
+    <tr><td>B, C: live frames and WebSocket</td><td>Passed, with all 485 messages received</td></tr>
+    <tr><td>D: five jobs at once</td><td>Passed, in two separate rounds</td></tr>
+    <tr><td>E: cancel a running job</td><td>Passed</td></tr>
+    <tr><td>F: dispatcher stopped or killed</td><td>Stopped: passed, the job went back to the queue and finished. Killed: the job was picked up again as attempt 2.</td></tr>
+    <tr><td>G: actor killed</td><td>Passed. The job was retried and finished as attempt 2.</td></tr>
+    <tr><td>H, I: queue limit, expiry, health, metrics</td><td>Working</td></tr>
+    <tr><td>J: start-up timings</td><td>Output reviewed</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<section class="band wip" id="step3">
+ <div class="wrap">
+  <h2>Step 3: the web page <span class="tag t-done">Done</span></h2>
+  <p>One page where a user picks a layout, team size and episodes, then watches the robots carry the couch live in 3D. It is built with React, TypeScript and Three.js in <code>frontend/</code>.</p>
+  <div class="scroll"><table class="tasks stack">
+   <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+   <tbody>
+    <tr><td><b>Job form</b></td><td>Layout, team size and episodes, with the same limits as the API</td></tr>
+    <tr><td><b>Status and cancel</b></td><td>Job state, episodes done, errors and retries, and a cancel button</td></tr>
+    <tr><td><b>Live 3D view</b></td><td>Arena, walls, couch, robots and goal, with Angled, Top and Follow cameras</td></tr>
+    <tr><td><b>Playback</b></td><td>Buffers frames first (2 s for L4 with 8 robots, 14 s for L5 with 12), then plays 20 per second</td></tr>
+    <tr><td><b>Result panel</b></td><td>Success rate, 95% confidence interval and mean time to goal</td></tr>
+    <tr><td><b>Any screen size</b></td><td>Checked from 320 to 1920 px wide</td></tr>
+   </tbody></table></div>
+  <p class="note">23 saved runs were also played through the playback code at their original speed, and none stalled.</p>
+ </div>
+</section>
+
+<section class="band alt wip" id="step4">
+ <div class="wrap">
+  <h2>Step 4: containers and Compose <span class="tag t-done">Done</span></h2>
+  <p><code>docker compose up</code> starts six containers from <code>compose.yaml</code>, and the page opens at <code>http://localhost:8080</code>. They use the same job database and replay folder as before.</p>
+  <div class="scroll"><table class="tasks stack">
+   <thead><tr><th>Container</th><th>What it does</th></tr></thead>
+   <tbody>
+    <tr><td><code>postgres</code></td><td>Job database and queue</td></tr>
+    <tr><td><code>valkey</code></td><td>Live frames</td></tr>
+    <tr><td><code>ray-head</code></td><td>Runs the simulations, up to 4 at once by default</td></tr>
+    <tr><td><code>dispatcher</code></td><td>Moves jobs from the queue to Ray</td></tr>
+    <tr><td><code>api</code></td><td>FastAPI, in a small image without torch or Ray</td></tr>
+    <tr><td><code>frontend</code></td><td>The web page, served by nginx</td></tr>
+   </tbody></table></div>
+  <p class="note"><b>Problem fixed:</b> Ray kept crashing at start-up, because this version needs a secret token shared between its containers. Compose now creates the token and keeps it in a private volume.</p>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>Results: 383 of 393 episodes reached the goal</h2>
+  <p>All completed runs this week, from the 34 saved replays.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Job</th><th>Jobs</th><th>Episodes that reached the goal</th></tr></thead>
+   <tbody>
+    <tr><td>L4, 8 robots, 5–11 episodes</td><td>27 jobs</td><td>255 of 263 (97%)</td></tr>
+    <tr><td>L5, 12 robots, 20 episodes</td><td>6 jobs</td><td>119 of 120 (99%)</td></tr>
+    <tr><td>L2, 12 robots, 10 episodes</td><td>1 job</td><td>9 of 10</td></tr>
+    <tr><td><b>Total</b></td><td><b>34 jobs</b></td><td><b>383 of 393 (97%)</b></td></tr>
+   </tbody></table></div>
+  <p class="note">In containers, the six L4 jobs of the final check ran at about 25–32 steps per second. Real time is 20.</p>
+ </div>
+</section>
+
+<section class="band alt" id="next">
+ <div class="wrap">
+  <div>
+   <h2>Next week</h2>
+   <ul>
+    <li>Choose what comes next: a job list on the web page first, or straight to Phase 2 (Kubernetes, monitoring, load test and CI).</li>
+    <li>Measure the speed of L5 with 12 robots, the slowest combination, inside the containers.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Sources: <code>docs/production_plan_simulation_quick.md</code>, <code>docs/service_step2_howto.md</code>, <code>docs/service_step4_howto.md</code>, <code>service/contracts.md</code>, <code>docs/simcore_benchmark.md</code>, the saved replays, and the files changed Dec 7 – 12.</div></footer>
+
+<script>
+{
+const S=[
+ {n:'Step 1',d:'Simulation core',s:'done',l:'r',w:'done'},
+ {n:'Step 2',d:'API, queue, Ray',s:'done',l:'r',w:'Dec 9'},
+ {n:'Step 3',d:'Frontend',s:'done',l:'r',w:'Dec 12'},
+ {n:'Step 4',d:'Containers',s:'done',l:'r',w:'Dec 12'},
+ {n:'Phase 2',d:'kind, KubeRay, CI',s:'plan',l:'b',w:'planned'},
+ {n:'I1',d:'Reliable jobs',s:'part',l:'a',w:'built with Step 2'},
+ {n:'I2–I7',d:'Frontend to prod',s:'plan',l:'a',w:'planned'}
+];
+const svg=document.getElementById('map');
+const C={r:'var(--green)',b:'var(--blue)',a:'var(--amber)'};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const node=(x,y,st,l)=>{const lc=C[l];
+ if(st==='done')return `<circle cx="${x}" cy="${y}" r="10" fill="var(--green)" stroke="var(--bg)" stroke-width="2"/><path d="M${x-4} ${y} l3 3.2 l5-6.4" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/>`;
+ if(st==='wip')return `<circle class="pulse" cx="${x}" cy="${y}" r="15" fill="var(--green)"/><circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--green)" stroke-width="3"/>`;
+ if(st==='part')return `<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${lc}" stroke-width="3.5"/>`;
+ return `<circle cx="${x}" cy="${y}" r="8" fill="var(--bg)" stroke="${lc}" stroke-width="2.5"/>`;
+};
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;let o='';
+ if(W>=560){
+  const m=Math.max(56,W*0.06),g=(W-2*m)/(S.length-1),yA=H*0.4,yB=Math.min(H*0.62,yA+Math.min(70,g*0.5));
+  const P=S.map((s,i)=>[m+i*g,i<4?yA:yB]);
+  const bx=P[3][0]+(g-(yB-yA))/2;
+  o+=`<path d="M${P[0][0]-30} ${yA} H${P[3][0]+4}" stroke="${C.r}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  o+=`<path d="M${P[3][0]+4} ${yA} H${bx} L${bx+yB-yA} ${yB} H${P[4][0]+g/2}" stroke="${C.b}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  o+=`<path d="M${P[4][0]+g/2} ${yB} H${P[6][0]+30}" stroke="${C.a}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  const sm=W<900;
+  S.forEach((s,i)=>{const [x,y]=P[i];const up=i%2===0;
+   const y1=up?y-58:y+42,y2=up?y-38:y+62,y3=up?y-21:y+79;
+   o+=`<text x="${x}" y="${y1}" text-anchor="middle" font-size="${sm?14:16}" font-weight="500" fill="var(--head)">${esc(s.n)}</text>`;
+   o+=`<text x="${x}" y="${y2}" text-anchor="middle" font-size="14" fill="var(--ink)">${esc(s.d)}</text>`;
+   o+=`<text x="${x}" y="${y3}" text-anchor="middle" font-size="13" fill="var(--mute)">${esc(s.w)}</text>`;
+   o+=node(x,y,s.s,s.l);});
+ }else{
+  const x=46,t=34,g=(H-2*t)/(S.length-1);
+  const P=S.map((s,i)=>[i<4?x:x+28,t+i*g]);
+  o+=`<path d="M${x} ${t-20} V${P[3][1]}" stroke="${C.r}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  o+=`<path d="M${x} ${P[3][1]} V${P[3][1]+g*0.3} L${x+28} ${P[3][1]+g*0.3+28} V${P[4][1]+g/2}" stroke="${C.b}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  o+=`<path d="M${x+28} ${P[4][1]+g/2} V${P[6][1]+20}" stroke="${C.a}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  S.forEach((s,i)=>{const [px,py]=P[i];const lx=x+64;
+   o+=`<text x="${lx}" y="${py-3}" font-size="16" font-weight="500" fill="var(--head)">${esc(s.n)} <tspan font-weight="300" font-size="14">${esc(s.d)}</tspan></text>`;
+   o+=`<text x="${lx}" y="${py+16}" font-size="13" fill="var(--mute)">${esc(s.w)}</text>`;
+   o+=node(px,py,s.s,s.l);});
+ }
+ svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>

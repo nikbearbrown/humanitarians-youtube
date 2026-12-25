@@ -1,5 +1,7 @@
 # Amruta N.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** AI Data Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@Amrutanaik98](https://github.com/Amrutanaik98)

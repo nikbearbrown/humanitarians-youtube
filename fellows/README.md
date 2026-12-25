@@ -1,5 +1,61 @@
 # Fellows
 
+Read the [weekly report feedback](feedback.md) and find your folder heading. Heet’s report is the model.
+
+## Find your project manager
+
+Start with the [Project Manager directory](project-managers/README.md). It links to PM folders and project information. If you do not know your individual project, group project or PM, contact the project managers in your Fellows team channel to confirm. If you do not yet have a team channel, follow the [Fellows Program instructions](https://www.humanitarians.ai/fellows) and contact HR before starting work.
+
+## Weekly reporting for project managers
+
+Identify your role as **Project Manager** on your folder README and list every project you supervise. For a project you manage and contribute to, list **Project manager: Self (your name)** on your own report. List the actual manager for any separate work you do under someone else's supervision. If someone oversees your work as a PM, list that person separately as your supervisor.
+
+Post one dated **PM report** each week covering **every project you supervise**, including projects with no change or missing evidence. For each project, say what changed, what was checked, what is blocked, and who owns the next step. Link directly to the contributor's weekly Markdown report and the specific work, result or slides that support each status claim. Label missing or unverified evidence. Keep private personnel, agreement and immigration details out of the public report. Your PM report does not replace your own weekly work report or your contributors' reports.
+
+| Project | Progress this week | Evidence reviewed | Blocker or gap | Next action, owner and date |
+| --- | --- | --- | --- | --- |
+| [Project name](https://example.com/project) | What changed, or no change | Link to the dated report and exact artifact | What's missing or unverified | Action, owner, date |
+
+## Requirements at a glance
+
+The full rules are on the [Fellows page](https://www.humanitarians.ai/fellows). In short:
+
+**Professor Bear is not HR.** Do not email Professor Bear about HR things. Email HR
+at hr@humanitarians.ai if you are looking for a fellowship or want to become a
+Fellow, if you need an experience letter, or if you have questions about your
+agreement, its dates, or your OPT paperwork. The one exception is a renewal
+request: it goes to HR and Professor Bear together, with your Project Manager on CC.
+
+**Due every week, from your first week to your last.** This is your evidence for
+OPT: a dated record, made at the time, that your work is real and related to your
+degree. A record written each week is worth far more than one reconstructed at
+renewal time.
+
+- **Hours.** At least 20 hours of work, with a dated record for each week.
+- **Two videos made with Brutalist.** One on any STEM or AI topic you choose, and
+  one progress update on that week's work. Each one must open from a direct link
+  that anyone with the link can view.
+- **Your Frictional log.** A dated entry in the `FRICTIONAL.md` of every work folder
+  you worked in that week. See [Frictional logs](#frictional-logs) below.
+- **Code in the project repository.** If your project has its own GitHub repository,
+  commit your code there as you work, not in one batch at the end, and link from
+  your Frictional log to the specific commits or pull requests. Code that exists
+  only in this repository, or only on your own machine, doesn't count as evidence.
+- **Your weekly team meeting and presentation.** Meet with your team at least once
+  a week and present that week's work as an HTML slide deck. Missing meetings and
+  showing up unprepared are not OK. **Starting December 1, 2026, upload each weekly
+  presentation deck to your fellows folder**, in its own dated folder like every
+  other piece of work. Name the file `slides.html`: this repository's `.gitignore`
+  skips any file named `deck*.html`, so a file called `deck.html` will never be
+  committed.
+
+**Renewals are your responsibility.** Request your renewal at least one week
+(7 days) before your current agreement ends. Send it to hr@humanitarians.ai and
+bear@humanitarians.ai with your Project Manager on CC, Monday to Wednesday during
+business hours. Agreements are never backdated, and no one will remind you. Save
+the renewal report as a Markdown file in your fellows folder and email a direct
+link to it. The example below shows the structure.
+
 ## Example of a month-one renewal report
 
 Start with [Example Fellow — Brutalist team](example-f/README.md) for a complete
@@ -19,19 +75,33 @@ code** lives—and where a film becomes evidence of the work behind it rather th
 just a finished upload.
 
 Use one lowercase-kebab folder per fellow, named `first-name-last-initial`, then
-one dated weekly-report folder per video:
+one dated folder per piece of work: each video, and from December 1, 2026, each
+weekly presentation deck:
 
 ```text
 fellows/
   maya-r/
     2026-07-10-building-the-verified-data-gate/
+    2026-12-02-weekly-presentation/
+      slides.html
+      FRICTIONAL.md
 ```
 
 Profile introduction videos live under
 `fellows/profiles/first-name-last-initial/`. Weekly work reports remain under
 the fellow's direct folder.
 
-## Folder naming and the fellow README
+## File and folder naming
+
+Use **lowercase kebab case** for names you choose under `fellows/`: lowercase
+letters and digits separated by single hyphens, with lowercase file extensions.
+For example: `2026-12-14-weekly-report/report.md`. Do not use spaces, underscores,
+or punctuation such as question marks in names. These names must work in a
+shared checkout on Windows, macOS, and Linux. Keep exact names required by a
+reporting template or a build tool, such as `README.md`, `FRICTIONAL.md`,
+and `beat_sheet.json`.
+
+### Fellow folders and READMEs
 
 Every directory under `fellows/` is lowercase kebab-case and named
 `first-name-last-initial` — `asavari-s/`, `rohan-v/`. Where two fellows share a first
@@ -48,11 +118,13 @@ Every fellow folder carries a `README.md` opening with exactly this block:
 # Firstname L.
 
 **Role:** <role>
-**Project:** <project>
 **GitHub:** [@handle](https://github.com/handle)
+**Individual project:** <name and link to your specific work>
+**Group project:** <team project name and link>
+**Project manager:** <first name and last initial; link to their directory entry or folder>
 ```
 
-Below that block the README says what is in the folder — one line per dated work
+Below the opening block, index the dated weekly Markdown reports, with direct links. Each report should say what you personally did, link the exact evidence and slides, and point separately to the Frictional log. Then list the rest of your work — one line per dated work
 subfolder — followed by the Frictional note. Each piece of work keeps its own
 `YYYY-MM-DD-short-slug/` subfolder holding its `beat_sheet.json`, README, sources and
 build assets.

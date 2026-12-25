@@ -1,0 +1,2 @@
+# SHOTLIST
+B00 Composer · B01 LessonExcerpt (tighter proofs) · B02 LessonExcerpt (MountainCar exact code, per agent) · B03 LessonExcerpt (certified rules) · B04 EvidenceBars (states decided by one proven rule, per environment) · B05 LessonExcerpt (what broke and the fixes) · B06 LessonExcerpt (MountainCar v2) · B07 LessonExcerpt (explorer and tests) · B08 LessonExcerpt (not done yet) · B09 handoff · B10 outro. No open slots.

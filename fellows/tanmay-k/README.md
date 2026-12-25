@@ -1,5 +1,7 @@
 # Tanmay K.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Financial Analyst  
 **Project:** Mycroft  
 **GitHub:** [@Tanmay-Kulk](https://github.com/Tanmay-Kulk)

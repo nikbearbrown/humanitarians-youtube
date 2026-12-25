@@ -6,7 +6,7 @@
 ## How the review ran, in order
 | Stage | What it found |
 |---|---|
-| Script | Mechanical pass and a uniqueness lint against earlier narration; every claim in `FACTCHECK.md` (page numbers to verify) |
+| Script | Mechanical pass and a uniqueness lint against earlier narration; every claim in `FACTCHECK.md` (page numbers inside the cited sources not checked) |
 | Stills (12 long beats, 7 Short lines) | Every number drawn equals its source (hops 2126 / 628 / 230 / 85 / 34 / 3; alignment 0.919 / 0.913 / 0.911; hot side 0.73 to 0.30; 0.9% within 0.15 of zero; 4×4 exact table; Onsager 2.269; Yang 0.911). Every picture is real data: grids are configurations from the seed-1 run, traces its score series, histograms the five-seed counts, free energy computed as −T ln(how often). A geometry audit found label collisions and spacing faults, all fixed (below). |
 | Motion | Grids play real sweeps; traces draw left to right; bars grow; the ball hops between the valleys and the grid beside it agrees; held pictures got motion; beat joins fade |
 | Compiled masters | Measured below |
@@ -51,6 +51,6 @@
 | 11 | Loop-friendly last frame | Last 0.7 s fades back to the first frame; the grid state differs slightly (mean pixel difference 0.2 of 255) |
 
 ## Not verified
-- Page numbers in `FACTCHECK.md` (marked "to verify").
+- Page and section numbers inside the cited books and papers (rows marked "page not checked" in `FACTCHECK.md`); the formulas and numbers were recomputed here.
 - The long film was not re-measured for static stretches after the final two-beat re-render; those two beats changed only by moving labels.
 - Loop and hook checks are measured on a few frames, not every frame.

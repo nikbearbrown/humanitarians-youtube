@@ -1,0 +1,269 @@
+{
+  "metadata": {
+    "title": "The Prompt Fix That Didn't Ship",
+    "slug": "patent-agent-video13-phase4-prompt",
+    "topic": "Claude Code · Patent Intelligence",
+    "register": "Pragmatist",
+    "voice": "claude-hai",
+    "voice_kokoro": "af_bella",
+    "engine": "kokoro",
+    "palette": "humanitarians",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "channel": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "note": "Mycroft patent intelligence progress video 13 (Phase 4). Real session: added one functional-language rule to the classifier prompt (prompt_v2.txt; project labelling convention, not patent law). Split the 50 labelled claims by patent into 30 tuning / 20 held-out (eval/split_tune.csv, split_holdout.csv; 2 broad labels each). Tuning, 30 claims: baseline breadth acc 0.67 kappa 0.08 -> v2 0.90 kappa -0.05 (majority 0.93); +5 functional-wording fixes, +3 from US-11766760-B2 answering instead of refusing (run variance, not the rule), -1 broken (US-11674378-B2#14 broad->narrow). v3 (one added sentence) gave identical breadth on all 30; dropped. Held-out, 20 claims, frozen v2 (sha 88a56f594a30) run once: breadth acc 0.65 -> 0.75, kappa 0.08 -> -0.14 (majority 0.90); narrow-called-broad errors 6 -> 3; 0 of 4 broad labels found across both sets. claude-sonnet-5. Production prompt in claim_classifier.py unchanged. Commit 43aa5cc on nikbearbrown/mycroft, branch aishwarya/classifier-prompt-phase4.",
+    "total_estimated_duration_seconds": 175,
+    "build": {
+      "at": "2026-12-10T17:30:54",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00A",
+      "act": "INTRO",
+      "role_note": "presenter executive summary",
+      "narration_text": "Hi, I'm Aishwarya from the Mycroft team. This video covers Phase 4 of our patent claim classifier: one prompt change aimed at the bias we found last time, tested on claims the change never saw, and why the production prompt stayed the same.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "",
+            "topic": "Claude Code · Patent Intelligence",
+            "segment": "The Prompt Fix That Didn't Ship",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "Hi, I'm Aishwarya",
+            "runningText": "from the Mycroft team",
+            "output": [
+              "One prompt change, tested on held-out claims,",
+              "and why the production prompt stayed the same."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00A.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B00A.mp3",
+      "actual_duration_s": 15.77,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00A.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B00",
+      "act": "INTRO",
+      "role_note": "COLD OPEN LAW",
+      "narration_text": "Our prompt change raised accuracy from sixty-five to seventy-five percent on claims it had never seen. We still didn't ship it. On the measure we agreed to trust, it got worse.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "",
+            "topic": "Claude Code · Patent Intelligence",
+            "segment": "The Prompt Fix That Didn't Ship",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "Held-out accuracy:",
+            "runningText": "0.65 → 0.75…",
+            "output": [
+              "accuracy:  0.65 → 0.75",
+              "kappa:     0.08 → -0.14   (not shipped)"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 12,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 10.77,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "SETUP",
+      "role_note": "the fix: one functional-language rule (project convention, not patent law); 30/20 split by patent, 2 broad labels each",
+      "narration_text": "Last video, the classifier called ten of my narrow claims broad, mostly because of functional wording like \"configured to.\" So I added one rule to the prompt: in this project, a functional limitation narrows a claim, the same as a structural one. That's my labeling convention, not a rule of patent law, and the prompt says so. Before running anything, I split the fifty claims by patent: thirty to tune on, twenty held out until the very end. Splitting by patent keeps near-duplicate claims from landing on both sides. Each set got two of my four broad labels.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B01_FunctionalRuleAndSplit",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 38,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 36.22,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_FunctionalRuleAndSplit",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "METHOD",
+      "role_note": "tuning (30): breadth 0.67 → 0.90 (+5 rule, +3 grinding patent answered, -1 broken); kappa -0.05; v3 sentence identical on all 30, dropped",
+      "narration_text": "On the thirty tuning claims, breadth accuracy went from 0.67 to 0.90. That looks like a big win, and part of it isn't real. The grinding patent that refused last time answered this time, which added three correct claims that have nothing to do with the rule. The rule itself fixed five functional-wording errors and broke one. And kappa fell to minus 0.05, because the classifier now found neither broad claim. I tried one more sentence, saying short, general claims are still broad. Breadth came back identical on all thirty, so I dropped it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B02_TuningRuns",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 36,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 37.41,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim:B02_TuningRuns",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "FINDING",
+      "role_note": "held-out (20), run once: acc 0.65 → 0.75, kappa 0.08 → -0.14, always-narrow 0.90; functional errors 6 → 3; 0 of 4 broad found",
+      "narration_text": "Then I froze the first version and ran it once on the twenty held-out claims. Accuracy went from 0.65 to 0.75. Kappa went from 0.08 to minus 0.14. A model that always says narrow would score 0.90 on this set, and the new prompt still doesn't beat it. Functional-wording errors dropped from six to three. But across both sets, the classifier found zero of my four broad claims.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B03_HeldOutResult",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 26,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 26.58,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim:B03_HeldOutResult",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "DECISION",
+      "role_note": "production prompt unchanged; experiment committed as a record; test set too thin (4 broad labels); next: label more broad and offensive claims",
+      "narration_text": "So the production prompt stays the same. The rule partly works, but on the measure we agreed on, the classifier got worse, and shipping that would be shipping a worse result with a better headline. The experiment is committed as a record of all three runs. The real limit is the test set: four broad labels can't tell a good prompt from a bad one. Next, I label more broad and offensive claims.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "fade",
+        "manim": {
+          "scene_class": "B04_KeepThePrompt",
+          "file": "scenes.py"
+        }
+      },
+      "estimated_duration_s": 28,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 23.49,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_KeepThePrompt",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "NEXT STEPS",
+      "role_note": "HANDOFF LAW",
+      "narration_text": "Your turn. Before you tune a prompt, set aside a slice of your test cases and don't look at them until the prompt is frozen. Then report that number, even when it's worse.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"split my test cases into a tuning set and a held-out set, and only score the held-out set once my prompt is frozen\"",
+            "topic": "Claude Code · Patent Intelligence",
+            "segment": "The Prompt Fix That Didn't Ship",
+            "folderLabel": "@HumanitariansAI",
+            "greeting": "Your turn.",
+            "runningText": "hold out a test slice first…"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 13,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 10.28,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T17:30:54"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW",
+      "narration_text": "The Prompt Fix That Didn't Ship. Built with Claude, for Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "The Prompt Fix That Didn't Ship.",
+            "handle": "@HumanitariansAI",
+            "subline": "freeze the prompt, then score the held-out set"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 4.82,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-10T17:30:54"
+      }
+    }
+  ]
+}

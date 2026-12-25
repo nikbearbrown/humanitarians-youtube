@@ -1,0 +1,486 @@
+{
+  "metadata": {
+    "slug": "token-limits-ux",
+    "title": "Why Token Limits Are a UX Constraint, Not Just an Engineering One",
+    "topic": "Every model response has a hard length cap measured in tokens (word-pieces, not whole words); once a response hits that cap, it simply stops, with no sense of 'almost done.' This isn't just a backend detail: when a response cuts off mid-sentence or mid-list, the user doesn't see an engineering message, they just see a broken, confusing answer. Good design treats the limit as something to design around: summarizing long inputs before sending, chunking long outputs into a 'continue' pattern, and truncating gracefully with a clear signal instead of an abrupt cutoff. There's also a real cost-vs-completeness tradeoff: longer responses cost more and take longer, so balancing full answers against fast/affordable ones is a product decision, not just a technical one. In practice this shows up as concrete, learnable patterns: 'show more' buttons, streaming responses, and shorter/longer options. Handled badly, a token limit is the moment a product looks broken; handled well, the user never notices it was there.",
+    "purpose": "ai-explainer — ~3min cut (8 beats), 16:9 landscape. Technical topic (tokens/token limits as a real model constraint) — accuracy checked against standard, stable, well-established tokenization and generation-limit practice. See FACTCHECK.md. Per explicit user request, prioritizes visual polish and Gate V density: 5 of 8 beats are new, richly-detailed Manim diagrams, applying every layout lesson learned across this channel's rag-honest-answers and tool-calling-interface reels (big 2D layouts, single captions, generous safe-area margins, front-loaded builds).",
+    "skill": "ai-explainer",
+    "channel": "claude-liam",
+    "persona": "Harshita Nimbal",
+    "folderLabel": "@HarshitaNimbal",
+    "greeting": "Harshita Nimbal",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "general AI-curious viewers and UX beginners — tokens/token limits explained accurately as a real model constraint, but accessibly, no deep jargon beyond what's needed",
+    "playlist": "AI & Interfaces",
+    "playlist_short": "Shorts",
+    "source": "DRAFT — real, stable technical concept (tokenization and generation length limits are standard, well-established terminology across every major model provider's documentation). No specific product, vendor, or numeric token limit is named. See FACTCHECK.md for the accuracy pass.",
+    "orientation": "landscape",
+    "aspect_ratio": "16:9",
+    "render": {
+      "width": 1920,
+      "height": 1080,
+      "note": "standard 16:9 landscape — matches tool-calling-interface and rag-honest-answers' landscape base; distinct from the portrait context-windows-design/latency-is-design reels this one was checked against for reuse."
+    },
+    "total_estimated_duration_seconds": 170,
+    "duration_note": "Word-count estimate at 163 wpm (house calibration, same as prior reels). Lands around 2:50 against the ~3min ask.",
+    "sections": [
+      "OPEN — ClaudeComposerAsk cold open: the framing question",
+      "WHAT TOKEN LIMITS ACTUALLY ARE — the token-budget-fill diagram",
+      "WHY THIS ISN'T JUST A BACKEND PROBLEM — engineer-view vs. user-view contrast",
+      "WHAT GOOD DESIGN DOES ABOUT IT — the 3-pattern resolution row",
+      "THE COST VS COMPLETENESS TRADEOFF — the balance-beam diagram",
+      "A CONCRETE PATTERN — the 3 real UI-pattern trio",
+      "TAKEAWAY — 'handled badly, it's the moment your product looks broken'",
+      "CLOSE — title restate + channel handle"
+    ],
+    "lane_histogram_plan": {
+      "remotion_reused": 2,
+      "remotion_new": 0,
+      "manim_new": 5,
+      "body_total": 8,
+      "note": "Gate L run before drafting (2026-11-20): searched 'token limit output length cap diagram', 'response cutoff truncation mid-sentence', 'cost vs completeness tradeoff tokens', 'show more button streaming progress pattern', 'continue pattern chunking long output'. Also checked 'context-windows-design' and 'latency-is-design' directly (both same persona/channel, both explicitly named by the user) — both are portrait (916) reels, almost entirely FormACard916 text; latency-is-design has one reel-local custom component (LatencyStateCompare, in LatencyIsDesign.tsx) built for a blank-vs-streaming-indicator comparison specific to that reel's own narrative, not a generic reusable fit for token-limit truncation/tradeoff content. None of the Gate L hits (BrandB01MonolithGap, SkillTeardownPipeline, CwcCostLatencyGain, etc.) is a generic, reusable token-limit/truncation/tradeoff component either — all reel-local bespoke diagrams for unrelated prior content. Genuine miss, not reuse. Per the user's explicit request ('pay extra attention to visual polish and Gate V density... widen/enhance any new component layouts'), 5 of 7 body beats (B01-B05) are new, intentionally rich Manim diagrams: a token-budget-fill-and-cutoff diagram, an engineer-view-vs-user-view contrast, a 3-pattern design-resolution row, a cost/completeness balance beam, and a 3-pattern concrete-UI trio. Every scene applies the layout lessons learned from this channel's rag-honest-answers and tool-calling-interface reels up front: single (never stacked) captions, to_edge(DOWN, buff=0.7)+ for bottom text, big 2D-spread node layouts, and a fast front-loaded build followed by a long static hold. Only B06 (takeaway) uses FormACard text. B00 is ClaudeComposerAsk (cold open), B07 is ClaudeTitleOutro (close)."
+    },
+    "notes": "PLAN-STAGE DRAFT, not yet audio-generated or built. 5 new Manim scenes live in scenes.py (B01_TokenCapFill, B02_EngineerVsUserView, B03_DesignPatternsRow, B04_CostCompletenessSeesaw, B05_ConcretePatternsTrio) — all pass Gate A static pre-flight clean on first check. All token examples, UI patterns, and labels are generic schematic placeholders (the 'unbelievably' word-split example is a standard, non-proprietary illustration of subword tokenization, not an invented fact) — no invented real statistics, real file names, or real product names anywhere. The 'graphic' key is confirmed a TOP-LEVEL sibling of 'shot' on every GRAPHIC beat (verified via beat_plan.fill_plan before finalizing — nesting it inside shot was a real, repeated bug on the two most recent reels that silently skipped the Manim render stage). Next: FACTCHECK.md (technical-accuracy pass), generate_audio_kokoro.py, then ./art run (landscape default, no --height flag needed).",
+    "build": {
+      "at": "2026-11-20T16:50:01",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 13,
+      "narration_text": "Hi, I'm Harshita Nimbal, a product designer. Here's today's ask: why are token limits a UX constraint, not just an engineering one? It comes down to what the user actually sees the moment you hit one.",
+      "new_visual_element": "Claude composer cold open — the persona intro + episode's framing question",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Claude composer UI draws in; 'Harshita Nimbal' greeting appears"
+          },
+          {
+            "at": 0.3,
+            "event": "the question types into the composer as if typed live"
+          },
+          {
+            "at": 0.6,
+            "event": "a short 'thinking' status line runs"
+          },
+          {
+            "at": 0.8,
+            "event": "the result lines land — the ask answered, teasing the 'what the user sees' reveal"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Harshita Nimbal",
+            "command": "Why are token limits a UX constraint, not just an engineering one?",
+            "topic": "AI PRODUCT DESIGN",
+            "segment": "Why Token Limits Are a UX Constraint, Not Just an Engineering One",
+            "runningText": "checking what the user actually sees…",
+            "output": [
+              "It comes down to one moment —",
+              "the exact second a response",
+              "hits its length cap."
+            ],
+            "folderLabel": "@HarshitaNimbal"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-21T00:29:07.323449+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 13.31,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-20T16:50:01"
+      },
+      "render_duration_s": 13.333333333333334
+    },
+    {
+      "beat_id": "B01",
+      "act": "WHAT TOKEN LIMITS ACTUALLY ARE",
+      "estimated_duration_s": 32,
+      "narration_text": "Every response a model gives you has a hard length cap under the hood, measured in tokens — small word-pieces, not whole words. A short common word is usually one token; a longer or unusual word might be split into two or three. Once the response hits that cap, it doesn't pause to wrap up neatly, and it doesn't finish the sentence it was in the middle of. It simply stops, mid-thought, wherever the count happens to land — the model has no concept of 'almost done.'",
+      "new_visual_element": "A token-budget track fills with uniform chips, a word visibly splits into token fragments above, and the final chip is sliced off at a dashed LIMIT line",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "an example word splits into 3 token-fragment chips above the main diagram — 'one word → several tokens'"
+          },
+          {
+            "at": 0.25,
+            "event": "a long token-budget track draws in, filling with uniform chips left to right"
+          },
+          {
+            "at": 0.55,
+            "event": "a dashed terracotta LIMIT line appears; the final chip is visibly sliced off at that line"
+          },
+          {
+            "at": 0.85,
+            "event": "verdict line: 'it simply stops — wherever the count happens to land'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 26.88,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:50:01"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B01_TokenCapFill",
+        "production_viz": {
+          "label": "every response has a hard length cap",
+          "mechanic": "schematic token-budget track filling with chips, cut at a dashed limit line; a word-split example above it",
+          "note": "Gate L confirmed no reusable component — built new, schematic only. The word-split example ('unbelievably' → un/believ/ably) is a standard, non-proprietary illustration of subword tokenization, not invented data."
+        }
+      },
+      "render_duration_s": 26.916666666666668
+    },
+    {
+      "beat_id": "B02",
+      "act": "WHY THIS ISN'T JUST A BACKEND PROBLEM",
+      "estimated_duration_s": 24,
+      "narration_text": "Here's the part that makes this a design problem, not an engineering one. When a response cuts off mid-sentence or mid-list, the user doesn't see a clean message that says 'engineering limit reached.' They just see a broken, confusing answer that stops for no visible reason, with no way to tell whether that was the whole answer, a bug, or something they're missing entirely.",
+      "new_visual_element": "Two side-by-side cards: a calm technical 'ENGINEERING SEES' status vs. a jagged, confusing 'USER SEES' cut-off reply with a confusion badge",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "left card: 'ENGINEERING SEES' — a calm 'STOP REASON: max_tokens' status, tagged 'expected, logged'"
+          },
+          {
+            "at": 0.35,
+            "event": "right card: 'USER SEES' — lines of text that stop jaggedly mid-way, with a terracotta '?' confusion badge, tagged 'looks broken, no explanation'"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'same cutoff — two completely different experiences'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'the user never sees \"engineering limit reached\"'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 22.04,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:50:01"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_EngineerVsUserView",
+        "production_viz": {
+          "label": "what the user actually sees",
+          "mechanic": "two schematic cards contrasting the clean internal stop-reason against the confusing user-facing cutoff",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "render_duration_s": 22.041666666666668
+    },
+    {
+      "beat_id": "B03",
+      "act": "WHAT GOOD DESIGN DOES ABOUT IT",
+      "estimated_duration_s": 28,
+      "narration_text": "Good design treats that limit as something to design around, not something to quietly ignore and hope nobody hits. Summarizing a long input before it's even sent, so there's more real room left over for the actual answer. Chunking a long output into a 'continue' pattern instead of one giant unbroken reply that might get cut off anywhere. Truncating gracefully, with a clear signal the user can actually see, instead of an abrupt, silent cutoff.",
+      "new_visual_element": "Three resolution-pattern cards in a row, each with a small mechanism illustration: summarize, chunk+continue, graceful cutoff signal",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "three headers fade in: 'SUMMARIZE THE INPUT FIRST' / 'CHUNK + \"CONTINUE\"' / 'GRACEFUL CUTOFF SIGNAL'"
+          },
+          {
+            "at": 0.3,
+            "event": "a small mechanism sketch appears under each: a document shrinking, a part-1-to-continue arrow, a truncated line with a '··· more' tag"
+          },
+          {
+            "at": 0.65,
+            "event": "caption: 'treated as a real design problem, not ignored'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'a clear signal, instead of an abrupt, silent cutoff'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 25.98,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:50:01"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_DesignPatternsRow",
+        "production_viz": {
+          "label": "design around the limit",
+          "mechanic": "three schematic resolution patterns in a row, each with a tiny illustrative mechanism beneath its header",
+          "note": "Gate L confirmed no reusable component — built new."
+        }
+      },
+      "render_duration_s": 26.0
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE COST VS COMPLETENESS TRADEOFF",
+      "estimated_duration_s": 23,
+      "narration_text": "And there's a real tradeoff underneath all of this. Longer responses cost more to generate, and they take longer to arrive on screen. Balancing 'give the full, complete answer' against 'keep this fast and affordable to run' isn't a technical afterthought buried in a config file — it's a product decision, made on purpose, every single time a limit actually gets set.",
+      "new_visual_element": "A balance beam: FULL ANSWER (with cost/time tags) on one side, FAST & AFFORDABLE on the other, resting on a PRODUCT DECISION fulcrum",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a triangular fulcrum labeled 'PRODUCT DECISION' draws in"
+          },
+          {
+            "at": 0.2,
+            "event": "a tilted beam draws across it"
+          },
+          {
+            "at": 0.35,
+            "event": "'FULL ANSWER' chip settles on the heavier (lower) side; 'FAST & AFFORDABLE' chip settles on the lighter (higher) side"
+          },
+          {
+            "at": 0.55,
+            "event": "'cost ↑' / 'time ↑' tags fade in beneath the FULL ANSWER side"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'made on purpose, every time a limit gets set'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 22.19,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:50:01"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_CostCompletenessSeesaw",
+        "production_viz": {
+          "label": "a product decision, not just a technical one",
+          "mechanic": "a schematic balance beam on a labeled fulcrum, weighted toward the costlier/slower 'full answer' side",
+          "note": "Gate L confirmed no reusable component — built new. No real cost/latency numbers — purely schematic weighting."
+        }
+      },
+      "render_duration_s": 22.208333333333332
+    },
+    {
+      "beat_id": "B05",
+      "act": "A CONCRETE PATTERN",
+      "estimated_duration_s": 29,
+      "narration_text": "In practice, that shows up as specific, learnable patterns you've probably already used without naming them. A 'show more' button instead of dumping everything at once. A response that streams in, so you can watch real progress instead of staring at a blank screen waiting for the whole thing to land. An option to ask for a shorter version, or a longer one, instead of getting stuck with whatever length the system happened to pick for you by default.",
+      "new_visual_element": "Three real UI patterns drawn schematically: a 'Show more' button, a streaming progress bar, and a shorter/longer toggle",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "a 'Show more ▾' button chip fades in, labeled SHOW MORE"
+          },
+          {
+            "at": 0.2,
+            "event": "a streaming progress bar (partially filled, terracotta) fades in, labeled STREAMING"
+          },
+          {
+            "at": 0.4,
+            "event": "a 'shorter' / 'longer' toggle pair fades in, labeled SHORTER / LONGER"
+          },
+          {
+            "at": 0.55,
+            "event": "a '· · · generating' label appears under the progress bar"
+          },
+          {
+            "at": 0.7,
+            "event": "caption: 'progress instead of a blank wait, control instead of a fixed length'"
+          },
+          {
+            "at": 0.88,
+            "event": "verdict line: 'learnable, concrete, and worth naming on purpose'"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 24.9,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-11-20T16:50:01"
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_ConcretePatternsTrio",
+        "production_viz": {
+          "label": "patterns you've already used",
+          "mechanic": "three schematic UI controls side by side — a button, a progress bar, a toggle pair — not literal screenshots",
+          "note": "Gate L confirmed no reusable component — built new. ILLUSTRATE LAW respected — schematic controls, not a pixel-accurate UI mockup."
+        }
+      },
+      "render_duration_s": 24.916666666666668
+    },
+    {
+      "beat_id": "B06",
+      "act": "TAKEAWAY",
+      "estimated_duration_s": 16,
+      "narration_text": "A token limit sounds like an engineering detail. Handled badly, it's the exact moment your product looks broken, mid-sentence, with no explanation. Handled well, the user never even notices it was there — and that entire gap, start to finish, is a design decision.",
+      "new_visual_element": "The reel's thesis, stated plainly",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "line 1 types in: 'A token limit sounds like an engineering detail.'"
+          },
+          {
+            "at": 0.22,
+            "event": "line 2 types in: \"Handled badly, it's the moment your product looks broken.\""
+          },
+          {
+            "at": 0.48,
+            "event": "line 3 types in: 'Handled well, the user never even notices.'"
+          },
+          {
+            "at": 0.72,
+            "event": "line 4 types in: 'That entire gap, start to finish,'"
+          },
+          {
+            "at": 0.9,
+            "event": "line 5 types in: 'is a design decision.'"
+          }
+        ],
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "A token limit sounds like an engineering detail.",
+              "Handled badly, it's the moment your product looks broken.",
+              "Handled well, the user never even notices.",
+              "That entire gap, start to finish,",
+              "is a design decision."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-21T00:43:40.572419+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 17.47,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:FormACard",
+        "at": "2026-11-20T16:50:01"
+      },
+      "render_duration_s": 17.5
+    },
+    {
+      "beat_id": "B07",
+      "act": "CLOSE",
+      "estimated_duration_s": 6,
+      "narration_text": "Why Token Limits Are a UX Constraint, Not Just an Engineering One. I'm Harshita Nimbal.",
+      "new_visual_element": "Title re-read outro — the title doubles as the close",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why Token Limits Are a UX Constraint, Not Just an Engineering One",
+            "slug": "token-limits-ux"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-21T00:33:34.757896+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "voice_kokoro": "af_bella",
+      "actual_duration_s": 5.67,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-11-20T16:50:01"
+      },
+      "render_duration_s": 5.708333333333333
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Dhrumil S.
 
+**Agreement end date (per Fellows roster):** February 16, 2027
+
 **Role:** Business Analyst  
 **Project:** _to be filled in_  
 **GitHub:** [@dhrumil231](https://github.com/dhrumil231)

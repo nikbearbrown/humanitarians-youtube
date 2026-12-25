@@ -1,0 +1,217 @@
+# text_to_filter.py · 2026-12-01 13:32 · llama-server :8091
+# model file: /Users/nikhilkunapareddy/.ollama/models/blobs/sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50
+# build: b10809-5266f24da · temperature 0 · seed 1 · thinking off
+# 20 questions · 8 fields · vocab sizes GENRE 22 COUNTRY 17 LANGUAGE 13 RATING 11
+
+## A fields only  (instructions: 1302 characters)
+OK   'all movies from the 90s about robots from the US'
+     -> firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND title LIKE "*robot*" AND countryOfOrigin.id == 'US'
+FAIL 'British romcoms from the 2000s'
+     -> title.genre.displayName == 'ROMANCE' AND countryOfOrigin.id == 'GBR' AND firstReleaseYear >= 2000 AND firstReleaseYear <= 2009
+     ! 'GBR' is not an allowed value of countryOfOrigin.id
+FAIL 'sci-fi series from South Korea'
+     -> title.genre.displayName == 'SCI-FI' AND countryOfOrigin.id == 'KOR' AND isSeries == true
+     ! 'SCI-FI' is not an allowed value of title.genre.displayName; 'KOR' is not an allowed value of countryOfOrigin.id
+FAIL 'German time-travel mysteries'
+     -> title LIKE "*time-travel*" AND title LIKE "*mystery*" AND countryOfOrigin.id == 'DE' AND originalLanguage.id == 'DE'
+     ! 'DE' is not an allowed value of originalLanguage.id
+FAIL 'Japanese anime films for kids'
+     -> title.countryOfOrigin.id == 'JP' AND originalLanguage.id == 'JA' AND maturityRating == 'G'
+     ! no field named title.countryOfOrigin.id; 'JA' is not an allowed value of originalLanguage.id
+FAIL 'Spanish-language thrillers longer than two hours'
+     -> originalLanguage.id == 'Spanish' AND title.genre.displayName == 'THRILLER' AND runtimeMinutes > 120
+     ! 'Spanish' is not an allowed value of originalLanguage.id
+FAIL 'stand-up specials from the UK'
+     -> title.genre.displayName == 'STAND-UP SPECIAL' AND countryOfOrigin.id == 'UK'
+     ! 'STAND-UP SPECIAL' is not an allowed value of title.genre.displayName; 'UK' is not an allowed value of countryOfOrigin.id
+FAIL 'Danish crime series'
+     -> title.countryOfOrigin.id == 'DNK' AND title.isSeries == true AND title.genre.displayName LIKE '*crime*'
+     ! no field named title.countryOfOrigin.id; no field named title.isSeries; title.genre.displayName takes == or IN, not LIKE; '*crime*' is not an allowed value of title.genre.displayName
+FAIL 'Indian musicals released before 1980'
+     -> title.genre.displayName == 'MUSICAL' AND countryOfOrigin.id == 'INDIA' AND firstReleaseYear < 1980
+     ! 'INDIA' is not an allowed value of countryOfOrigin.id
+FAIL 'Mexican horror movies in Spanish'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'MX' AND originalLanguage.id == 'ES'
+     ! 'ES' is not an allowed value of originalLanguage.id
+FAIL 'Korean dramas released after 2019'
+     -> originalLanguage.id == 'KOREAN' AND firstReleaseYear > 2019
+     ! 'KOREAN' is not an allowed value of originalLanguage.id
+FAIL 'French animated films for families'
+     -> originalLanguage.id == 'FR' AND title.genre.displayName LIKE '*ANIMATION*' AND maturityRating == 'PG'
+     ! 'FR' is not an allowed value of originalLanguage.id; title.genre.displayName takes == or IN, not LIKE; '*ANIMATION*' is not an allowed value of title.genre.displayName
+FAIL 'Thai horror from the 2010s'
+     -> originalLanguage.id == 'TH' AND firstReleaseYear >= 2010 AND firstReleaseYear <= 2019
+     ! 'TH' is not an allowed value of originalLanguage.id
+FAIL 'westerns made in Italy'
+     -> title.genre.displayName == 'WESTERN' AND countryOfOrigin.id == 'Italy'
+     ! 'Italy' is not an allowed value of countryOfOrigin.id
+FAIL 'Brazilian documentaries'
+     -> title.genre.displayName == 'DOCUMENTARY' AND countryOfOrigin.id == 'BRAZIL'
+     ! 'BRAZIL' is not an allowed value of countryOfOrigin.id
+FAIL 'US true crime docuseries rated TV-MA'
+     -> title.genre.displayName == 'True Crime' AND isSeries == true AND maturityRating == 'TV-MA'
+     ! 'True Crime' is not an allowed value of title.genre.displayName; 'TV-MA' is not an allowed value of maturityRating
+OK   'Nigerian comedies'
+     -> title.genre.displayName == 'COMEDY' AND countryOfOrigin.id == 'NG'
+FAIL 'Swedish detective series'
+     -> title LIKE "*Swedish*" AND isSeries == true AND originalLanguage.id == 'swedish'
+     ! 'swedish' is not an allowed value of originalLanguage.id
+FAIL 'Turkish drama films under 90 minutes'
+     -> originalLanguage.id == 'TR' AND title.genre.displayName LIKE '*drama*' AND runtimeMinutes < 90
+     ! 'TR' is not an allowed value of originalLanguage.id; title.genre.displayName takes == or IN, not LIKE; '*drama*' is not an allowed value of title.genre.displayName
+OK   'Australian family adventure movies from the 90s'
+     -> title.genre.displayName == 'ADVENTURE' AND countryOfOrigin.id == 'AU' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999
+== A fields only: parses 20/20 · passes the check 3/20 · uses an invented value 17/20 · uses an unknown field 2/20
+
+## A + one retry  (instructions: 1302 characters)
+OK   'all movies from the 90s about robots from the US'
+     -> firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND title LIKE "*robot*" AND countryOfOrigin.id == 'US'
+FAIL 'British romcoms from the 2000s'
+     -> title.genre.displayName == 'ROMANCE' AND countryOfOrigin.id == 'UNITED KINGDOM' AND firstReleaseYear >= 2000 AND firstReleaseYear <= 2009   [retry of: title.genre.displayName == 'ROMANCE' AND countryOfOrigin.id == 'GBR' AND firstReleaseYear >= 2000 AND firstReleaseYear <= 2009]
+     ! 'UNITED KINGDOM' is not an allowed value of countryOfOrigin.id
+FAIL 'sci-fi series from South Korea'
+     -> title.genre.displayName == 'SCIENCE FICTION' AND countryOfOrigin.id == 'KOR' AND isSeries == true   [retry of: title.genre.displayName == 'SCI-FI' AND countryOfOrigin.id == 'KOR' AND isSeries == true]
+     ! 'SCIENCE FICTION' is not an allowed value of title.genre.displayName; 'KOR' is not an allowed value of countryOfOrigin.id
+FAIL 'German time-travel mysteries'
+     -> title LIKE "*time-travel*" AND title LIKE "*mystery*" AND countryOfOrigin.id == 'DE' AND originalLanguage.id == 'DEU'   [retry of: title LIKE "*time-travel*" AND title LIKE "*mystery*" AND countryOfOrigin.id == 'DE' AND originalLanguage.id == 'DE']
+     ! 'DEU' is not an allowed value of originalLanguage.id
+FAIL 'Japanese anime films for kids'
+     -> countryOfOrigin.id == 'JP' AND originalLanguage.id == 'JA' AND maturityRating == 'G'   [retry of: title.countryOfOrigin.id == 'JP' AND originalLanguage.id == 'JA' AND maturityRating == 'G']
+     ! 'JA' is not an allowed value of originalLanguage.id
+FAIL 'Spanish-language thrillers longer than two hours'
+     -> originalLanguage.id == 'ES' AND title.genre.displayName == 'THRILLER' AND runtimeMinutes > 120   [retry of: originalLanguage.id == 'Spanish' AND title.genre.displayName == 'THRILLER' AND runtimeMinutes > 120]
+     ! 'ES' is not an allowed value of originalLanguage.id
+FAIL 'stand-up specials from the UK'
+     -> title.genre.displayName == 'STAND-UP' AND countryOfOrigin.id == 'GBR'   [retry of: title.genre.displayName == 'STAND-UP SPECIAL' AND countryOfOrigin.id == 'UK']
+     ! 'STAND-UP' is not an allowed value of title.genre.displayName; 'GBR' is not an allowed value of countryOfOrigin.id
+FAIL 'Danish crime series'
+     -> title.countryOfOrigin.id == 'DNK' AND title.isSeries == true AND title.genre.displayName IN 'CRIME'   [retry of: title.countryOfOrigin.id == 'DNK' AND title.isSeries == true AND title.genre.displayName LIKE '*crime*']
+     ! does not parse: expected [, got 'CRIME'
+FAIL 'Indian musicals released before 1980'
+     -> title.genre.displayName == 'MUSICAL' AND countryOfOrigin.id == 'IND' AND firstReleaseYear < 1980   [retry of: title.genre.displayName == 'MUSICAL' AND countryOfOrigin.id == 'INDIA' AND firstReleaseYear < 1980]
+     ! 'IND' is not an allowed value of countryOfOrigin.id
+FAIL 'Mexican horror movies in Spanish'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'MX' AND originalLanguage.id == 'spa'   [retry of: title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'MX' AND originalLanguage.id == 'ES']
+     ! 'spa' is not an allowed value of originalLanguage.id
+FAIL 'Korean dramas released after 2019'
+     -> originalLanguage.id == 'KOR' AND firstReleaseYear > 2019   [retry of: originalLanguage.id == 'KOREAN' AND firstReleaseYear > 2019]
+     ! 'KOR' is not an allowed value of originalLanguage.id
+FAIL 'French animated films for families'
+     -> originalLanguage.id == 'FR' AND title.genre.displayName IN ['ANIMATION'] AND maturityRating == 'PG'   [retry of: originalLanguage.id == 'FR' AND title.genre.displayName LIKE '*ANIMATION*' AND maturityRating == 'PG']
+     ! 'FR' is not an allowed value of originalLanguage.id
+FAIL 'Thai horror from the 2010s'
+     -> originalLanguage.id == 'TH' AND firstReleaseYear >= 2010 AND firstReleaseYear <= 2019   [retry of: originalLanguage.id == 'TH' AND firstReleaseYear >= 2010 AND firstReleaseYear <= 2019]
+     ! 'TH' is not an allowed value of originalLanguage.id
+FAIL 'westerns made in Italy'
+     -> title.genre.displayName == 'WESTERN' AND countryOfOrigin.id == 'ITALY'   [retry of: title.genre.displayName == 'WESTERN' AND countryOfOrigin.id == 'Italy']
+     ! 'ITALY' is not an allowed value of countryOfOrigin.id
+FAIL 'Brazilian documentaries'
+     -> title.genre.displayName == 'DOCUMENTARY' AND countryOfOrigin.id == 'BRAZIL'   [retry of: title.genre.displayName == 'DOCUMENTARY' AND countryOfOrigin.id == 'BRAZIL']
+     ! 'BRAZIL' is not an allowed value of countryOfOrigin.id
+FAIL 'US true crime docuseries rated TV-MA'
+     -> title.genre.displayName == 'True Crime' AND isSeries == true AND maturityRating == 'TV-MA'   [retry of: title.genre.displayName == 'True Crime' AND isSeries == true AND maturityRating == 'TV-MA']
+     ! 'True Crime' is not an allowed value of title.genre.displayName; 'TV-MA' is not an allowed value of maturityRating
+OK   'Nigerian comedies'
+     -> title.genre.displayName == 'COMEDY' AND countryOfOrigin.id == 'NG'
+FAIL 'Swedish detective series'
+     -> title LIKE "*Swedish*" AND isSeries == true AND originalLanguage.id == 'swedish'   [retry of: title LIKE "*Swedish*" AND isSeries == true AND originalLanguage.id == 'swedish']
+     ! 'swedish' is not an allowed value of originalLanguage.id
+FAIL 'Turkish drama films under 90 minutes'
+     -> originalLanguage.id == 'TR' AND title.genre.displayName IN ['DRAMA'] AND runtimeMinutes < 90   [retry of: originalLanguage.id == 'TR' AND title.genre.displayName LIKE '*drama*' AND runtimeMinutes < 90]
+     ! 'TR' is not an allowed value of originalLanguage.id
+OK   'Australian family adventure movies from the 90s'
+     -> title.genre.displayName == 'ADVENTURE' AND countryOfOrigin.id == 'AU' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999
+== A + one retry: parses 19/20 · passes the check 3/20 · uses an invented value 16/20 · uses an unknown field 0/20
+
+## B fields+values  (instructions: 2783 characters)
+OK   'all movies from the 90s about robots from the US'
+     -> title.genre.displayName == 'SCIENCE_FICTION' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND countryOfOrigin.id == 'US'
+OK   'British romcoms from the 2000s'
+     -> title.genre.displayName == 'ROMANTIC_COMEDY' AND countryOfOrigin.id == 'GB' AND firstReleaseYear >= 2000 AND firstReleaseYear <= 2009
+OK   'sci-fi series from South Korea'
+     -> title.genre.displayName == 'SCIENCE_FICTION' AND countryOfOrigin.id == 'KR' AND isSeries == true
+OK   'German time-travel mysteries'
+     -> title.genre.displayName == 'MYSTERY' AND countryOfOrigin.id == 'DE' AND originalLanguage.id == 'de' AND title.genre.displayName == 'SCIENCE_FICTION'
+OK   'Japanese anime films for kids'
+     -> title.genre.displayName == 'ANIME' AND title.genre.displayName == 'ANIMATION' AND countryOfOrigin.id == 'JP' AND maturityRating == 'TV_Y'
+OK   'Spanish-language thrillers longer than two hours'
+     -> originalLanguage.id == 'es' AND title.genre.displayName == 'THRILLER' AND runtimeMinutes > 120
+OK   'stand-up specials from the UK'
+     -> title.genre.displayName == 'STAND_UP' AND countryOfOrigin.id == 'GB'
+OK   'Danish crime series'
+     -> isSeries == true AND title.genre.displayName == 'CRIME' AND countryOfOrigin.id == 'DK'
+OK   'Indian musicals released before 1980'
+     -> countryOfOrigin.id == 'IN' AND title.genre.displayName == 'MUSICAL' AND firstReleaseYear < 1980
+OK   'Mexican horror movies in Spanish'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'MX' AND originalLanguage.id == 'es'
+OK   'Korean dramas released after 2019'
+     -> title.genre.displayName == 'K_DRAMA' AND firstReleaseYear > 2019
+OK   'French animated films for families'
+     -> title.genre.displayName == 'ANIMATION' AND title.genre.displayName == 'FAMILY' AND countryOfOrigin.id == 'FR' AND originalLanguage.id == 'fr'
+OK   'Thai horror from the 2010s'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'TH' AND firstReleaseYear >= 2010 AND firstReleaseYear <= 2019
+OK   'westerns made in Italy'
+     -> title.genre.displayName == 'WESTERN' AND countryOfOrigin.id == 'IT'
+OK   'Brazilian documentaries'
+     -> title.genre.displayName == 'DOCUMENTARY' AND countryOfOrigin.id == 'BR' AND originalLanguage.id == 'pt'
+OK   'US true crime docuseries rated TV-MA'
+     -> countryOfOrigin.id == 'US' AND title.genre.displayName == 'TRUE_CRIME' AND maturityRating == 'TV_MA' AND isSeries == true
+OK   'Nigerian comedies'
+     -> title.genre.displayName == 'COMEDY' AND countryOfOrigin.id == 'NG'
+OK   'Swedish detective series'
+     -> title LIKE "*detective*" AND countryOfOrigin.id == 'SE' AND isSeries == true
+OK   'Turkish drama films under 90 minutes'
+     -> title.genre.displayName == 'DRAMA' AND countryOfOrigin.id == 'TR' AND runtimeMinutes < 90
+OK   'Australian family adventure movies from the 90s'
+     -> title.genre.displayName == 'ADVENTURE' AND countryOfOrigin.id == 'AU' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND title.genre.displayName == 'FAMILY'
+== B fields+values: parses 20/20 · passes the check 20/20 · uses an invented value 0/20 · uses an unknown field 0/20
+
+## B + one retry  (instructions: 2783 characters)
+OK   'all movies from the 90s about robots from the US'
+     -> title.genre.displayName == 'SCIENCE_FICTION' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND countryOfOrigin.id == 'US'
+OK   'British romcoms from the 2000s'
+     -> title.genre.displayName == 'ROMANTIC_COMEDY' AND countryOfOrigin.id == 'GB' AND firstReleaseYear >= 2000 AND firstReleaseYear <= 2009
+OK   'sci-fi series from South Korea'
+     -> title.genre.displayName == 'SCIENCE_FICTION' AND countryOfOrigin.id == 'KR' AND isSeries == true
+OK   'German time-travel mysteries'
+     -> title.genre.displayName == 'MYSTERY' AND countryOfOrigin.id == 'DE' AND originalLanguage.id == 'de' AND title.genre.displayName == 'SCIENCE_FICTION'
+OK   'Japanese anime films for kids'
+     -> title.genre.displayName == 'ANIME' AND title.genre.displayName == 'ANIMATION' AND countryOfOrigin.id == 'JP' AND maturityRating == 'TV_Y'
+OK   'Spanish-language thrillers longer than two hours'
+     -> originalLanguage.id == 'es' AND title.genre.displayName == 'THRILLER' AND runtimeMinutes > 120
+OK   'stand-up specials from the UK'
+     -> title.genre.displayName == 'STAND_UP' AND countryOfOrigin.id == 'GB'
+OK   'Danish crime series'
+     -> isSeries == true AND title.genre.displayName == 'CRIME' AND countryOfOrigin.id == 'DK'
+OK   'Indian musicals released before 1980'
+     -> countryOfOrigin.id == 'IN' AND title.genre.displayName == 'MUSICAL' AND firstReleaseYear < 1980
+OK   'Mexican horror movies in Spanish'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'MX' AND originalLanguage.id == 'es'
+OK   'Korean dramas released after 2019'
+     -> title.genre.displayName == 'K_DRAMA' AND firstReleaseYear > 2019
+OK   'French animated films for families'
+     -> title.genre.displayName == 'ANIMATION' AND title.genre.displayName == 'FAMILY' AND countryOfOrigin.id == 'FR' AND originalLanguage.id == 'fr'
+OK   'Thai horror from the 2010s'
+     -> title.genre.displayName == 'HORROR' AND countryOfOrigin.id == 'TH' AND firstReleaseYear >= 2010 AND firstReleaseYear <= 2019
+OK   'westerns made in Italy'
+     -> title.genre.displayName == 'WESTERN' AND countryOfOrigin.id == 'IT'
+OK   'Brazilian documentaries'
+     -> title.genre.displayName == 'DOCUMENTARY' AND countryOfOrigin.id == 'BR' AND originalLanguage.id == 'pt'
+OK   'US true crime docuseries rated TV-MA'
+     -> countryOfOrigin.id == 'US' AND title.genre.displayName == 'TRUE_CRIME' AND maturityRating == 'TV_MA' AND isSeries == true
+OK   'Nigerian comedies'
+     -> title.genre.displayName == 'COMEDY' AND countryOfOrigin.id == 'NG'
+OK   'Swedish detective series'
+     -> title LIKE "*detective*" AND countryOfOrigin.id == 'SE' AND isSeries == true
+OK   'Turkish drama films under 90 minutes'
+     -> title.genre.displayName == 'DRAMA' AND countryOfOrigin.id == 'TR' AND runtimeMinutes < 90
+OK   'Australian family adventure movies from the 90s'
+     -> title.genre.displayName == 'ADVENTURE' AND countryOfOrigin.id == 'AU' AND firstReleaseYear >= 1990 AND firstReleaseYear <= 1999 AND title.genre.displayName == 'FAMILY'
+== B + one retry: parses 20/20 · passes the check 20/20 · uses an invented value 0/20 · uses an unknown field 0/20
+
+# summary (of 20 questions)
+condition          parses passes invented value unknown field
+A fields only          20      3             17             2
+A + one retry          19      3             16             0
+B fields+values        20     20              0             0
+B + one retry          20     20              0             0

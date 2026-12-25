@@ -21,6 +21,16 @@ sheets that describe them.
 | `NobodyWroteThis.tsx` / `…916.tsx` | Nobody Wrote This. — kinetic BLUF, three-bin frame, hero stat, platform ladder, disproportion tracks, all-or-nothing bins, opposed-policy collision, pressure axis |
 | `WeekGordy.tsx` / `…916.tsx` | This Week, Gordy. — week-in-one-breath with status chips, five-stage pipeline, tool card, status board, deliverable route, withheld-articles review track, claiming/not-claiming ledger |
 | `InterestMedia.tsx` / `…916.tsx` | Interest Media. — three-claim BLUF, attribution card with rename, feed comparison with signal rail, the post flood, the sorter whose key is swapped mid-beat, gated vs. ungated reach tracks, retired/current job cards, claims-vs-refusals ledger |
+| `TableSides.tsx` / `…916.tsx` | Both Sides of the Table. — two-sided adoption, the hiring table, interview-rate rise, walk-away bar, the two-trust columns (each with its own citation), prompt-injection panel |
+| `MaskSlips.tsx` / `…916.tsx` | The Mask Slips. — the virality spike, the reported payout card, the persona arc, the reveal, the engagement drop, the turn |
+| `AiCitedAuthority.tsx` | Be the Sentence. — results page vs quoted AI answer, reach ring, cited-share columns, blind-spot bracket (label, no number), pillars on the SEO foundation slab, evidence boost bars, 30-day freshness strip, own-site vs third-party split. One component per scene lays out both aspects (registered as `GeoX` and `GeoX916`). |
+| `WhatWeAskFor.tsx` | What We Ask For. — BLUF strike-through, act cards, expected-vs-found earnings schematic (no data plotted), 1-in-4 vs 1-in-5 isotype rows, ideas → explore → judgment steps, AI-skills premium bar with +20%/+40% band, 58/100 disclosure grid with Article 50 card, bypassed-human workflow lanes, five human layers over the draft, definition fork, show/don't-show limits. One component per scene lays out both aspects (registered as `WwaX` and `WwaX916`). |
+| `PaidToBeQuoted.tsx` | Paid to Be Quoted. — struck ad-space BLUF, article ad slot vs cited AI answer, publisher service with paid tokens + dashed unknown, site field collapsing into one licensing hub, 24 → 85 waffles, three-layer market stack, know / don't-know ledger. One component per scene lays out both aspects (registered as `PqX` and `PqX916`). |
+| `FilmTheImpossible.tsx` | Film the Impossible. — film-strip BLUF, you + a scene that never existed → AI video tool composite, flat sketches of the three supplied trends (lion ride, car from thin air, wolf bodyguards), traditional vs AI-generated trend board (no non-AI trend named), documenting ↔ directing axis, know / don't-know ledger. No numeric props anywhere. One component per scene lays out both aspects (registered as `FtX` and `FtX916`). |
+| `NotJustAnAssistant.tsx` | Not Just an Assistant. — work + life BLUF, a chat window of work tasks with one empty dashed bubble, the 15-of-100 grid (rest dashed, uncategorised), illustrative question cards, the circle of people someone might ask with a chat-window seat, the sounding-board ↔ substitute track whose marker never settles, know / don't-know ledger. One component per scene lays out both aspects (registered as `LaX` and `LaX916`). |
+| `AdInTheAnswer.tsx` | The Ad in the Answer. — SPONSORED stamp on "the answer", AI Overview block shoving links down beside an 86.7% meter (remainder unnumbered), a sponsored card sliding into an AI answer while page ad slots dim, two surfaces feeding outward rings (no countries), earned vs paid doors, a "$ ?" price tag with no price prop, a ledger where every known item carries its own source. One component per scene lays out both aspects (registered as `AnsX` and `AnsX916`). |
+| `TwinNeverMeet.tsx` | The Twin You'll Never Meet. — "Your data" struck through into "your story.", a DEC 2 tile with a feed filling while a fan-built finder climbs a most-read list (no rank prop), two listeners joined by a taste arc with both names locked and a fields-only twin card (no values), raw streams → story → screenshot → post, a locked "?" drawing illustrative public asks, a big circle shrinking to "your brand", and a ledger where every reported row carries its own source. One component per scene lays out both aspects (registered as `TwnX` and `TwnX916`). |
+| `InvisibleNotRemoved.tsx` | Invisible, Not Removed. — "Looks real?" → "Say so." with an AI label dropping onto a drawn photo, a test card sorting content into needs-a-label / no-label bins, reach rings whose outer "new audiences" ring is struck with escalation steps and two ways back, a photo earning "Captured with a camera" through a crop and a brightness nudge, Facebook's label swap with two Pages' unvalued distribution bars, a taken-down post vs one that fades for new people, and a reported / not-reported ledger. One component per scene lays out both aspects (registered as `InvX` and `InvX916`). |
 | `Root.registrations.tsx` | The `<Composition>` registrations for the above, extracted from the toolkit's shared `Root.tsx`. Not standalone. |
 
 `…916.tsx` files are the 9:16 portrait variants. They are **re-banded, not scaled**: the
@@ -69,6 +79,17 @@ behind it at all:
   `stamp` renders `PARAPHRASED — NOT A QUOTE` directly beneath the attribution.
 - `ItmLimits` **requires** both a `provenance` and a `falsifier` string, so its
   falsifiability beat cannot be authored without telling the viewer how to check the claim.
+
+`TableSides.tsx` adds a discipline the others did not need: **separating figures that
+come from different publishers.** Eight figures from five sources read as one dataset
+unless the components stop them. `TblTrust` therefore requires a source on *each* of its
+two figures and has no shared `source` field — the 26% (Greenhouse) and the 66% (Pew)
+are different studies of different populations and can never be merged into one claim.
+
+`MaskSlips.tsx` enforces **verbatim wording**: every `value` is a string printed as
+supplied, so `roughly 50%` keeps its hedge, `$13,700` is never rounded, and `2.2 million`
+is never expanded. The payout additionally carries a `reported` chip, because that is how
+the source states it.
 
 `AssistedNotAutomated.tsx` inverts this deliberately, because that episode was supplied
 seven verified figures to cite. There, `SeoStat`, `SeoCompare`, `SeoDrop` and `SeoShare`
