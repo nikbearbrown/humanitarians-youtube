@@ -7,8 +7,8 @@ Ep. 07 · `simulating-the-universe` · toolkit `brutalist.art` · skill `ai-expl
 
 | Cut | File | Resolution | Duration | Size | Loudness |
 |---|---|---|---|---|---|
-| 16:9 master | `simulating-the-universe.mp4` | 3840×2160 @ 24 | 169.74 s (2:49.7) | 24.0 MB | −20.9 LUFS |
-| 9:16 master | `simulating-the-universe-9x16.mp4` | 2160×3840 @ 24 | 169.74 s (2:49.7) | 27.4 MB | −20.9 LUFS |
+| 16:9 master | `mp4/simulating-the-universe.mp4` | 3840×2160 @ 24 | 169.74 s (2:49.7) | 24.0 MB | −20.9 LUFS |
+| 9:16 master | `mp4/simulating-the-universe-9x16.mp4` | 2160×3840 @ 24 | 169.74 s (2:49.7) | 27.4 MB | −20.9 LUFS |
 | review cut | `simulating-the-universe-slate.mp4` | 3840×2160 | 169.74 s | 27.7 MB | — |
 | 9:16 in place | `short/simulating-the-universe-short.mp4` | 2160×3840 | 169.74 s | 27.4 MB | — |
 

@@ -9,8 +9,8 @@ the reel folder. Per house rule, **nothing is published.**
 
 | file | spec | size |
 |---|---|---|
-| `claude-for-astronomy_OmMali_11_12_2026.mp4` | **3840×2160**, 24 fps, 3330 frames, 138.75 s | 16.4 MB |
-| `short/claude-for-astronomy_OmMali_11_12_2026.mp4` | **2160×3840**, 24 fps, 3330 frames, 138.75 s | 17.0 MB |
+| `mp4/claude-for-astronomy_OmMali_11_12_2026.mp4` | **3840×2160**, 24 fps, 3330 frames, 138.75 s | 16.4 MB |
+| `short/mp4/claude-for-astronomy_OmMali_11_12_2026.mp4` | **2160×3840**, 24 fps, 3330 frames, 138.75 s | 17.0 MB |
 
 Runtime **2:18.8**, well under the 3:00 ceiling.
 

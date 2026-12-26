@@ -13,8 +13,8 @@ here; no API key was used or required at any step.
 
 | | 16:9 | 9:16 |
 |---|---|---|
-| `claude-for-astronomy_OmMali_16_10_2026.mp4` | 3840 × 2160 · 141.55 s · 3397 frames · 16.3 MB | — |
-| `seti-signal-detection-9x16.mp4` | — | 2160 × 3840 · 141.55 s · 3397 frames · 17.1 MB |
+| `mp4/claude-for-astronomy_OmMali_16_10_2026.mp4` | 3840 × 2160 · 141.55 s · 3397 frames · 16.3 MB | — |
+| `mp4/seti-signal-detection-9x16.mp4` | — | 2160 × 3840 · 141.55 s · 3397 frames · 17.1 MB |
 
 24 fps, h264 + AAC, −20.9 LUFS integrated, both cuts sharing one audio mix.
 **2:21.5** — 38 s inside the 3:00 cap. Both masters live in this folder.

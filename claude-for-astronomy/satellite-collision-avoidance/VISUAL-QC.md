@@ -13,7 +13,7 @@ Ep. 15 · `satellite-collision-avoidance` · both cuts read by eye, 2026-10-31
 
 | Cut | Frames | BLOCKER | MAJOR | Report |
 |---|---|---|---|---|
-| 16:9 `claude-for-astronomy_OmMali_30_10_2026.mp4` | 28 | 0 | 0 | `_qc/REPORT-16x9.md` |
+| 16:9 `mp4/claude-for-astronomy_OmMali_30_10_2026.mp4` | 28 | 0 | 0 | `_qc/REPORT-16x9.md` |
 | 9:16 `satellite-collision-avoidance-9x16.mp4` | 28 | 0 | 0 | `_qc/REPORT-9x16.md` |
 
 Both run with an explicit `--mp4`. **Both failed on the first pass** — see

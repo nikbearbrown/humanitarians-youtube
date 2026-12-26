@@ -8,7 +8,7 @@ Ep. 09 · `denoising-deep-space` · toolkit `brutalist.art` · skill `ai-explain
 | Cut | File | Resolution | Duration | Size | Loudness |
 |---|---|---|---|---|---|
 | 16:9 master | `denoising-deep-space.mp4` | 3840×2160 @ 24 | 163.59 s (2:43.6) | 36.1 MB | −20.9 LUFS |
-| 9:16 master | `denoising-deep-space-9x16.mp4` | 2160×3840 @ 24 | 163.59 s (2:43.6) | 27.4 MB | −20.9 LUFS |
+| 9:16 master | `mp4/denoising-deep-space-9x16.mp4` | 2160×3840 @ 24 | 163.59 s (2:43.6) | 27.4 MB | −20.9 LUFS |
 | 9:16 in place | `short/denoising-deep-space-short.mp4` | 2160×3840 | 163.59 s | 27.4 MB | — |
 
 Both masters are **3926 frames** — `frames / 24 == duration` exactly — and both

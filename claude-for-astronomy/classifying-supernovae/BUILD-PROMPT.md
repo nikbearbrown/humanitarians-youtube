@@ -201,7 +201,7 @@ exactly this reason.
 ```bash
 cd "$TOOLKIT"
 "$PY" runtime/scripts/remotion_scenes.py "$REEL"        # FOREGROUND (rule 5)
-"$PY" runtime/scripts/compile.py "$REEL" --height 2160  # → claude-for-astronomy_OmMali_25_09_2026.mp4
+"$PY" runtime/scripts/compile.py "$REEL" --height 2160  # → mp4/claude-for-astronomy_OmMali_25_09_2026.mp4
 "$PY" runtime/qc/final_frame_check.py "$REEL" \\
       --mp4 "$REEL/claude-for-astronomy_OmMali_25_09_2026.mp4"          # GATE V — ALWAYS --mp4
 ```
@@ -225,9 +225,9 @@ cp "$REEL"/short/classifying-supernovae-short.mp4 "$REEL"/classifying-supernovae
 ```
 
 **`final_frame_check.py` given only a folder takes `glob("*.mp4")[0]`**, and
-`classifying-supernovae-9x16.mp4` sorts *before* the landscape master --
+`mp4/classifying-supernovae-9x16.mp4` sorts *before* the landscape master --
 before the build-time `classifying-supernovae.mp4` (`-` precedes `.`) and
-before the delivered `claude-for-astronomy_OmMali_25_09_2026.mp4` (`clas`
+before the delivered `mp4/claude-for-astronomy_OmMali_25_09_2026.mp4` (`clas`
 precedes `clau`). Once the vertical copy exists in the reel root, every
 bare call silently re-checks the vertical file while reporting as though it
 were the landscape one. **Always pass `--mp4`**, and keep the two reports apart

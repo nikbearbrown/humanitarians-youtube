@@ -9,8 +9,8 @@
 | Series | Claude for Astronomy — **Ep. 22** (ideas.md Astronomy #22) |
 | Channel | @HumanitariansAI · register Plain · audience Students |
 | Runtime | **159.54 s — 2:39.5** (audio measured 159.26 s) |
-| 16:9 | `claude-for-astronomy_OmMali_18_12_2026.mp4` — **3840×2160**, 24 fps |
-| 9:16 | `short/claude-for-astronomy_OmMali_18_12_2026.mp4` — **2160×3840**, 24 fps |
+| 16:9 | `mp4/claude-for-astronomy_OmMali_18_12_2026.mp4` — **3840×2160**, 24 fps |
+| 9:16 | `short/mp4/claude-for-astronomy_OmMali_18_12_2026.mp4` — **2160×3840**, 24 fps |
 | Beats | 14 / 14 filled, no slates, in both cuts |
 | Voice | Kokoro `af_bella` (series continuity — deviation recorded) |
 | Cost | **$0.00** — Fellow Tier, everything local |

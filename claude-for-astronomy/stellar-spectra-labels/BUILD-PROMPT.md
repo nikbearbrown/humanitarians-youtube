@@ -174,7 +174,7 @@ stale garbage.
 
 ```bash
 cd "$REEL"
-"$PY" -I "$ART/runtime/qc/final_frame_check.py" . --mp4 claude-for-astronomy_OmMali_23_10_2026.mp4
+"$PY" -I "$ART/runtime/qc/final_frame_check.py" . --mp4 mp4/claude-for-astronomy_OmMali_23_10_2026.mp4
 mv _qc/REPORT.md _qc/REPORT-16x9.md ; mv _qc/contact_sheet.png _qc/contact_sheet-16x9.png
 "$PY" -I "$ART/runtime/qc/final_frame_check.py" . --mp4 stellar-spectra-labels-9x16.mp4
 mv _qc/REPORT.md _qc/REPORT-9x16.md ; mv _qc/contact_sheet.png _qc/contact_sheet-9x16.png

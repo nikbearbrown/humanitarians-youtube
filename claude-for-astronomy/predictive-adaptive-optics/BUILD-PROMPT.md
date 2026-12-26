@@ -219,7 +219,7 @@ looks wrong, **measure it** rather than squinting at a 480p frame.
 
 ```bash
 cd "$REEL"
-mv predictive-adaptive-optics.mp4 claude-for-astronomy_OmMali_06_11_2026.mp4
+mv predictive-adaptive-optics.mp4 mp4/claude-for-astronomy_OmMali_06_11_2026.mp4
 ```
 
 The dated name is the series convention (weekly Thursdays; Ep. 15 was

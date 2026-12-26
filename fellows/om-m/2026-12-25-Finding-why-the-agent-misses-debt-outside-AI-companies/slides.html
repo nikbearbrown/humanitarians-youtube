@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!--
+  AI Debt Tracker, week 11 (2026-12-25): Finding why the agent misses debt outside AI companies.
+  Live deck built on the Brutalist Slides runtime. Colors come only from the --color-* tokens
+  (brutalist/DESIGN.md) plus the DESIGN.md neutral series grays. Every number is taken from
+  docs/gen_dev.md, docs/notes/2026-Q3.md and manifests/week11_gate.json.
+  Keys: arrow/Space next, arrow/PgUp back, Home/End jump, f fullscreen, s presenter,
+  o overview, ? help.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding why the agent misses debt outside AI companies — AI Debt Tracker, week 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-white:#FFFFFF; --color-ink:#2a1a0e; --color-red:#C8102E;
+    --color-secondary:#545454; --color-border:#D4D4D4; --color-ochre:#C8860E;
+    --gray-1:#787878; --gray-2:#ADADAD;
+    --serif:'EB Garamond',Georgia,serif;
+    --sans:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+    --mono:'JetBrains Mono','Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --color-white:#111111; --color-ink:#F0EBE3; --color-red:#E8243A;
+           --color-secondary:#A0978C; --color-border:#2E2E2E; --color-ochre:#D49A30; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--color-ink);color:var(--color-ink);font-family:var(--sans);overflow:hidden}
+  #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{
+    position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    background:var(--color-white);color:var(--color-ink);
+    padding:5% 6%;display:none;flex-direction:column;gap:2.5vh;
+    container-type:inline-size;
+  }
+  .slide.current{display:flex}
+  .headline{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4.6cqi,52px);line-height:1.1}
+  .body{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  .body svg{max-width:100%;max-height:100%}
+  .chart{width:100%;height:100%}
+  .caption{font-family:var(--sans);font-size:clamp(11px,1.5cqi,18px);color:var(--color-secondary);text-align:center}
+  .eyebrow{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+           font-size:clamp(10px,1.3cqi,16px);color:var(--color-secondary)}
+  .accent{color:var(--color-red)}
+  /* title slide */
+  .slide[data-type="title"]{justify-content:center}
+  .slide[data-type="title"] .headline{font-size:clamp(28px,6.4cqi,72px);max-width:22ch}
+  .byline{font-family:var(--sans);font-size:clamp(14px,2.2cqi,28px);color:var(--color-secondary)}
+  .rule{width:12cqi;height:3px;background:var(--color-ochre)}
+  /* notes */
+  .notes{display:none;font-family:var(--sans);font-size:clamp(12px,1.6cqi,16px);
+         line-height:1.5;color:var(--color-secondary);border-top:1px solid var(--color-border);padding-top:1.5cqi}
+  .notes h2{font-size:1em;color:var(--color-ink);margin-top:.6em}
+  /* chrome */
+  #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--color-red);width:0;z-index:30;transition:width .2s}
+  #counter{position:fixed;right:14px;bottom:12px;font-family:var(--mono);font-size:13px;color:var(--color-secondary);z-index:30}
+  #help{position:fixed;inset:0;background:rgba(0,0,0,.82);color:#fff;display:none;align-items:center;justify-content:center;z-index:50}
+  #help div{font-family:var(--mono);font-size:15px;line-height:2}
+  body.presenter #deck{justify-content:flex-start;padding:3vh 2vw}
+  body.presenter .slide{position:static;display:none;width:64vw;height:auto;aspect-ratio:16/9}
+  body.presenter .slide.current{display:flex}
+  body.presenter .notes{display:block}
+  body.presenter #next{display:block}
+  #next{display:none;position:fixed;right:2vw;top:3vh;width:30vw;z-index:20}
+  #next .mini{border:1px solid var(--color-border);background:var(--color-white);aspect-ratio:16/9;padding:3%;overflow:hidden}
+  #timer{position:fixed;right:2vw;bottom:3vh;font-family:var(--mono);font-size:28px;color:var(--color-secondary);z-index:30}
+  body.overview #deck{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px;height:100%;overflow:auto;align-content:start}
+  body.overview .slide{position:static;display:flex;width:100%;height:auto;aspect-ratio:16/9;padding:4%;cursor:pointer;outline:2px solid transparent}
+  body.overview .slide.current{outline:2px solid var(--color-red)}
+  body.overview .headline{font-size:13px}
+  body.overview .notes,body.overview .body svg text{display:none}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="deck">
+
+  <!-- 1 — TITLE -->
+  <section class="slide" data-type="title">
+    <div class="eyebrow">AI Debt Tracker · week 11 · 2026-12-25</div>
+    <h1 class="headline">Finding why the agent misses debt outside AI companies</h1>
+    <div class="rule"></div>
+    <div class="byline">Om Mali · Humanitarians AI fellow</div>
+    <aside class="notes">
+      Hi, I'm Om Mali. This is week 11 of the AI Debt Tracker, the first week of a six-week extension. This week I found
+      out why the agent misses debt at companies outside the AI sector, and chose what to fix.
+    </aside>
+  </section>
+
+  <!-- 2 — CONTEXT -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The project</div>
+    <h1 class="headline">My agent reads company filings and keeps every bond on record.</h1>
+    <div class="body">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="s2t s2d">
+        <title id="s2t">How the AI Debt Tracker works</title>
+        <desc id="s2d">Five steps in a row: SEC filings, pick the debt news, read the numbers, update the bond record, check against the company's next official report.</desc>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--color-secondary)"/></marker></defs>
+        <g font-family="var(--sans)" font-size="19" text-anchor="middle">
+          <rect x="10"  y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="90"  y="112" fill="var(--color-ink)">Public</text><text x="90" y="138" fill="var(--color-ink)">SEC filings</text>
+          <rect x="212" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="292" y="112" fill="var(--color-ink)">Pick out the</text><text x="292" y="138" fill="var(--color-ink)">debt news</text>
+          <rect x="414" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="494" y="112" fill="var(--color-ink)">Read the</text><text x="494" y="138" fill="var(--color-ink)">numbers</text>
+          <rect x="616" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-red)" stroke-width="3"/>
+          <text x="696" y="112" fill="var(--color-red)">Update the</text><text x="696" y="138" fill="var(--color-red)">bond record</text>
+          <rect x="818" y="70" width="172" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="904" y="112" fill="var(--color-ink)">Graded against</text><text x="904" y="138" fill="var(--color-ink)">official report</text>
+          <g stroke="var(--color-secondary)" stroke-width="2" marker-end="url(#arr)">
+            <line x1="172" y1="118" x2="208" y2="118"/><line x1="374" y1="118" x2="410" y2="118"/>
+            <line x1="576" y1="118" x2="612" y2="118"/><line x1="778" y1="118" x2="814" y2="118"/>
+          </g>
+          <text x="500" y="236" font-size="17" fill="var(--color-secondary)">Every quarter, for each company: what did it borrow, repay, or owe?</text>
+          <text x="500" y="266" font-size="17" fill="var(--color-secondary)">Runs entirely on a laptop with a small open model.</text>
+        </g>
+      </svg>
+    </div>
+    <aside class="notes">
+      The AI Debt Tracker is an AI agent I built that runs on my laptop. A company's debt changes between its official
+      reports, and the details are scattered across SEC filings. Each quarter the agent picks out the filings that
+      announce debt, reads the numbers from tables and text, and keeps an up-to-date record of every bond and loan.
+      Then I grade that record, bond by bond, against the debt the company later reports officially.
+      <h2>Background</h2> Model: qwen3:4b via Ollama. Every number in the record is parsed from a cited table cell or
+      passage. Bonds are graded on their due year.
+    </aside>
+  </section>
+  <!-- 3 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The extension</div>
+    <h1 class="headline">Six more weeks to close the gap outside AI.</h1>
+    <div class="body"><svg viewBox="0 0 1000 312" role="img" aria-labelledby="s3t s3d"><title id="s3t">The six-week extension</title><desc id="s3d">Week 11 measure (highlighted), week 12 fix, week 13 test once, weeks 14 to 16 new features.</desc><g font-family="var(--sans)"><rect x="10" y="10" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="38" font-size="22" font-weight="700" fill="var(--color-red)">Week 11 (25 Dec): measure</text><text x="34" y="62" font-size="18" fill="var(--color-secondary)">practice data for the other 75 companies; every miss sorted by cause</text><rect x="10" y="88" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="116" font-size="22" font-weight="700" fill="var(--color-ink)">Week 12 (1 Jan): fix</text><text x="34" y="140" font-size="18" fill="var(--color-secondary)">the top causes, tried on practice data only; freeze version 3</text><rect x="10" y="166" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="194" font-size="22" font-weight="700" fill="var(--color-ink)">Week 13 (8 Jan): test once</text><text x="34" y="218" font-size="18" fill="var(--color-secondary)">version 3 on the September 2026 reports, beside version 2</text><rect x="10" y="244" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="272" font-size="22" font-weight="700" fill="var(--color-ink)">Weeks 14 to 16: new features</text><text x="34" y="296" font-size="18" fill="var(--color-secondary)">capital spending, new-bond alerts, the first in-advance grades</text></g></svg></div>
+    <aside class="notes">
+      Last week finished the original ten-week plan. The agent does well on the 25 AI companies but trails a simple baseline on the other 75. I extended the project by six weeks, to 31 January 2027. This week measures, next week fixes, and the fix is tested once in week 13.<h2>Background</h2> DESIGN.md section 11.1, approved by me on 2026-12-25.
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">A gap in the practice data</div>
+    <h1 class="headline">The other 75 companies had no practice data at all.</h1>
+    <div class="body"><div class="chart" id="c4"></div></div>
+    <div class="caption">Practice cases available before the final test.</div>
+    <aside class="notes">
+      Every fix so far was tried on practice data for the AI companies only. The other 75 companies were kept for the final test, so changing the agent by looking at them would spoil the test. This week I built 300 practice cases for them from earlier quarters, September 2024 to June 2025. No final-test quarter is used.<h2>Background</h2> manifests/dev.csv (95 episodes, all AI-25); manifests/gen_dev.csv (300 episodes, 75 companies).
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The result</div>
+    <h1 class="headline">Unchanged, the agent finds 77% of bonds; copying forward finds 94%.</h1>
+    <div class="body"><div class="chart" id="c5"></div></div>
+    <div class="caption">Bonds found, 249 practice cases. Agent minus copy-forward: −16.6 points (95% interval −21.7 to −12.2).</div>
+    <aside class="notes">
+      I ran version 2, unchanged, on all 300 cases: zero crashes, 227 minutes. On the 249 cases graded bond by bond it found 77.2% of the bonds; copying last quarter forward found 93.8%. Both are about 92% precise, so the gap is in bonds missed, not bonds invented. That matches the week 9 test on these companies.
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Why it misses</div>
+    <h1 class="headline">Most misses: rows read, then filed as the wrong kind.</h1>
+    <div class="body"><div class="chart" id="c6"></div></div>
+    <div class="caption">The 621 bonds in the starting report that never reached the starting record, by cause.</div>
+    <aside class="notes">
+      Most misses are bonds the company already owed: 621 never reached the starting record. Sorting them by what the agent did shows that in 343 cases it read the rows but did not keep them as bonds. My first sorting said 'nothing read' for almost all of them; that was a bug in the sorting code, found by checking one company by hand, and fixed.
+    </aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Two examples</div>
+    <h1 class="headline">Rows that clearly name a bond were saved as something else.</h1>
+    <div class="body"><svg viewBox="0 0 1000 234" role="img" aria-labelledby="s7t s7d"><title id="s7t">Rows saved as the wrong kind</title><desc id="s7d">Devon and O'Reilly examples (highlighted); 240 such rows in 48 practice cases.</desc><g font-family="var(--sans)"><rect x="10" y="10" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="38" font-size="22" font-weight="700" fill="var(--color-red)">Devon Energy: “5.25% due September 15, 2024”</text><text x="34" y="62" font-size="18" fill="var(--color-secondary)">saved as “other”, with no due year</text><rect x="10" y="88" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="116" font-size="22" font-weight="700" fill="var(--color-red)">O’Reilly: “3.550% Senior Notes due 2026”</text><text x="34" y="140" font-size="18" fill="var(--color-secondary)">saved as “offering”, with no due year</text><rect x="10" y="166" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="194" font-size="22" font-weight="700" fill="var(--color-ink)">240 such rows in 48 practice cases</text><text x="34" y="218" font-size="18" fill="var(--color-secondary)">rows naming a coupon or notes and a due year, not kept as bonds (found by text pattern)</text></g></svg></div>
+    <aside class="notes">
+      Here are two examples. Devon's row reads five and a quarter percent due September 2024: clearly a bond, saved as other. O'Reilly's senior notes were saved as offerings. Counting rows like these by a text pattern finds 240 of them. Some may not be real misses, but this is a code fix, not a model problem.
+    </aside>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Hertz</div>
+    <h1 class="headline">Hertz’s car-financing notes show up as bonds in every quarter.</h1>
+    <div class="body"><div class="chart" id="c8"></div></div>
+    <div class="caption">Hertz car-financing notes held as bonds, by practice quarter.</div>
+    <aside class="notes">
+      Week 9 found Hertz's car-financing notes listed as bonds in one situation. The practice data shows them in all four quarters, in three of them outside that situation. No other company has this problem. The answer key does not list Hertz's bonds one by one in these quarters, so I could count the problem but not measure its effect on the score.
+    </aside>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Also this week</div>
+    <h1 class="headline">A quarterly note, and a daily job that keeps running.</h1>
+    <div class="body"><svg viewBox="0 0 1000 234" role="img" aria-labelledby="s9t s9d"><title id="s9t">Other work this week</title><desc id="s9d">The quarterly note, its trust section, and the daily job fix.</desc><g font-family="var(--sans)"><rect x="10" y="10" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="38" font-size="22" font-weight="700" fill="var(--color-ink)">A quarterly note on the AI companies’ debt</text><text x="34" y="62" font-size="18" fill="var(--color-secondary)">every number pulled by code from the records and checked back</text><rect x="10" y="88" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="116" font-size="22" font-weight="700" fill="var(--color-ink)">It says how far to trust it</text><text x="34" y="140" font-size="18" fill="var(--color-secondary)">96 of 97 bonds found where graded; totals within 2% for only 6 of 17</text><rect x="10" y="166" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="194" font-size="22" font-weight="700" fill="var(--color-ink)">A sturdier daily job</text><text x="34" y="218" font-size="18" fill="var(--color-secondary)">starts its own model when another copy on the machine lacks it; clean 21 to 25 Dec</text></g></svg></div>
+    <aside class="notes">
+      The week also finished the quarterly note the plan promised: every number is pulled by code and read back by a check. And the daily job failed on its first two days because another copy of the model software was running without the project's model. It now starts its own, and has run cleanly since.
+    </aside>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">What's next</div>
+    <h1 class="headline">Next week: three fixes, tried on practice data only.</h1>
+    <div class="body"><svg viewBox="0 0 1000 312" role="img" aria-labelledby="s10t s10d"><title id="s10t">Next week's fixes</title><desc id="s10d">Three fixes highlighted; the daily job keeps running on a frozen copy.</desc><g font-family="var(--sans)"><rect x="10" y="10" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="38" font-size="22" font-weight="700" fill="var(--color-red)">1. Keep bond rows as bonds</text><text x="34" y="62" font-size="18" fill="var(--color-secondary)">rows that name a coupon or notes and a due year</text><rect x="10" y="88" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="116" font-size="22" font-weight="700" fill="var(--color-red)">2. Leave out car-financing notes</text><text x="34" y="140" font-size="18" fill="var(--color-secondary)">wherever the starting record is read</text><rect x="10" y="166" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="194" font-size="22" font-weight="700" fill="var(--color-red)">3. The remaining starting-record misses</text><text x="34" y="218" font-size="18" fill="var(--color-secondary)">after fix 1</text><rect x="10" y="244" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="272" font-size="22" font-weight="700" fill="var(--color-ink)">The daily job keeps running</text><text x="34" y="296" font-size="18" fill="var(--color-secondary)">on a frozen copy of version 2 while version 3 is built</text></g></svg></div>
+    <aside class="notes">
+      I reviewed the results, cleared the week's check on 25 December, and chose next week's three fixes. They are tried on the practice data only. If version 3 does not beat version 2 there, that is recorded as the result.
+    </aside>
+  </section>
+
+</main>
+
+<div id="next"><div class="mini"></div></div>
+<div id="bar"></div>
+<div id="counter"></div>
+<div id="timer" hidden>00:00</div>
+<div id="help"><div>
+  → / Space&nbsp; next &nbsp;·&nbsp; ← &nbsp; back &nbsp;·&nbsp; Home/End &nbsp; jump<br>
+  f &nbsp; fullscreen &nbsp;·&nbsp; s &nbsp; presenter view &nbsp;·&nbsp; o &nbsp; overview &nbsp;·&nbsp; ? &nbsp; this help
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = Math.max(0, (parseInt(location.hash.slice(1))||1) - 1);
+  const counter = document.getElementById('counter');
+  const prog = document.getElementById('bar');
+  const nextMini = document.querySelector('#next .mini');
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach((s,k)=>s.classList.toggle('current', k===i));
+    counter.textContent = (i+1)+' / '+slides.length;
+    prog.style.width = ((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+    if(document.body.classList.contains('presenter')){
+      nextMini.innerHTML = slides[i+1] ? '<div style="font-family:var(--serif);font-size:20px">'+slides[i+1].querySelector('.headline').textContent+'</div>' : '<em style="color:var(--color-secondary)">— end —</em>';
+    }
+  }
+  function go(d){ show(i+d); }
+
+  let t0=null; const timer=document.getElementById('timer');
+  setInterval(()=>{ if(t0){const s=Math.floor((Date.now()-t0)/1000);
+    timer.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}},500);
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'){ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+    else if(e.key==='s'){ document.body.classList.toggle('presenter'); if(!t0)t0=Date.now(); timer.hidden=!document.body.classList.contains('presenter'); show(i); }
+    else if(e.key==='o'){ document.body.classList.toggle('overview'); }
+    else if(e.key==='?'){ const h=document.getElementById('help'); h.style.display = h.style.display==='flex'?'none':'flex'; }
+    else if(e.key==='Escape'){ document.getElementById('help').style.display='none'; document.body.classList.remove('overview'); }
+  });
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(document.body.classList.contains('overview')){ const s=e.target.closest('.slide'); if(s){show(slides.indexOf(s));document.body.classList.remove('overview');} }
+  });
+  show(i);
+
+  // ---------- figures (D3 v7; colors from tokens only) ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // Horizontal bar chart. rows: {k, v, a (accent), note}. opts: {max, fmt, title, desc}
+  function hbar(id, rows, opts){
+    const el = document.getElementById(id); if(!el) return;
+    function draw(){
+      const w = el.clientWidth, h = el.clientHeight; if(!w || !h) return;
+      el.innerHTML = '';
+      const ink=tok('--color-ink'), red=tok('--color-red'), sec=tok('--color-secondary'), gray=tok('--gray-1'), border=tok('--color-border');
+      const fs = Math.max(14, Math.min(26, w/42));
+      const m = {t:8, r: fs*5, b:8, l: Math.min(w*0.42, fs*(opts.labelChars||20)*0.55)};
+      const svg = d3.select(el).append('svg').attr('width',w).attr('height',h)
+        .attr('role','img').attr('aria-labelledby',id+'t '+id+'d');
+      svg.append('title').attr('id',id+'t').text(opts.title);
+      svg.append('desc').attr('id',id+'d').text(opts.desc);
+      const g = svg.append('g').attr('transform',`translate(${m.l},${m.t})`);
+      const cw = w-m.l-m.r, ch = Math.min(h-m.t-m.b, rows.length*fs*3.2);
+      g.attr('transform',`translate(${m.l},${m.t + (h-m.t-m.b-ch)/2})`);
+      const y = d3.scaleBand().domain(rows.map(d=>d.k)).range([0,ch]).padding(.3);
+      const x = d3.scaleLinear().domain([0,opts.max]).range([0,cw]);
+      g.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',ch).attr('stroke',border);
+      const bars = g.selectAll('rect').data(rows).join('rect')
+        .attr('x',0).attr('y',d=>y(d.k)).attr('height',y.bandwidth())
+        .attr('fill',d=>d.a?red:gray).attr('width', reduce?d=>x(d.v):0);
+      if(!reduce) bars.transition().duration(320).ease(d3.easeCubicOut).attr('width',d=>x(d.v));
+      g.selectAll('.v').data(rows).join('text').attr('class','v')
+        .attr('x',d=>x(d.v)+8).attr('y',d=>y(d.k)+y.bandwidth()/2).attr('dy','.35em')
+        .attr('font-family',"'JetBrains Mono',monospace").attr('font-size',fs)
+        .attr('fill',d=>d.a?red:ink).text(d=>opts.fmt(d.v));
+      g.selectAll('.k').data(rows).join('text').attr('class','k')
+        .attr('x',-12).attr('y',d=>y(d.k)+y.bandwidth()/2).attr('dy','.35em').attr('text-anchor','end')
+        .attr('font-family',"'Inter',sans-serif").attr('font-size',fs)
+        .attr('fill',d=>d.a?red:ink).text(d=>d.k);
+    }
+    draw(); new ResizeObserver(draw).observe(el);
+  }
+  const pct = v => v.toFixed(1)+'%';
+
+  hbar('c4', [
+    {k:'25 AI companies', v:95},
+    {k:'75 other companies, before', v:0},
+    {k:'75 other companies, now', v:300, a:1}
+  ], {max:300, fmt:v=>String(v), labelChars:27, title:'Practice cases before the final test',
+      desc:'AI companies 95; other companies 0 before, 300 now.'});
+
+  hbar('c5', [
+    {k:'My agent (unchanged)', v:77.2, a:1},
+    {k:'Copy last quarter forward', v:93.8}
+  ], {max:100, fmt:pct, labelChars:26, title:'Bonds found on the practice set',
+      desc:'Agent 77.2 percent, copy-forward 93.8 percent.'});
+
+  hbar('c6', [
+    {k:'Rows read, none kept as bonds', v:257, a:1},
+    {k:'Bonds read, but not these', v:214},
+    {k:"Rows read, most kept as 'other'", v:86, a:1},
+    {k:'Read a different report', v:42},
+    {k:'Nothing read', v:22}
+  ], {max:257, fmt:v=>String(v), labelChars:31, title:'Starting-record misses by cause',
+      desc:'Rows read none kept as bonds 257; bonds read but not these 214; most kept as other 86; different report 42; nothing read 22.'});
+
+  hbar('c8', [
+    {k:'Sep 2024', v:11, a:1}, {k:'Dec 2024', v:17, a:1}, {k:'Mar 2025', v:16, a:1}, {k:'Jun 2025', v:7, a:1}
+  ], {max:17, fmt:v=>v+' rows', labelChars:10, title:'Hertz car-financing notes held as bonds',
+      desc:'September 2024 11 rows, December 2024 17, March 2025 16, June 2025 7.'});
+
+</script>
+</body>
+</html>

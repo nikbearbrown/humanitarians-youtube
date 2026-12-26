@@ -6,7 +6,7 @@ Ep. 16 · `predictive-adaptive-optics` · **COMPLETE** · 2026-11-07
 
 | Cut | File | Spec |
 |---|---|---|
-| 16:9 master | `claude-for-astronomy_OmMali_06_11_2026.mp4` | 3840×2160 @ 24 · 160.82 s · 15.5 MB · −21.0 LUFS |
+| 16:9 master | `mp4/claude-for-astronomy_OmMali_06_11_2026.mp4` | 3840×2160 @ 24 · 160.82 s · 15.5 MB · −21.0 LUFS |
 | 9:16 master | `predictive-adaptive-optics-9x16.mp4` | 2160×3840 @ 24 · 160.82 s · 17.3 MB · −21.0 LUFS |
 
 Both carry all 14 beats at 3859 frames. 2:40.8, **19.2 s inside the 3:00 cap**.

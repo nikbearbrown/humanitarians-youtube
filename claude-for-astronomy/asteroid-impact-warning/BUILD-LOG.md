@@ -8,7 +8,7 @@ Ep. 08 · `asteroid-impact-warning` · toolkit `brutalist.art` · skill `ai-expl
 | Cut | File | Resolution | Duration | Size | Loudness |
 |---|---|---|---|---|---|
 | 16:9 master | `asteroid-impact-warning.mp4` | 3840×2160 @ 24 | 158.46 s (2:38.5) | 23.8 MB | −20.9 LUFS |
-| 9:16 master | `asteroid-impact-warning-9x16.mp4` | 2160×3840 @ 24 | 158.46 s (2:38.5) | 23.4 MB | −20.9 LUFS |
+| 9:16 master | `mp4/asteroid-impact-warning-9x16.mp4` | 2160×3840 @ 24 | 158.46 s (2:38.5) | 23.4 MB | −20.9 LUFS |
 | 9:16 in place | `short/asteroid-impact-warning-short.mp4` | 2160×3840 | 158.46 s | 23.4 MB | — |
 
 Both masters are **3803 frames** — `frames / 24 == duration` exactly — and both

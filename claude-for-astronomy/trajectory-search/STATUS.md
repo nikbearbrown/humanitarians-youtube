@@ -9,8 +9,8 @@ the reel folder. Per house rule, **nothing is published.**
 
 | file | spec | size |
 |---|---|---|
-| `claude-for-astronomy_OmMali_04_12_2026.mp4` | **3840×2160**, 24 fps, 3709 frames, 154.58 s | 17.0 MB |
-| `short/claude-for-astronomy_OmMali_04_12_2026.mp4` | **2160×3840**, 24 fps, 3709 frames, 154.58 s | 18.6 MB |
+| `mp4/claude-for-astronomy_OmMali_04_12_2026.mp4` | **3840×2160**, 24 fps, 3709 frames, 154.58 s | 17.0 MB |
+| `short/mp4/claude-for-astronomy_OmMali_04_12_2026.mp4` | **2160×3840**, 24 fps, 3709 frames, 154.58 s | 18.6 MB |
 
 Runtime **2:34.6**, well under the 3:00 ceiling. The master duration equals
 the summed narration exactly — the audio is the master clock.
@@ -22,7 +22,7 @@ lives in `short/`.
 The 9:16 is a real portrait build, not a crop: `scenes.py` restacks at
 2160×3840 and the Remotion beats use their `*916` compositions.
 
-`trajectory-search.mp4` and `short/trajectory-search-9x16.mp4` are the
+`mp4/trajectory-search.mp4` and `short/mp4/trajectory-search-9x16.mp4` are the
 pipeline's own outputs and will be overwritten by any recompile. The dated
 files are copies and are the deliverables.
 
