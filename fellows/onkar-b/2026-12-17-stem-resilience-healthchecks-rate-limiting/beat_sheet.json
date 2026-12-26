@@ -1,0 +1,621 @@
+{
+  "metadata": {
+    "slug": "claude-stem-running-not-ready",
+    "title": "Running Is Not Ready",
+    "topic": "STEM & AI Architecture",
+    "purpose": "STEM & AI Architecture, Week 16 — resilience engineering: the gap between a started process and a ready one, rate limiting as a pressure valve at the edge, graceful degradation around a failed dependency, and why putting that same dependency in your readiness probe turns a partial fault into a total outage.",
+    "skill": "ai-explainer",
+    "channel": "claude-stem",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows and practitioners running AI services under real load",
+    "playlist": "STEM & AI Architecture",
+    "source": "Week 16: Resilience Engineering — Healthchecks, Rate Limiting & Graceful Degradation — 5-scene script, supplied 2026-12-25.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. Docker, Kubernetes, nginx and Redis are named in narration and render as labelled panels, never their marks or chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "Overlap check run across all 30 built reels: healthchecks, readiness, rate limiting and graceful degradation are all new. The added beat resolves a CONTRADICTION INSIDE THE SCRIPT ITSELF — Scene 2 puts Redis in the readiness probe, Scene 4 degrades gracefully around Redis, and those two cannot both be true. The companion Gatekeeper reel this week ships exactly that bug.",
+    "authoring_note": "ThreeStageBand spark lines COUNTED at ≤18 chars; readyLine/failLine ≤40. Hesitant-writer replacement checked for article agreement (Week 15 shipped 'a artefact'). Pattern order: Ask, Writer, Compare, Band, Code, Band, Code, Ask, Outro.",
+    "tags": [
+      "resilience",
+      "healthchecks",
+      "readiness probe",
+      "liveness probe",
+      "rate limiting",
+      "graceful degradation",
+      "SRE",
+      "AI infrastructure",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-25T20:58:24",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 24,
+      "narration_text": "Hi, I am Onkar Bhujbal. A restaurant can have the lights on and the sign flipped to open while the ovens are still cold. The door works. The kitchen does not. Software does this constantly — and in A.I. services, where a container has to pull a few hundred megabytes of model weights into memory and connect to a vector store before it can answer anything, that gap between started and ready is where outages live.",
+      "new_visual_element": "Cold open — the open sign on a cold kitchen",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'checking what it can do…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — the process is up, the service is not"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: RUNNING IS NOT READY"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "STEM & AI Architecture",
+            "segment": "Running Is Not Ready",
+            "command": "My container started 4 seconds ago and the load balancer is already sending it traffic. Is that fine?",
+            "runningText": "checking what it can do…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "process: up",
+              "model weights loaded: 38% · vector store: connecting",
+              "RUNNING IS NOT READY."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-26T01:37:23.746426+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The 4-second / 38% figures are illustrative of a cold-start window, not a measurement.",
+      "actual_duration_s": 20.42,
+      "render_duration_s": 20.458333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "Resilience is mostly one habit: deciding in advance what your service should do when something it depends on stops working. Get that wrong in the wrong place and your safety check becomes the thing that takes you down.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'Health checks keep you up.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'keep' goes terracotta, deletes, retypes as 'take'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Health checks keep you up.\nIt depends what they check.",
+            "triggerWords": "keep",
+            "replacementWords": "take",
+            "seed": "running-not-ready-2026-12-25",
+            "fontSize": 88,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-26T01:38:42.285604+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are grammatical and true: 'Health checks keep you up.' and, corrected, 'Health checks take you up.' — reading as 'take you up [out of rotation]', which B05 demonstrates. No article precedes the swapped word, so the Week 15 'a artefact' failure cannot recur here.",
+      "actual_duration_s": 11.71,
+      "render_duration_s": 11.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — LIVENESS VS READINESS",
+      "lane": "remotion",
+      "estimated_duration_s": 26,
+      "narration_text": "Orchestrators use two probes and they ask genuinely different questions. Liveness asks: is this process alive, or has it wedged and needs killing? Readiness asks: should this instance receive traffic right now? During a cold start the model is still loading, so the answer is no, and the balancer skips it. One is about restarting you. The other is about routing to you — and confusing them turns a slow boot into a restart loop.",
+      "new_visual_element": "Two probes, two consequences",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: the liveness probe and what failing it costs"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'becomes a restart loop', the kill action highlights terracotta IN PLACE"
+          },
+          {
+            "at": 0.4,
+            "event": "note lands beneath: a slow boot that gets killed never finishes booting"
+          },
+          {
+            "at": 0.54,
+            "event": "right panel reveals the readiness probe"
+          },
+          {
+            "at": 0.74,
+            "event": "ink stamp lands: ROUTE, DO NOT KILL"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "Two probes. Two questions.",
+            "leftLabel": "LIVENESS",
+            "leftText": "GET /livez   -> is the process wedged?\n\nfail  ->  the container is KILLED\n          and restarted",
+            "leftHot": "fail  ->  the container is KILLED",
+            "hotNote": "point it at a slow model load and it never finishes booting",
+            "rightLabel": "READINESS",
+            "code": "GET /readyz  -> should I get traffic?\n\nfail  ->  removed from the pool\n          and left alone to finish\n\n# cold start: not ready, not dead.\n# the difference is everything.",
+            "stampText": "ROUTE, DO NOT KILL",
+            "stampBlocked": false,
+            "stampSub": "liveness restarts you; readiness only stops sending work"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-26T01:40:18.349900+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "The restart-loop consequence is the reel's addition. The script describes both probes but not what FAILING each one does, which is the only reason the distinction matters.",
+      "actual_duration_s": 20.76,
+      "render_duration_s": 20.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — RATE LIMITING AT THE EDGE",
+      "lane": "remotion",
+      "estimated_duration_s": 25,
+      "narration_text": "Next: inference is expensive, and one script in a loop can occupy every worker you have. A rate limit at the reverse proxy is a pressure valve — it caps requests per client and returns four twenty-nine at the edge, so the flood is refused by something cheap instead of absorbed by something costly. Worth knowing its limits, though: a per-address cap does nothing about one genuinely enormous request, and it treats everyone behind a shared address as one caller.",
+      "new_visual_element": "Where the flood is actually stopped",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the flood token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 THE FLOOD lights"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 THE EDGE lights — most of it stops here"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 THE MODEL lights, barely touched"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: refused by the cheap thing"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Ten per second.",
+            "payloadLabel": "a burst",
+            "readyLine": "refused by the cheap thing",
+            "stages": [
+              {
+                "index": "01",
+                "name": "THE FLOOD",
+                "detail": "one loop, 500 requests, no malice required"
+              },
+              {
+                "index": "02",
+                "name": "THE EDGE",
+                "detail": "nginx caps per client · HTTP 429"
+              },
+              {
+                "index": "03",
+                "name": "THE MODEL",
+                "detail": "sees only what the valve let through"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-26T01:41:41.472367+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The two limits named in the VO are the reel's addition: a per-IP cap is orthogonal to per-request cost, and NAT means many users can share one address. The script presents rate limiting without caveats.",
+      "actual_duration_s": 23.1,
+      "render_duration_s": 23.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — GRACEFUL DEGRADATION",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Third idea, and it is the one that separates a prototype from a service. When a secondary component fails — a cache, say — a resilient system does not return five hundred. It takes the slow path, serves a correct answer, records that it is running degraded, and keeps going. The user waits longer. The user is not shown an error. Those are extremely different outcomes for the same underlying fault.",
+      "new_visual_element": "The fallback the viewer writes",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the cache attempt reveals, wrapped"
+          },
+          {
+            "at": 0.55,
+            "event": "the fallback path lands"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: slower, not broken"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "degrade.py",
+            "code": "try:\n    hit = cache.get(key)\nexcept CacheUnavailable:\n    metrics.degraded.inc()\n    log.warning(\"cache down: slow path\")\n    hit = None            # keep going\n\nreturn hit or expensive_lookup(key)\n\n# the answer is still correct.\n# it just cost more to produce.",
+            "sparkLine": "Slower is not broken."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-26T01:42:35.978067+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 19.97,
+      "render_duration_s": 20.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 31,
+      "narration_text": "And now those ideas collide, because the script I wrote contradicts itself and I would rather say so than ship it. Scene two put Redis in the readiness probe. Scene four degrades around Redis and keeps serving. Pick one. If Redis is inside readiness, then the moment it blips every instance reports not-ready at once, the balancer removes all of them, and a fault you designed to survive becomes a total outage — caused by the health check. Readiness should test what this instance cannot work without. Anything you can degrade around belongs in a metric.",
+      "new_visual_element": "The probe that removed every instance",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "panel 01 REDIS BLIPS lights; the token enters"
+          },
+          {
+            "at": 0.42,
+            "event": "connector draws; on 'every instance reports not-ready', panel 02 takes the terracotta wash and ✕"
+          },
+          {
+            "at": 0.6,
+            "event": "the token STOPS — there is nothing left in the pool"
+          },
+          {
+            "at": 0.72,
+            "event": "panel 03 shows the outage the fallback was meant to prevent"
+          },
+          {
+            "at": 0.82,
+            "event": "mono line lands: probe only what you cannot survive"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "All at once.",
+            "payloadLabel": "one blip",
+            "failIndex": 1,
+            "failLine": "probe only what you cannot survive",
+            "readyLine": "refused by the cheap thing",
+            "stages": [
+              {
+                "index": "01",
+                "name": "REDIS BLIPS",
+                "detail": "a fault the code degrades around fine"
+              },
+              {
+                "index": "02",
+                "name": "READINESS FAILS",
+                "detail": "on every instance, simultaneously"
+              },
+              {
+                "index": "03",
+                "name": "POOL IS EMPTY",
+                "detail": "total outage, caused by the health check"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-26T01:44:02.502964+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. This resolves a contradiction internal to the supplied script: Scene 2 puts Redis inside the readiness probe; Scene 4 degrades gracefully around Redis. Both cannot hold. Dependency-checking readiness probes are a well-known correlated-failure amplifier — every replica fails the probe at the same instant, so a degradable fault empties the pool. The rule stated is the standard one: readiness tests what THIS instance cannot serve without; everything else is a metric.",
+      "actual_duration_s": 30.1,
+      "render_duration_s": 30.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 19,
+      "narration_text": "So check readiness, throttle at the edge, degrade gracefully — and keep the degradable dependencies out of the probe that decides whether you get traffic. Design for the day a dependency fails, then check that your health check agrees with that design.",
+      "new_visual_element": "The two endpoints the viewer separates",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the readiness endpoint reveals — hard dependencies only"
+          },
+          {
+            "at": 0.55,
+            "event": "the degraded status lands as a separate signal"
+          },
+          {
+            "at": 0.8,
+            "event": "the TASK line lands: design for the day a dependency fails"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "health.py",
+            "code": "@app.get(\"/readyz\")\ndef readyz():\n    model.loaded or abort(503)   # cannot serve\n    return \"ok\"                  # Redis NOT here\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"degraded\" if not\n            cache.alive() else \"ok\"}   # 200 either way\n\n# TASK: design for the day a dependency fails.",
+            "sparkLine": "Degraded is a status, not a 503."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-26T01:44:54.899942+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Splitting the gating probe from the human-readable status endpoint is the countermeasure B05 argues for: the orchestrator reads /readyz, engineers and dashboards read /health, and a degraded cache never empties the pool.",
+      "actual_duration_s": 13.61,
+      "render_duration_s": 13.625,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 21,
+      "narration_text": "Here is the prompt worth running against your own service. Ask a model which of your dependencies, if it went down for sixty seconds, would cause every single one of your instances to fail its health check at the same moment. Each one it finds is a partial failure you have wired up to become a full one.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "STEM & AI Architecture",
+            "segment": "Running Is Not Ready",
+            "command": "Here is my health check and my dependency list. Which dependency, if it went down for 60 seconds, would make every instance fail the probe at once — and could the service have kept serving without it?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-26T01:46:55.382276+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.98,
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-25T20:58:24"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 11,
+      "narration_text": "Running is not ready — and a health check that fails on something you could have survived is not a safety feature. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Running Is Not Ready",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · STEM & AI Architecture · Week 16",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-26T01:47:34.543150+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 9.17,
+      "render_duration_s": 9.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-25T20:58:24"
+      }
+    }
+  ]
+}
