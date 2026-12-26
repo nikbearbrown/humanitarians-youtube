@@ -1,7 +1,7 @@
 # The 1/N Surprise — Short (native 9:16, 2160×3840)
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Boopesh M. · Humanitarians AI Fellow · Brutalist team · AI voice (Kokoro `am_onyx`)
 

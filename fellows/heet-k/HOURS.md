@@ -20,12 +20,17 @@ weekly reports generated via Addams (Frictional Learning Journal).
 | 26 | 23–29 Nov | Built the physics-topic automation skill — input topic details, get a video (10) · created ~7 QC&I videos (8) — **skill and videos both professor-confirmed** · self-review (1) | 19.0 | 2.0 | **21.0** |
 | 27 | 30 Nov – 6 Dec | Created ~7 more videos **through** the automation skill, completing a 14-video batch (12) — **professor-confirmed** · uploaded them as Shorts to the channel (7) · self-review (1) | 20.0 | 2.0 | **22.0** |
 | 28 | 7–13 Dec | Spin & Angular Momentum videos created through the automation skill (9) · analysed and uploaded to the channel (6) · improved the automation skill — in progress (4) · self-review (1) | 20.0 | 2.0 | **22.0** |
-| **Total** | | | **292.0** | **33.0** | **325.0** |
+| 29 | 14–20 Dec | Spin & Angular Momentum Shorts #11–15 in 4K, completing Theme 2's 15 (7) · YouTube titles, descriptions and upload (2) · Theme 3 planned — Hydrogen, Atoms & Spectra (3) · `youtube-seo` run on 90 days of channel data — two recommendations and a tool defect filed (6) · self-review (1) | 19.0 | 2.0 | **21.0** |
+| 30 | 21–27 Dec | "Does Faster Water Mean Higher Pressure?" re-cut to a new sequence — logo hold, a plain-language "what you'll learn" beat, the phenomenon shown before the equation, a one-sentence recap (11) · new narration generated and loudness-matched to the original (4) · 4K rebuild, timing verification and write-up (3) · sent to the professor for review — **not yet verified by him** (1) · self-review (1) | 20.0 | 2.0 | **22.0** |
+| **Total** | | | **331.0** | **37.0** | **368.0** |
 
 Each week meets the 20-hour requirement at the stated split.
 
-Weeks 27 and 28 are each recorded before the week closed, from that week's
-report. Week 28 is self-reviewed only — no external confirmation is claimed.
+Weeks 27 to 30 are each recorded before the week closed, from that week's
+report. Weeks 28 and 29 are self-reviewed only — no external confirmation is
+claimed for either. Week 30's output was sent to the professor for review and
+**has not been verified by him**; it is also the only week here where nothing
+was published.
 
 Professor confirmations (intros Week 14; intro+outro and the explainer Week 15;
 final outro Week 16; the Brutalist-skill intro/outro Week 19; the catalogue

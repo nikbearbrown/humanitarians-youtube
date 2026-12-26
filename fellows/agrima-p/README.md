@@ -58,6 +58,10 @@ All videos: [Google Drive folder](https://drive.google.com/drive/folders/1evtv1v
 | 21–27 Nov | Weekly recap: jobs changing | Recap | [folder](./2026-11-27-weekly-recap-jobs-changing/) | [log](./2026-11-27-weekly-recap-jobs-changing/FRICTIONAL.md) |
 | 30 Nov – 4 Dec (backfill, made 16–17 Dec) | Should a Brand Say "Made With AI"? | Topic | [folder](./2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/) | [log](./2026-12-17-backfill-nov-30-dec-4-made-with-ai-label/FRICTIONAL.md) |
 | 30 Nov – 4 Dec (backfill, made 16–17 Dec) | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-17-backfill-nov-30-dec-4-weekly-recap/) | [log](./2026-12-17-backfill-nov-30-dec-4-weekly-recap/FRICTIONAL.md) |
+| 7 – 11 Dec (backfill, made 17–18 Dec) | AI Writes the First Draft. Someone Still Has to Sign It. | Topic | [folder](./2026-12-17-backfill-dec-7-11-ai-writes-first-draft/) | [log](./2026-12-17-backfill-dec-7-11-ai-writes-first-draft/FRICTIONAL.md) |
+| 7 – 11 Dec (backfill, made 17–18 Dec) | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-17-backfill-dec-7-11-weekly-recap/) | [log](./2026-12-17-backfill-dec-7-11-weekly-recap/FRICTIONAL.md) |
+| 21 – 25 Dec | AI and Human Voices: A Balanced Path for Nonprofit Storytelling | Topic | [folder](./2026-12-25-ai-human-voices-nonprofit/) | [log](./2026-12-25-ai-human-voices-nonprofit/FRICTIONAL.md) |
+| 21 – 25 Dec | Weekly recap: Weekly Work Recap | Recap | [folder](./2026-12-25-weekly-recap-dec-21-25/) | [log](./2026-12-25-weekly-recap-dec-21-25/FRICTIONAL.md) |
 
 ## Next steps
 

@@ -162,6 +162,14 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
   explainer on AI and developer productivity across three randomised trials:
   55.8% faster on a blank page, about 21% and not significant on a seeded task,
   and 19% *more* time on a mature repository. 12 beats · ~5:11.
+- [2026-12-23 — One Defect Behind Another](./2026-12-23-mycroft-weekly-one-defect-behind-another/) —
+  weekly work report on `mycroft` @ `5cbdda6`, **episode 18** and the third of
+  the recipe arc: the validator's real decision is what it refuses to remove,
+  because a row dropped at step 3 is invisible to step 4. 12 beats · ~4:17.
+- [2026-12-23 — The Coach Was A Person](./2026-12-23-the-coach-was-a-person/) —
+  explainer on managing spending: the intervention with randomised dollar-level
+  evidence behind it is a human coach holding people accountable, and the one
+  matching AI paper is a design with no results. 10 beats · ~4:06.
 - [2026-12-04 — Weekly presentation](./2026-12-04-weekly-presentation/) —
   report for 30 Nov – 4 Dec with the [slides](./2026-12-04-weekly-presentation/slides.html)
   presented to the project manager and team.
@@ -170,6 +178,9 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
   presented to the project manager and team.
 - [2026-12-16 — Weekly presentation](./2026-12-16-weekly-presentation/) —
   report for 9 – 16 Dec with the [slides](./2026-12-16-weekly-presentation/slides.html)
+  presented to the project manager and team.
+- [2026-12-23 — Weekly presentation](./2026-12-23-weekly-presentation/) —
+  report for 17 – 23 Dec with the [slides](./2026-12-23-weekly-presentation/slides.html)
   presented to the project manager and team.
 
 The two 2026-08-27 folders carry a `short/` subfolder: a derivative 1080×1920 cut
@@ -188,7 +199,7 @@ closes on "gate 2 cannot clear"; ep 2 resolves two rows of that list; ep 3's
 falsifiability beat lands back on ep 1's frozen corpus; ep 4 closes the ledger
 at six of six steps and finds the same ep-1 defect one level up (a gate with
 nothing to fail). Watch them in order:
-`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3` → `fc94c49`.
+`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3` → `fc94c49` → `5cbdda6`.
 
 **Dual-use note:** *The Gap You Can Actually Close* is a security topic handled
 defensively. It explains what the term names, reports published statistics, and

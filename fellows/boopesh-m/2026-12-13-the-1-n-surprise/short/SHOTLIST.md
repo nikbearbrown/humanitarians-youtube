@@ -1,7 +1,7 @@
 # SHOTLIST — The 1/N Surprise, Short (9:16, 2160×3840)
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Native portrait: its own beat sheet and scenes (`short/scenes.py`, frame 4.5 × 8 units), never a crop.
 Measured narration: B00 7.15 s, B20 11.23, B30 11.42, B40 9.84, B50 6.50, B90 4.49. Total 50.63 s.

@@ -37,3 +37,9 @@ day after the week ended. Boopesh to read, correct and add his own notes._
 - This report sat in an unmerged pull request (#605) from 13 to 17 Dec, so it was not on main, where the weekly
   check reads. Nik Bear Brown flagged it on 17 Dec. The backfill label was restored, as he asked, and the pull request
   was merged.
+
+## 2026-12-18 — date correction (New York time)
+
+- Earlier entries above say this report and the week 9 deck were written on 13 Dec. That was the UTC date. In New
+  York time they were written on Sat 12 Dec, 20:51–21:15 EST (commits 47d14e17 and 90910d05), on the last day of the
+  week. The report reached main only on Thu 17 Dec, so the backfill label stays. The report header was corrected.

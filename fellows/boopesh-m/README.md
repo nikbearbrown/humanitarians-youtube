@@ -6,15 +6,15 @@
 **Project:** Brutalist ([brutalist.art](https://github.com/nikbearbrown/brutalist.art)) — fellow videos made with the Brutalist toolkit
 **GitHub:** [@BoopeshMohanraj](https://github.com/BoopeshMohanraj)
 **Group:** Brutalist team
-**Last updated:** 2026-12-13
+**Last updated:** 2026-12-18
 
 ## Quick Review
 
 - [Renewal request](renewal-requests/2026-11-24-renewal-request.md).
 - [Weekly hours and evidence index](weekly-hours/README.md).
-- **Weekly reports:** [22–28 Nov (backfill)](2026-11-28-weekly-report-backfill/README.md) · [29 Nov – 5 Dec, week 8 (backfill, with slides)](2026-12-05-weekly-report-backfill/README.md) · [6–12 Dec, week 9 (backfill, with slides)](2026-12-12-weekly-report/README.md).
+- **Weekly reports:** [22–28 Nov (backfill)](2026-11-28-weekly-report-backfill/README.md) · [29 Nov – 5 Dec, week 8 (backfill, with slides)](2026-12-05-weekly-report-backfill/README.md) · [6–12 Dec, week 9 (backfill, with slides)](2026-12-12-weekly-report/README.md) · [13–19 Dec, week 10](2026-12-19-weekly-report/README.md).
 - **Videos:** [Google Drive folder](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing).
-- **Project Manager:** Sanjana R.
+- **Project Manager:** Tanmay (from Dec 2026; previously Sanjana R.)
 - **Review records:** [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) (Raman Effect and AI+1).
 - **Narration:** every video uses an AI voice (Kokoro `am_onyx`), approved by Boopesh on 2026-10-24 and
   re-approved on 2026-11-23. The voice is disclosed in each video's opening and credits.
@@ -43,8 +43,10 @@ Rendered MP4s are on Google Drive, not in GitHub.
 | Nov 22–28 (backfill, made Dec 7) | [2026-12-07-backfill-nov-22-28-getting-on-the-record/](2026-12-07-backfill-nov-22-28-getting-on-the-record/README.md) | Progress: the week of 22–28 Nov from the git history (2:08 + Short 0:44) |
 | Nov 29 – Dec 5 (backfill, made Dec 7) | [2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/](2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md) | STEM / AI in finance: market-regime detection with a hidden Markov model (2:16 + Short 0:46) |
 | Nov 29 – Dec 5 (backfill, made Dec 7) | [2026-12-07-backfill-nov-29-dec-5-slides-became-required/](2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md) | Progress: the week of 29 Nov – 5 Dec from the git history (2:07 + Short 0:43) |
-| Dec 6–12 (built 7–13 Dec) | [2026-12-13-the-1-n-surprise/](2026-12-13-the-1-n-surprise/README.md) | STEM / AI in finance: why a learned portfolio often loses to splitting the money equally (DeMiguel et al. 2009) (2:21 + Short 0:51) |
-| Dec 6–12 (built 7–13 Dec) | [2026-12-13-five-papers-one-lesson/](2026-12-13-five-papers-one-lesson/README.md) | Progress: a review of the AI-in-finance series, one result per paper (2:33 + Short 0:56) |
+| Dec 6–12 (built 7–12 Dec) | [2026-12-13-the-1-n-surprise/](2026-12-13-the-1-n-surprise/README.md) | STEM / AI in finance: why a learned portfolio often loses to splitting the money equally (DeMiguel et al. 2009) (2:21 + Short 0:51) |
+| Dec 6–12 (built 7–12 Dec) | [2026-12-13-five-papers-one-lesson/](2026-12-13-five-papers-one-lesson/README.md) | Progress: a review of the AI-in-finance series, one result per paper (2:33 + Short 0:56) |
+| Dec 13–19 (built 18 Dec) | [2026-12-19-can-ai-forecast-volatility/](2026-12-19-can-ai-forecast-volatility/README.md) | STEM / AI in finance: GARCH and a learned model forecasting volatility on a synthetic market (2:22 + Short 0:49) |
+| Dec 13–19 (built 18 Dec) | [2026-12-19-on-main-on-time/](2026-12-19-on-main-on-time/README.md) | Progress: getting every weekly report onto main (2:06 + Short 0:43) |
 | Weekly reports | [2026-11-28-weekly-report-backfill/](2026-11-28-weekly-report-backfill/README.md) · [2026-12-05-weekly-report-backfill/](2026-12-05-weekly-report-backfill/README.md) | Backfilled weekly reports for 22–28 Nov and 29 Nov – 5 Dec (week 8 slides included) |
 
 All ten folders were built and delivered in their weeks. Their commits are dated 2026-11-24, because

@@ -1,0 +1,31 @@
+687356c asset-gen: install CPU onnxruntime on macOS
+
+ asset-gen/tools/requirements.txt | 5 +++--
+ setup.md                         | 2 ++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+diff --git a/asset-gen/tools/requirements.txt b/asset-gen/tools/requirements.txt
+index 32ab11a..f7963cc 100644
+--- a/asset-gen/tools/requirements.txt
++++ b/asset-gen/tools/requirements.txt
+@@ -5,5 +5,6 @@ numpy
+ pillow
+ rembg
+ pymatting
+-onnxruntime-gpu
+-nvidia-cudnn-cu12==9.*
++onnxruntime-gpu; platform_system != "Darwin"
++nvidia-cudnn-cu12==9.*; platform_system != "Darwin"
++onnxruntime; platform_system == "Darwin"
+diff --git a/setup.md b/setup.md
+index 9f31afa..1ee0257 100644
+--- a/setup.md
++++ b/setup.md
+@@ -82,6 +82,8 @@ pip install -r asset-gen/tools/requirements.txt
+ pip install google-genai
+ ```
+ 
++On macOS the requirements file installs CPU `onnxruntime` (CoreML-capable) instead of the NVIDIA GPU packages `onnxruntime-gpu` and `nvidia-cudnn-cu12`.
++
+ In a published game repo, the same asset-generation requirements file lives at:
+ 
+ - `.claude/skills/asset-gen/tools/requirements.txt` for Claude Code

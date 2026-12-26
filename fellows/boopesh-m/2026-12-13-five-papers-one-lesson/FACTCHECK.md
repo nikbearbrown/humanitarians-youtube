@@ -1,7 +1,7 @@
 # FACTCHECK — Five Papers, One Lesson (Boopesh M.)
 
 - **Week covered:** 6–12 Dec 2026
-- **Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+- **Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Checked 2026-12-07; re-checked 2026-12-13 after the folder was renamed from
 `2026-12-07-five-papers-one-lesson/` (one on-screen note added in B20; one clause of B60 changed and re-voiced because it was no longer true

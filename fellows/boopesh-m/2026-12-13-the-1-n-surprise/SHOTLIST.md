@@ -1,7 +1,7 @@
 # SHOTLIST — The 1/N Surprise (16:9, 3840×2160)
 
 **Week covered:** 6–12 Dec 2026
-**Built:** started 7 Dec 2026 (code, script, narration), finished 13 Dec 2026 (renders), the day after the week ended
+**Built:** started 7 Dec 2026 (code, script, narration), finished 12 Dec 2026 (renders; Saturday evening, New York time, which is 13 Dec in UTC), within the week; merged to main on 17 Dec
 
 Typed work order. Every slot is generated (Remotion or Manim). There are no pantry or human media slots.
 Measured narration (16:9, Kokoro am_onyx, speed 1.0): B00 12.02 s, B10 10.22, B20 16.27, B30 15.94, B40 16.97,
