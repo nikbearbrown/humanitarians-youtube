@@ -4,7 +4,7 @@ _Drafted by Claude (Claude Code) on 2026-12-25 from facts Agrima gave in her bri
 
 ## Report type
 
-Regular weekly entry (not a backfill).
+Regular weekly entry.
 
 ## Dates the work covers
 
