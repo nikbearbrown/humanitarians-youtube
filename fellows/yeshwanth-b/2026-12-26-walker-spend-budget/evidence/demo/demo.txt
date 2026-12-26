@@ -1,0 +1,35 @@
+== refusal: 195 cents recorded, budget 200
+$ python3 asset_gen.py image --model gemini --prompt crate -o crate.png
+{"ok": false, "cost_cents": 0, "error": "Budget: this call costs 7¢; 195¢ of 200¢ spent, 5¢ left. Ask the user to raise ASSET_GEN_BUDGET_CENTS."}
+
+provider calls: 0
+$ python3 asset_gen.py ledger
+| Asset | Source | Tool or model | Provider | License | Credit line | Hand edits | Cost |
+|---|---|---|---|---|---|---|---|
+| ref.png | generated | unknown | unknown | UNKNOWN | Generated with unknown (unknown) | none recorded | $1.95 |
+
+Total spend: $1.95 across 1 paid call
+Budget: 200¢ · spent 195¢ · left 5¢
+
+== rig pauses halfway, then resumes, then resumes again
+$ python3 asset_gen.py rig --image ref.png -o knight.glb
+{"ok": false, "cost_cents": 30, "error": "paused. The submitted task is paid for; do not resubmit. Resume with: asset_gen.py resume -o knight.glb"}
+
+$ python3 asset_gen.py resume -o knight.glb
+{"ok": true, "cost_cents": 25, "path": "knight.glb"}
+
+$ python3 asset_gen.py resume -o knight.glb
+{"ok": true, "cost_cents": 0, "path": "knight.glb"}
+
+$ python3 asset_gen.py ledger
+| Asset | Source | Tool or model | Provider | License | Credit line | Hand edits | Cost |
+|---|---|---|---|---|---|---|---|
+| knight.glb | generated | tripo3d v3.1-20260211 + animate_rig biped | Tripo3D | UNKNOWN | Generated with tripo3d v3.1-20260211 + animate_rig biped (Tripo3D) | none recorded | 55¢ |
+
+Total spend: 55¢ across 2 paid calls
+Budget: 200¢ · spent 55¢ · left 145¢
+
+{"time": "2026-12-26T17:37:05+00:00", "command": "rig", "ok": false, "path": "knight.glb", "cost_cents": 30, "provider": "Tripo3D", "model": "tripo3d v3.1-20260211 + animate_rig biped", "refs": ["ref.png"], "params": {"quality": "default", "pbr": true, "face_limit": 30000}, "error": "paused. The submitted task is paid for; do not resubmit. Resume with: asset_gen.py resume -o knight.glb"}
+{"time": "2026-12-26T17:37:05+00:00", "command": "resume", "ok": true, "path": "knight.glb", "cost_cents": 25, "provider": "Tripo3D", "model": "tripo3d v3.1-20260211 + animate_rig biped", "refs": ["ref.png"], "params": {"quality": "default", "pbr": true, "face_limit": 30000}}
+{"time": "2026-12-26T17:37:05+00:00", "command": "resume", "ok": true, "path": "knight.glb", "cost_cents": 0, "provider": "Tripo3D", "model": "tripo3d v3.1-20260211 + animate_rig biped", "refs": ["ref.png"], "params": {"quality": "default", "pbr": true, "face_limit": 30000}}
+
