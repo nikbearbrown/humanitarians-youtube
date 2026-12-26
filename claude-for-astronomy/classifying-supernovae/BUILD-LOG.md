@@ -13,8 +13,8 @@ no API key was used or required at any step.
 
 | | 16:9 | 9:16 |
 |---|---|---|
-| `claude-for-astronomy_OmMali_25_09_2026.mp4` | 3840 × 2160 · 147.72 s · 3545 frames · 17.2 MB | — |
-| `classifying-supernovae-9x16.mp4` | — | 2160 × 3840 · 147.72 s · 3545 frames · 18.5 MB |
+| `mp4/claude-for-astronomy_OmMali_25_09_2026.mp4` | 3840 × 2160 · 147.72 s · 3545 frames · 17.2 MB | — |
+| `mp4/classifying-supernovae-9x16.mp4` | — | 2160 × 3840 · 147.72 s · 3545 frames · 18.5 MB |
 
 24 fps, h264 + AAC, −21.0 LUFS integrated, LRA 3.0 LU, both cuts sharing one
 audio mix. **2:27.7** — 32.3 s inside the 3:00 cap.

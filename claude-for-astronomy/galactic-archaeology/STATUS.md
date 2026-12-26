@@ -9,8 +9,8 @@ the reel folder. Per house rule, **nothing is published.**
 
 | file | spec | size |
 |---|---|---|
-| `claude-for-astronomy_OmMali_27_11_2026.mp4` | **3840×2160**, 24 fps, 3562 frames, 148.42 s | 17.9 MB |
-| `short/claude-for-astronomy_OmMali_27_11_2026.mp4` | **2160×3840**, 24 fps, 3562 frames, 148.42 s | 19.9 MB |
+| `mp4/claude-for-astronomy_OmMali_27_11_2026.mp4` | **3840×2160**, 24 fps, 3562 frames, 148.42 s | 17.9 MB |
+| `short/mp4/claude-for-astronomy_OmMali_27_11_2026.mp4` | **2160×3840**, 24 fps, 3562 frames, 148.42 s | 19.9 MB |
 
 Runtime **2:28.4**, well under the 3:00 ceiling. The master duration equals
 the summed narration exactly — the audio is the master clock.
@@ -22,7 +22,7 @@ the tag is `27_11_2026`. Both cuts carry the same filename; the 9:16 lives in
 The 9:16 is a real portrait build, not a crop: `scenes.py` restacks at
 2160×3840 and the Remotion beats use their `*916` compositions.
 
-`galactic-archaeology.mp4` and `short/galactic-archaeology-9x16.mp4` are the
+`mp4/galactic-archaeology.mp4` and `short/mp4/galactic-archaeology-9x16.mp4` are the
 pipeline's own outputs and will be overwritten by any recompile. The dated
 files are copies and are the deliverables.
 

@@ -13,8 +13,8 @@ no API key was used or required at any step.
 
 | | 16:9 | 9:16 |
 |---|---|---|
-| `claude-for-astronomy_OmMali_02_10_2026.mp4` | 3840 × 2160 · 148.97 s · 3575 frames · 15.4 MB | — |
-| `generative-spacecraft-design-9x16.mp4` | — | 2160 × 3840 · 148.97 s · 3575 frames · 16.2 MB |
+| `mp4/claude-for-astronomy_OmMali_02_10_2026.mp4` | 3840 × 2160 · 148.97 s · 3575 frames · 15.4 MB | — |
+| `mp4/generative-spacecraft-design-9x16.mp4` | — | 2160 × 3840 · 148.97 s · 3575 frames · 16.2 MB |
 
 24 fps, h264 + AAC, −20.9 LUFS integrated, both cuts sharing one audio mix.
 **2:29.0** — 31 s inside the 3:00 cap.

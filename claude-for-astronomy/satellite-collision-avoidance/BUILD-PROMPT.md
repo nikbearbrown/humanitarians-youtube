@@ -117,7 +117,7 @@ bash <scratch>/r15.sh port     # 2160x3840 -> _portrait/
 "$PY" -I "$ART/runtime/scripts/remotion_scenes.py" "$REEL" --now "<iso8601>"
 "$ART/art" final "$REEL"
 cd "$REEL" && "$PY" -I "$ART/runtime/qc/final_frame_check.py" . \
-    --mp4 claude-for-astronomy_OmMali_30_10_2026.mp4
+    --mp4 mp4/claude-for-astronomy_OmMali_30_10_2026.mp4
 ```
 
 **Render Remotion only via `remotion_scenes.py`, in the foreground.**

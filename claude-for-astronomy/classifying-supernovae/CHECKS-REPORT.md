@@ -94,8 +94,8 @@ illustrate their own concept as reel-local Manim. No composer wallpaper.
 
 **GATE V has to be pointed at the file you mean.** It picks
 `glob("*.mp4")[0]` when given only a reel folder, and
-`classifying-supernovae-9x16.mp4` sorts *before*
- `claude-for-astronomy_OmMali_25_09_2026.mp4` because `-` precedes `.`. Once the 9:16 copy
+`mp4/classifying-supernovae-9x16.mp4` sorts *before*
+ `mp4/claude-for-astronomy_OmMali_25_09_2026.mp4` because `-` precedes `.`. Once the 9:16 copy
 existed, every bare `final_frame_check.py <reel>` call silently re-checked the
 vertical file while reporting as though it were the landscape one. Both rows
 above come from explicit `--mp4` runs.

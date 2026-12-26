@@ -1,0 +1,69 @@
+Finding Why the Agent Misses Debt Outside AI Companies — AI Debt Tracker, week 11
+
+My AI agent reads companies' SEC filings and keeps a running record of every bond they owe. It does well on the 25 AI
+companies it was built on, and trails a simple baseline on the other 75. This week I found out why — and fixed
+nothing. Week 11 is the first week of a six-week extension, and it was spent building the practice data that was
+missing and sorting every failure by cause.
+
+A GAP IN THE PRACTICE DATA. Every fix so far was developed against practice data for the AI companies only; the other
+75 companies existed in the final test and nowhere else, by design since week 1. That meant there was no honest way
+to work on them — fixing against the test would have made the next test result meaningless. So I built 300 new
+practice cases for those 75 companies, drawn from earlier quarters (September 2024 to June 2025). No final-test
+quarter is used.
+
+THE RESULT. I ran version 2, exactly as frozen, on all 300. 300 of 300 ran, 0 crashes, 227.3 minutes. On the 249
+episodes graded bond by bond:
+
+  Copy last quarter's record forward    93.8%
+  Version 2 (the tracker)               77.2%
+
+Paired on the same episodes, the tracker is 16.6 points behind (95% interval −21.7 to −12.2). That interval sits
+entirely below zero, so behind is shown. It matches last week's test result on these same companies (−16.3), which is
+the reason to trust the new practice set as a stand-in.
+
+Precision is a different kind of answer. 92.3% against 92.4%, paired −0.1 with an interval of −2.0 to +1.8 — that
+one crosses zero, so no difference was shown in either direction. The two are level. The problem is bonds the
+tracker misses, not bonds it invents.
+
+WHY IT MISSES. 621 bonds the company already owed never reach the tracker's starting record. Sorted by what the
+reading actually did:
+
+  Rows read, none kept as bonds       257
+  Bonds read, but not these           214
+  Rows read, most kept as "other"      86
+  Read a different report              42
+  Nothing read                         22
+
+343 of those — the first and third rows — are cases where the tracker read the right rows and then filed them as the
+wrong kind. That is a coding fix, not a model problem.
+
+ONE WORKED CAUSE. 240 opening rows that name a coupon or notes and a due year were kept as "offering" (108),
+"facility" (79) or "other" (53). Devon's "5.25% due September 15, 2024" was saved as "other" with no due year. Those
+240 were found with a text pattern, so they are candidates — some may not be real misses, and I have not promised a
+recovery. Separately, Hertz's car-financing notes are held as bonds in all 4 of its practice quarters, not just the
+one case week 9 found. Those quarters have no bond-by-bond answer key, so the effect on the score is counted, not
+measured.
+
+ALSO THIS WEEK. A quarterly note on the AI companies' debt, written by code with every number read back by a check.
+A sturdier daily job: when another copy of Ollama is running on the machine without the project's model, it now
+starts its own on a second port, and still stops only what it started. It ran clean every morning from 21 December.
+
+WHAT I STILL DO NOT KNOW. How much these fixes will actually close the gap. What the other 214 misses are, where the
+tracker read bonds but not these ones. Whether leaving out Hertz's notes helps the score, since it cannot be measured
+on this data. And whether the daily records are right at all — their first grades arrive February to April 2027.
+Open defects: P74, P66, P67, P71. P75 is in next week's fixes.
+
+I set the week's plan and its checks and delegated parts of the work to Claude Code, reviewed everything it did,
+chose next week's three fixes and cleared the week's gate (2026-12-25). One more thing worth saying: my first
+sorting of those 621 misses put 579 of them under "nothing read". It was a bug in the sorting code, and I only caught
+it by opening one company and checking against the real ledger. Sorting failures is itself code, and it can be wrong.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #AIAgents #LocalLLM #Evaluation #Baselines #ErrorAnalysis #HumanitariansAI #Mycroft

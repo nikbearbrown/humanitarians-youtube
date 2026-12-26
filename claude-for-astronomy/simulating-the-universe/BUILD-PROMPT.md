@@ -149,7 +149,7 @@ a third of the width, so it fails on things landscape never notices.
 ```bash
 cd "$TOOLKIT"
 "$PY" runtime/scripts/remotion_scenes.py "$REEL"        # FOREGROUND (rule 5) — B00 B11 B12 B13 → media/
-"$PY" runtime/scripts/compile.py "$REEL" --height 2160  # → simulating-the-universe.mp4
+"$PY" runtime/scripts/compile.py "$REEL" --height 2160  # → mp4/simulating-the-universe.mp4
 "$PY" runtime/qc/final_frame_check.py "$REEL"           # GATE V
 ```
 
