@@ -1,0 +1,684 @@
+{
+  "metadata": {
+    "topic": "Computational Skepticism",
+    "register": "Teardown",
+    "audience": "Claude",
+    "brand": "claude",
+    "voice": "HumanitariansAI",
+    "folderLabel": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "fit": "crop",
+    "playlist": "Fellows Research",
+    "series": "Open-model architecture teardowns (weekly)",
+    "title": "GLM-5.4, Is the Second Loop Free?",
+    "slug": "glm-5-4",
+    "greeting": "Hej, Ritik",
+    "greeting_note": "hello lexicon: Swedish 'Hej' (rotating off Zulu 'Sawubona' from 2026-12-14-muse-glimmer-1-5). Persona is the presenter named in B01 (Ritik); channel is @HumanitariansAI. Wagwan is Bear's alone and never applies here.",
+    "color_semantics": "Claude fidelity skin throughout. Terracotta marks exactly one thing per beat: the window row (B02), the GLM-5.4 bar (B03), the second-pass bar (B04), the cache row (B05), the window-cache bar (B06), the GPQA loop bar (B07), the missing-details row (B08), the verdict's key line. Everything else is warm ink on cream.",
+    "note": "Toolkit-only: every beat uses an existing pattern with a registered 916 twin (ClaudeComposerAsk, ReelExecSummary, ReelFramework, BlipLadder, ClaudeVerdictArtifact, ClaudeTitleOutro), so it builds with no new scene code. PROOF structure: B01's roadmap is the series' reusable three-step audit (read the config · compute the cost · check the claim) and every body beat's spark line names the step it applies. A loop has three bills (weights, compute, cache): B03 and B04 count the first two, B05 asks the viewer to predict the third and B06 settles it in bytes and against serving code. Every number on screen carries its source in the same frame; computed figures are labelled as computed. 9:16 twin is emitted mechanically from the same beat list.",
+    "tags": [
+      "GLM-5.4",
+      "Z.ai",
+      "loop transformer",
+      "weight sharing",
+      "KV cache",
+      "sliding window",
+      "sparse attention",
+      "mixture of experts",
+      "Humanitarians AI"
+    ],
+    "sources": [
+      {
+        "label": "GLM-5.4 model card (Dec 1, 2026) — first Loop Transformer, “comparable to 2T-3T parameter models”, architecture figure",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "label": "GLM-5.4 config.json — loop_prelude_layers, loop_layers, loop_cycles, loop_coda_layers, loop_swa_window",
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json"
+      },
+      {
+        "label": "GLM-5.4-FP8 weight files — 142 safetensors shards (headers read for the parameter count)",
+        "url": "https://huggingface.co/zai-org/GLM-5.4-FP8/tree/main"
+      },
+      {
+        "label": "GLM-5.3 — 753,329,940,480 parameters per the Hub's safetensors metadata",
+        "url": "https://huggingface.co/zai-org/GLM-5.3"
+      },
+      {
+        "label": "Z.ai docs, GLM-5.4 — hybrid KV cache, 30B with/without-loop test, win-rate chart",
+        "url": "https://docs.z.ai/guides/llm/glm-5.4"
+      },
+      {
+        "label": "TokenSpeed glm_loop.py — second pass reads pass 1's cache and top-k, plus its own 128-token window",
+        "url": "https://github.com/lightseekorg/tokenspeed/blob/main/python/tokenspeed/runtime/models/glm_loop.py"
+      },
+      {
+        "label": "SGLang cookbook, GLM-5.4 — 106 layer slots, ~42B / ~56B active parameters",
+        "url": "https://github.com/sgl-project/sglang/blob/main/docs/cookbook/autoregressive/GLM/GLM-5.4.mdx"
+      },
+      {
+        "label": "Kimi K3.1 Pro model card — total parameters",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      },
+      {
+        "label": "DeepSeek-V4.1-Flash model card — 552B backbone + 196B Engram memory",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+      }
+    ],
+    "companion_reel": "glm-5-4-916",
+    "build": {
+      "at": "2026-12-26T21:52:14",
+      "cut": "master",
+      "filled": 12,
+      "of": 12,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration": "GLM five point four stores seventy-eight layers, but runs a hundred and six for every token. Z.ai says the extra pass costs one small window of cache. So is the second loop free?",
+      "narration_text": "GLM-5.4 stores 78 layers and runs 106 per token. Is the second loop free? (1) Read config.json, (2) compute weights, compute and cache, (3) check each claim — and say what would break it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hej, Ritik",
+            "topic": "Computational Skepticism",
+            "segment": "Loop transformer",
+            "command": "GLM-5.4 stores 78 layers and runs 106 per token. Is the second loop free? (1) Read config.json, (2) compute weights, compute and cache, (3) check each claim — and say what would break it.",
+            "runningText": "reading config.json · huggingface.co/zai-org/GLM-5.4…",
+            "placeholder": "Type / for skills",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "WEIGHTS  +12,290 parameters over GLM-5.3's text model",
+              "COMPUTE  40.3B → 54.5B weights used per token (computed)",
+              "CACHE    +4.1 MB for the second pass, not +33.8 GB (computed)"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 11.9,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 11.63,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "SUMMARY",
+      "narration": "Free, or just cheaper? Don't take either one on faith. Run three checks that work on any open model. Read the config. Compute the cost. Check each claim against its evidence, and what would break it.",
+      "narration_text": "Free, or just cheaper? Don't take either one on faith. Run three checks that work on any open model. Read the config. Compute the cost. Check each claim against its evidence, and what would break it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelExecSummary",
+          "props": {
+            "spark": "Three checks, any open model.",
+            "eyebrow": "HUMANITARIANS AI · OPEN-MODEL TEARDOWNS",
+            "title": "GLM-5.4, Is the Second Loop Free?",
+            "presenter": "with Ritik",
+            "thesis": [
+              "Z.ai's first loop transformer runs 28 of its 78 layers twice on every token —",
+              "audited with three checks you can reuse on any open model."
+            ],
+            "roadmap": [
+              {
+                "label": "Read the config",
+                "body": "What is stored, and what each token runs — straight from config.json."
+              },
+              {
+                "label": "Compute the cost",
+                "body": "A loop has three bills: weights, compute and cache. Count each one."
+              },
+              {
+                "label": "Check the claim",
+                "body": "Put each claim beside its evidence. Then ask what would break it."
+              }
+            ],
+            "source": "HF model card zai-org/GLM-5.4 (Dec 1, 2026) · config.json (HF zai-org/GLM-5.4)",
+            "durationS": 10.24
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 12.6,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 10.24,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "MECHANISM",
+      "narration": "Step one: read the config, the file every open model ships. Count the layers. First, a prelude: twenty-six layers, run once. Then the loop: twenty-eight layers, run twice. Then a coda: twenty-four more, once. Seventy-eight stored, a hundred and six run. One more setting: the second pass gets a window of a hundred twenty-eight tokens.",
+      "narration_text": "Step one: read the config, the file every open model ships. Count the layers. First, a prelude: twenty-six layers, run once. Then the loop: twenty-eight layers, run twice. Then a coda: twenty-four more, once. Seventy-eight stored, a hundred and six run. One more setting: the second pass gets a window of a hundred twenty-eight tokens.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 1 · Read the config.",
+            "heading": "78 layers stored, 106 run",
+            "moves": [
+              {
+                "label": "PRELUDE",
+                "detail": "26 layers, run once.",
+                "receipt": "loop_prelude"
+              },
+              {
+                "label": "LOOP",
+                "detail": "28 layers with shared weights, run twice: 56 layer visits.",
+                "receipt": "loop_cycles 2"
+              },
+              {
+                "label": "CODA",
+                "detail": "24 layers, run once. 26 + 56 + 24 = 106 visits per token.",
+                "receipt": "loop_coda"
+              },
+              {
+                "label": "WINDOW",
+                "detail": "The second pass keeps its own cache for the last 128 tokens only.",
+                "receipt": "loop_swa"
+              }
+            ],
+            "accentIndex": 3,
+            "keepNote": "A loop has three bills: weights, compute and cache.",
+            "source": "config.json (HF zai-org/GLM-5.4): loop_prelude_layers 26 · loop_layers 28 · loop_cycles 2 · loop_coda_layers 24 · loop_swa_window 128",
+            "durationS": 17.15
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18.9,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 17.15,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "WORKED-EXAMPLE",
+      "narration": "Step two: compute the cost. Add up every tensor in the weight files. GLM five point three: seven hundred fifty-three point three billion. Five point four's text model matches it exactly, plus twelve thousand two hundred ninety: two small gates, one per pass. Twenty-eight separate layers would have added two hundred seventy-six billion.",
+      "narration_text": "Step two: compute the cost. Add up every tensor in the weight files. GLM five point three: seven hundred fifty-three point three billion. Five point four's text model matches it exactly, plus twelve thousand two hundred ninety: two small gates, one per pass. Twenty-eight separate layers would have added two hundred seventy-six billion.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 2 · Compute the cost.",
+            "heading": "Weights: the loop adds 12,290 parameters",
+            "bars": [
+              {
+                "label": "GLM-5.3",
+                "sub": "753,329,940,480 parameters",
+                "value": 753.33
+              },
+              {
+                "label": "GLM-5.4, text",
+                "sub": "the same count + 2 gates of 6,145 parameters",
+                "value": 753.33,
+                "accent": true
+              },
+              {
+                "label": "If 28 layers were added",
+                "sub": "28 × 9.87B = 276.4B more (computed)",
+                "value": 1029.7
+              }
+            ],
+            "refValue": 753.33,
+            "floor": 0,
+            "ceil": 1100,
+            "axisNote": "B parameters",
+            "exception": "On weights, the loop is nearly free. GLM-5.4 also adds a 0.66B vision encoder, outside the loop.",
+            "source": "Computed from the 142 GLM-5.4-FP8 safetensors headers · Hub metadata for GLM-5.3",
+            "durationS": 18.22
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18.3,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 18.22,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "WORKED-EXAMPLE",
+      "narration": "Next, compute. Count the weights one token runs through: attention, nine experts per layer, and the output head. One pass: forty point three billion. Run the loop again: fifty-four point five. That's thirty-five percent more work on every token. SGLang's guide says about fifty-six.",
+      "narration_text": "Next, compute. Count the weights one token runs through: attention, nine experts per layer, and the output head. One pass: forty point three billion. Run the loop again: fifty-four point five. That's thirty-five percent more work on every token. SGLang's guide says about fifty-six.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 2 · Compute the cost.",
+            "heading": "Compute: 28 layers run twice",
+            "bars": [
+              {
+                "label": "One pass, 78 layers",
+                "sub": "attention + 8 of 256 experts + shared + head = 40.30B",
+                "value": 40.3
+              },
+              {
+                "label": "+ the loop again",
+                "sub": "28 × 0.506B = 14.18B → 54.48B, 1.35×",
+                "value": 54.48,
+                "accent": true
+              },
+              {
+                "label": "SGLang's count",
+                "sub": "“~42B” active, “~56B” counting the loop twice",
+                "value": 56.0
+              }
+            ],
+            "refValue": 40.3,
+            "floor": 0,
+            "ceil": 65,
+            "axisNote": "B weights per token",
+            "exception": "35% more work per token (computed). On compute, the loop is not free.",
+            "source": "Computed from the safetensors headers · config: num_experts_per_tok 8 · SGLang cookbook, GLM-5.4",
+            "durationS": 15.79
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 15.3,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 15.79,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FRICTION",
+      "narration": "The third bill is cache: the notes a model keeps on every token it reads. Weights were nearly free. Compute cost thirty-five percent more. And cache? The last loop model we opened kept a full set per pass. Guess first: at a million tokens, what does GLM's second pass add?",
+      "narration_text": "The third bill is cache: the notes a model keeps on every token it reads. Weights were nearly free. Compute cost thirty-five percent more. And cache? The last loop model we opened kept a full set per pass. Guess first: at a million tokens, what does GLM's second pass add?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 2 · The third bill.",
+            "heading": "Weights, compute — and the cache?",
+            "moves": [
+              {
+                "label": "WEIGHTS",
+                "detail": "+12,290 parameters. Nearly free.",
+                "receipt": "computed"
+              },
+              {
+                "label": "COMPUTE",
+                "detail": "40.3B → 54.5B weights per token: 35% more.",
+                "receipt": "computed"
+              },
+              {
+                "label": "CACHE",
+                "detail": "SenseNova-Loop-9B kept a full cache for every pass. GLM-5.4?",
+                "receipt": "week 14"
+              }
+            ],
+            "accentIndex": 2,
+            "keepNote": "Guess first: at 1M tokens, what does the second pass add?",
+            "source": "weight-file headers · SenseNova-Loop-9B teardown (week of 2026-11-30)",
+            "durationS": 15.08
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 17.3,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 15.08,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "CLAIM-CHECK",
+      "narration": "Step three: check it, in bytes. At a million tokens, in sixteen-bit, seventy-eight layers of cache take ninety-four gigabytes. A second full set for the loop would make it a hundred twenty-eight. But GLM's second pass reads the first pass's cache, and stores only its own last hundred twenty-eight tokens: about four megabytes. The serving code agrees.",
+      "narration_text": "Step three: check it, in bytes. At a million tokens, in sixteen-bit, seventy-eight layers of cache take ninety-four gigabytes. A second full set for the loop would make it a hundred twenty-eight. But GLM's second pass reads the first pass's cache, and stores only its own last hundred twenty-eight tokens: about four megabytes. The serving code agrees.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 3 · Check the claim.",
+            "heading": "Cache at 1,048,576 tokens",
+            "bars": [
+              {
+                "label": "One pass, 78 layers",
+                "sub": "78 × 576 numbers × 2 bytes = 89,856 bytes a token",
+                "value": 94.22
+              },
+              {
+                "label": "If pass 2 kept its own",
+                "sub": "+ 28 layers × 1,152 bytes a token = +33.8 GB",
+                "value": 128.04
+              },
+              {
+                "label": "GLM-5.4, both passes",
+                "sub": "+ 28 layers × 1,152 bytes × 128 tokens = +4.1 MB",
+                "value": 94.22,
+                "accent": true
+              }
+            ],
+            "refValue": 94.22,
+            "floor": 0,
+            "ceil": 140,
+            "axisNote": "GB, 16-bit (computed)",
+            "exception": "Serving code agrees: pass 2 reuses pass 1's cache and its picks, plus a 128-token window.",
+            "source": "config.json (HF zai-org/GLM-5.4): kv_lora_rank 512 + qk_rope_head_dim 64 · TokenSpeed glm_loop.py · index keys excluded (same either way)",
+            "durationS": 18.43
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 19.6,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 18.43,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "EDGE-CASE",
+      "narration": "Next: does looping make it smarter? Z.ai's cleanest test is a smaller model, thirty billion, trained with and without the loop. On science questions: forty-seven point six, up to fifty-six point three. On competition math: nineteen point two, up to thirty point four. All five tests rise. There's no such test at full size.",
+      "narration_text": "Next: does looping make it smarter? Z.ai's cleanest test is a smaller model, thirty billion, trained with and without the loop. On science questions: forty-seven point six, up to fifty-six point three. On competition math: nineteen point two, up to thirty point four. All five tests rise. There's no such test at full size.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 3 · Claim beside evidence.",
+            "heading": "Does looping help? A 30B test",
+            "bars": [
+              {
+                "label": "GPQA, no loop",
+                "sub": "science questions · 47.58",
+                "value": 47.58
+              },
+              {
+                "label": "GPQA, with loop",
+                "sub": "56.26 · +8.7 points",
+                "value": 56.26,
+                "accent": true
+              },
+              {
+                "label": "AIME25, no loop",
+                "sub": "competition math · 19.17",
+                "value": 19.17
+              },
+              {
+                "label": "AIME25, with loop",
+                "sub": "30.42 · +11.3 points",
+                "value": 30.42
+              }
+            ],
+            "refValue": 47.58,
+            "floor": 0,
+            "ceil": 65,
+            "axisNote": "score, %",
+            "exception": "All five tests rise, by 3.3 to 11.3 points — at 30B. Z.ai's page shows no such test at full size.",
+            "source": "docs.z.ai/guides/llm/glm-5.4 — “iso-parameter” table: same parameters, ~10% more training compute",
+            "durationS": 17.71
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18.9,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 17.71,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "FALSIFIABILITY",
+      "narration": "Last, the big claim: comparable to models with two to three trillion parameters. The only evidence given is one win-rate chart. Against Kimi K3.1 Pro, at two point eight trillion, GLM wins more than it loses. Against DeepSeek's V4.1 Flash, about its own size, it's nearly even. And the chart names no tasks and no judge.",
+      "narration_text": "Last, the big claim: comparable to models with two to three trillion parameters. The only evidence given is one win-rate chart. Against Kimi K3.1 Pro, at two point eight trillion, GLM wins more than it loses. Against DeepSeek's V4.1 Flash, about its own size, it's nearly even. And the chart names no tasks and no judge.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 3 · Claim beside evidence.",
+            "heading": "“Comparable to 2T-3T parameter models”?",
+            "moves": [
+              {
+                "label": "EVIDENCE",
+                "detail": "One win-rate chart: GLM-5.4 against three models.",
+                "receipt": "docs.z.ai"
+              },
+              {
+                "label": "KIMI",
+                "detail": "vs Kimi K3.1 Pro (2.8T): wins 41.8%, ties 26.9%, loses 31.3%.",
+                "receipt": "chart"
+              },
+              {
+                "label": "DEEPSEEK",
+                "detail": "vs V4.1-Flash (552B + 196B memory): wins 36.6%, loses 33.2%.",
+                "receipt": "chart"
+              },
+              {
+                "label": "MISSING",
+                "detail": "No task list, no judge, no sample size on the chart.",
+                "receipt": "chart"
+              }
+            ],
+            "accentIndex": 3,
+            "keepNote": "It beats a 2.8T model — and nearly ties one its own size.",
+            "source": "docs.z.ai/guides/llm/glm-5.4 — “GLM-5.4 Win Rate” · Kimi K3.1 Pro card · DeepSeek-V4.1-Flash card",
+            "durationS": 18.58
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 19.9,
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 18.58,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "VERDICT",
+      "narration": "The verdict. Weights: twelve thousand parameters, verified. Compute: thirty-five percent more, computed. Cache: about four megabytes, and the serving code agrees. The gains, and the two to three trillion claim: lab-only. So the second loop is cheap. It isn't free.",
+      "narration_text": "The verdict. Weights: twelve thousand parameters, verified. Compute: thirty-five percent more, computed. Cache: about four megabytes, and the serving code agrees. The gains, and the two to three trillion claim: lab-only. So the second loop is cheap. It isn't free.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict — GLM-5.4",
+            "artifactHeading": "Is the second loop free?",
+            "artifactLines": [
+              "VERIFIED — weights: +12,290 parameters on GLM-5.3's exact text count.",
+              "COMPUTED — compute: 40.3B → 54.5B weights per token, 35% more.",
+              "CONSISTENT — cache: +4.1 MB at 1M tokens, not +33.8 GB; serving code agrees.",
+              "LAB-ONLY — gains shown at 30B; “2T-3T” rests on one win-rate chart."
+            ],
+            "sourceNote": "weight-file headers · config.json (HF zai-org/GLM-5.4) · TokenSpeed glm_loop.py · docs.z.ai/guides/llm/glm-5.4"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 13.9,
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 13.82,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "HANDOFF",
+      "narration": "Your turn. Paste this. It counts the three bills for any loop model. Good: an extra pass keeps only a small window. Flag: a full cache for every pass, so the loop saves weights, and nothing else.",
+      "narration_text": "Pick a model that loops its layers. From its config.json and modeling code, work out: (1) layers stored vs layers run per token, (2) weights used per token, (3) cache each extra pass keeps at 8K and 1M tokens. Which of the three bills does the loop save? Quote the config field or line of code behind each answer.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Computational Skepticism",
+            "segment": "Count The Three Bills",
+            "command": "Pick a model that loops its layers. From its config.json and modeling code, work out: (1) layers stored vs layers run per token, (2) weights used per token, (3) cache each extra pass keeps at 8K and 1M tokens. Which of the three bills does the loop save? Quote the config field or line of code behind each answer.",
+            "runningText": "your move…",
+            "placeholder": "Type / for skills",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "GOOD   an extra pass reuses the cache, or keeps a small window",
+              "FLAG   a full cache per pass → the loop saves weights only"
+            ]
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 12.9,
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 10.99,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "OUTRO",
+      "narration": "Seventy-eight layers stored, a hundred and six run. Cheap, not free.",
+      "narration_text": "GLM-5.4, Is the Second Loop Free? Count the Cache.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "GLM-5.4, Is the Second Loop Free? Count the Cache.",
+            "handle": "@HumanitariansAI",
+            "subline": "Computational Skepticism"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 4.3,
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 4.48,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-26T21:52:14"
+      }
+    }
+  ]
+}
