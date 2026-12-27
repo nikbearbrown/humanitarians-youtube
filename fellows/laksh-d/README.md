@@ -2,16 +2,21 @@
 
 **Agreement end date (per Fellows roster):** February 28, 2027
 
-- **Role:** Software Engineer
-- **Project:** Predictive Autoscaling with Reinforcement Learning
-- **Group:** RL Environment
-- **Project Managers:** Dhruv P. and Dev S.
-- **GitHub:** [@lakshdhamija](https://github.com/lakshdhamija)
-- **Repository:** [rl-autoscaler](https://github.com/lakshdhamija/rl-autoscaler)
+**Role:** Software Engineer  
+**GitHub:** [@lakshdhamija](https://github.com/lakshdhamija)  
+**Individual project:** [AI Taxi Driver](https://github.com/lakshdhamija/rl-taxi-driver), from 21 Dec 2026. Before that: [Predictive Autoscaling with Reinforcement Learning](https://github.com/lakshdhamija/rl-autoscaler)  
+**Group project:** [RL environments and Iacon Autonomics](../project-managers/README.md#program-roster)  
+**Project managers:** [Dhruv P. and Dev S.](../project-managers/README.md#program-roster)
+
 - **Agreement period:** 28 Oct to 30 Nov 2026; renewed for 1 Dec 2026 to 28 Feb 2027
 - **Drive:** [project videos folder](https://drive.google.com/drive/folders/1IqLdBcMUEMXJP-JBYhMP7OVyV81zTXX3?usp=drive_link)
+- **Hours:** [HOURS.md](HOURS.md)
 
-## Research question
+## Research question: AI Taxi Driver
+
+Can a reinforcement learning (RL) agent that decides where to wait earn more per hour than real New York City taxi drivers, on days it never trained on? The plan is in the [project README](https://github.com/lakshdhamija/rl-taxi-driver#readme).
+
+## Research question: Predictive Autoscaling
 
 Can a reinforcement learning (RL) policy scale servers up before traffic spikes arrive, and miss fewer latency targets than threshold autoscaling at equal or lower cost?
 
@@ -28,6 +33,7 @@ Threshold autoscalers, such as the Kubernetes Horizontal Pod Autoscaler, react t
 | 30 Nov – 6 Dec | Presentation to the RL group; servers from measured boot delays and request costs; tests that cannot leak (training-day selection, validation group, locked test); Huawei Cloud 2025 | On validation, the agent beats HPA on Huawei 2023 (10 to 13% fewer late requests at the same cost); not yet on Azure or Huawei 2025 | [Week 5 update](2026-12-06-real-servers-honest-tests/README.md) · [slides](2026-12-03-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/c1b4565) | [Frictional](2026-12-06-real-servers-honest-tests/FRICTIONAL.md) |
 | 7–13 Dec | Presentation to the RL group; stricter scoring (each app against HPA at 76 targets, at the same cost); 13 versions of the agent: PPO, DQN, RecurrentPPO, tuned settings, training data and extra inputs, 189 runs | No version beats HPA on Azure or Huawei 2025. On Huawei 2023, plain PPO has 2 to 9% fewer late requests at the same cost; the earlier 10 to 13% came from a looser scoring. The agent wins only where traffic repeats each day | [Week 6 update](2026-12-13-what-we-tried/README.md) · [slides](2026-12-10-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/aea2690) | [Frictional](2026-12-13-what-we-tried/FRICTIONAL.md) |
 | 14–20 Dec | Presentation to the RL group; a copy of each agent fine-tuned for each validation app on that app's earlier days (405 copies), and a check that trains the agents longer instead | Fine-tuned copies beat HPA on Huawei 2023 at every boot delay (11 to 16% fewer late requests at the same cost); Azure comes within 1 to 4% of HPA and Huawei 2025 within 3 to 14%, both still behind. The check barely moves, so the gain comes from each app's own data | [Week 7 update](2026-12-20-a-copy-for-each-app/README.md) · [slides](2026-12-17-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-autoscaler/commit/1cc0a23) | [Frictional](2026-12-20-a-copy-for-each-app/FRICTIONAL.md) |
+| 21–27 Dec | Presentation to the RL group; new project, AI Taxi Driver: data sources, project plan, first look at the 2013 trips | 173 million trips in 2013. 19:00 has about 6 times the trips of 5:00, and the busiest pickup spots move from Midtown and uptown on a weekday morning to downtown on Saturday night. No simulator or agent yet | [Week 8 update](2026-12-27-can-an-ai-drive-a-taxi/README.md) · [slides](2026-12-24-weekly-presentation/slides.html) · [code](https://github.com/lakshdhamija/rl-taxi-driver/commit/6f0cbc1) | [Frictional](2026-12-27-can-an-ai-drive-a-taxi/FRICTIONAL.md) |
 
 ## Topic explainers
 
@@ -42,6 +48,7 @@ Narration voice: Kokoro `af_bella`, kept for the whole series.
 | 30 Nov – 6 Dec | Look at the test set only once | [Explainer](2026-12-06-test-set-once/README.md) | [Frictional](2026-12-06-test-set-once/FRICTIONAL.md) |
 | 7–13 Dec | Compare at the same cost | [Explainer](2026-12-13-compare-at-the-same-cost/README.md) | [Frictional](2026-12-13-compare-at-the-same-cost/FRICTIONAL.md) |
 | 14–20 Dec | What fine-tuning is | [Explainer](2026-12-20-what-fine-tuning-is/README.md) | [Frictional](2026-12-20-what-fine-tuning-is/FRICTIONAL.md) |
+| 21–27 Dec | Building a city for an AI taxi driver | [Explainer](2026-12-27-building-the-city/README.md) | [Frictional](2026-12-27-building-the-city/FRICTIONAL.md) |
 
 ## Next steps
 
@@ -52,7 +59,9 @@ Narration voice: Kokoro `af_bella`, kept for the whole series.
 - Week of 30 Nov: servers from measured boot delays and request costs; apps picked on training days only, a validation group and locked test sets; Huawei Cloud 2025 (done).
 - Week of 7 Dec: stricter scoring; 13 versions of the agent compared (done).
 - Week of 14 Dec: fine-tune a copy of the agent for each app on its earlier days, with a longer-training check (done).
-- Then: report and `SKILL.md`; the next environment, to be agreed with the PMs.
+- Week of 21 Dec: AI Taxi Driver, data sources, plan and a first look at the trips (done).
+- Week of 28 Dec: one month of the 2013 trips in detail.
+- Still to do for the autoscaler: report and `SKILL.md`.
 
 ## Hours
 
