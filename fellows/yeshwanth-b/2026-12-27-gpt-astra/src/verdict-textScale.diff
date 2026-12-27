@@ -1,0 +1,38 @@
+diff --git a/runtime/remotion/src/scenes/ClaudeVerdictArtifact.tsx b/runtime/remotion/src/scenes/ClaudeVerdictArtifact.tsx
+index 85f294a0..69d7c419 100644
+--- a/runtime/remotion/src/scenes/ClaudeVerdictArtifact.tsx
++++ b/runtime/remotion/src/scenes/ClaudeVerdictArtifact.tsx
+@@ -19,6 +19,7 @@ export const claudeVerdictArtifactSchema = z.object({
+   artifactTitle: z.string().default('Verdict'),
+   artifactHeading: z.string().default('The split'),
+   brandLabel: z.string().optional(),
++  textScale: z.number().optional(),   // 9:16 only: multiplies the type size (default 1)
+   lectureLayout: z.boolean().optional(),
+   durationSeconds: z.number().optional(),
+   lecturePageFrames: z.array(z.number()).optional(),
+diff --git a/runtime/remotion/src/scenes/ClaudeVerdictArtifact916.tsx b/runtime/remotion/src/scenes/ClaudeVerdictArtifact916.tsx
+index f5bc6c3c..f14286be 100644
+--- a/runtime/remotion/src/scenes/ClaudeVerdictArtifact916.tsx
++++ b/runtime/remotion/src/scenes/ClaudeVerdictArtifact916.tsx
+@@ -23,7 +23,7 @@ const stripLeadNum = (s: string) => s.replace(/^\s*\d+\s*[.)\-–—:]\s*/, '');
+ 
+ 
+ export const ClaudeVerdictArtifact916: React.FC<ClaudeVerdictArtifact916Props> = ({
+-  artifactTitle, artifactHeading, artifactLines,
++  artifactTitle, artifactHeading, artifactLines, textScale = 1,
+ }) => {
+   const frame = useCurrentFrame();
+   const { fps, width, height } = useVideoConfig();
+@@ -35,9 +35,9 @@ export const ClaudeVerdictArtifact916: React.FC<ClaudeVerdictArtifact916Props> =
+   const CARD_W = width * 0.90;
+   const PAD_H = width * 0.055;
+   const PAD_V = height * 0.022;
+-  const FONT_TITLE = height * 0.018;
+-  const FONT_HEADING = height * 0.024;
+-  const FONT_LINE = height * 0.017;
++  const FONT_TITLE = height * 0.018 * textScale;
++  const FONT_HEADING = height * 0.024 * textScale;
++  const FONT_LINE = height * 0.017 * textScale;
+   const TEXT_MAX_W = CARD_W - PAD_H * 2 - 30;
+ 
+   return (
