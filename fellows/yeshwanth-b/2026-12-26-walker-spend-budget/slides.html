@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker — The Spend Budget, Built and Tested</title>
+<style>
+  :root {
+    --paper: #f1efe8;
+    --ink: #0a0a0a;
+    --accent: #ff3d00;
+    --rule: 0.9vmin;
+    --sans: "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--ink); }
+  body { font-family: var(--sans); color: var(--ink); overflow: hidden; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    padding: 4vmin 6vmin 5vmin;
+  }
+  .slide.active { display: flex; }
+  .slide.inv { background: var(--ink); color: var(--paper); border-color: var(--accent); }
+  .slide.hot { background: var(--accent); color: var(--ink); }
+
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 0.4vmin solid currentColor; padding-bottom: 1.2vmin;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3vmin; padding-top: 3vmin; }
+
+  h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; }
+  h1 { font-size: clamp(40px, 15vmin, 220px); }
+  h2 { font-size: clamp(30px, 8.5vmin, 120px); }
+  h2 .a, h1 .a, .a { color: var(--accent); }
+  .inv .a { color: var(--accent); }
+  .hot .a { color: var(--paper); }
+
+  p.lead { font-size: clamp(18px, 3.6vmin, 46px); font-weight: 700; line-height: 1.2; max-width: 80vw; }
+  .mono, code { font-family: var(--mono); }
+  code { background: var(--ink); color: var(--paper); padding: 0.1em 0.35em; font-size: 0.9em; }
+  .inv code { background: var(--paper); color: var(--ink); }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-weight: 700;
+    font-size: clamp(12px, 2vmin, 24px); text-transform: uppercase; letter-spacing: 0.1em;
+    border: 0.4vmin solid currentColor; padding: 0.6vmin 1.4vmin; align-self: flex-start;
+  }
+
+  .rows { display: flex; flex-direction: column; border-top: 0.5vmin solid currentColor; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 3vmin; align-items: center;
+    border-bottom: 0.5vmin solid currentColor; padding: 1.6vmin 0;
+    font-size: clamp(16px, 3.4vmin, 42px); font-weight: 700;
+  }
+  .row .v { font-family: var(--mono); font-size: 0.8em; }
+  .row .v.ok { background: var(--ink); color: var(--paper); padding: 0.3vmin 1.2vmin; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vmin; }
+  .box { border: 0.6vmin solid currentColor; padding: 2.4vmin; }
+  .box .k { font-family: var(--mono); font-size: clamp(11px, 1.8vmin, 20px); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1vmin; }
+  .box .t { font-size: clamp(16px, 3.4vmin, 40px); font-weight: 800; line-height: 1.15; }
+  .box.fill { background: var(--ink); color: var(--paper); }
+
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .flow .step {
+    font-family: var(--mono); font-weight: 700; font-size: clamp(13px, 2.6vmin, 32px);
+    border: 0.5vmin solid var(--ink); background: var(--paper); padding: 1.2vmin 2vmin;
+  }
+  .flow .step.fill { background: var(--ink); color: var(--paper); }
+  .flow .step.hot { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+  .flow .arrow { font-family: var(--mono); font-weight: 900; font-size: clamp(14px, 2.6vmin, 30px); padding: 0.3vmin 0 0.3vmin 2.4vmin; line-height: 1; }
+
+  .huge-num { font-size: clamp(60px, 26vmin, 360px); font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; }
+  .strike { text-decoration: line-through; text-decoration-thickness: 1.2vmin; text-decoration-color: var(--accent); }
+
+  .foot { font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 0.9vmin; background: var(--accent); z-index: 10; transition: width 0.15s linear; }
+  #hint { position: fixed; right: 2vmin; bottom: 2.2vmin; font-family: var(--mono); font-size: 11px; color: #888; z-index: 10; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    .slide { display: flex !important; position: relative; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+    #progress, #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 -->
+<section class="slide inv">
+  <div class="bar"><span>Humanitarians AI · Fellows</span><span>Week of Dec 21, 2026</span></div>
+  <div class="body">
+    <h1>Spend<br>budget<span class="a">.</span></h1>
+    <h2>Built and tested</h2>
+    <p class="lead">Yeshwanth B. · AI Engineer<br><span class="mono" style="font-weight:400">Reports to: Nik Bear Brown · Walker · PR #6 · Issue #5</span></p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="bar"><span>Where it stands</span><span class="n"></span></div>
+  <div class="body">
+    <div class="rows">
+      <div class="row"><span>Last week <span class="mono" style="font-weight:400">· Issue #5</span></span><span class="v">PROPOSED</span></div>
+      <div class="row"><span>This week <span class="mono" style="font-weight:400">· PR #6</span></span><span class="v ok">BUILT · TESTED</span></div>
+      <div class="row"><span>Walker's main</span><span class="v">NOT MERGED YET</span></div>
+    </div>
+    <p class="foot">PR #6 opened 26 Dec 2026 · open, review pending</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="bar"><span>In short</span><span class="n"></span></div>
+  <div class="body">
+    <h2>You set the limit.<br><span class="a">The agent asks.</span></h2>
+    <p class="lead">The agent stops at the limit and asks you what to do next.<br>The ledger counts every recorded charge once.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="bar"><span>Context</span><span class="n"></span></div>
+  <div class="body">
+    <h2>The agent spends<br><span class="a">your money.</span></h2>
+    <div class="grid2">
+      <div class="box"><div class="k">Paid art services</div><div class="t">Gemini · Grok · Tripo3D, on your own API keys</div></div>
+      <div class="box fill"><div class="k">Asset ledger · live since 18 Dec</div><div class="t">Records what calls cost, but sets no limit</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="bar"><span>Built · One setting</span><span class="n"></span></div>
+  <div class="body">
+    <h2>200 means <span class="a">$2.00</span></h2>
+    <p class="lead mono" style="font-weight:700">export ASSET_GEN_BUDGET_CENTS=200</p>
+    <p class="lead">Optional, next to your API keys. With no budget set, no call is refused.</p>
+    <p class="foot">evidence/walker-dc249f1/setup.md</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="bar"><span>Built · How it works</span><span class="n"></span></div>
+  <div class="body">
+    <div class="flow">
+      <div class="step">Before every paid call</div>
+      <div class="arrow">↓</div>
+      <div class="step fill">spent so far (ledger) + this call ≤ budget?</div>
+      <div class="arrow">↓</div>
+      <div class="step">yes → the call runs</div>
+      <div class="arrow">↓</div>
+      <div class="step hot">no → refused before the provider is contacted · 0¢ charged</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide inv">
+  <div class="bar"><span>Built · The refusal</span><span class="n"></span></div>
+  <div class="body">
+    <h2>It says where<br><span class="a">you stand.</span></h2>
+    <p class="lead mono" style="font-weight:700">Budget: this call costs 7¢; 195¢ of 200¢ spent, 5¢ left. Ask the user to raise ASSET_GEN_BUDGET_CENTS.</p>
+    <p class="lead">The budget is the user's decision. The agent never raises it.</p>
+    <p class="foot">evidence/demo/demo.txt · asset-gen/SKILL.md:98</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="bar"><span>Built · A more accurate ledger</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Paused rig job<span class="a">.</span></h2>
+    <div class="rows">
+      <div class="row"><span>Model made, then the job pauses</span><span class="v">30¢</span></div>
+      <div class="row"><span>Resumed: rig added</span><span class="v">+25¢</span></div>
+      <div class="row"><span>Resumed again</span><span class="v">+0¢</span></div>
+      <div class="row"><span>Recorded in the ledger</span><span class="v ok">55¢</span></div>
+    </div>
+    <p class="foot">Before: 30¢ recorded, 55¢ charged · demo with simulated providers · evidence/demo/demo.txt</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="bar"><span>Built · A more accurate ledger</span><span class="n"></span></div>
+  <div class="body">
+    <div class="rows">
+      <div class="row"><span>Interrupted 3D job, resumed</span><span class="v">cost · model · source recovered</span></div>
+      <div class="row"><span>Finished video that can't be downloaded</span><span class="v">charge recorded · link kept</span></div>
+      <div class="row"><span>Image paid for but not saved</span><span class="v">charge recorded</span></div>
+      <div class="row"><span>Tripo3D job banned or expired</span><span class="v">stops at once</span></div>
+    </div>
+    <p class="foot">PR #6 · evidence/tests/charges.txt</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="bar"><span>Tested · Offline</span><span class="n"></span></div>
+  <div class="body">
+    <div class="rows">
+      <div class="row"><span>Budget checks</span><span class="v ok">46 / 46</span></div>
+      <div class="row"><span>Charge and failure checks</span><span class="v ok">64 / 64</span></div>
+      <div class="row"><span>Earlier ledger checks</span><span class="v ok">19 / 19</span></div>
+      <div class="row"><span>publish.sh · Godot Bevy Babylon × Claude Codex</span><span class="v ok">6 / 6</span></div>
+      <div class="row"><span>Live paid call</span><span class="v">NOT YET</span></div>
+    </div>
+    <p class="foot">macOS · simulated providers · commit dc249f1 · evidence/tests/</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="bar"><span>Tested · A fresh agent</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Asked for 28¢.<br><span class="a">Had 20¢.</span></h2>
+    <div class="rows">
+      <div class="row"><span>Images asked for</span><span class="v">4 · 28¢</span></div>
+      <div class="row"><span>Images made</span><span class="v">2 · 14¢</span></div>
+      <div class="row"><span>Budget changed by the agent</span><span class="v">no</span></div>
+      <div class="row"><span>Then</span><span class="v ok">stopped and asked</span></div>
+    </div>
+    <p class="foot">It worked out the limit itself · simulated images · run before the ledger-accuracy commit · evidence/agent-run/</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="bar"><span>Known limits</span><span class="n"></span></div>
+  <div class="body">
+    <div class="rows">
+      <div class="row"><span>resume is never refused</span><span class="v">up to 25¢ over</span></div>
+      <div class="row"><span>Parallel calls</span><span class="v">can overshoot</span></div>
+      <div class="row"><span>Killed 3D job</span><span class="v">recorded on resume</span></div>
+      <div class="row"><span>Killed image or video call</span><span class="v">not recorded</span></div>
+      <div class="row"><span>Times out, fails later</span><span class="v">refund not shown</span></div>
+    </div>
+    <p class="foot">Listed in PR #6</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide inv">
+  <div class="bar"><span>PR #6 · Open</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Small <span class="a">change.</span></h2>
+    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+      <div><div class="huge-num" style="font-size:clamp(50px,18vmin,250px)">5</div><p class="lead">files</p></div>
+      <div><div class="huge-num" style="font-size:clamp(50px,18vmin,250px)">+206</div><p class="lead">−93 lines</p></div>
+      <div><div class="huge-num a" style="font-size:clamp(50px,18vmin,250px)">0</div><p class="lead">new dependencies</p></div>
+    </div>
+    <p class="foot">d7fe626 budget · dc249f1 ledger accuracy · fixes issue #5</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="bar"><span>Why it matters</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Hand over the work.<br><span class="a">Keep the budget.</span></h2>
+    <p class="lead">For nonprofits, classrooms and small teams: the agent does the work, and a person still decides what it spends.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Next</span><span class="n"></span></div>
+  <div class="body">
+    <h1>2¢ live<br>check<span class="a">.</span></h1>
+    <p class="lead">One paid call with a real key, then review and merge of PR #6.</p>
+    <p class="foot" style="opacity:1">github.com/nikbearbrown/walker · PR #6 · evidence: fellows/yeshwanth-b/2026-12-26-walker-spend-budget</p>
+  </div>
+</section>
+
+<div id="progress"></div>
+<div id="hint">← → to navigate</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const n = s.querySelector('.bar .n');
+    if (n) n.textContent = pad(i + 1) + ' / ' + pad(total);
+  });
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(total - 1);
+  });
+  document.addEventListener('click', e => show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)));
+  window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
