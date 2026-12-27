@@ -4,6 +4,7 @@
 
 **Role:** Software Engineer  
 **Project:** Humanitarians AI — YouTube Content & Automation  
+**Project manager:** [Tanmay S.](../project-managers/README.md)  
 **GitHub:** [@aks2161989](https://github.com/aks2161989)
 
 Humanitarians AI fellow working on YouTube content, Brutalist technical explainers,
@@ -16,6 +17,14 @@ including beat sheets, prompts, fact-checking notes, scene definitions, shot lis
 and portrait-specific configuration where applicable.
 
 - [Weekly hours summary](./HOURS.md) · [Detailed weekly breakdowns](./weekly-hours/README.md)
+
+## Week of 2026-12-23
+
+- [Weekly report](./2026-12-23-weekly-presentation/README.md) · [Presentation slides](./2026-12-23-weekly-presentation/slides.html) · [Weekly hours (23 hrs)](./weekly-hours/2026-12-23-weekly-hours.md)
+- Reviewed and published 9 videos from the `Claude_bear` Google Drive folder to the Humanitarians AI YouTube channel *Extending Claude* playlist, finishing all pending video reviews from that folder.
+- Created [How Idempotency Keys Prevent Duplicate Charges](./2026-12-23-_dempotency-keys-prevent-duplicate-charges/) as a Brutalist technical explainer in 4K landscape (16:9) and portrait (9:16) formats.
+- Created [How Raft Consensus Keeps Clusters Consistent](./2026-12-23_raft-consensus-keeps-clusters-consistent/) as a Brutalist technical explainer in 4K landscape (16:9) and portrait (9:16) formats.
+- Produced weekly update videos in 16:9 and 9:16 aspect ratios at 4K resolution.
 
 ## Week of 2026-12-16
 
