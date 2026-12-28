@@ -1,6 +1,7 @@
 """scenes.py -- Manim scenes for "On Main, On Time" (16:9, Boopesh M., week 10 progress).
 Week covered: 13-19 Dec 2026. Built: 18-19 Dec 2026 (repository counts are "so far", as of
-Fri 18 Dec 2026, 9:23 pm New York time).
+Fri 18 Dec 2026, 9:23 pm New York time). Corrected render 28 Dec 2026: B60's second card reads
+"Slides ready / not presented yet" (it wrongly said "Presented my work / this week").
 
 House look: cream ground, mono kicker over a serif headline top-left, PANEL cards, teal data,
 the accent for the one thing that matters, one dark lesson beat (B40), Manim outro (B90).
@@ -280,7 +281,7 @@ class B60_MyWeek(Scene):
         c = Clock(self, "B60")
         head = header("MY WEEK · 13–19 DEC", "What I did, by my own account")
         items = [("Video and code reviews", "Raman Effect and AI+1", 1.05),
-                 ("Presented my work", "this week", -0.05),
+                 ("Slides ready", "not presented yet", -0.05),
                  ("No meeting with my new PM", "this week", -1.15)]
         cards, txt, ghosts = [], [], []
         for a, b, y in items:
@@ -304,7 +305,7 @@ class B60_MyWeek(Scene):
         self.add(head, *ghosts, stem_g)
         c.until("my own account")
         c.run(GrowFromEdge(brk, UP), FadeIn(own), FadeIn(src), rt=0.8)
-        for k, phrase in enumerate(("I kept reviewing", "I presented", "I did not meet")):
+        for k, phrase in enumerate(("I kept reviewing", "My week ten slides", "I did not meet")):
             c.until(phrase)
             if k == 2:      # not done: a card with an accent stripe (an INK outline fused with its text for GATE T)
                 stripe = Rectangle(width=0.12, height=0.95, fill_color=ACCENT, fill_opacity=1, stroke_width=0)

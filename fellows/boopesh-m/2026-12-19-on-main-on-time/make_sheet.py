@@ -2,14 +2,16 @@
 """make_sheet.py -- writes beat_sheet.json (16:9) and short/beat_sheet.json (9:16) for
 "On Main, On Time" (Boopesh M., week 10 progress update).
 
-Week covered: 13-19 Dec 2026. Built: 18-19 Dec 2026. The week was not over at build time, so
-every repository count is "so far", as of Fri 18 Dec 2026, 9:23 pm New York time.
+Week covered: 13-19 Dec 2026. Built: 18-19 Dec 2026; corrected render 28 Dec 2026 (B60 and
+Short B30 no longer say "I presented my work this week": he had not presented, and still has
+not). The week was not over at build time, so every repository count is "so far", as of
+Fri 18 Dec 2026, 9:23 pm New York time.
 
 Every repository number spoken or shown comes from code/results.json (written by
-code/week_stats.py) and is asserted here. Boopesh's own account of his week (reviews, the
-presentation, no meeting with his new PM) comes from his chat answers relayed by the
-coordinator on 18 Dec 2026 and from ../2026-12-19-weekly-report/README.md; it is labelled
-"my own account". No fellow other than Boopesh is named in any narration (asserted against
+code/week_stats.py) and is asserted here. Boopesh's own account of his week (reviews, slides
+ready but not presented yet, no meeting with his new PM) comes from his chat answers relayed by
+the coordinator on 18 Dec 2026, the correction relayed on 28 Dec 2026, and
+../2026-12-19-weekly-report/README.md; it is labelled "my own account". No fellow other than Boopesh is named in any narration (asserted against
 every fellow folder name on main).
 
 Re-running preserves metadata.approvals / metadata.build and, per beat whose narration is
@@ -67,8 +69,9 @@ assert sorted(f.split("/")[2] for f in R["my_new_work_folders"]) == [
     "2026-12-12-weekly-report", "2026-12-13-five-papers-one-lesson", "2026-12-13-the-1-n-surprise",
     "2026-12-19-weekly-report"]
 # his own account: the phrases this film relies on are in his 13-19 Dec report
-for phrase in ("Video and code review for Raman Effect and AI+1", "Presented my work this week",
-               "No meeting with my new Project Manager", "Can AI Forecast Volatility?"):
+for phrase in ("Video and code review for Raman Effect and AI+1", "Presentation: not yet",
+               "The slides below are ready", "I did not meet my new Project Manager",
+               "Can AI Forecast Volatility?"):
     assert phrase in REPORT10, phrase
 
 TITLE = "On Main, On Time"
@@ -82,7 +85,7 @@ META = {
     "skill": "ai-explainer",
     "kind_note": "weekly progress update (week 10); the week was not over at build time, counts are so far",
     "week": "Dec 13-19, 2026",
-    "built": "2026-12-18..2026-12-19 (New York time), during the week covered",
+    "built": "2026-12-18..2026-12-19 (New York time), during the week covered; corrected render 2026-12-28",
     "creator": "Boopesh M.",
     "fellow": "Boopesh M.",
     "brand": "claude-hai",
@@ -105,7 +108,8 @@ META = {
         "fellows/boopesh-m/2026-12-12-weekly-report/README.md + FRICTIONAL.md on main (backfill label; "
         "'not on main, where the weekly check reads')",
         "fellows/boopesh-m/2026-12-19-weekly-report/README.md and Boopesh's chat answers of 18 Dec 2026 "
-        "(his own account: reviews, presentation, no meeting with his new PM)",
+        "and the correction relayed on 28 Dec 2026 (his own account: reviews, slides ready but not presented "
+        "yet, no meeting with his new PM)",
     ],
     "visual_policy": "Every repository number is read from code/results.json at render time. No fellow other "
                      "than Boopesh is named in narration or on screen (the new PM is not named). Boopesh's own "
@@ -204,13 +208,16 @@ LANDSCAPE = [
          {"at": "slides dot", "event": "tile 4"}]),
     man("B60", "MY WEEK",
         "The rest is my own account. I kept reviewing videos and code for the Raman Effect and AI plus one "
-        "projects. I presented my work this week. I did not meet my new project manager this week. And this "
-        "week's STEM video, on whether AI can forecast market volatility, is being built alongside this one.",
+        "projects. My week ten slides are ready, but I have not presented them yet. I did not meet my new "
+        "project manager this week. And this week's STEM video, on whether AI can forecast market volatility, "
+        "is being built alongside this one.",
         "B60_MyWeek",
-        "Three cards with a 'my own account' tag (reviews; presented; outlined: no meeting with my new PM); "
+        "Three cards with a 'my own account' tag (reviews; slides ready, not presented yet; no meeting with "
+        "my new PM, accent stripe); "
         "then a teal card: this week's STEM video 'Can AI Forecast Volatility?', being built.",
         [{"at": "my own account", "event": "tag"}, {"at": "I kept reviewing", "event": "card 1"},
-         {"at": "I presented", "event": "card 2"}, {"at": "I did not meet", "event": "card 3 (outlined)"},
+         {"at": "My week ten slides", "event": "card 2"},
+         {"at": "I did not meet", "event": "card 3 (accent stripe)"},
          {"at": "STEM video", "event": "STEM card"}]),
     rem("B80", "YOUR TURN",
         "Your turn. Paste this into Claude inside your copy of the fellows repository. It checks main, not your "
@@ -254,11 +261,12 @@ SHORT = [
         [{"at": "a report counts", "event": "headline"}, {"at": "This week's report", "event": "marker"},
          {"at": "So far", "event": "47 merged PRs so far"}]),
     man("B30", "MY WEEK",
-        "By my own account, I kept up my video and code reviews, and I presented my work. I did not meet my new "
-        "project manager this week.",
+        "By my own account, I kept up my video and code reviews. My week ten slides are ready, but I have not "
+        "presented them yet. I did not meet my new project manager this week.",
         "B30_MyWeek",
-        "Portrait: three 'my own account' cards (reviews; presented; outlined: no meeting with my new PM).",
-        [{"at": "reviews", "event": "card 1"}, {"at": "I presented", "event": "card 2"},
+        "Portrait: three 'my own account' cards (reviews; slides ready, not presented yet; outlined: no meeting "
+        "with my new PM).",
+        [{"at": "reviews", "event": "card 1"}, {"at": "My week ten slides", "event": "card 2"},
          {"at": "I did not meet", "event": "card 3 (outlined)"}]),
     man("B90", "OUTRO",
         "I'm Boopesh M., a Humanitarians AI fellow. Thanks for watching, and please subscribe.",
