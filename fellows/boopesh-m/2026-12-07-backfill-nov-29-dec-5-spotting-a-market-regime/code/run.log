@@ -1,0 +1,48 @@
+regime_hmm.py -- 2-state Gaussian HMM, numpy only, SYNTHETIC returns
+numpy 2.5.5; seeds train 20261129 / held-out 20261205; 2520 days each
+true model: mu [0.05, -0.1] %/day, sigma [0.8, 1.6] %/day, A [[0.99, 0.01], [0.04, 0.96]]
+train: 377 stormy days (15.0%), 17 storms
+held-out: 602 stormy days (23.9%), 27 storms
+Baum-Welch: 143 iterations; log-likelihood -3544.510 -> -3371.276; smallest step 7.135e-10 (EM never decreases it: True)
+learned: mu [0.086, -0.195]  sigma [0.813, 1.559]  stay calm 0.9915  stay stormy 0.9543
+accuracy (share of days labelled right): train hindsight 0.9552; held-out real time 0.8925, held-out hindsight 0.9444; 'always calm' baseline 0.7611
+stormy days caught (recall): real time 0.706, hindsight 0.864; flags that were right (precision): real time 0.819, hindsight 0.900
+held-out storms: 27; caught in real time: 21; missed: 6
+  storm at day   76,   3 days long -> flagged after 0 day(s)
+  storm at day  182,  13 days long -> flagged after 3 day(s)
+  storm at day  380,  25 days long -> flagged after 2 day(s)
+  storm at day  555,  36 days long -> flagged after 1 day(s)
+  storm at day  800,   7 days long -> flagged after 5 day(s)
+  storm at day  854,  36 days long -> flagged after 3 day(s)
+  storm at day  897,  10 days long -> flagged after 8 day(s)
+  storm at day  958,  77 days long -> flagged after 8 day(s)
+  storm at day 1196,  26 days long -> flagged after 11 day(s)
+  storm at day 1241,  25 days long -> flagged after 9 day(s)
+  storm at day 1355, 100 days long -> flagged after 11 day(s)
+  storm at day 1739,  24 days long -> flagged after 6 day(s)
+  storm at day 1768,  38 days long -> flagged after 0 day(s)
+  storm at day 1839,  13 days long -> flagged after 0 day(s)
+  storm at day 1920,  21 days long -> flagged after 2 day(s)
+  storm at day 1966,   5 days long -> flagged after 1 day(s)
+  storm at day 2074,  23 days long -> flagged after 2 day(s)
+  storm at day 2114,  18 days long -> flagged after 6 day(s)
+  storm at day 2191,  47 days long -> flagged after 1 day(s)
+  storm at day 2445,  28 days long -> flagged after 0 day(s)
+  storm at day 2483,   2 days long -> flagged after 1 day(s)
+  storm at day  150,   3 days long -> never flagged
+  storm at day  759,   3 days long -> never flagged
+  storm at day  825,  15 days long -> never flagged
+  storm at day 1582,   2 days long -> never flagged
+  storm at day 1674,   1 days long -> never flagged
+  storm at day 2025,   1 days long -> never flagged
+lag into a storm (days): median 2.0, mean 3.81, max 11
+lag back to calm (days): median 3.0, mean 2.52, max 13
+short storms (<= 5 days): 8, missed 5; longer storms: 19, missed 1
+real-time 'stormy' flag runs: 54; starting on a calm day (false alarms): 12
+example switch: storm starts day 380, 25 days long, flagged after 2 day(s); window days 365..409
+display window: days 1640..2139 (9 whole storms inside)
+sensitivity (same seeds; only the stormy volatility changes):
+  stormy sigma 1.20: real time 0.8337, hindsight 0.8782, lag median 6.0 (mean 6.82), missed 10/27
+  stormy sigma 1.60: real time 0.8925, hindsight 0.9444, lag median 2.0 (mean 3.81), missed 6/27
+  stormy sigma 2.40: real time 0.9460, hindsight 0.9738, lag median 0.0 (mean 1.57), missed 4/27
+results.json sha256 1bbfbed4bc00bcef098c3c44176dd453139a113dd56495a79078c3f5c0d41111

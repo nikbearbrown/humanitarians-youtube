@@ -1,10 +1,26 @@
 # Deepa S.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Data Analyst
 **Project:** Brutalist Videos
 **GitHub:** [@ds2204](https://github.com/ds2204)
 
 **Team:** Sanjana's team
+
+**Individual project:** Original Brutalist STEM and progress films, with reproducible analytical demonstrations; [latest work and evidence](2026-12-14-weeks10-14-research-and-publishing-update.md).
+**Group project:** [Humanitarians AI YouTube production and review](../README.md).
+**Project manager:** [Sanjana R.](../sanjana-r/).
+
+**Current submission:** [Weeks 10–14 reports and latest research/publishing update](2026-12-14-weeks10-14-research-and-publishing-update.md) — ten original projects, twenty locally validated exports, ten Markdown reports and ten PDFs. Cumulative Weeks 1–14: **28 original projects (14 STEM, 14 progress)** and **402 reported estimated hours**. Historical summaries below remain checkpoints. Public video links and final Week 14 human audiovisual approval remain pending.
+
+| Week / reporting period | STEM report | Progress report |
+|---|---|---|
+| 10 — November 9–15, 2026 | [Markdown](2026-11-22_week10_stem_update.md) · [PDF](2026-11-22_week10_stem_update.pdf) | [Markdown](2026-11-22_week10_progress_update.md) · [PDF](2026-11-22_week10_progress_update.pdf) |
+| 11 — November 16–22, 2026 | [Markdown](2026-11-22_week11_stem_update.md) · [PDF](2026-11-22_week11_stem_update.pdf) | [Markdown](2026-11-22_week11_progress_update.md) · [PDF](2026-11-22_week11_progress_update.pdf) |
+| 12 — November 23–29, 2026 | [Markdown](2026-12-06_week12_stem_update.md) · [PDF](2026-12-06_week12_stem_update.pdf) | [Markdown](2026-12-06_week12_progress_update.md) · [PDF](2026-12-06_week12_progress_update.pdf) |
+| 13 — November 30–December 6, 2026 | [Markdown](2026-12-06_week13_stem_update.md) · [PDF](2026-12-06_week13_stem_update.pdf) | [Markdown](2026-12-06_week13_progress_update.md) · [PDF](2026-12-06_week13_progress_update.pdf) |
+| 14 — December 7–13, 2026 | [Markdown](2026-12-13_week14_stem_update.md) · [PDF](2026-12-13_week14_stem_update.pdf) | [Markdown](2026-12-13_week14_progress_update.md) · [PDF](2026-12-13_week14_progress_update.pdf) |
 **Reporting scope:** Weeks 1–9; original August–September record and subsequent contributions
 
 ## Executive summary
@@ -160,3 +176,64 @@ Every project in the work index has its own FRICTIONAL.md, linked from its READM
 The Week 8–9 reports retain their earlier hours-pending checkpoints; [HOURS.md](HOURS.md) now records the subsequently supplied and confirmed estimated allocations. Their original checkpoints are preserved, with a subsequent confirmation note added.
 
 [PR #179](https://github.com/nikbearbrown/humanitarians-youtube/pull/179) and [PR #186](https://github.com/nikbearbrown/humanitarians-youtube/pull/186) merged the original project/reporting documentation. [PR #273](https://github.com/nikbearbrown/humanitarians-youtube/pull/273) merged Weeks 5–6. [PR #306](https://github.com/nikbearbrown/humanitarians-youtube/pull/306) carries Week 7. GitHub submission or merge is not video publication or renewal approval.
+
+## Weeks 10–11 — subsequent production and review-support record
+
+Week 10: November 9–15, 2026. Week 11: November 16–22, 2026. These new projects were prepared on November 22; no completion is backdated. The historical Weeks 1–9 entries above remain unchanged.
+
+| Week | Original project | Evidence |
+|---|---|---|
+| 10 STEM | [The Metric That Changed Without Anyone Changing the Data](2026-11-22-week-10-the-metric-that-changed-without-anyone-changing-the-data/README.md) | [Beat Sheets](2026-11-22-week-10-the-metric-that-changed-without-anyone-changing-the-data/BEAT-SHEET.md) · [QC](2026-11-22-week-10-the-metric-that-changed-without-anyone-changing-the-data/QC.md) · [Frictional](2026-11-22-week-10-the-metric-that-changed-without-anyone-changing-the-data/FRICTIONAL.md) · [Report](2026-11-22_week10_stem_update.md) |
+| 10 Progress | [Week 10: Contributor Video Reviews & YouTube Publishing Preparation](2026-11-22-week-10-contributor-video-reviews-and-youtube-publishing-preparation/README.md) | [Beat Sheets](2026-11-22-week-10-contributor-video-reviews-and-youtube-publishing-preparation/BEAT-SHEET.md) · [QC](2026-11-22-week-10-contributor-video-reviews-and-youtube-publishing-preparation/QC.md) · [Frictional](2026-11-22-week-10-contributor-video-reviews-and-youtube-publishing-preparation/FRICTIONAL.md) · [Report](2026-11-22_week10_progress_update.md) |
+| 11 STEM | [The Dashboard Was Green. The Business Was Losing Money.](2026-11-22-week-11-the-dashboard-was-green-the-business-was-losing-money/README.md) | [Beat Sheets](2026-11-22-week-11-the-dashboard-was-green-the-business-was-losing-money/BEAT-SHEET.md) · [QC](2026-11-22-week-11-the-dashboard-was-green-the-business-was-losing-money/QC.md) · [Frictional](2026-11-22-week-11-the-dashboard-was-green-the-business-was-losing-money/FRICTIONAL.md) · [Report](2026-11-22_week11_stem_update.md) |
+| 11 Progress | [Week 11: Contributor Reviews, Healthcare AI & Publishing Readiness](2026-11-22-week-11-contributor-reviews-healthcare-ai-and-publishing-readiness/README.md) | [Beat Sheets](2026-11-22-week-11-contributor-reviews-healthcare-ai-and-publishing-readiness/BEAT-SHEET.md) · [QC](2026-11-22-week-11-contributor-reviews-healthcare-ai-and-publishing-readiness/QC.md) · [Frictional](2026-11-22-week-11-contributor-reviews-healthcare-ai-and-publishing-readiness/FRICTIONAL.md) · [Report](2026-11-22_week11_progress_update.md) |
+
+The index now includes 22 original project records: 11 STEM and 11 progress. Four are newly prepared Weeks 10–11 projects; their actual render/QC status is stated in each project, not inferred from this count. Aspect ratios are not additional projects.
+
+Contributor support covers 11 Week 10 entries and 14 Week 11 entries, 25 unique entries total, grouped by person within each progress project. Contributor videos are not my original productions. Related source packages and source-based metadata drafts do not establish audiovisual inspection, completed review, approval or publication. Missing source mappings and observations remain Pending verification.
+
+Weeks 10–11 hours are **user-proposed estimates pending confirmation from Deepa**: Week 10 **19 progress/workflow + 11 STEM = 30 hours**; Week 11 **20 progress/workflow + 10 STEM = 30 hours**. The historical Weeks 1–9 estimate remains **137 progress/workflow + 110 STEM = 247 hours**. Including the proposed allocations gives **176 progress/workflow + 131 STEM = 307 estimated hours**; these are not exact or independently verified time records. See [HOURS.md](HOURS.md) for the activity breakdowns. No additional hours are charged for aspect ratios, review references or rendering.
+
+Final human narration/video review, team decisions, Google Drive evidence and YouTube publication links remain pending. No renewed agreement or approval date is inferred.
+
+**November 23 continuation:** All eight actual Weeks 10–11 exports passed automated technical QC. Final human narration/video approval remains pending. The eight SHA-256-verified copies are prepared locally for manual upload; no Drive submission is claimed. See the [delivery and validation record](2026-11-23_weeks10-11_delivery.md).
+
+**Subsequent hours confirmation:** Deepa confirmed the previously proposed estimates as recorded: Week 10 **19 progress/workflow + 11 STEM = 30 hours**; Week 11 **20 progress/workflow + 10 STEM = 30 hours**. The cumulative Weeks 1–11 estimate is **176 progress/workflow + 131 STEM = 307 hours**. This supersedes the hours-confirmation-pending checkpoint above; it does not establish exact time records, independent verification, completed contributor reviews, or human/team video approval.
+
+## Weeks 12–13 — subsequent production and review-support record
+
+Week 12: November 23–29, 2026. Week 13: November 30–December 6, 2026. Actual production/documentation began December 7; no completion is backdated.
+
+| Week | Original project | Evidence |
+|---|---|---|
+| 12 STEM | [The Job Didn't Disappear. Its Tasks Did.](2026-12-07-week-12-the-job-didnt-disappear-its-tasks-did/README.md) | [Beat Sheets](2026-12-07-week-12-the-job-didnt-disappear-its-tasks-did/BEAT-SHEET.md) · [QC](2026-12-07-week-12-the-job-didnt-disappear-its-tasks-did/QC.md) · [Frictional](2026-12-07-week-12-the-job-didnt-disappear-its-tasks-did/FRICTIONAL.md) · [Report](2026-12-06_week12_stem_update.md) |
+| 12 Progress | [Week 12: Contributor Reviews, Claude Cowork Plugins & STEM Research](2026-12-07-week-12-contributor-reviews-claude-cowork-plugins-and-stem-research/README.md) | [Beat Sheets](2026-12-07-week-12-contributor-reviews-claude-cowork-plugins-and-stem-research/BEAT-SHEET.md) · [QC](2026-12-07-week-12-contributor-reviews-claude-cowork-plugins-and-stem-research/QC.md) · [Frictional](2026-12-07-week-12-contributor-reviews-claude-cowork-plugins-and-stem-research/FRICTIONAL.md) · [Report](2026-12-06_week12_progress_update.md) |
+| 13 STEM | [The Missing Data Looked Like Zero. The Conclusion Changed.](2026-12-07-week-13-the-missing-data-looked-like-zero-the-conclusion-changed/README.md) | [Beat Sheets](2026-12-07-week-13-the-missing-data-looked-like-zero-the-conclusion-changed/BEAT-SHEET.md) · [QC](2026-12-07-week-13-the-missing-data-looked-like-zero-the-conclusion-changed/QC.md) · [Frictional](2026-12-07-week-13-the-missing-data-looked-like-zero-the-conclusion-changed/FRICTIONAL.md) · [Report](2026-12-06_week13_stem_update.md) |
+| 13 Progress | [Week 13: Contributor Reviews, Research Methods & Publishing Preparation](2026-12-07-week-13-contributor-reviews-research-methods-and-publishing-preparation/README.md) | [Beat Sheets](2026-12-07-week-13-contributor-reviews-research-methods-and-publishing-preparation/BEAT-SHEET.md) · [QC](2026-12-07-week-13-contributor-reviews-research-methods-and-publishing-preparation/QC.md) · [Frictional](2026-12-07-week-13-contributor-reviews-research-methods-and-publishing-preparation/FRICTIONAL.md) · [Report](2026-12-06_week13_progress_update.md) |
+
+The four new original project records bring the documented index to 26 projects: 13 STEM and 13 progress. Project records and aspect ratios are not additional completed contributor reviews. Actual export/QC status is recorded in each project; human approval is separate.
+
+Deepa reports 8 contributor reviews and metadata entries in Week 12, and 10 in Week 13: 18 total, separate from the four original productions. Contributor-first registers preserve filenames, candidate source mappings and limitations. Independent audio playback QC, approval and publication remain unverified where evidence is absent.
+
+Reported estimated hours add 60: Week 12 19 progress/workflow + 11 STEM = 30; Week 13 20 progress/workflow + 10 STEM = 30. The cumulative estimate is **215 progress/workflow + 152 STEM = 367 hours**; see [HOURS.md](HOURS.md). No exact daily time records or independently measured hours are claimed.
+
+Google Drive upload and YouTube publication are not claimed. Final human audiovisual approval remains pending. The new December presentation-deck requirement and any actual meeting/presentation evidence remain outstanding; no attendance is invented.
+
+**December 8 verification:** All eight Weeks 12–13 exports passed executed automated media checks and sampled visual Gate V checks. Existing exports were preserved. Eight delivery copies match their sources by SHA-256; see the [local delivery and validation record](2026-12-07_weeks12-13_delivery.md). Full continuous human playback/listening and final approval remain pending. No upload or publication is claimed.
+
+## Week 14 — research, production and contributor support
+
+Reporting period: December 7–13, 2026. Production began December 13; final validation occurred December 14. Backfilled on December 14 for the intended December 15 submission. No completion date is backdated.
+
+| Week | Original project | Evidence |
+|---|---|---|
+| 14 Stem | [Every Group Improved. The Total Got Worse.](2026-12-13-week-14-every-group-improved-the-total-got-worse/README.md) | [Landscape](2026-12-13-week-14-every-group-improved-the-total-got-worse/beat_sheet.json) · [Portrait](2026-12-13-week-14-every-group-improved-the-total-got-worse/vertical/beat_sheet.json) · [QC](2026-12-13-week-14-every-group-improved-the-total-got-worse/QC.md) · [Frictional](2026-12-13-week-14-every-group-improved-the-total-got-worse/FRICTIONAL.md) · [Report](2026-12-13_week14_stem_update.md) |
+| 14 Progress | [Week 14: Research Validation, Lexicon Contributions & Contributor Reviews](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/README.md) | [Landscape](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/beat_sheet.json) · [Portrait](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/vertical/beat_sheet.json) · [QC](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/QC.md) · [Frictional](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/FRICTIONAL.md) · [Report](2026-12-13_week14_progress_update.md) |
+
+The current cumulative record contains 28 original video projects: 14 STEM and 14 progress. Week 14 adds two original projects and four locally validated MP4s. Automated technical and sampled visual QC passed; continuous human playback and final audiovisual approval remain pending. [Delivery manifest](2026-12-13_week14_delivery.md) records local paths and checksums, not public video access.
+
+The [latest dated research and publishing update](2026-12-14-weeks10-14-research-and-publishing-update.md) links the ten Weeks 10–14 reports and their PDFs, research evidence and contributor registers. Week 14 includes two official Tanmay reviews/metadata entries and one separately counted Om review. Other contributors’ videos are not original Deepa productions. Research PRs remain submitted/open; no merged research, Explorer access, public video publication or renewal approval is inferred.
+
+Week 14 adds **22 progress/workflow + 13 STEM = 35 reported estimated hours** under Deepa’s requested allocation. Through Week 14: **237 progress/workflow + 165 STEM = 402 hours**. The 367-hour Weeks 1–13 subtotal and all earlier values remain unchanged. These are not independently audited time records; no separate hours are added for aspect ratios or review references. See [HOURS.md](HOURS.md).
+
+No verified Week 10–14 Google Drive URL was found in the inspected local records. Manual upload and shareable evidence links remain pending. PR #473 is preserved unchanged; this new submission does not claim that its contents are already on main.

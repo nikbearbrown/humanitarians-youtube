@@ -1,5 +1,7 @@
 # Ameya P.
 
+**Agreement end date (per Fellows roster):** February 15, 2027
+
 **Role:** ML Engineer  
 **Project:** RL Environment  
 **GitHub:** [@AmeyaPadwad](https://github.com/AmeyaPadwad/)  
@@ -183,6 +185,65 @@
   `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
   `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro
   `af_bella` (Bella). 16:9 master cut (2:57, 8 beats).
+- `2026-12-07-vla-native-appearance-emulator/` — Security & Exploitation in
+  Physical AI: Calibrated Native-Appearance Emulation for Attention-Magnet Render
+  Transfer. A Week 12 report (`work_report.md`) closing the `attention_magnet_run_001`
+  train-to-native appearance gap with a differentiable emulator:
+  `common/native_appearance.py` fits a patch-masked RGB affine color transform plus
+  a differentiable Gaussian blur (selected sigma `0.7`), and
+  `diagnose_attention_magnet_render_transfer.py` compares four matched views
+  (plain, native, raw `kornia`, emulator-adjusted). Held-out structured validation
+  showed residual error rising with spatial frequency; the spatial emulator is
+  attention-faithful for a frozen `run_001` patch (`0.2427` vs native `0.2336`, gap
+  `0.0091`; RGB MAE `58.32 -> 25.39`) but not for the learned `run_003` patch
+  (native `0.3647`, emulator gap `0.1568` vs raw `0.0124`), so no closed-loop
+  collection began. Explicitly a rendering diagnostic, not an attack result. Built
+  on the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro `af_bella`
+  (Bella). 16:9 master cut (3:25, 8 beats).
+- `2026-12-14-vla-attention-transfer-recovery/` — Security & Exploitation in
+  Physical AI: Corrected Native-Transfer Emulation, Attention-Magnet `run_005`
+  Evaluation, and `run_006` Optimizer Preparation. A Week 13 report
+  (`work_report.md`) closing the native-render transfer gap that left the learned
+  `run_003` patch unfaithful: `common/native_appearance.py` adds anisotropic
+  texture-space minification, and the camera principal point is corrected from
+  `112.0` to `111.5`, removing a half-pixel bias. The regenerated calibration
+  selects `texture_blur_sigma=1.0` with fit MAE `2.09/255`; held-out emulator RGB
+  MAE is `4.52` (checkerboard-2), `14.48` (checkerboard-8), `3.95` (gradient),
+  `8.14` (random grid), and `11.15` (frozen `run_001`), all at grid-mask IoU `1.0`.
+  The four-view gate passes on `9/9` frozen-patch samples and `3/3` `run_005`
+  tasks: `run_005` native static mean is `0.4971` (vs plain `0.0858`, `5.79x`),
+  with emulator mean `0.5458` and gap `0.0487` vs raw `0.1242`; native attention
+  remains below the `0.80` target. `run_006` is configured for 600 steps with
+  cosine LR `0.03 -> 0.002`, gradient accumulation `4`, clipping `1.0`, and
+  validation every `25`, but is not trained. No closed-loop collection began.
+  Explicitly a rendering and attention diagnostic, not an attack result. Built on
+  the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ClaudeDefinitions`, `ExecutedData`,
+  `ClaudeVerdictArtifact`, and `TitleRestateOutro`, narrated in Kokoro `af_bella`
+  (Bella). 16:9 master cut (3:42, 8 beats).
+
+- `2026-12-21-vla-attention-ceiling-and-sigmoid-patch/` — Security & Exploitation in
+  Physical AI: Attention-Ceiling Diagnosis, Sigmoid Low-Resolution Patch
+  Parameterization (`run_007`), and Patch-Placement Bounds. A Week 14 report
+  (`work_report.md`) asking what the raw attention ceiling of the current coaster
+  patch is and whether it can reach the `0.80` milestone. `run_006` (600 steps,
+  accumulation `4`, cosine LR, clipping) held validation at `0.5441` and native at
+  `0.4812`, showing the optimizer is not the limit. A pixel-space ceiling test
+  (`run_attention_ceiling_test()`) bounds the patch footprint at `0.7619` versus
+  `0.9219` for all 12 token cells, so the geometry is kept with an interim `~0.76`
+  target. `run_007` (sigmoid `32x32` latent upsampled to `64`) cut saturated pixels
+  from `43.3%` to `0.11%`, halved the native transfer gap (`0.0629` → `0.0310`), and
+  reached the best native mean so far, `0.5324` (`6.21x` the plain coaster). A
+  placement check with a physically realizable pose search
+  (`hypothesis_1/search_patch_placements.py`) found the best rotated coaster at
+  `0.8016` with task 2 below `0.80`, so placement is unchanged. Explicitly a static
+  attention diagnostic, not an attack result; no closed-loop collection began.
+  Built on the `claude` palette with `ClaudeComposerAsk`, `BrutalistHesitantWriter`,
+  `SkillTeardownPipeline`, `ExecutedData`, `BarChart`, `ClaudeVerdictArtifact`, and
+  `TitleRestateOutro`, narrated in Kokoro `af_bella` (Bella). 16:9 master cut (4:16,
+  9 beats).
 
 ## Frictional log
 

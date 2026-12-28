@@ -86,5 +86,4 @@ The number is real and the attribution is not. `logs/RUN_LOG.md` records a p50 o
 | `llama-3.3-70b-versatile` has no published price | Sprint 12 |
 | Ruling on `contra-003` and `extract-004` | 10 Sep 2026 |
 | Rotate the Groq API key | 10 Sep 2026 |
-| Sprint 5 and Sprint 7 run-log backfill | Sep / Oct 2026 |
-| Merge Sprints 13–15 to `main` — branch is 17 commits behind | 29 Nov 2026 |
+

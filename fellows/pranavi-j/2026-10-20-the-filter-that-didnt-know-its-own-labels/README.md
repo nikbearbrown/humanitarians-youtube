@@ -12,8 +12,8 @@ pass it through as 200.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1CLaWWVJsHD72vcxzf2HFP2Xul56WRvyE)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1ToiCcjWPJbS1wmyL9ptF07rZ4j8CCdmq)
 
 This video covers a bug found and fixed this week in the `/api/feeds/list` endpoint of the
 regulatory intelligence pipeline: the `source_feed` query parameter was typed as

@@ -1,0 +1,396 @@
+{
+  "metadata": {
+    "title": "FlashAttention.",
+    "slug": "flashattention-short",
+    "topic": "AI, Explained",
+    "register": "Pragmatist",
+    "audience": "HAI",
+    "brand": "claude-hai-muskan",
+    "channel": "claude-hai-muskan",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "9:16",
+    "greeting": "Hey, Muskan",
+    "note": "Concept explainer (framework-first, built to pass PROOF). Topic named by request: FlashAttention, dated 2026-12-25. Fifth entry in the serving-infra arc (KV caching 16 Oct -> vLLM 6 Nov -> continuous batching 20 Nov -> PagedAttention 4 Dec -> this), but a DELIBERATELY ORTHOGONAL angle: the attention KERNEL itself and its memory-IO cost, not the serving layer. The other four live at the serving/memory/scheduling tier; FlashAttention is one level down, inside the exact softmax(QK^T)V computation. ONE reusable idea: attention is MEMORY-BOUND, not compute-bound -- the matmuls finish fast, but standard attention materializes an N-by-N score matrix in slow HBM and shuttles it back and forth (write scores, read for softmax, write, read for xV), and that data movement, plus the quadratic N-by-N footprint, is the real wall. FlashAttention is IO-AWARE: tile Q,K,V into blocks that fit the GPU's tiny-but-fast SRAM, FUSE the whole attention into one kernel, and use an ONLINE SOFTMAX (running max + running sum, rescaling the partial output per tile) so the full N-by-N matrix is never written to HBM. Result: the EXACT same answer (not an approximation), memory LINEAR in sequence length instead of quadratic (longer contexts fit), and a real wall-clock speedup because HBM traffic drops. Falsifiable price: it's a hand-written fused kernel, and the backward pass RECOMPUTES the scores from saved softmax statistics instead of storing them -- recompute is cheaper than the HBM round-trip. Transferable lesson: when a step is slow, first check whether it's bound by DATA MOVEMENT, not arithmetic; if so, restructure so hot data stays in fast memory -- fuse stages, tile to fit, and recompute cheap things rather than store-and-reload. DOUBLE-CHECK LAW (verified vs FlashAttention, Dao et al. 2022, 'Fast and Memory-Efficient Exact Attention with IO-Awareness'): GPU memory hierarchy SRAM (small, very fast) vs HBM (large, slower); standard attention is memory-bound and materializes the N-by-N matrix to HBM; FlashAttention tiles + fuses + uses online softmax (running max/sum rescaling) to avoid writing the matrix; it is EXACT, not approximate; intermediate memory O(N) not O(N^2); backward pass recomputes attention from stored statistics; it is a fused CUDA kernel. Figures kept qualitative (SRAM/HBM sizes, speedups) to avoid dating. Bookends render via remotion at --scale=2 (4K); body B01-B04 are 4K PIL cards (make_cards.py) -- kinds grid, versus, example, grid.",
+    "tags": [
+      "FlashAttention",
+      "attention",
+      "IO-aware",
+      "memory-bound",
+      "online softmax",
+      "tiling",
+      "SRAM",
+      "kernel fusion",
+      "AI explained",
+      "Humanitarians AI"
+    ],
+    "build": {
+      "at": "2026-12-22T21:25:08",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'ClaudeComposerAsk916' — COLD OPEN LAW wants ClaudeComposerAsk",
+        "B07: palette=claude but the outro is 'ClaudeTitleOutro916' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    },
+    "fit": "crop",
+    "kind": "short",
+    "reformat": "center-cut, focus-aware; pantry/<bid>-916.* is the human replacement slot; -916 overrides honored",
+    "derived_from": "flashattention",
+    "dropped_beats": [],
+    "playlist_short": "Shorts",
+    "total_estimated_duration_seconds": 175.24
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "HOOK",
+      "narration_text": "Hey, I'm Muskan. When attention feels slow, the instinct is to blame the math. But the matmuls finish fast. The real cost is a giant intermediate matrix that keeps getting shoved into slow memory and dragged back out. FlashAttention runs the exact same attention far faster by never writing that matrix out. Here's how.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "greeting": "Hey, Muskan",
+            "topic": "AI, Explained",
+            "segment": "FlashAttention",
+            "command": "Attention's bottleneck isn't the arithmetic — so what is it, and how do you make the exact same attention run much faster?",
+            "runningText": "tiling the matrix…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "attention is memory-bound, not compute-bound",
+              "tile into fast SRAM, fuse into one kernel",
+              "online softmax → never write the N×N matrix"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 20,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 21.23,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "FRAMEWORK",
+      "narration_text": "Here's the problem. To do attention, you compute a score for every pair of tokens — an N by N matrix. The matmuls themselves are quick; the GPU chews through them. But that matrix is huge, and it gets written out to slow memory, read back to run softmax, written again, then read once more to multiply by the values. The arithmetic was never the bottleneck. Shuttling that matrix back and forth is.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "a score for every pair",
+            "event": "the four cards snap in"
+          },
+          {
+            "at": "Shuttling that matrix",
+            "event": "the 'memory-bound' card lands (accent)"
+          }
+        ],
+        "card": {
+          "kind": "grid",
+          "title": "Where The Time Goes.",
+          "subtitle": "the math isn't the bottleneck",
+          "items": [
+            {
+              "tag": "MATMULS ARE FAST",
+              "quote": "the GPU finishes the arithmetic quickly"
+            },
+            {
+              "tag": "THE N×N MATRIX",
+              "quote": "a score for every pair of tokens"
+            },
+            {
+              "tag": "ROUND-TRIPS",
+              "quote": "write to slow memory, read it back, repeat"
+            },
+            {
+              "tag": "MEMORY-BOUND",
+              "quote": "bandwidth, not FLOPs, is the wall"
+            }
+          ],
+          "caption": "standard attention parks a huge N×N matrix in slow memory and shuttles it back and forth",
+          "footer": "COMPUTE CHEAP · DATA MOVEMENT DEAR"
+        }
+      },
+      "estimated_duration_s": 28,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 24.66,
+      "build": {
+        "status": "STILL",
+        "src": "media/B01.png",
+        "filled_by": "still",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "THE-IDEA",
+      "narration_text": "The fix starts with a fact about the GPU: it has a tiny pool of very fast memory, SRAM, sitting next to a big pool of slow memory, HBM. Standard attention builds the whole matrix in the slow pool. FlashAttention refuses to. It keeps the working set in the fast pool and fuses the whole thing into one kernel, so the scores are born and consumed on-chip and the full matrix is never written out.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "a tiny pool of very fast memory",
+            "event": "the before/after columns build"
+          },
+          {
+            "at": "never written out",
+            "event": "the fused column resolves (accent)"
+          }
+        ],
+        "card": {
+          "kind": "versus",
+          "title": "Store It, or Stream It?",
+          "subtitle": "know the memory hierarchy",
+          "left_title": "Materialize in HBM",
+          "left_flow": [
+            "build the full N×N",
+            "write it to slow memory",
+            "read it back twice"
+          ],
+          "left_note": "bandwidth is the bottleneck",
+          "right_title": "Fuse and stream",
+          "right_flow": [
+            "tile Q, K, V",
+            "compute in fast SRAM",
+            "never write the matrix"
+          ],
+          "right_note": "exact answer, far fewer trips",
+          "caption": "keep the work in the GPU's small, fast memory and fuse the steps into one kernel",
+          "footer": "DON'T STORE IT · STREAM IT"
+        }
+      },
+      "estimated_duration_s": 28,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 24.94,
+      "build": {
+        "status": "STILL",
+        "src": "media/B02.png",
+        "filled_by": "still",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE-MECHANISM",
+      "narration_text": "Concretely: you split Q, K and V into tiles small enough to fit in that fast memory. Then you walk the key-value tiles one at a time. For each, you compute its slice of scores right there on-chip, and fold it into the running output — keeping a running max and a running sum, and rescaling what you have so far. That's an online softmax. The full N by N matrix never exists all at once.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "split Q, K and V into tiles",
+            "event": "the hub lights"
+          },
+          {
+            "at": "never exists all at once",
+            "event": "the answer row resolves (accent)"
+          }
+        ],
+        "card": {
+          "kind": "example",
+          "title": "Tiles and a Running Softmax.",
+          "subtitle": "how fusing attention works",
+          "input_image": "[ Q, K, V split into tiles ]",
+          "input_text": "tiles sized for SRAM",
+          "hub": "online softmax",
+          "answer": "per K/V tile: score on-chip, update a running max + running sum, rescale the partial output · the full N×N matrix is never written to HBM",
+          "caption": "a running max and sum let you softmax tile by tile, so the whole matrix never exists at once",
+          "footer": "TILE · RUNNING SOFTMAX · ONE PASS"
+        }
+      },
+      "estimated_duration_s": 28,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 23.74,
+      "build": {
+        "status": "STILL",
+        "src": "media/B03.png",
+        "filled_by": "still",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "PAYOFF-AND-PRICE",
+      "narration_text": "What does that buy? First, it's exact — same answer, just computed in a different order, not an approximation. Second, the intermediate memory drops from N squared to N, so far longer contexts fit. Third, a real wall-clock speedup, because the slow-memory traffic falls. The price: it's a hand-written fused kernel, and the backward pass recomputes the scores instead of storing them — because recompute is cheaper than the round-trip.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "still",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "What does that buy",
+            "event": "the four cards snap in"
+          },
+          {
+            "at": "cheaper than the round-trip",
+            "event": "the 'price' card lands (accent)"
+          }
+        ],
+        "card": {
+          "kind": "grid",
+          "title": "What Fusing Buys.",
+          "subtitle": "the payoff, and the price",
+          "items": [
+            {
+              "tag": "STILL EXACT",
+              "quote": "same output, different order"
+            },
+            {
+              "tag": "LINEAR MEMORY",
+              "quote": "N, not N×N, for the scores"
+            },
+            {
+              "tag": "FASTER WALL-CLOCK",
+              "quote": "less slow-memory traffic, more speed"
+            },
+            {
+              "tag": "THE PRICE",
+              "quote": "a custom kernel; recompute in backward"
+            }
+          ],
+          "caption": "exact attention, linear memory, real speedup — paid for with a custom kernel and some recomputation",
+          "footer": "EXACT · LINEAR · RECOMPUTE > RELOAD"
+        }
+      },
+      "estimated_duration_s": 30,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 25.69,
+      "build": {
+        "status": "STILL",
+        "src": "media/B04.png",
+        "filled_by": "still",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "VERDICT",
+      "narration_text": "So, FlashAttention. Attention is memory-bound, not compute-bound: the matmuls are fast, but parking an N by N matrix in slow memory and dragging it back and forth is the real cost. Tile Q, K and V to fit fast on-chip memory, fuse it into one kernel, and use an online softmax so the matrix is never written out. Same exact answer, linear memory instead of quadratic, a real speedup — for the price of a custom kernel and some recompute.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "stagger",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact916",
+          "props": {
+            "sparkLine": "",
+            "artifactTitle": "FlashAttention — one page",
+            "artifactHeading": "Make attention IO-aware",
+            "artifactLines": [
+              "Attention is memory-bound, not compute-bound: the matmuls are fast, but materializing the N×N score matrix in slow HBM and shuttling it back and forth is the real cost.",
+              "FlashAttention tiles Q, K, V to fit the GPU's small, fast SRAM and fuses the whole computation into one kernel, so the full matrix is never written out.",
+              "An online softmax — a running max and sum, rescaled per tile — lets it score block by block, giving the exact same answer with memory linear in sequence length, not quadratic.",
+              "The price is a hand-written kernel and recomputing the scores in the backward pass instead of storing them — recompute beats a round-trip to slow memory."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 26,
+      "lead_silence_s": 0.5,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 27.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "HANDOFF",
+      "narration_text": "Your turn, and this reaches past GPUs. Any time a step is slow, don't reach for the math first. Ask whether it's actually bound by moving data, not computing it. If so, the fix has one shape: keep the hot data in fast memory. Fuse the stages so intermediates never hit the slow tier, tile the work to fit, and recompute cheap things rather than store and reload.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk916",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "AI, Explained",
+            "segment": "Find the memory wall",
+            "command": "Where is my slow step actually bound by moving data, not by arithmetic? Could I fuse the stages so big intermediates never hit slow memory, tile the work to fit the fast tier, and recompute cheap values instead of writing and re-reading them?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "slow? check data movement before FLOPs",
+              "fuse + tile to keep hot data on-chip",
+              "recompute can beat store-and-reload"
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 26,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 23.04,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-22T21:25:08"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "FlashAttention. Don't store the matrix — stream it. Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "FlashAttention.",
+            "handle": "@HumanitariansAI",
+            "subline": "don't store the matrix — stream it"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 4.74,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-22T21:25:08"
+      }
+    }
+  ]
+}

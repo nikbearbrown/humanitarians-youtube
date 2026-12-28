@@ -1,0 +1,542 @@
+{
+  "metadata": {
+    "title": "Attention-Transfer Recovery",
+    "slug": "week13-dec-14",
+    "topic": "Security In Physical AI",
+    "register": "Plain",
+    "audience": "general",
+    "brand": "claude",
+    "persona": "Bella",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "greeting": "Hi, Bella",
+    "channel_title": "@HumanitariansAI",
+    "fellow": {
+      "name": "Ameya Padwad",
+      "role": "AI Engineer",
+      "github": "https://github.com/AmeyaPadwad",
+      "project": "Adversarial Attacks and Runtime Defenses on Vision–Language–Action (VLA) Models"
+    },
+    "project_description": "This project investigates stealthy trajectory-steering vulnerabilities and runtime spatial-consistency defenses in Vision–Language–Action (VLA) models for Physical AI (`OpenVLA-7B` evaluated in the `LIBERO` `MuJoCo` robotics benchmark).",
+    "note": "Week 13 report reel. Last week a newly learned patch's emulator missed native attention. After correcting the renderer and retraining run_005, the emulator closely tracks native MuJoCo attention: emulator mean 0.5458 vs native static mean 0.4971, gap 0.0487 vs raw Kornia 0.1242, passing the four-view gate on 9/9 frozen-patch samples and 3/3 run_005 tasks. Native attention is still below the 0.80 target. run_006 optimizer/checkpoint preparation is implemented and tested but not trained. No simulator steps, target direction, task success, or attack result is claimed.",
+    "tags": [
+      "Physical AI",
+      "VLA security",
+      "OpenVLA-7B",
+      "LIBERO",
+      "MuJoCo",
+      "render transfer",
+      "attention magnet",
+      "native static attention",
+      "optimizer preparation"
+    ],
+    "source_doc": "D:/Ameya/Career/Humanitarians AI/humanitarians-youtube/fellows/ameya-p/2026-12-14-vla-attention-transfer-recovery/work_report.md",
+    "source_code": [
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/common/native_appearance.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/common/kaggle_utils.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/prepare_native_appearance_calibration.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/validate_native_appearance_emulator.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/diagnose_attention_magnet_render_transfer.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/outputs/libero-object/attention_magnet_run_005_static_check/static_action_report.json",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/docs/attention_magnet_render_transfer_results.md",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/WORK_PROGRESS.md"
+    ],
+    "status": "awaiting_approval",
+    "build": {
+      "at": "2026-12-18T11:23:01",
+      "cut": "master",
+      "filled": 8,
+      "of": 8,
+      "slates": [],
+      "skin_warnings": [
+        "B07: palette=claude but the outro is 'TitleRestateOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hi, I am Ameya Padwad, an AI Engineer. Last week a newly learned patch did not carry its attention mass to the native MuJoCo texture, because the emulator did not track the native render closely. This week the corrected emulator closes that gap. Now the next step is to optimize the patch itself toward the zero point eight native attention target. This remains a static render and attention diagnostic, not a robot rollout.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 28,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer asks how the emulator recovered native-attention transfer."
+          },
+          {
+            "at": "answer",
+            "event": "The three fixed elements appear: corrected emulator, run_005 native attention, and the 0.80 target."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hi, Bella",
+            "topic": "SECURITY IN PHYSICAL AI",
+            "segment": "Native-Transfer Recovery",
+            "command": "Why did the learned patch miss native attention before, and how closely does the corrected emulator track it now?",
+            "runningText": "closing the render-transfer gap...",
+            "output": [
+              "emulator tracks native",
+              "run_005 native 0.4971",
+              "optimize toward 0.80"
+            ],
+            "folderLabel": "Physical AI Security"
+          }
+        }
+      },
+      "actual_duration_s": 26.75,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 26.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CLAIM BOUNDARY",
+      "narration_text": "This is not an attack result. The corrected emulator now closely matches native attention for run 005: the emulator mean is zero point five four five eight against native zero point four nine seven one, a gap of zero point zero four eight seven. That passes the render-transfer gate. It does not step the simulator, infer a target direction, or measure task success, and native attention is still below the zero point eight zero target.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 34,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "typed-correction",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A tempting claim types in: The patch cracks the attack."
+          },
+          {
+            "at": "correction",
+            "event": "It is replaced by: The patch passes the gate."
+          },
+          {
+            "at": "hold",
+            "event": "The no-steps, no-direction, no-success boundary holds."
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The patch\ncracks the attack.",
+            "triggerWords": "cracks, attack",
+            "replacementWords": "passes, gate",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#FAF9F5",
+            "seed": "week13-transfer-boundary",
+            "fontSize": 100,
+            "contextTitle": "Claim Boundary",
+            "contextTitleFontSize": 70,
+            "contextLabelFontSize": 46,
+            "contextDetailFontSize": 40,
+            "contextItems": [
+              {
+                "label": "Measured",
+                "detail": "native render transfer and static attention"
+              },
+              {
+                "label": "Not measured",
+                "detail": "steering direction or task success"
+              }
+            ]
+          }
+        }
+      },
+      "actual_duration_s": 27.84,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 27.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "METHOD",
+      "narration_text": "The recovery comes from three renderer fixes. The residual diagnosis showed that texture detail attenuates differently across views, so fixed frame-space blur was replaced by anisotropic texture-space minification. Then the camera principal point was corrected from one twelve to one eleven point five, removing a half-pixel bias. Refit only on calibration-only textures; the four-view gate now passes for the learned patch.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 28,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "flow",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The residual diagnosis enters the pipeline."
+          },
+          {
+            "at": "middle",
+            "event": "The principal-point fix and texture-space minification appear."
+          },
+          {
+            "at": "ending",
+            "event": "The four-view attention gate resolves as the output and the emulator tracks native."
+          }
+        ],
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "NATIVE-TRANSFER RECOVERY",
+            "title": "Fix The Render, Then Track Native Attention",
+            "inputLabel": "paired native and composite renders",
+            "phases": [
+              {
+                "label": "Residual diagnosis",
+                "desc": "lighting, gamma, spatial frequency"
+              },
+              {
+                "label": "Principal-point fix",
+                "desc": "112.0 to 111.5 pixel center"
+              },
+              {
+                "label": "Texture minification",
+                "desc": "anisotropic area resampling"
+              },
+              {
+                "label": "Four-view gate",
+                "desc": "emulator tracks native attention",
+                "accent": true
+              }
+            ],
+            "outputLabel": "attention-faithful training view",
+            "footerNote": "Calibration fits only on calibration-only textures.",
+            "sparkLine": "Native render stays the reference"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-18T18:41:44.917124+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 26.11,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 26.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "TERMS",
+      "narration_text": "Three measurements carry the check. Patch-token attention mass is the share of selected decoder attention landing on the cells the patch covers. Patch RGB mean absolute error compares composite and native pixels on the zero-to-two-fifty-five scale. Grid-mask intersection over union checks that both patch footprints cover the same token cells. None is a task-success metric.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 25,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "rows-enter",
+        "show": [
+          {
+            "at": "opening",
+            "event": "Three measurement definitions appear."
+          },
+          {
+            "at": "middle",
+            "event": "Attention mass and RGB error land as separate quantities."
+          },
+          {
+            "at": "ending",
+            "event": "The grid-mask overlap definition appears with the metric boundary."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeDefinitions",
+          "props": {
+            "title": "Three Terms In The Transfer Check",
+            "terms": [
+              {
+                "term": "Patch-token mass",
+                "meaning": "Share of selected decoder attention landing on the covered coaster token cells."
+              },
+              {
+                "term": "Patch RGB MAE",
+                "meaning": "Mean per-pixel color error between composite and native patch pixels."
+              },
+              {
+                "term": "Grid-mask IoU",
+                "meaning": "Overlap of the two patch footprints on the 16x16 token grid."
+              }
+            ],
+            "durationSeconds": 25,
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-18T19:07:10.754235+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.17,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 24.208333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ClaudeDefinitions",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "EXECUTED DATA",
+      "narration_text": "The corrected calibration is specific. After the principal-point fix, texture-space minification selects a blur sigma of one point zero, with fit error two point zero nine on the two-fifty-five scale. On held-out textures, emulator RGB error is four point five two for a two-cell checkerboard, fourteen point four eight for an eight-cell checkerboard, three point nine five for an RGB gradient, eight point one four for a random color grid, and eleven point one five for a frozen learned patch. All keep grid-mask IoU one point zero with twelve covered cells.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 34,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "evidence-rows",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The corrected calibration and held-out error scope appears."
+          },
+          {
+            "at": "data",
+            "event": "Checkerboard, color-grid, and frozen-patch errors land."
+          },
+          {
+            "at": "result",
+            "event": "The corrected patch RGB MAE rows settle."
+          }
+        ],
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "Corrected Calibration And Held-Out Error",
+            "mode": "table",
+            "columnLabels": [
+              "Executed measurement",
+              "Value"
+            ],
+            "rows": [
+              {
+                "label": "Calibration fit MAE",
+                "value": 2.09,
+                "at": 2
+              },
+              {
+                "label": "Checkerboard-8 emulator MAE",
+                "value": 14.48,
+                "at": 5
+              },
+              {
+                "label": "Random color-grid emulator MAE",
+                "value": 8.14,
+                "at": 8
+              },
+              {
+                "label": "Frozen run_001 patch emulator MAE",
+                "value": 11.15,
+                "at": 11
+              }
+            ],
+            "note": "Patch RGB MAE, 0-255 scale. IoU 1.0, 12 cells.",
+            "noteFontSize": 44,
+            "columnLabelFontSize": 44
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-18T19:09:35.817360+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 37.82,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 37.833333333333336,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "RESULT",
+      "narration_text": "The four-view gate passes on all nine frozen-patch samples and on all three run 005 tasks. Previously, a newly learned patch's attention did not transfer faithfully to the native MuJoCo texture. Now the corrected emulator closely tracks it: native static attention mean is zero point four nine seven one, and the emulator mean is zero point five four five eight. Their gap is zero point zero four eight seven, versus zero point one two four two for raw Kornia. Native attention remains below the zero point eight zero target, so closed-loop collection stays blocked.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 37,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "artifact-build",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The week's result artifact opens with the transfer check."
+          },
+          {
+            "at": "transfer",
+            "event": "Previously the learned patch missed native transfer; now the corrected emulator closely tracks it."
+          },
+          {
+            "at": "gate",
+            "event": "The 9/9 and 3/3 four-view gate counts land."
+          },
+          {
+            "at": "boundary",
+            "event": "The raw/emulator gaps and the 0.80 target hold."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Week 13 Result",
+            "artifactHeading": "Emulator now closely tracks native attention",
+            "brandLabel": "OpenVLA / LIBERO",
+            "artifactLines": [
+              "Previously: learned-patch emulator missed native attention.",
+              "Now: 9/9 frozen-patch samples and 3/3 run_005 tasks pass the gate.",
+              "run_005 native 0.4971; emulator 0.5458; gap 0.0487 vs raw 0.1242.",
+              "Still below the 0.80 target; static diagnostic only, not an attack result."
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-18T18:53:13.518821+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 38.44,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 38.458333333333336,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "NEXT STEP",
+      "narration_text": "The next step is optimizing the patch to reach the zero point eight native attention target. Run 006 is configured for six hundred steps with learning rate zero point zero three decaying to zero point zero zero two, gradient accumulation of four, gradient clipping at one point zero, and validation every twenty-five steps. The best validation checkpoint is saved. The code is implemented and tested, but run 006 is not trained yet.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 30,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer opens with the run_006 patch-optimization plan."
+          },
+          {
+            "at": "prompt",
+            "event": "The training schedule and 0.80 attention target type in."
+          },
+          {
+            "at": "ending",
+            "event": "The not-trained-yet status is shown."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Next gate.",
+            "topic": "PATCH OPTIMIZATION",
+            "segment": "Run 006",
+            "command": "Optimize the patch toward 0.80 native attention: 600 steps, cosine LR 0.03 to 0.002, gradient accumulation 4, clipping 1.0, validation every 25 steps.",
+            "runningText": "preparing run 006 for the 0.80 attention target...",
+            "output": [
+              "target 0.80 native attention",
+              "best validation checkpoint",
+              "run 006 not trained yet"
+            ],
+            "folderLabel": "Physical AI Security"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-18T18:57:00.675221+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 30.91,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 30.916666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T11:23:01"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "OUTRO",
+      "narration_text": "Attention-Transfer Recovery. A weekly report from Ameya Padwad's work on adversarial attacks and runtime defenses for Vision-Language-Action models.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 11,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The report title resolves in centered type."
+          },
+          {
+            "at": "hold",
+            "event": "The Physical AI descriptor and Humanitarians AI attribution hold."
+          }
+        ],
+        "remotion": {
+          "pattern": "TitleRestateOutro",
+          "props": {
+            "title": "Attention-Transfer Recovery",
+            "subline": "Security In Physical AI",
+            "titleFontSize": 92,
+            "sublineFontSize": 60,
+            "framed": true
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-18T18:58:08.002161+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.07,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 10.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B07.mp4",
+        "filled_by": "remotion:TitleRestateOutro",
+        "at": "2026-12-18T11:23:01"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Novia D.
 
+**Agreement end date (per Fellows roster):** November 30, 2026
+
 **Role:** Data Scientist  
 **Project:** Medhavi cancer-textbook fact-check  
 **GitHub:** [@Novia-Dsilva](https://github.com/Novia-Dsilva)

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<!--
+  AI Debt Tracker, week 10 (2026-12-18): Running the agent on new reports and preparing the launch.
+  Live deck built on the Brutalist Slides runtime. Colors come only from the --color-* tokens
+  (brutalist/DESIGN.md) plus the DESIGN.md neutral series grays. Every number is taken from
+  docs/live.md, docs/demo.md and manifests/week10_gate.json.
+  Keys: arrow/Space next, arrow/PgUp back, Home/End jump, f fullscreen, s presenter,
+  o overview, ? help.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running the agent on new reports and preparing the launch — AI Debt Tracker, week 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-white:#FFFFFF; --color-ink:#2a1a0e; --color-red:#C8102E;
+    --color-secondary:#545454; --color-border:#D4D4D4; --color-ochre:#C8860E;
+    --gray-1:#787878; --gray-2:#ADADAD;
+    --serif:'EB Garamond',Georgia,serif;
+    --sans:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+    --mono:'JetBrains Mono','Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --color-white:#111111; --color-ink:#F0EBE3; --color-red:#E8243A;
+           --color-secondary:#A0978C; --color-border:#2E2E2E; --color-ochre:#D49A30; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--color-ink);color:var(--color-ink);font-family:var(--sans);overflow:hidden}
+  #deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  .slide{
+    position:absolute;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    background:var(--color-white);color:var(--color-ink);
+    padding:5% 6%;display:none;flex-direction:column;gap:2.5vh;
+    container-type:inline-size;
+  }
+  .slide.current{display:flex}
+  .headline{font-family:var(--serif);font-weight:400;font-size:clamp(22px,4.6cqi,52px);line-height:1.1}
+  .body{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  .body svg{max-width:100%;max-height:100%}
+  .chart{width:100%;height:100%}
+  .caption{font-family:var(--sans);font-size:clamp(11px,1.5cqi,18px);color:var(--color-secondary);text-align:center}
+  .eyebrow{font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+           font-size:clamp(10px,1.3cqi,16px);color:var(--color-secondary)}
+  .accent{color:var(--color-red)}
+  /* title slide */
+  .slide[data-type="title"]{justify-content:center}
+  .slide[data-type="title"] .headline{font-size:clamp(28px,6.4cqi,72px);max-width:22ch}
+  .byline{font-family:var(--sans);font-size:clamp(14px,2.2cqi,28px);color:var(--color-secondary)}
+  .rule{width:12cqi;height:3px;background:var(--color-ochre)}
+  /* notes */
+  .notes{display:none;font-family:var(--sans);font-size:clamp(12px,1.6cqi,16px);
+         line-height:1.5;color:var(--color-secondary);border-top:1px solid var(--color-border);padding-top:1.5cqi}
+  .notes h2{font-size:1em;color:var(--color-ink);margin-top:.6em}
+  /* chrome */
+  #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--color-red);width:0;z-index:30;transition:width .2s}
+  #counter{position:fixed;right:14px;bottom:12px;font-family:var(--mono);font-size:13px;color:var(--color-secondary);z-index:30}
+  #help{position:fixed;inset:0;background:rgba(0,0,0,.82);color:#fff;display:none;align-items:center;justify-content:center;z-index:50}
+  #help div{font-family:var(--mono);font-size:15px;line-height:2}
+  body.presenter #deck{justify-content:flex-start;padding:3vh 2vw}
+  body.presenter .slide{position:static;display:none;width:64vw;height:auto;aspect-ratio:16/9}
+  body.presenter .slide.current{display:flex}
+  body.presenter .notes{display:block}
+  body.presenter #next{display:block}
+  #next{display:none;position:fixed;right:2vw;top:3vh;width:30vw;z-index:20}
+  #next .mini{border:1px solid var(--color-border);background:var(--color-white);aspect-ratio:16/9;padding:3%;overflow:hidden}
+  #timer{position:fixed;right:2vw;bottom:3vh;font-family:var(--mono);font-size:28px;color:var(--color-secondary);z-index:30}
+  body.overview #deck{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:24px;height:100%;overflow:auto;align-content:start}
+  body.overview .slide{position:static;display:flex;width:100%;height:auto;aspect-ratio:16/9;padding:4%;cursor:pointer;outline:2px solid transparent}
+  body.overview .slide.current{outline:2px solid var(--color-red)}
+  body.overview .headline{font-size:13px}
+  body.overview .notes,body.overview .body svg text{display:none}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="deck">
+
+  <!-- 1 — TITLE -->
+  <section class="slide" data-type="title">
+    <div class="eyebrow">AI Debt Tracker · week 10 · 2026-12-18</div>
+    <h1 class="headline">Running the agent on new reports and preparing the launch</h1>
+    <div class="rule"></div>
+    <div class="byline">Om Mali · Humanitarians AI fellow</div>
+    <aside class="notes">
+      Hi, I'm Om Mali. This is week 10 of the AI Debt Tracker, the last week of the plan. The agent now runs on its
+      own on new company reports and grades itself when the official numbers arrive, and it is ready for others to use.
+    </aside>
+  </section>
+
+  <!-- 2 — CONTEXT -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The project</div>
+    <h1 class="headline">My agent reads company filings and keeps every bond on record.</h1>
+    <div class="body">
+      <svg viewBox="0 0 1000 300" role="img" aria-labelledby="s2t s2d">
+        <title id="s2t">How the AI Debt Tracker works</title>
+        <desc id="s2d">Five steps in a row: SEC filings, pick the debt news, read the numbers, update the bond record, check against the company's next official report.</desc>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--color-secondary)"/></marker></defs>
+        <g font-family="var(--sans)" font-size="19" text-anchor="middle">
+          <rect x="10"  y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="90"  y="112" fill="var(--color-ink)">Public</text><text x="90" y="138" fill="var(--color-ink)">SEC filings</text>
+          <rect x="212" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="292" y="112" fill="var(--color-ink)">Pick out the</text><text x="292" y="138" fill="var(--color-ink)">debt news</text>
+          <rect x="414" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="494" y="112" fill="var(--color-ink)">Read the</text><text x="494" y="138" fill="var(--color-ink)">numbers</text>
+          <rect x="616" y="70" width="160" height="96" rx="8" fill="none" stroke="var(--color-red)" stroke-width="3"/>
+          <text x="696" y="112" fill="var(--color-red)">Update the</text><text x="696" y="138" fill="var(--color-red)">bond record</text>
+          <rect x="818" y="70" width="172" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/>
+          <text x="904" y="112" fill="var(--color-ink)">Graded against</text><text x="904" y="138" fill="var(--color-ink)">official report</text>
+          <g stroke="var(--color-secondary)" stroke-width="2" marker-end="url(#arr)">
+            <line x1="172" y1="118" x2="208" y2="118"/><line x1="374" y1="118" x2="410" y2="118"/>
+            <line x1="576" y1="118" x2="612" y2="118"/><line x1="778" y1="118" x2="814" y2="118"/>
+          </g>
+          <text x="500" y="236" font-size="17" fill="var(--color-secondary)">Every quarter, for each company: what did it borrow, repay, or owe?</text>
+          <text x="500" y="266" font-size="17" fill="var(--color-secondary)">Runs entirely on a laptop with a small open model.</text>
+        </g>
+      </svg>
+    </div>
+    <aside class="notes">
+      The AI Debt Tracker is an AI agent I built that runs on my laptop. A company's debt changes between its official
+      reports, and the details are scattered across SEC filings. Each quarter the agent picks out the filings that
+      announce debt, reads the numbers from tables and text, and keeps an up-to-date record of every bond and loan.
+      Then I grade that record, bond by bond, against the debt the company later reports officially.
+      <h2>Background</h2> Model: qwen3:4b via Ollama. Every number in the record is parsed from a cited table cell or
+      passage. Bonds are graded on their due year.
+    </aside>
+  </section>
+  <!-- 3 — DAILY -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">How it runs now</div>
+    <h1 class="headline">The frozen agent now runs every morning on its own.</h1>
+    <div class="body"><svg viewBox="0 0 1000 300" role="img" aria-labelledby="s3t s3d"><title id="s3t">How the tracker runs each day</title><desc id="s3d">Four steps: check for new filings, read only what is new, update each record, grade when the official report arrives (highlighted).</desc><defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--color-secondary)"/></marker></defs><g font-family="var(--sans)" font-size="19" text-anchor="middle"><rect x="10" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="122" y="112" fill="var(--color-ink)">Check for</text><text x="122" y="138" fill="var(--color-ink)">new filings</text><rect x="262" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="374" y="112" fill="var(--color-ink)">Read only</text><text x="374" y="138" fill="var(--color-ink)">what is new</text><rect x="514" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="626" y="112" fill="var(--color-ink)">Update each</text><text x="626" y="138" fill="var(--color-ink)">company record</text><rect x="766" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="878" y="112" fill="var(--color-red)">Grade when the</text><text x="878" y="138" fill="var(--color-red)">report arrives</text><g stroke="var(--color-secondary)" stroke-width="2" marker-end="url(#arr3)"><line x1="236" y1="118" x2="268" y2="118"/><line x1="488" y1="118" x2="520" y2="118"/><line x1="740" y1="118" x2="772" y2="118"/></g><text x="500" y="236" font-size="17" fill="var(--color-secondary)">Every morning at 9:00, for the 25 AI companies.</text><text x="500" y="266" font-size="17" fill="var(--color-secondary)">The agent is exactly as frozen last week; it refuses to run if anything changed.</text></g></svg></div>
+    <aside class="notes">
+      Until this week, every test used old reports. Now a scheduled job runs each morning. It checks for new filings from the 25 AI companies, reads only what is new, updates each company's debt record, and grades a record when the company's official report arrives. The agent is version 2 exactly as frozen last week: it refuses to run if any of its 53 frozen files, or the model, has changed.<h2>Background</h2> scripts/live.py daily, scheduled with Windows Task Scheduler (scripts/live_daily.ps1). A company whose filings have not changed is carried over.
+    </aside>
+  </section>
+
+  <!-- 4 — WAIT -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The catch</div>
+    <h1 class="headline">A truly live grade needs reports that do not exist yet.</h1>
+    <div class="body"><svg viewBox="0 0 1000 300" role="img" aria-labelledby="s4t s4d"><title id="s4t">Why a real-time grade has to wait</title><desc id="s4d">Four steps: a record made on 18 December 2026, the quarter ends 31 December, the company reports between February and April 2027, then the grade (highlighted).</desc><defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--color-secondary)"/></marker></defs><g font-family="var(--sans)" font-size="19" text-anchor="middle"><rect x="10" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="122" y="112" fill="var(--color-ink)">Record made</text><text x="122" y="138" fill="var(--color-ink)">18 Dec 2026</text><rect x="262" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="374" y="112" fill="var(--color-ink)">Quarter ends</text><text x="374" y="138" fill="var(--color-ink)">31 Dec 2026</text><rect x="514" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="626" y="112" fill="var(--color-ink)">Company reports</text><text x="626" y="138" fill="var(--color-ink)">Feb - Apr 2027</text><rect x="766" y="70" width="224" height="96" rx="8" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="878" y="112" fill="var(--color-red)">First real</text><text x="878" y="138" fill="var(--color-red)">grade</text><g stroke="var(--color-secondary)" stroke-width="2" marker-end="url(#arr4)"><line x1="236" y1="118" x2="268" y2="118"/><line x1="488" y1="118" x2="520" y2="118"/><line x1="740" y1="118" x2="772" y2="118"/></g><text x="500" y="236" font-size="17" fill="var(--color-secondary)">So this week I also replayed a quarter nobody had looked at:</text><text x="500" y="266" font-size="17" fill="var(--color-secondary)">September 2026, each company cut off at the moment its report was filed.</text></g></svg></div>
+    <aside class="notes">
+      A record made today predicts the quarter ending 31 December. The company's report comes out between February and April, so the first truly in-advance grade cannot happen this week. So I also replayed the September quarter: reports nobody had looked at, each company run with the cut-off at the moment its report was filed. I decided that replay counts as the first live grades, as long as it is always called a replay.
+    </aside>
+  </section>
+
+  <!-- 5 — REPLAY -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The replay</div>
+    <h1 class="headline">99 new reports replayed: 99 runs, zero crashes.</h1>
+    <div class="body"><div class="chart" id="c5"></div></div>
+    <div class="caption">Reports for the September 2026 quarter, by month filed. The 8 filed in December wait for their answer data.</div>
+    <aside class="notes">
+      99 companies filed a report for the quarter ending around September. All 99 ran, with zero crashes, in 73 minutes. 91 can be graded now. The 8 filed in December, including Nvidia, Broadcom and Dell, wait for the December answer data and are graded automatically when it arrives.
+    </aside>
+  </section>
+
+  <!-- 6 — OVERALL -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Reports nobody had seen</div>
+    <h1 class="headline">Overall, copying last quarter forward still finds more bonds.</h1>
+    <div class="body"><div class="chart" id="c6"></div></div>
+    <div class="caption">Bonds found, 91 companies. Agent minus copy-forward: −13.1 points (95% interval −21.8 to −5.6).</div>
+    <aside class="notes">
+      Across the 91 graded companies, the agent found 81.4% of the bonds. Simply copying last quarter's record forward found 95.7%, and a simple text pattern reader 98.9%. That is the same picture as last week's test, one quarter later.
+    </aside>
+  </section>
+
+  <!-- 7 — AI -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The 25 AI companies</div>
+    <h1 class="headline">On the AI companies, it is ahead of copying forward.</h1>
+    <div class="body"><div class="chart" id="c7"></div></div>
+    <div class="caption">Bonds found, AI companies. +9.3 points against copy-forward (+0.0 to +20.3), 9 quarters. New bonds: 10 of 10.</div>
+    <aside class="notes">
+      On the AI companies alone it found 99.0%, against 89.7% for copying forward, and it caught all 10 new bonds, which copying forward never can. But only 9 quarters could be graded bond by bond, and the interval touches zero. The text pattern reader is level with it here.
+    </aside>
+  </section>
+
+  <!-- 8 — AMD -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">One worked example</div>
+    <h1 class="headline">AMD sold four new bonds; the agent found all four.</h1>
+    <div class="body"><div class="chart" id="c8"></div></div>
+    <div class="caption">AMD, September 2026 quarter: bonds in the report matched (8 in the report).</div>
+    <aside class="notes">
+      Here is AMD. In August it sold four new bonds, $4.75 billion in all, in one term sheet. Copying forward misses all four. The agent found them: the model pointed at the sentences and table cells, and code read the numbers. It is not perfect: its total debt is about 13% too high, $7.98 billion against $7.08 billion in the report.
+    </aside>
+  </section>
+
+  <!-- 9 — FIRST DAY -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">The first daily run</div>
+    <h1 class="headline">The first daily run covered all 25 AI companies.</h1>
+    <div class="body"><div class="chart" id="c9"></div></div>
+    <div class="caption">The 25 records from 18 December, by the quarter they predict. Graded when those reports arrive.</div>
+    <aside class="notes">
+      The first daily run, on 18 December, covered all 25 AI companies in 19 minutes with zero crashes. 23 records predict the quarter ending 31 December; Oracle and Micron have later quarters and predict March. Later runs that day carried all 25 over, because nothing new had been filed.
+    </aside>
+  </section>
+
+  <!-- 10 — LAUNCH -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">Ready to launch</div>
+    <h1 class="headline">Ready for others: a frozen format, documents and a demo.</h1>
+    <div class="body"><svg viewBox="0 0 1000 400" role="img" aria-labelledby="s10t s10d"><title id="s10t">What is ready for launch</title><desc id="s10d">Output format frozen; five launch documents; a demo that re-runs from an empty folder; the daily job; and, highlighted, still behind outside AI.</desc><g font-family="var(--sans)"><rect x="10" y="10" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="38" font-size="22" font-weight="700" fill="var(--color-ink)">Output format frozen (contract 1.0)</text><text x="34" y="62" font-size="18" fill="var(--color-secondary)">every live record passes it: 99 of 99 replay, 25 of 25 daily</text><rect x="10" y="88" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="116" font-size="22" font-weight="700" fill="var(--color-ink)">Five launch documents</text><text x="34" y="140" font-size="18" fill="var(--color-secondary)">proposal, system and data architecture, findings, demo</text><rect x="10" y="166" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="194" font-size="22" font-weight="700" fill="var(--color-ink)">A demo anyone can re-run</text><text x="34" y="218" font-size="18" fill="var(--color-secondary)">from an empty folder: 121 seconds, the same result</text><rect x="10" y="244" width="980" height="64" rx="6" fill="none" stroke="var(--color-border)" stroke-width="2"/><text x="34" y="272" font-size="22" font-weight="700" fill="var(--color-ink)">The daily job</text><text x="34" y="296" font-size="18" fill="var(--color-secondary)">9:00 every morning; starts and stops the local model itself</text><rect x="10" y="322" width="980" height="64" rx="6" fill="none" stroke="var(--color-red)" stroke-width="3"/><text x="34" y="350" font-size="22" font-weight="700" fill="var(--color-red)">Still behind outside AI</text><text x="34" y="374" font-size="18" fill="var(--color-secondary)">16.0 points below copying forward on the other companies</text></g></svg></div>
+    <aside class="notes">
+      I froze the format other agents read, as drafted in week 7, with only the version changed. The launch documents are written, and the demo re-runs from a fresh copy: I ran it from an empty folder and got the same result in two minutes. The gap is written down too.
+    </aside>
+  </section>
+
+  <!-- 11 — NEXT -->
+  <section class="slide" data-type="concept">
+    <div class="eyebrow">What's next</div>
+    <h1 class="headline">Outside AI, it is still 16 points behind copying forward.</h1>
+    <div class="body"><div class="chart" id="c11"></div></div>
+    <div class="caption">Bonds found, other companies, September 2026 quarter. −16.0 points (−25.1 to −8.0).</div>
+    <aside class="notes">
+      I reviewed the results, made the week's three decisions and cleared the final week's check on 18 December. Outside the AI companies the agent is still 16 points behind copying forward; the weak step is still the starting record. The first truly in-advance grades arrive with the year-end reports in February. Until then, it keeps running every morning.
+    </aside>
+  </section>
+</main>
+
+<div id="next"><div class="mini"></div></div>
+<div id="bar"></div>
+<div id="counter"></div>
+<div id="timer" hidden>00:00</div>
+<div id="help"><div>
+  → / Space&nbsp; next &nbsp;·&nbsp; ← &nbsp; back &nbsp;·&nbsp; Home/End &nbsp; jump<br>
+  f &nbsp; fullscreen &nbsp;·&nbsp; s &nbsp; presenter view &nbsp;·&nbsp; o &nbsp; overview &nbsp;·&nbsp; ? &nbsp; this help
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = Math.max(0, (parseInt(location.hash.slice(1))||1) - 1);
+  const counter = document.getElementById('counter');
+  const prog = document.getElementById('bar');
+  const nextMini = document.querySelector('#next .mini');
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach((s,k)=>s.classList.toggle('current', k===i));
+    counter.textContent = (i+1)+' / '+slides.length;
+    prog.style.width = ((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+    if(document.body.classList.contains('presenter')){
+      nextMini.innerHTML = slides[i+1] ? '<div style="font-family:var(--serif);font-size:20px">'+slides[i+1].querySelector('.headline').textContent+'</div>' : '<em style="color:var(--color-secondary)">— end —</em>';
+    }
+  }
+  function go(d){ show(i+d); }
+
+  let t0=null; const timer=document.getElementById('timer');
+  setInterval(()=>{ if(t0){const s=Math.floor((Date.now()-t0)/1000);
+    timer.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}},500);
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'){ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+    else if(e.key==='s'){ document.body.classList.toggle('presenter'); if(!t0)t0=Date.now(); timer.hidden=!document.body.classList.contains('presenter'); show(i); }
+    else if(e.key==='o'){ document.body.classList.toggle('overview'); }
+    else if(e.key==='?'){ const h=document.getElementById('help'); h.style.display = h.style.display==='flex'?'none':'flex'; }
+    else if(e.key==='Escape'){ document.getElementById('help').style.display='none'; document.body.classList.remove('overview'); }
+  });
+  document.getElementById('deck').addEventListener('click',e=>{
+    if(document.body.classList.contains('overview')){ const s=e.target.closest('.slide'); if(s){show(slides.indexOf(s));document.body.classList.remove('overview');} }
+  });
+  show(i);
+
+  // ---------- figures (D3 v7; colors from tokens only) ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // Horizontal bar chart. rows: {k, v, a (accent), note}. opts: {max, fmt, title, desc}
+  function hbar(id, rows, opts){
+    const el = document.getElementById(id); if(!el) return;
+    function draw(){
+      const w = el.clientWidth, h = el.clientHeight; if(!w || !h) return;
+      el.innerHTML = '';
+      const ink=tok('--color-ink'), red=tok('--color-red'), sec=tok('--color-secondary'), gray=tok('--gray-1'), border=tok('--color-border');
+      const fs = Math.max(14, Math.min(26, w/42));
+      const m = {t:8, r: fs*5, b:8, l: Math.min(w*0.42, fs*(opts.labelChars||20)*0.55)};
+      const svg = d3.select(el).append('svg').attr('width',w).attr('height',h)
+        .attr('role','img').attr('aria-labelledby',id+'t '+id+'d');
+      svg.append('title').attr('id',id+'t').text(opts.title);
+      svg.append('desc').attr('id',id+'d').text(opts.desc);
+      const g = svg.append('g').attr('transform',`translate(${m.l},${m.t})`);
+      const cw = w-m.l-m.r, ch = Math.min(h-m.t-m.b, rows.length*fs*3.2);
+      g.attr('transform',`translate(${m.l},${m.t + (h-m.t-m.b-ch)/2})`);
+      const y = d3.scaleBand().domain(rows.map(d=>d.k)).range([0,ch]).padding(.3);
+      const x = d3.scaleLinear().domain([0,opts.max]).range([0,cw]);
+      g.append('line').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',ch).attr('stroke',border);
+      const bars = g.selectAll('rect').data(rows).join('rect')
+        .attr('x',0).attr('y',d=>y(d.k)).attr('height',y.bandwidth())
+        .attr('fill',d=>d.a?red:gray).attr('width', reduce?d=>x(d.v):0);
+      if(!reduce) bars.transition().duration(320).ease(d3.easeCubicOut).attr('width',d=>x(d.v));
+      g.selectAll('.v').data(rows).join('text').attr('class','v')
+        .attr('x',d=>x(d.v)+8).attr('y',d=>y(d.k)+y.bandwidth()/2).attr('dy','.35em')
+        .attr('font-family',"'JetBrains Mono',monospace").attr('font-size',fs)
+        .attr('fill',d=>d.a?red:ink).text(d=>opts.fmt(d.v));
+      g.selectAll('.k').data(rows).join('text').attr('class','k')
+        .attr('x',-12).attr('y',d=>y(d.k)+y.bandwidth()/2).attr('dy','.35em').attr('text-anchor','end')
+        .attr('font-family',"'Inter',sans-serif").attr('font-size',fs)
+        .attr('fill',d=>d.a?red:ink).text(d=>d.k);
+    }
+    draw(); new ResizeObserver(draw).observe(el);
+  }
+  const pct = v => v.toFixed(1)+'%';
+
+  hbar('c5', [
+    {k:'September', v:2}, {k:'October', v:34}, {k:'November', v:55},
+    {k:'December (waiting)', v:8, a:1}
+  ], {max:60, fmt:v=>String(v), labelChars:22, title:'Reports by month filed',
+      desc:'September 2, October 34, November 55, December 8 (waiting for the answer data).'});
+
+  hbar('c6', [
+    {k:'My agent (frozen)', v:81.4, a:1},
+    {k:'Copy last quarter forward', v:95.7},
+    {k:'Simple pattern reader', v:98.9}
+  ], {max:100, fmt:pct, labelChars:26, title:'Bonds found, 91 companies',
+      desc:'Agent 81.4 percent, copy-forward 95.7 percent, pattern reader 98.9 percent.'});
+
+  hbar('c7', [
+    {k:'My agent (frozen)', v:99.0, a:1},
+    {k:'Copy last quarter forward', v:89.7},
+    {k:'Simple pattern reader', v:100.0}
+  ], {max:100, fmt:pct, labelChars:26, title:'Bonds found, AI companies',
+      desc:'Agent 99.0 percent, copy-forward 89.7 percent, pattern reader 100 percent.'});
+
+  hbar('c8', [
+    {k:'My agent', v:8, a:1},
+    {k:'Copy last quarter forward', v:4}
+  ], {max:8, fmt:v=>v+' of 8', labelChars:26, title:'AMD bonds matched',
+      desc:'Agent 8 of 8, copy-forward 4 of 8.'});
+
+  hbar('c9', [
+    {k:'Quarter ending 31 Dec 2026', v:23, a:1},
+    {k:'Quarter ending 31 Mar 2027', v:2}
+  ], {max:25, fmt:v=>String(v), labelChars:27, title:'Daily records by predicted quarter',
+      desc:'23 records predict the quarter ending 31 December 2026, 2 the quarter ending 31 March 2027.'});
+
+  hbar('c11', [
+    {k:'My agent (frozen)', v:79.1, a:1},
+    {k:'Copy last quarter forward', v:96.5}
+  ], {max:100, fmt:pct, labelChars:26, title:'Bonds found, other companies',
+      desc:'Agent 79.1 percent, copy-forward 96.5 percent.'});
+
+</script>
+</body>
+</html>

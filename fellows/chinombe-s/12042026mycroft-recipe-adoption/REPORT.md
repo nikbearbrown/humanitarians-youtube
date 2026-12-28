@@ -10,10 +10,7 @@
 | Weekly progress folder | [Drive](https://drive.google.com/drive/folders/1n-91QUzLW7dpKl-tJgbJ-n2bU9fz59G6?usp=sharing) |
 | STEM topic folder | [Drive](https://drive.google.com/drive/folders/1naOmOsL_kwtQpsDaTTSRxujVto2Xjq1x?usp=sharing) |
 | STEM topic write-up | *KV-cache-aware routing — which server already has what you need?* — [REPORT.md](../12042026kv-cache-aware-routing/REPORT.md) · [FRICTIONAL.md](../12042026kv-cache-aware-routing/FRICTIONAL.md) |
-| Sprint report video | 16:9 — 2:50 · 9:16 — 1:20 |
 | Commit | [`fb391af`](https://github.com/nikbearbrown/mycroft/commit/fb391af123cb78f6cfff2c7526e4849bceffcb95) |
-| Findings | [FINDINGS.md §19](https://github.com/nikbearbrown/mycroft/blob/chinombesimbaremuteuro/adaptive-model-routing/scripts/gateway/FINDINGS.md) |
-| Run log | [RUN_LOG.md](https://github.com/nikbearbrown/mycroft/blob/chinombesimbaremuteuro/adaptive-model-routing/logs/RUN_LOG.md) |
 | Friction log | [FRICTIONAL.md](FRICTIONAL.md) |
 | Slides | [slides.html](slides.html) |
 
@@ -61,7 +58,7 @@ The step's output carries cost, tier, tokens, check result, request id and both 
 - **271 tests**, none touching the network
 - **$0.063** of live spend across every call the project has ever made
 - **Two claims withdrawn** after measurement contradicted them — the Sprint 5 quality result (Sprint 6, Cohen's κ = 0.00) and the routing recommendation for one task type (Sprint 14)
-- Sprints 1–12 are merged to `main`; **13, 14 and 15 are on the branch awaiting a pull request**
+
 
 ## Still open
 
@@ -70,5 +67,5 @@ The step's output carries cost, tier, tokens, check result, request id and both 
 | Raise `contradiction_report`'s budget and re-measure both tiers | Blocks quoting any Sprint 14 result |
 | Benchmark fixtures for `contradiction_report` | The task type has a shape check and no correctness measure |
 | Ruling on `contra-003` and `extract-004` | They account for every wrong answer in the baseline |
-| Rotate the Groq API key | Open since 10 Sep 2026 |
-| Merge Sprints 13–15 to `main` | The branch is 17 commits behind `origin/main` |
+| Rotate the Groq API key | 
+

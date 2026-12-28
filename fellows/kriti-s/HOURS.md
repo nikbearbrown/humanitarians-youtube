@@ -1,6 +1,6 @@
 # Weekly hours — Kriti S.
 
-Logged weekly, in the week it happened. Every reported week has 20 hours: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation).
+Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Weeks 11 to 13 have 20 hours each: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
 
 | Week | Project work | Eng. hrs | Topic explainer | Reporting hrs | Total |
 |---|---|---|---|---|---|
@@ -14,9 +14,12 @@ Logged weekly, in the week it happened. Every reported week has 20 hours: 16 on 
 | 9–15 Nov | [Week 8 — rebuilding MAPPO over runs v1–v12](2026-11-15-week-8-project-update/README.md) | 16 | [MAPPO](2026-11-15-mappo/README.md) | 4 | 20 |
 | 16–22 Nov | [Week 9 — v13 L1 target, frozen-weights baseline, lidar (v15)](2026-11-22-week-9-project-update/README.md) | 16 | [LiDAR](2026-11-22-lidar/README.md) | 4 | 20 |
 | 23–29 Nov | [Week 10 — solid walls, route reward, v16, zero-shot team-size transfer](2026-11-29-week-10-project-update/README.md) | 16 | [Zero-shot, few-shot and streaming RL](2026-11-29-zero-few-streaming-rl/README.md) | 4 | 20 |
-| **To date** | | **128** | | **32** | **160** |
+| 30 Nov – 6 Dec | [Week 11 — Milestone 3 close-out (3D demo, role analysis) and the first step of a production simulation service](2026-12-06-week-11-project-update/README.md) | 15 | [KubeRay](2026-12-06-kuberay/README.md) | 5 | 20 |
+| 7–13 Dec | [Week 12 — Phase 1 of the production simulation service: job queue, Ray execution, live 3D web page, containers](2026-12-13-week-12-project-update/README.md) | 15 | [Ray autoscaler](2026-12-13-ray-autoscaler/README.md) | 5 | 20 |
+| 14–20 Dec | [Week 13 — Phase 2 of the production simulation service: Kubernetes, autoscaling, monitoring, load test, one-command checks](2026-12-20-week-13-project-update/README.md) | 15 | [Prometheus](2026-12-20-prometheus/README.md) | 5 | 20 |
+| **To date** | | **205** | | **55** | **260** |
 
-**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production and documentation.
+**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, in weeks 11 to 13, the Frictional tool audit.
 
 Evidence for each week's work (reports, videos, Frictional logs) is in [README.md](README.md).
 
@@ -142,3 +145,41 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-11-29-week-10-project-update/beat_sheet.json) · [Zero-shot, few-shot and streaming RL](2026-11-29-zero-few-streaming-rl/README.md) |
 | Organize links and documentation | 2 | [Evidence index](2026-11-29-week-10-project-update/README.md) |
 | **Total** | **20** | **16 engineering + 4 reporting hours** |
+
+### Week 11 · 30 Nov – 6 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Check Milestone 3 against the project plan; build, publish and present the interactive 3D demo of v16 | 4 | [Milestone 3 status](2026-12-06-week-11-project-update/README.md#41-milestone-3-status) · [3D demo](2026-12-06-week-11-project-update/README.md#42-interactive-3d-demo-of-v16) |
+| Role analysis of v16 across 40 layout × team-size cells; upload the project to the team repository | 2 | [Role analysis](2026-12-06-week-11-project-update/README.md#43-role-analysis) · [What was implemented](2026-12-06-week-11-project-update/README.md#what-was-implemented-this-week) |
+| Deployment research, design brainstorm, choice of the production stack, and the full and quick-start plans | 7 | [Deployment research](2026-12-06-week-11-project-update/README.md#44-deployment-research) · [Stack and plan](2026-12-06-week-11-project-update/README.md#45-production-stack-and-phased-plan) |
+| Build the simulation core (Phase 1, Step 1) with its tests and the speed test | 2 | [Simulation core](2026-12-06-week-11-project-update/README.md#46-simulation-core-phase-1-step-1) · [Speed test](2026-12-06-week-11-project-update/README.md#47-speed-test) · [Verification](2026-12-06-week-11-project-update/README.md#48-verification-suite) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-06-week-11-project-update/beat_sheet.json) · [KubeRay](2026-12-06-kuberay/README.md) |
+| Organize links and documentation | 2 | [Evidence index](2026-12-06-week-11-project-update/README.md) |
+| Audit with the Frictional tool | 1 | [Frictional log](2026-12-06-week-11-project-update/FRICTIONAL.md) · [KubeRay Frictional log](2026-12-06-kuberay/FRICTIONAL.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |
+
+### Week 12 · 7–13 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Plan and build step 2: job API, PostgreSQL queue, dispatcher, Ray actors and the reliability features | 5 | [Path of one job](2026-12-13-week-12-project-update/README.md#41-the-path-of-one-job) · [Job states](2026-12-13-week-12-project-update/README.md#42-job-states) · [Reliability features](2026-12-13-week-12-project-update/README.md#43-reliability-features-stage-i1) |
+| Run the Docker-based tests, fix the Ray start-up problem, and work through the manual failure checks | 5 | [Failure testing](2026-12-13-week-12-project-update/README.md#44-failure-testing) · [Verification](2026-12-13-week-12-project-update/README.md#49-verification-suite) |
+| Diagnose and fix the two queue bugs, with 2 new tests | 1 | [Queue bugs](2026-12-13-week-12-project-update/README.md#45-two-queue-bugs-fixed) |
+| Build and check the live 3D web page | 3 | [Web page](2026-12-13-week-12-project-update/README.md#46-live-3d-web-page-step-3) |
+| Put the service into six containers and run the final six-job check | 1 | [Containers](2026-12-13-week-12-project-update/README.md#47-containers-step-4) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-13-week-12-project-update/beat_sheet.json) · [Ray autoscaler](2026-12-13-ray-autoscaler/README.md) |
+| Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-13-week-12-project-update/README.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |
+
+### Week 13 · 14–20 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Plan Phase 2 in four steps; set up the kind cluster with KubeRay and run its four checks | 5 | [Phase 2 status](2026-12-20-week-13-project-update/README.md#41-phase-2-status) · [Cluster](2026-12-20-week-13-project-update/README.md#42-the-cluster-step-1) |
+| Move the whole service onto the cluster with one Helm chart, fix the memory and start-up problems, and confirm autoscaling | 4 | [Whole service](2026-12-20-week-13-project-update/README.md#43-the-whole-service-on-the-cluster-step-2) · [Two problems](2026-12-20-week-13-project-update/README.md#44-two-problems-found-in-the-first-run) · [Autoscaling](2026-12-20-week-13-project-update/README.md#45-autoscaling) |
+| Set up Prometheus and the Grafana dashboard, write the k6 test, and run the smoke and load tests | 4 | [Monitoring](2026-12-20-week-13-project-update/README.md#46-monitoring-step-3) · [Load test](2026-12-20-week-13-project-update/README.md#47-load-test) |
+| Build the one-command checks (`make ci`) and run all four checks | 2 | [Checks](2026-12-20-week-13-project-update/README.md#48-one-command-checks-step-4) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-20-week-13-project-update/beat_sheet.json) · [Prometheus](2026-12-20-prometheus/README.md) |
+| Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-20-week-13-project-update/README.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |

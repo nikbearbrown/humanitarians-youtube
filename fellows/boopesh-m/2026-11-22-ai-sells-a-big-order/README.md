@@ -27,10 +27,10 @@ Cost + risk penalty: agent 22.42 bps vs closed form 22.05 bps (+1.7%), TWAP 27.1
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/ai-sells-a-big-order-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 132.92 s | `ddd243f334269ecc87008d039debaa6cc26574a5a160cec77d8dc9fa3171ceac` |
-| 16:9 delivery `landscape/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 133.00 s | `87a45baa0dd5633cbb7c88fd4e935e8acc668590e3af1f77553b5fdf7a3a2cec` |
-| 9:16 master `vertical/ai-sells-a-big-order-short-master.mp4` (+ `.verified.json`) | (Drive link: TBD) | 46.25 s | `cf0282bb3456f946b6926a438aa30ad2bde6e28ff127a829f611fcae7af78652` |
-| 9:16 delivery `vertical/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | (Drive link: TBD) | 46.30 s | `78e15fd0e6cb7a4e24726fa66c13dbd60becb661322a027bc9d29e7c4e3e9a44` |
+| 16:9 master `landscape/ai-sells-a-big-order-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 132.92 s | `ddd243f334269ecc87008d039debaa6cc26574a5a160cec77d8dc9fa3171ceac` |
+| 16:9 delivery `landscape/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) | 133.00 s | `87a45baa0dd5633cbb7c88fd4e935e8acc668590e3af1f77553b5fdf7a3a2cec` |
+| 9:16 master `vertical/ai-sells-a-big-order-short-master.mp4` (+ `.verified.json`) | not uploaded (the delivery file is on Drive) | 46.25 s | `cf0282bb3456f946b6926a438aa30ad2bde6e28ff127a829f611fcae7af78652` |
+| 9:16 delivery `vertical/AISellsABigOrder_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) | 46.30 s | `78e15fd0e6cb7a4e24726fa66c13dbd60becb661322a027bc9d29e7c4e3e9a44` |
 
 The files live in `/home/user/weekly-submission/`. The delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11, linear requested; ffmpeg used

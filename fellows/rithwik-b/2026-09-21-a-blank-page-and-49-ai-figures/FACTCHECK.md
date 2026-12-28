@@ -16,3 +16,21 @@ Every claim spoken on camera, checked against its source.
 | 7 | B01 | "Four separate bugs were stacked" | B01 names the auth prompt plus three: npm cache, dev server folder, loader | **PARTIAL** — four only if the clone's auth failure counts; the sentence lists three after "four" |
 
 Five pass, two partial. Neither partial changes the reel's argument; both change a sentence.
+
+## Re-cut claims — 2026-12-04 (drafted by Claude, awaiting review)
+
+The 2026-12-04 re-cut rewrote B00, B01, B06, B07 and B09, and re-voiced every beat in
+`af_bella`. These rows replace rows 5 and 7 for the re-cut. They are **not signed**.
+A person must check each one before the re-cut is final.
+
+| # | Beat | Claim on camera | Source | Verdict |
+|---|---|---|---|---|
+| 5a | B06 | The 49 molecule and drug figures hold 16 distinct drawings | `../2026-12-04-bio-art-duplicate-audit/out/clusters.csv`: the 49 hand-labelled keys fall in 16 clusters at 2/255 | TRUE (measured) |
+| 5b | B06 | Base excision, nucleotide excision, mismatch and double-strand-break repair are one drawing | `clusters.csv` cluster 8 (6 members, all molecule); checked by eye | TRUE |
+| 5c | B06 | Twelve more, mostly p53 pathway figures, share another | `clusters.csv` cluster 0: 12 molecule members, most of them p53, MDM2 or p21 | TRUE |
+| 5d | B06 | 44 of the 49 repeat a drawing used elsewhere; not pixel-identical | `summary.json` `by_category.molecule` 44/49; 49 distinct MD5s | TRUE |
+| 5e | B06 | Caption: 0 useful · 7 partial · 39 not useful · 3 incorrect | `audit-molecule-drug-figures.md` grade counts | TRUE |
+| 7a | B01 | Four bugs: the dead password login, npm cache, dev server folder, loader | B01 now names all four | TRUE |
+| 8 | B07 | "The same few drawings" (was "the same five templates") | `REPORT.md` — 16 drawings for 49 figures | TRUE (wording) |
+
+Reviewed by: ________  Date: ________

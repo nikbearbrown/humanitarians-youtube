@@ -1,5 +1,7 @@
 # Divyank S.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** AI Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@singh-divyank](https://github.com/singh-divyank)

@@ -12,8 +12,8 @@ surfaces the server's actual validation message instead of axios's generic one.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1oeB1Yt6esCvYLmv7fUP-dEvUByOgNK08)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1coUSx0UndV1NqIPwr5olUwrbSP3Hch9M)
 
 This video covers a bug found and fixed this week (E1) in Project 29's regulatory intelligence
 frontend. The chat endpoint hard-caps context to 10 feeds — a deliberate RAG context-size limit —

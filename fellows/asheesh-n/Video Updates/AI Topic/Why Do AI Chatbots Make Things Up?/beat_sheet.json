@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "title": "Why Do AI Chatbots Make Things Up?",
+    "slug": "ai-explainer-hallucinations",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "HAI",
+    "topic": "Irreducibly Human",
+    "folder_chip": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "register": "Plain",
+    "aspect": "16:9",
+    "note": "STEM/AI topic-of-interest video on hallucination: why language models produce fluent but false statements, how next-word prediction causes it, and how grounding and verification reduce it. Built from the proven ai-explainer-agent-orchestration pattern set: folderLabel set on ClaudeComposerAsk beats, OutroCTA instead of ClaudeTitleOutro, BLUF lines under 50 chars, sparse_by_design only on the BrutalistHesitantWriter beat.",
+    "total_estimated_duration_seconds": 124
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "COLD OPEN",
+      "role_note": "ClaudeComposerAsk — HAI persona, world-language hello (short form only)",
+      "narration_text": "Hi. Why does an AI chatbot sometimes state something false with complete confidence?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"explain why large language models sometimes produce confident answers that are factually wrong\"",
+            "topic": "Irreducibly Human",
+            "segment": "Why AI Makes Things Up",
+            "greeting": "Hi, HAI",
+            "runningText": "checking the pipeline…",
+            "output": [
+              "question received",
+              "predicting likely next words",
+              "no fact check in the loop",
+              "fluent answer returned"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B00.mp3"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "MANDATORY — BrutalistHesitantWriter, executive summary, hesitation = the pedagogy",
+      "narration_text": "Here's the idea. A chatbot that sounds sure of itself feels like it must know the answer. That sounds reasonable. It isn't — a language model is predicting plausible words, not looking up facts, so fluency and truth are two different things.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "none",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "A confident answer feels like a correct one.\nThat sounds reasonable.\nIt isn't. Fluent and true are not the same.",
+            "triggerWords": "feels like a correct one",
+            "replacementWords": "is only a fluent one",
+            "seed": "4127",
+            "lead_silence_s": 0.8
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "hesitant-writer typing bookend accumulates one line token by token — mid-beat frames are mostly cream by design (documented exemption case in final_frame_check.py)"
+      },
+      "audio_file": "mp3/beat-B01.mp3"
+    },
+    {
+      "beat_id": "B02",
+      "act": "CONCEPT — what the model is actually doing",
+      "role_note": "vox-style illustration (C2/C3), NOT a build-loop beat",
+      "narration_text": "A database looks up a stored fact and returns it. A language model works differently: it predicts the most likely next word, then the next, based on patterns in its training text. Most of the time those patterns line up with the truth. Sometimes they don't.",
+      "visual_intent": "two cards contrasting a database lookup with next-word prediction",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Looking Up vs. Predicting",
+            "items": [
+              {
+                "label": "Database Lookup",
+                "sub": "returns a stored fact or nothing"
+              },
+              {
+                "label": "Language Model",
+                "sub": "predicts likely words, one at a time"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 15,
+      "audio_file": "mp3/beat-B02.mp3"
+    },
+    {
+      "beat_id": "B03",
+      "act": "CONCEPT — what a hallucination actually is",
+      "role_note": "C3 concept illustration",
+      "narration_text": "A hallucination is when the model produces something that reads perfectly well but isn't true — a citation that doesn't exist, a statistic nobody measured, a quote nobody said. It isn't lying. It's filling a gap with whatever sounds most likely.",
+      "visual_intent": "description card defining hallucination",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "A hallucination reads well but isn't true.",
+              "Fake citations, invented numbers, made-up quotes.",
+              "The model isn't lying on purpose.",
+              "It fills gaps with what sounds most likely."
+            ],
+            "meta": [
+              "hallucination"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE PIPELINE — how a false answer gets produced",
+      "role_note": "SourceFlow-style diagram beat",
+      "narration_text": "As a pipeline: your question comes in. The model matches it to patterns it learned. If the real answer was rare or missing in its training data, it still predicts something plausible. Nothing in that loop checks the answer against a source before it reaches you.",
+      "visual_intent": "four-stage flow from question to a fluent but unchecked answer",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "drawon",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE SYSTEM",
+            "title": "How a Confident Error Happens",
+            "inputLabel": "Your Question",
+            "outputLabel": "Fluent Answer",
+            "phases": [
+              {
+                "label": "Match Learned Patterns"
+              },
+              {
+                "label": "Gap in Training Data"
+              },
+              {
+                "label": "Predict Plausible Words"
+              },
+              {
+                "label": "No Source Check"
+              }
+            ],
+            "footerNote": "the model completes the pattern whether or not it knows the fact",
+            "sparkLine": "Plausible is not the same as verified."
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B04.mp3"
+    },
+    {
+      "beat_id": "B05",
+      "act": "WHAT REDUCES IT",
+      "role_note": "ILLUSTRATE LAW: UI appears because the interface IS the subject here",
+      "narration_text": "Here's what actually reduces it. Grounding gives the model real documents to answer from, instead of relying on memory. And verification means checking key claims — names, numbers, citations — against a source before you use them.",
+      "visual_intent": "two concrete fixes for hallucination",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "kinetic",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "What Actually Helps",
+            "items": [
+              {
+                "label": "Grounding",
+                "sub": "answer from supplied documents, not memory"
+              },
+              {
+                "label": "Verification",
+                "sub": "check names, numbers, and citations"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B05.mp3"
+    },
+    {
+      "beat_id": "B06",
+      "act": "THE HONEST RISK",
+      "role_note": "the lesson, honest about scope — this is where the real limitation lives",
+      "narration_text": "But here's the catch that matters. Hallucinations can be reduced, not eliminated. And they're hardest to spot exactly where you know the least — because that's where you can't tell a plausible answer from a correct one.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Hallucinations can be reduced, not eliminated.",
+              "They're hardest to spot where you know least.",
+              "Plausible and correct can look identical.",
+              "Check the claims that actually matter."
+            ],
+            "meta": [
+              "the honest risk"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B06.mp3"
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — ClaudeComposerAsk, greeting fixed to 'Your turn.', prompt read and discussed aloud",
+      "narration_text": "Your turn. Next time an AI gives you a specific fact you plan to rely on, ask it to separate what it's confident about from what you should verify, and to point to where each claim comes from.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"for your last answer, list which claims I should verify,\nand say which ones you are less confident about\"",
+            "topic": "Irreducibly Human",
+            "segment": "Why AI Makes Things Up",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B07.mp3"
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — title restate, HAI folder chip via OutroCTA (ClaudeTitleOutro is hardcoded to @NikBearBrown, cannot be used)",
+      "narration_text": "Why Do AI Chatbots Make Things Up? At Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Why Do AI Chatbots Make Things Up?",
+            "handle": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B08.mp3"
+    }
+  ]
+}

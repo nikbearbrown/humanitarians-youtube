@@ -1,0 +1,63 @@
+Running the Agent on New Reports and Preparing the Launch — AI Debt Tracker, week 10
+
+This is the last week of the plan. My AI agent reads companies' SEC filings and keeps a running record of every bond
+they owe. Until now every test used old reports. This week it ran on reports nobody had looked at while building it,
+started running by itself every morning, and was packaged so someone else can run it. On the 25 AI companies it is
+ahead of the simplest baseline. Everywhere else it is still behind.
+
+HOW IT RUNS NOW. The tracker runs at 9:00 every morning: it checks the 25 AI companies for new filings, reads only
+what is new, updates each company's debt record, and grades itself when that company's official report arrives. The
+code is frozen exactly as tested last week — it refuses to run if any of its 53 files or the model digest has
+changed. The first daily run covered all 25 companies in 19 minutes with 0 crashes. Those 25 records predict the
+quarter ending 31 December, and they get graded when those reports arrive, from February 2027.
+
+REPORTS NOBODY HAD SEEN. To get a result now, I replayed the September 2026 quarter: 99 companies, each run with the
+cut-off set to the moment its own report was filed. 99 of 99 ran, 0 crashes, 73.3 minutes. 91 are graded so far; 8
+filed in December wait for the December answer data. This is a replay — unseen, but not run before the report
+existed. Only the daily records can make that second claim, and they are not graded yet.
+
+THE RESULT. Share of bonds found, graded bond by bond against each company's official report, across all 91:
+
+  Simple text patterns (regex)          98.9%
+  Copy last quarter's record forward    95.7%
+  Version 2 (the tracker)               81.4%
+
+Paired on the 72 quarters graded bond by bond, the tracker is 13.1 points behind copying last quarter forward (95%
+interval −21.8 to −5.6). That interval does not cross zero, so behind is shown. It is the same picture as last
+week's test, one quarter later, on companies' reports that did not exist when the code was frozen.
+
+THE SPLIT. On the 25 AI companies the agent was built on, it found 99.0% of bonds against copying forward's 89.7% —
+9.3 points ahead, interval +0.0 to +20.3, on only 9 quarters graded bond by bond. Ahead is fair. The lower bound is
+exactly zero, so "shown" is not, and the plain pattern reader is level with it there (−1.0, −4.9 to +0.0). On the
+other 72 companies it is 16.0 points behind (−25.1 to −8.0), and that interval does not reach zero at all. It caught
+31 of 35 new bonds overall and 10 of 10 on the AI companies; copying forward catches none, by construction.
+
+ONE WORKED EXAMPLE. AMD's September quarter report holds 8 bonds. The tracker found all 8. Copying last quarter
+forward found 4 — it misses the four new bonds AMD sold in August, all from one term sheet dated 13 August 2026. The
+model pointed at the sentences and table cells ("$1,250,000,000", "4.600%", "August 17, 2029") and code read the
+numbers out of them. It is not perfect: the tracker's ledger reads $7.976 bn of total debt against the report's
+$7.079 bn — 12.7% too high, outside the 2% band.
+
+READY TO LAUNCH. The output format other agents read is frozen as signal contract 1.0 (the week 7 draft's rules, only
+the version changed), and every live record passes it. There are five launch documents, and a demo that re-runs from
+an empty data folder in 121 seconds with an identical transcript — I ran it that way myself. The gap is written down
+beside all of it: outside the AI companies the tracker is still about 16 points behind.
+
+WHAT I STILL DO NOT KNOW. Whether today's records are right — the first grades arrive February to April 2027. Why the
+companies outside AI still lag; the weak step is the opening record, bonds in the starting report that never reach
+it. How wide the AI result really is, on nine quarters. And whether the pattern reader is a fair comparison at all,
+since it reads the filings the tracker chose to keep. Open defects: P75, P74, P66, P67, P71. Not done: the quarterly
+written note, and the grader became a package, so there are four MCP servers rather than five.
+
+I reviewed the live results, the findings and the demo, made the week's decisions and cleared the final week's gate
+(2026-12-18). Until the year-end reports arrive, the tracker keeps running every morning.
+
+—
+
+Om Mali is a Humanitarians AI fellow. These are real weekly research reports on Om's own work. Every number in the
+figures is read from the project's generated reports at build time, and the build fails if any differs from the
+recorded value.
+
+@HumanitariansAI
+
+#AIDebt #SEC #AIAgents #LocalLLM #Evaluation #Baselines #HumanitariansAI #Mycroft

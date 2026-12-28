@@ -6,8 +6,8 @@
 
 ## Watch
 
-- Landscape (4K 16:9): not yet uploaded — see `deliverables/landscape/InContextLearningLimits_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): not yet uploaded — see `deliverables/vertical/InContextLearningLimits_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/InContextLearningLimits_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1SZ4JoKLQH3uPGJSoGLJlBJWJmFKS6xca)
+- Vertical (4K 9:16): `deliverables/vertical/InContextLearningLimits_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/142YN5z6ejphjrqYY0na8tNtq--b4j8m4)
 
 This video teaches a reusable 3-question test — **Spot the Mapping / Shuffle the Set / Push Past the Window** — for telling what in-context learning (ICL) can actually do versus what it only looks like it's doing. The framework is taught in full before any example, walked through a worked example (a made-up Caesar-shift-by-3 rule, taught purely by 4 example pairs in a prompt, correctly applied to a brand-new input), stress-tested against a case where the same task is reordered and one mapping is flipped against the rule's own consistency (the identical new input now resolves wrong), and closed with a concrete audit task the viewer can run today against any system they have access to.
 

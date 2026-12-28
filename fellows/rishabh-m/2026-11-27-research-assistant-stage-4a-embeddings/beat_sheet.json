@@ -1,0 +1,1756 @@
+{
+  "metadata": {
+    "slug": "research-assistant-part-11",
+    "title": "Words Aren't Tokens",
+    "topic": "Irreducibly Human",
+    "logline": "Part 11 of building an AI research assistant — Stage 4A: chunks, a measured local embedding model, a vector index and an indexer where one bad paper fails alone; words aren't tokens",
+    "purpose": "Part 11 — Building a Research Assistant (Stage 4A: chunks and embeddings)",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "Rishabh",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Heya, Rishabh",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_sarah",
+    "palette": "claude",
+    "aspect": "16:9",
+    "aspect_ratio": "16:9",
+    "clock": "narration",
+    "audience": "Students and early-career engineers building their first real AI system",
+    "playlist": "Building a Research Assistant",
+    "playlist_short": "Shorts",
+    "source": "/Users/rishabh_hm/Documents/Projects/AI-Research-Assistant — personal/Documentation/Stage 4 - Hybrid Search.md (Part 4A, Steps 1–5), commits 233b7b2..c0e8dda (Nov 23–27), src/services/chunking.py @233b7b2 and @c0e8dda, src/services/embeddings.py @5ca0610, src/services/indexing.py @c0e8dda",
+    "house_rules": "HOUSE-RULES.local.md — greeting/sign-off + 1.0s beat gap (pad_beats.local.py)",
+    "notes": "First person, build-log framing; no course or reference mentioned. No credit line. Only Nov 23–27 work cited. Claude credit per Rishabh: brainstorming, he wrote the code; relevance judgments by Claude at his request to save time, rechecked by him. LOGO LAW: PostgreSQL, OpenSearch, Docling.",
+    "build": {
+      "at": "2026-11-27T21:12:54",
+      "cut": "master",
+      "filled": 20,
+      "of": 20,
+      "slates": [],
+      "skin_warnings": [
+        "B19: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Heya — this is Rishabh for Humanitarians AI. Part eleven. Keyword search can't tell that RAG means retrieval augmented generation. This week, papers get split into chunks and embedded, so they can be found by meaning.",
+      "new_visual_element": "Cold open — composer ask, answered",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "greeting 'Heya, Rishabh'; the ask types itself"
+          },
+          {
+            "at": 0.55,
+            "event": "running indicator"
+          },
+          {
+            "at": 0.78,
+            "event": "three output lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Heya, Rishabh",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Building a Research Assistant · Part 11",
+            "command": "BM25 misses acronyms and concepts. How do I find papers by meaning?",
+            "runningText": "reading the stage 4A log…",
+            "output": [
+              "Split papers into chunks.",
+              "Embed them locally.",
+              "Measure against the baseline."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-11-28T01:44:59.099055+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.12,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 15.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Here's the whole video. I sized chunks in words, and four hundred words usually fit the model. Then a single table row, one word made of dashes, overflowed it, and one bad paper nearly blocked every rebuild.",
+      "new_visual_element": "Executive summary — written and corrected on screen",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "writer types '400 words always fit.'"
+          },
+          {
+            "at": 0.3,
+            "event": "'always fit' turns terracotta"
+          },
+          {
+            "at": 0.45,
+            "event": "retyped as 'usually fit'"
+          },
+          {
+            "at": 0.7,
+            "event": "the claim completes"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "400 words always fit.\nOne table row said no.\nCount tokens, and\nkeep bad papers apart.",
+            "triggerWords": "always fit",
+            "replacementWords": "usually fit",
+            "seed": "research-assistant-p11",
+            "face": "serif",
+            "fontSize": 175,
+            "lineSpacing": 1.45,
+            "align": "center",
+            "charMs": 34,
+            "mistakeRate": 0,
+            "hesitateWithin": 0,
+            "hesitateBetween": 2
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-11-28T01:45:57.754842+00:00"
+          }
+        }
+      },
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 14.06,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 14.083333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "I — The Plan",
+      "estimated_duration_s": 20,
+      "narration_text": "Here's the plan. Every paper becomes chunks: its abstract, plus its parsed sections. Each chunk gets an embedding from a local model, and goes into a vector index. Stage three's baseline is the bar to beat. As always, I brainstormed each step with Claude and wrote the code myself.",
+      "new_visual_element": "Paper → chunks → local embeddings → vector index → search by meaning",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the five steps build in spoken order"
+          },
+          {
+            "at": 0.5,
+            "event": "'Embeddings · local' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Find Papers By Meaning",
+            "sparkLine": "Beat the baseline.",
+            "note": "Baseline to beat: P@5 0.62, MRR 0.89.",
+            "nodes": [
+              {
+                "id": "p",
+                "label": "Paper",
+                "sub": "abstract + sections",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/postgresql-01.svg"
+              },
+              {
+                "id": "c",
+                "label": "Chunks",
+                "sub": "~400 words each",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "e",
+                "label": "Embeddings",
+                "sub": "local, no API key",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "i",
+                "label": "Chunk Index",
+                "sub": "vectors",
+                "col": 3,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/opensearch-01.svg"
+              },
+              {
+                "id": "s",
+                "label": "By Meaning",
+                "sub": "not just words",
+                "col": 4,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "p",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "e",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "e",
+                "to": "i",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "i",
+                "to": "s",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "e",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-11-28T01:46:31.912950+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.13,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 18.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "II — Chunks",
+      "estimated_duration_s": 20,
+      "narration_text": "I designed the chunker from the one paper that was parsed. Its fifty-six sections included the author list as a title, a duplicate abstract, and forty appendix sections after the references. The rules came from that: drop the duplicates, stop at References, merge tiny sections, split long ones. Nineteen chunks.",
+      "new_visual_element": "56 Docling sections → 19 chunks",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the five steps build in spoken order"
+          },
+          {
+            "at": 0.45,
+            "event": "'Stop At References' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Rules From One Real Paper",
+            "sparkLine": "Design from real data.",
+            "note": "Under 80 words merged; long sections split at 400, sharing 50.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "56 Sections",
+                "sub": "one parsed paper",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Drop Duplicates",
+                "sub": "title block, abstract",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Stop At References",
+                "sub": "appendices go too",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Merge, Split",
+                "sub": "80 / 400 / 50 words",
+                "col": 3,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "f",
+                "label": "19 Chunks",
+                "sub": "",
+                "col": 4,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "d",
+                "to": "f",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-11-28T01:47:05.433972+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 19.71,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 19.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "II — Chunks",
+      "estimated_duration_s": 18,
+      "narration_text": "Here's that rule in the code. At a References heading, the loop stops, so one line drops the bibliography and every appendix after it. Docling's title block and its abstract are skipped, because the abstract already comes from arXiv.",
+      "new_visual_element": "The real chunker body loop",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real loop reveals"
+          },
+          {
+            "at": 0.2,
+            "event": "the References break lights terracotta on 'the loop stops'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "Stop At References",
+            "sparkLine": "One rule, two problems.",
+            "filename": "src/services/chunking.py   (excerpt from _body, Nov 23, one comment wrapped)",
+            "language": "python",
+            "code": "def _body(title: str, sections: list[dict[str, Any]]) -> list[Piece]:\n    body: list[Piece] = []\n    for section in sections:\n        heading = (section.get(\"title\") or \"\").strip()\n        if _END_OF_BODY.match(heading):\n            break\n        if _normalise(heading) in {_normalise(title), \"abstract\"}:\n            # Docling's title block (often the author list)\n            # and the abstract we already have from arXiv\n            continue\n        words = (section.get(\"text\") or \"\").split()\n        if words:\n            body.append((heading, words))\n    return body",
+            "highlight": [
+              5,
+              6
+            ],
+            "highlightAtSeconds": 4.4,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "_END_OF_BODY matches 'References' or 'Bibliography', numbered or not.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-11-28T01:47:38.347673+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.27,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 15.291666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "III — The Model",
+      "estimated_duration_s": 22,
+      "narration_text": "Then the model, measured, not assumed. I tried two local models on all eight hundred three abstracts. The bigger one was three times slower, and its context was too short for six of the nineteen chunks. The smaller one, nomic embed text, was faster, fit every chunk, and scored higher.",
+      "new_visual_element": "nomic-embed-text vs mxbai-embed-large",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the mxbai row builds"
+          },
+          {
+            "at": 0.45,
+            "event": "the nomic row builds beneath it, side by side"
+          },
+          {
+            "at": 0.75,
+            "event": "'P@5 0.64' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Two Models, Measured",
+            "sparkLine": "Smaller won.",
+            "note": "CPU only, Docker on a Mac.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "mxbai-embed-large",
+                "sub": "334 M params",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "751 s",
+                "sub": "803 abstracts",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "512 Tokens",
+                "sub": "6 of 19 chunks too long",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a4",
+                "label": "P@5 0.54",
+                "sub": "",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b1",
+                "label": "nomic-embed-text",
+                "sub": "137 M params",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "219 s",
+                "sub": "3.4× faster",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "2,048 Tokens",
+                "sub": "every chunk fits",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b4",
+                "label": "P@5 0.64",
+                "sub": "",
+                "col": 3,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a3",
+                "to": "a4",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b3",
+                "to": "b4",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b4",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-11-28T01:48:12.228184+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.96,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 18.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "III — The Model",
+      "estimated_duration_s": 20,
+      "narration_text": "Vectors alone fixed what keyword search couldn't: RAG went from point six to point eight. But they lost on exact phrasing, where BM25 still wins. They fail on different queries, which is the case for combining them. The new papers the vectors surfaced were judged by Claude, at my request, to save time; I rechecked them.",
+      "new_visual_element": "Vectors vs BM25, per query",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the RAG row builds"
+          },
+          {
+            "at": 0.3,
+            "event": "'Vectors 0.8' lights terracotta"
+          },
+          {
+            "at": 0.55,
+            "event": "the code-benchmark row builds beneath it"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "They Fail Differently",
+            "sparkLine": "That's the case for hybrid.",
+            "note": "53 new papers judged; the file now holds 168 judgments.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "\"RAG\"",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "BM25 0.6",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "Vectors 0.8",
+                "sub": "acronym fixed",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b1",
+                "label": "Code Benchmark",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "BM25 0.2",
+                "sub": "",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "Vectors 0.0",
+                "sub": "exact phrase lost",
+                "col": 2,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "a3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-11-28T01:48:45.450124+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 21.1,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 21.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "III — The Model",
+      "estimated_duration_s": 20,
+      "narration_text": "The client is strict. Text longer than the model's context is an error, not silently cut off. And every reply is checked for the right number of vectors, at the right size, so switching models without updating the index fails loudly.",
+      "new_visual_element": "The real embedding client guard",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real client reveals"
+          },
+          {
+            "at": 0.15,
+            "event": "the truncate lines light terracotta on 'is an error'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "Fail Loudly",
+            "sparkLine": "Never silently cut.",
+            "filename": "src/services/embeddings.py   (excerpt, Nov 23, one line wrapped, … = omitted)",
+            "language": "python",
+            "code": "# truncate=False: text longer than the model's context is an error, not silently cut off.\nresponse = self._client.post(\n    \"/api/embed\", json={\"model\": self._settings.model, \"input\": inputs, \"truncate\": False})\n…\nvectors = response.json().get(\"embeddings\", [])\nif len(vectors) != len(inputs) or any(len(v) != self._settings.dimension for v in vectors):\n    raise EmbeddingError(…)",
+            "highlight": [
+              1,
+              2,
+              3
+            ],
+            "highlightAtSeconds": 4.0,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "Tested: a 5,000-word input was rejected, not truncated.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-11-28T02:06:35.231692+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 14.67,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 14.708333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "IV — Index And Indexer",
+      "estimated_duration_s": 22,
+      "narration_text": "The chunk index stores one document per chunk, with its paper's title, authors, categories and date copied in, so filters apply inside the vector search. The vectors use HNSW on the Lucene engine, with cosine similarity. The model's name is stored in the index, so a different model can't mix in unnoticed.",
+      "new_visual_element": "Chunk index: one doc per chunk, lucene HNSW, cosine",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.55,
+            "event": "'HNSW · lucene, cosine' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "The Chunk Index",
+            "sparkLine": "Filters inside the search.",
+            "note": "nmslib is deprecated; lucene filters during the graph search.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Chunk + Paper Fields",
+                "sub": "title, authors, date",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "768-d Vector",
+                "sub": "from nomic",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "HNSW",
+                "sub": "lucene, cosine",
+                "col": 2,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/opensearch-01.svg"
+              },
+              {
+                "id": "d",
+                "label": "Model In _meta",
+                "sub": "no silent mixing",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-11-28T01:49:53.363967+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.33,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 20.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "IV — Index And Indexer",
+      "estimated_duration_s": 22,
+      "narration_text": "The indexer was bigger than planned. One queue feeds both indices. If the model rejects a batch, it retries paper by paper, so one bad paper fails alone. If the model is unreachable, it stops at once. And new chunks are written before old ones are deleted, so a failed write never leaves a gap.",
+      "new_visual_element": "Indexer decisions",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the rejected row builds"
+          },
+          {
+            "at": 0.35,
+            "event": "'Only It Fails' lights terracotta"
+          },
+          {
+            "at": 0.6,
+            "event": "the unreachable row builds beneath it"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "One Bad Paper Fails Alone",
+            "sparkLine": "Write first, then delete.",
+            "note": "Batches of 50 papers, no database session open while embedding.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Batch Rejected",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Retry Per Paper",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Only It Fails",
+                "sub": "",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "d",
+                "label": "Model Unreachable",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "f",
+                "label": "Stop At Once",
+                "sub": "",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "g",
+                "label": "No 50 Timeouts",
+                "sub": "",
+                "col": 2,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "d",
+                "to": "f",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "f",
+                "to": "g",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-11-28T01:50:26.148569+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 19.2,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 19.208333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "IV — Index And Indexer",
+      "estimated_duration_s": 18,
+      "narration_text": "The first full fill: eight hundred three papers, eight hundred twenty-one chunks, in under four minutes. A search for GNN found graph neural networks without the acronym in the text. And a RAG question surfaced a section chunk in the top five.",
+      "new_visual_element": "First fill and real vector searches",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four results build in spoken order"
+          },
+          {
+            "at": 0.55,
+            "event": "'\"GNN\" · graph neural networks' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "It Finds Meaning",
+            "sparkLine": "GNN → graph neural networks.",
+            "note": "A section chunk ranked in the top five.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "803 Papers",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/postgresql-01.svg"
+              },
+              {
+                "id": "b",
+                "label": "821 Chunks",
+                "sub": "3 min 48 s",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/opensearch-01.svg"
+              },
+              {
+                "id": "c",
+                "label": "\"GNN\"",
+                "sub": "graph neural networks",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Section Hit",
+                "sub": "top 5 for a RAG query",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-11-28T01:50:59.440098+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.04,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 16.041666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "V — Words Aren't Tokens",
+      "estimated_duration_s": 20,
+      "narration_text": "Friday, the decision point: parse more PDFs and time everything. Forty PDFs took about thirty-seven seconds each. Embedding ran at under four chunks a second. For one day of papers, that's twenty-five minutes of embedding, and two and a half hours of parsing. Parsing is the bottleneck.",
+      "new_visual_element": "40 PDFs: parse ~37 s each; embed 3.7 chunks/s",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four numbers build in spoken order"
+          },
+          {
+            "at": 0.7,
+            "event": "'One Day' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Time Everything",
+            "sparkLine": "Parsing is the bottleneck.",
+            "note": "37 of 40 parsed; about 20 section chunks per paper.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "40 PDFs",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/docling-01.svg"
+              },
+              {
+                "id": "b",
+                "label": "~37 s Each",
+                "sub": "Docling parse",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "3.7 Chunks/s",
+                "sub": "embedding",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "One Day",
+                "sub": "25 min embed · 2.6 h parse",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-11-28T01:51:32.874709+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.41,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 18.416666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "V — Words Aren't Tokens",
+      "estimated_duration_s": 22,
+      "narration_text": "Then one paper turned the run red. Docling writes tables as markdown, and a separator row of dashes is one word to my chunker, but hundreds of tokens to the model. The chunk overflowed, the paper sat alone in the queue, and a rule meant for system failures raised. Every future run would have gone red, and no rebuild could finish.",
+      "new_visual_element": "|------| = 1 word, hundreds of tokens → red runs, blocked rebuilds",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.5,
+            "event": "'Context Overflow' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "One Word, Hundreds Of Tokens",
+            "sparkLine": "Words aren't tokens.",
+            "note": "The chunks averaged over 9 characters a word; prose is about 6.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "|------------|",
+                "sub": "a table rule",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "1 Word",
+                "sub": "to the chunker",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Context Overflow",
+                "sub": "to the model",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Runs Go Red",
+                "sub": "rebuilds blocked",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-11-28T01:52:06.994436+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.63,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 20.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "V — Words Aren't Tokens",
+      "estimated_duration_s": 18,
+      "narration_text": "The root-cause fix is in the chunker. Words made only of table-rule characters are dropped before counting. The cell values stay, and both keyword search and vectors lose the noise.",
+      "new_visual_element": "The real _TABLE_RULE filter",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real rule reveals"
+          },
+          {
+            "at": 0.25,
+            "event": "the regex line lights terracotta on 'dropped before counting'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "Drop The Table Rules",
+            "sparkLine": "Fix the root cause.",
+            "filename": "src/services/chunking.py   (excerpt, Nov 27, lines wrapped, … = lines omitted)",
+            "language": "python",
+            "code": "# Markdown table rules from Docling (\"|------|------|\", \"|:---:|\"): one \"word\" here,\n# but hundreds of tokens for the embedding model (a 400-word chunk of them overflowed\n# its context), and meaningless for BM25 too. Dropped.\n_TABLE_RULE = re.compile(r\"[|:+=-]*(?:\\||[:+=-]{3})[|:+=-]*\")\n…\nwords = [word for word in (section.get(\"text\") or \"\").split()\n         if not _TABLE_RULE.fullmatch(word)]",
+            "highlight": [
+              4
+            ],
+            "highlightAtSeconds": 5.0,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "After the fix: worst chunk 8.5 characters a word, none rejected.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-11-28T01:52:40.229557+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.79,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 11.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "V — Words Aren't Tokens",
+      "estimated_duration_s": 20,
+      "narration_text": "And rejected became its own outcome. Failed means the search index refused a document: a bug, and the run goes red. Rejected means the model refused a paper's text: that paper's data, so it's reported and stays queued. A rebuild leaves it out, instead of refusing to go live.",
+      "new_visual_element": "The real WriteResult: failed vs rejected",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real dataclass reveals"
+          },
+          {
+            "at": 0.2,
+            "event": "the failed and rejected lines light terracotta"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "Rejected Is Not Failed",
+            "sparkLine": "Data, not system.",
+            "filename": "src/services/indexing.py   (excerpt, Nov 27, comments moved above their fields)",
+            "language": "python",
+            "code": "@dataclass\nclass WriteResult:\n    # papers whose document and every chunk went in\n    indexed: set[str]\n    # OpenSearch refused a document: a bug or mapping problem, so it counts against the run\n    failed: dict[str, str]\n    # the model refused the text: a problem with that paper's data, reported and left queued\n    rejected: dict[str, str]\n    chunks: int",
+            "highlight": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "highlightAtSeconds": 2.1,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "Rebuild after the fixes: 803 papers, 1,579 chunks, 0 rejected.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-11-28T01:53:13.257334+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.3,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 18.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "V — Words Aren't Tokens",
+      "estimated_duration_s": 20,
+      "narration_text": "So, does the database need Alembic back for embeddings? No. The vectors are already stored in each chunk, so most index changes can copy them without re-embedding. A full re-embed is about eighty minutes at worst. I'll revisit when that passes two hours.",
+      "new_visual_element": "Decision: no Alembic, no extra week",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the four steps build in spoken order"
+          },
+          {
+            "at": 0.7,
+            "event": "'Revisit At 2 h' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "No Alembic Yet",
+            "sparkLine": "Measure, then decide.",
+            "note": "No extra week was needed: the bug cost hours.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Vectors In _source",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Copy, Don't Re-embed",
+                "sub": "for index changes",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Full Re-embed",
+                "sub": "~80 min worst case",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "d",
+                "label": "Revisit At 2 h",
+                "sub": "~1,200 parsed papers",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-11-28T01:53:46.198054+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.45,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 16.458333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "VI — When Not To",
+      "estimated_duration_s": 16,
+      "narration_text": "When is this too much? If your documents are short, like abstracts alone, skip chunking and embed each one whole. Chunking earns its keep when a document is longer than the model can read at once.",
+      "new_visual_element": "Short documents → embed whole; long ones → chunk",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.15,
+            "event": "the short row builds"
+          },
+          {
+            "at": 0.5,
+            "event": "the long row builds"
+          },
+          {
+            "at": 0.7,
+            "event": "'Chunk Them' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "When Not To",
+            "sparkLine": "Chunk only what's too long.",
+            "note": "Every paper here still gets one abstract chunk, embedded whole.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "Short Documents",
+                "sub": "abstracts",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Embed Whole",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Long Documents",
+                "sub": "parsed papers",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "d",
+                "label": "Chunk Them",
+                "sub": "by section",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-11-28T01:54:18.312242+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 12.35,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 12.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 18,
+      "narration_text": "So that's stage four, part one: chunks, local embeddings and a vector index, with one bad paper unable to block the rest. Next, putting keyword and vector search together.",
+      "new_visual_element": "Verdict artifact page — seven rules",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "artifact page opens; seven rules land in order"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Building a Research Assistant — Part 11",
+            "artifactHeading": "The verdict",
+            "brandLabel": "@HumanitariansAI",
+            "artifactLines": [
+              "Design chunking rules from a real parsed document.",
+              "Measure embedding models on your own data before choosing.",
+              "Fail loudly on oversized input; never truncate silently.",
+              "Store the model's name with the vectors.",
+              "Words aren't tokens: count what the model sees.",
+              "Separate rejected data from failed systems.",
+              "Time every stage before you optimise one."
+            ]
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-11-28T01:55:51.335133+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 11.58,
+      "audio_file": "mp3/beat-B17.mp3",
+      "render_duration_s": 11.583333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 36,
+      "narration_text": "Your turn. Paste this into Claude, with your chunking code and one real document underneath. Here is my chunking code and one real document, below. Don't change anything. Find the pieces of this document that count as few words but many tokens, like tables, code or equations, and tell me which chunks would overflow a two thousand token model. Then ask me what I want to do with them. You're looking for the gap between what you count and what the model reads.",
+      "new_visual_element": "Handoff — the viewer's prompt",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the prompt types itself into the composer"
+          },
+          {
+            "at": 0.75,
+            "event": "prompt sits complete while the voice discusses it"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Your turn",
+            "command": "Here is my chunking code and one real document, below. Don't change anything. Find the pieces of this document that count as few words but many tokens, like tables, code or equations, and tell me which chunks would overflow a 2,048-token model. Then ask me what I want to do with them.",
+            "runningText": "paste this into Claude…",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/B18.mp4",
+            "at": "2026-11-28T01:57:14.554517+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 25.66,
+      "audio_file": "mp3/beat-B18.mp3",
+      "render_duration_s": 25.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-11-27T21:12:54"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "OUTRO",
+      "estimated_duration_s": 6,
+      "narration_text": "Count what the model reads. Rishabh, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "title restates with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; handle and subline land"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Words Aren't Tokens",
+            "handle": "@HumanitariansAI",
+            "subline": "Building a Research Assistant · Part 11",
+            "credit": "",
+            "titleSize": 260
+          },
+          "rendered": {
+            "out": "media/B19.mp4",
+            "at": "2026-11-28T01:57:35.054969+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 4.8,
+      "audio_file": "mp3/beat-B19.mp3",
+      "render_duration_s": 4.833333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B19.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-11-27T21:12:54"
+      }
+    }
+  ]
+}

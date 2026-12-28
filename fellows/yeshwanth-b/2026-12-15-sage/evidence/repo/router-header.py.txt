@@ -1,0 +1,18 @@
+"""
+B7 router: does a question need the full agent (several searches), or does one search answer it?
+
+The fast path retrieves once and answers once. The full path is the tool-using agent, which can
+search several times. A question whose rules sit in two or more sections of the documents loses
+evidence on the fast path: on eval set v1.2 one search covered every expected section for 60 of
+70 one-section questions but only 11 of 21 multi-section ones (docs/results.md, B7).
+
+The router uses no model call. It sends a question to the full path when any of these holds:
+  - it asks two things ("... and who approves it?", two question marks);
+  - it touches two or more facets of a compliance scenario (place, data, device, network,
+    time, other parties), each of which tends to bring in its own rule;
+  - the top three retrieved sections come from two or more documents.
+On v1.2 this caught 20 of 21 multi-section questions and sent 84 of 111 to the full path. An
+LLM router (qwen2.5:7b, local) caught 12 of 21; it is not used. The facet words are general
+compliance vocabulary, not tied to the demo corpus.
+"""
+from __future__ import annotations

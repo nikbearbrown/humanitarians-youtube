@@ -1,0 +1,2 @@
+# SHOTLIST
+B00 Composer (hook) · B01 LessonExcerpt (why it won't shrink: switching neurons) · B02 LessonExcerpt (small copies, distillation) · B03 LessonExcerpt (code sizes) · B04 EvidenceBars (same move as original: 99.5 / 99.0 / 97.2%) · B05 LessonExcerpt (play as well; tree fails on 2 of 3) · B06 LessonExcerpt (shipped) · B07 LessonExcerpt (what this does not prove) · B08 handoff · B09 outro. No open slots.

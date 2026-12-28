@@ -15,3 +15,5 @@
 | **Total** | **22** | **13 Microduck + 9 RAG vs. OKF** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-10-19-weekly-report-backfill/REPORT.md)

@@ -11,8 +11,8 @@ bug there, by construction. See `FACTCHECK.md` and `SOURCES.md`.
 
 ## Watch
 
-- Landscape (4K 16:9): `deliverables/landscape/EmbeddingModelStaleness_SaiPranaviJ.mp4`
-- Vertical (4K 9:16): `deliverables/vertical/EmbeddingModelStaleness_SaiPranaviJ.mp4`
+- Landscape (4K 16:9): `deliverables/landscape/EmbeddingModelStaleness_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1f5_H8Jwx3fjHtVEawYO2CUGtuyshNBV3)
+- Vertical (4K 9:16): `deliverables/vertical/EmbeddingModelStaleness_SaiPranaviJ.mp4` — [Drive folder](https://drive.google.com/drive/folders/1LGVQWaVeqpmVx8qVWWvg4Y4_SXJ8WFEX)
 
 This video teaches a reusable 3-question test — **Check the Checkpoint / Audit the Whole Index /
 Watch for Silence** — for reasoning about embedding model staleness: an embedding model maps text

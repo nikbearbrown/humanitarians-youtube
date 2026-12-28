@@ -15,3 +15,5 @@
 | **Total** | **22** | **10 YOLO + 12 DQN** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-11-16-weekly-report-backfill/REPORT.md)

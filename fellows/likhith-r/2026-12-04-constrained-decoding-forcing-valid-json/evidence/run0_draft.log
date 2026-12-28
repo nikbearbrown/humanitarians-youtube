@@ -1,0 +1,42 @@
+cd_toy.py  numpy 2.5.3  seed 2023  1000 generations per decoder  max 40 tokens  KNOW 3.0
+schema {"age": integer 0-99, "name": string of 1-5 letters}
+vocabulary 30 tokens; multi-character: '{"', '":', '",', '"}', '"},', 'age', 'name', '"age"', '"name"', 'Al', 'ice', 'Bob', 'Ann', '"Bob"', '12', '42', 'Sure'
+FSM: 27 states (24 with at least one legal token); index 70 (state, token) entries, built once in 0.07 ms
+a full vocabulary scan walks 65 characters per step; the index is one lookup
+
+free         json.loads valid 5/1000 = 0.5 %   schema valid 0/1000   failures {'missing or extra brace': 530, 'text before the opening brace': 326, 'other broken JSON': 139}
+constrained  json.loads valid 1000/1000 = 100.0 %   schema valid 1000/1000   failures {}
+
+first free samples:
+  '{"age":12Sure:: name{"BobAnn}"age"{"age"'
+  '"},Ann{"":age":1\nageBob":\n"Ann,12\n4Ann"age"'
+  '"Bob" {"{"4Ann"}1"}Bob\n}Ann":",age":name"age""name"":nameename"age"Sure{"},BobAnn}{"}{"},"age"4}Ann"age"'
+  '{"",2"}"age"Bob{""name" 1,"::,Ann:1{"42"name",e","age",","name""name"{12\nice\nname2\n42"Bob"Bob4'
+  '{"":name"Bob"0:{"12Al,"name"age:Ann}{{"age"name"4":{::,{"4242 4{Ann\nage":name'
+  'Bob4Ann'
+  'Annice12:{"4\n,"age"0Alice41{4e12name"age",0"Sure\n""Bob""age",}"}1"},1424'
+  '{"12 {"Ann'
+first constrained samples:
+  '{"age":12,"name":"age"}'
+  '{"age":14,"name":"age"}'
+  '{"age":12,"name":"Sure"}'
+  '{"age":10,"name":"name"}'
+  '{"age":10,"name":"age"}'
+  '{"age":42,"name":"name"}'
+  '{"age":12,"name":"name"}'
+  '{"age":10,"name":"name"}'
+
+masked step: generation 18, step 11, prefix '{"age":12,"name":"AnnAl' (FSM state: name 5 letters)
+  before the mask (top 6 of 30):
+    '"}'      0.307  legal
+    '"'       0.233  legal
+    '42'      0.060  masked
+    ','       0.057  masked
+    'Bob'     0.041  masked
+    '1'       0.032  masked
+  legal tokens held 0.540 of the probability before the mask
+  after the mask, renormalised:
+    '"}'      0.569
+    '"'       0.431
+  sampled: '"}'
+

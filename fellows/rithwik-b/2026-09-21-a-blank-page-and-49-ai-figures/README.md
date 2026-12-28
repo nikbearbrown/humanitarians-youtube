@@ -2,49 +2,49 @@
 
 A session replay. One git clone, a viewer that opened to a blank white page, and — once
 it rendered — an audit of every molecule and drug figure in the Medhavy bio-art library.
-The crash was one property read. The bigger finding was that 31 of 49 figures are one of
-five recycled templates.
+The crash was one property read. The bigger finding: the 49 figures hold only 16 distinct
+drawings, and 44 of them repeat a drawing used elsewhere.
 
 | | |
 |---|---|
-| **Runtime** | 3:05 (184.79 s) |
+| **Runtime** | 3:37 (217.05 s) — re-cut 2026-12-04; was 3:05 |
 | **Format** | 30 fps · 16:9 |
-| **Voice** | Kokoro `am_onyx` — before the series voice was chosen (see the fellow README) |
+| **Voice** | Kokoro `af_bella` — re-voiced 2026-12-04 (was `am_onyx`) |
 | **Beats** | 10 (B00–B09) · CLI-explainer spine, direct compile |
 | **Register** | Teardown |
 | **Presenter** | Rithwik B. |
 | **Repository** | [Medhavy/bio-art](https://github.com/Medhavy/bio-art) |
-| **Built** | 2026-09-21 · project work Weeks 3–8 (see [HOURS.md](../HOURS.md)) |
-| **Status** | Built (10/10 beats) · fact-checked · **one claim needs a re-cut** · **not published** |
-| **Renders** | beat clips local in `bio-art/video/bio-art-session/clips/`; master goes to the shared Drive after the re-cut |
+| **Built** | 2026-09-21 · project work Weeks 3–8 (see [HOURS.md](../HOURS.md)) · re-cut 2026-12-04 |
+| **GATE V** | 20 frames sampled · 0 BLOCKER · 0 MAJOR (re-cut; 8 MAJOR underfill → 0) |
+| **Status** | Re-cut · QC'd · re-cut fact-check rows drafted, **not signed** · review cut · **not published** |
+| **Renders** | local review cut `bio-art/video/bio-art-session/bio-art-session-slate.mp4`; goes to the shared Drive with the final master |
 
 ## Through-line
 
 The loader assumed every catalog entry looked like the first one; the figure generator
-assumed every prompt could be drawn with five shapes.
+answered 49 different prompts with 16 drawings.
 
 ## Beats
 
 | Beat | Act | Opens with | Measured |
 |---|---|---|---:|
-| B00 | INTRO | Hola, this is Liam, in for Bear | 6.40 s |
-| B01 | PROBLEM — why care | GitHub killed password auth years ago, so the clone bounced off a… | 27.71 s |
-| B02 | ASK | Into Claude: the viewer's index point html is a Vite React app, it… | 11.24 s |
-| B03 | CODE | The crash was one property read | 18.69 s |
-| B04 | OUTPUT — run | Here's the blast radius | 17.28 s |
-| B05 | CHANGE — check & revise | The fix: normalize both shapes into one, and while we're in the dev… | 16.62 s |
-| B06 | OUTPUT — revised | The viewer came back | 32.00 s |
-| B07 | SUMMARY | Zero of the two-hundred-forty-five figures in this repo attempt an… | 31.94 s |
-| B08 | NEXT STEPS | Your move: point Claude at your own repo's asset pipeline and ask it… | 14.61 s |
-| B09 | OUTRO | From a failed clone to a blank page to a five-template duplication… | 8.30 s |
+| B00 | INTRO | Hola, this is Bella, for Humanitarians A I | 7.81 s |
+| B01 | PROBLEM — why care | GitHub killed password auth years ago, so the clone bounced off a… | 34.38 s |
+| B02 | ASK | Into Claude | 13.14 s |
+| B03 | CODE | The crash was one property read | 21.74 s |
+| B04 | OUTPUT — run | Here's the blast radius | 20.14 s |
+| B05 | CHANGE — check & revise | The fix | 19.97 s |
+| B06 | OUTPUT — revised | The viewer came back | 33.38 s |
+| B07 | SUMMARY | Zero of the two-hundred-forty-five figures in this repo attempt… | 38.31 s |
+| B08 | NEXT STEPS | Your move | 17.32 s |
+| B09 | OUTRO | From a failed clone to a blank page to forty-nine figures drawn… | 10.86 s |
 
-## Fact-check — seven claims, five pass, two partial
+## Fact-check
 
-See [`FACTCHECK.md`](FACTCHECK.md). Re-checked 2026-11-02 against `index.json`, the
-annotations and the figure PNGs themselves. **B06 overstates:** the figures are visually
-near-identical, not pixel-identical, and a fresh clustering does not reproduce the 16 / 15
-group sizes. The 63% headline stands as the audit's judgment; the "pixel-identical" word
-does not.
+See [`FACTCHECK.md`](FACTCHECK.md). The 2026-11-02 check found five PASS and two PARTIAL
+(B06 "pixel-identical", B01 "four bugs"). The 2026-12-04 re-cut rewrites both claims from
+the [duplicate audit](../2026-12-04-bio-art-duplicate-audit/). Its rows are appended to
+`FACTCHECK.md`, drafted and **not signed**.
 
 ## What is in this folder
 
@@ -56,7 +56,8 @@ FACTCHECK.md                   every claim, its source, its verdict
 SOURCES.md                     provenance and toolchain
 audit-molecule-drug-figures.md the 49-figure audit the reel reports
 viewer-fix.diff                the catalog.js + vite.config.js fix shown in B03–B05
-qc-B04-fixed.png               frame check of the fixed B04
+qc-B04-fixed.png               frame check of the fixed B04 (September cut)
+qc-contact-sheet.png           GATE V contact sheet of the re-cut
 FRICTIONAL.md                  the process log for this piece of work
 description.txt                YouTube description + validated chapters
 .gitignore                     renders out, build inputs in
@@ -64,9 +65,6 @@ description.txt                YouTube description + validated chapters
 
 ## Open before publication
 
-1. **Re-cut B06** — say "near-identical", and recount the template groups with the
-   perceptual check in `FACTCHECK.md`.
-2. **B01 says "four separate bugs" and names three** after the clone. Name the fourth or
-   say three.
-3. Re-voice to `af_bella` if it publishes as part of the series.
-4. Commit `viewer-fix.diff` to Medhavy/bio-art — the fix is still uncommitted in the clone.
+1. Check and sign the re-cut rows in [`FACTCHECK.md`](FACTCHECK.md), then `./art final`.
+2. Watch and listen to the whole re-cut once, end to end. Frame QC so far was on stills.
+3. Commit `viewer-fix.diff` to Medhavy/bio-art. The fix is still uncommitted in the clone.

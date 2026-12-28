@@ -1,8 +1,13 @@
 # Swara J.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI/ML Engineer  
 **Project:** _to be filled in_  
 **GitHub:** [@Swara-Joshi](https://github.com/Swara-Joshi)
+
+**Status:** Fellowship concluded  
+**Last day with Humanitarians AI:** November 23, 2026 (confirmed by Swara).
 
 ## What's in this folder
 

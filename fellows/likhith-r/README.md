@@ -1,5 +1,7 @@
 # Likhith R.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** AI Software Engineer  
 **Project:** Brutalist  
 **GitHub:** [@LIKHITHREDDY](https://github.com/LIKHITHREDDY)
@@ -14,10 +16,31 @@ Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Ren
 
 ## What's in this folder
 
+- [weekly-reports/](weekly-reports/README.md) — weekly reports, one per week
 - [weekly-hours/](weekly-hours/README.md) — weekly hours records
 - [renewal-requests/](renewal-requests/2026-09-28-renewal-request.md) — renewal request
 
+## Week of 2026-12-07
+
+[Weekly report](weekly-reports/2026-12-07-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-07-weekly-hours.md)
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [RSA: The Math Behind the Padlock](./2026-12-09-rsa-the-math-behind-the-padlock/) — how a public padlock and a private key let strangers share a secret, and why it holds while factoring stays hard (`RSATheMathBehindThePadlock_LikhithR.mp4`)
+- [Merkle Trees: One Hash to Check Them All](./2026-12-10-merkle-trees-one-hash-to-check-them-all/) — how one root hash vouches for a whole dataset, and why a proof takes about twenty hashes for a million items (`MerkleTreesOneHashToCheckThemAll_LikhithR.mp4`)
+
+## Week of 2026-11-30
+
+[Weekly report](weekly-reports/2026-11-30-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-11-30-weekly-hours.md)
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [Constrained Decoding: Forcing Valid JSON](./2026-12-04-constrained-decoding-forcing-valid-json/) — how masking tokens with a grammar makes invalid JSON impossible, and why valid still isn't correct (`ConstrainedDecodingForcingValidJSON_LikhithR.mp4`)
+- [How Google Flow Makes Realistic Video](./2026-12-05-how-google-flow-makes-realistic-video/) — latent video diffusion, and why denoising the whole clip at once keeps motion steady (`HowGoogleFlowMakesRealisticVideo_LikhithR.mp4`)
+
 ## Week of 2026-11-23
+
+[Weekly report](weekly-reports/2026-11-23-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-11-23-weekly-hours.md)
 
 One STEM explainer and one project update, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
@@ -26,12 +49,16 @@ One STEM explainer and one project update, both 16:9 (3840×2160) and native 9:1
 
 ## Week of 2026-11-16
 
+[Weekly report](weekly-reports/2026-11-16-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-11-16-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 - [YOLO: How AI Spots Every Object in Real Time](./2026-11-19-yolo-how-ai-spots-every-object/) — one look over a grid instead of thousands of regions, and why it matters who's watching (`YOLOHowAISpotsEveryObjectInRealTime_LikhithR.mp4`)
 - [DQN: How One AI Learned to Play Atari](./2026-11-21-dqn-how-one-ai-learned-to-play-atari/) — learning games from pixels and score, and where score alone fails (`DQNHowOneAILearnedToPlayAtari_LikhithR.mp4`)
 
 ## Week of 2026-11-09
+
+[Weekly report](weekly-reports/2026-11-09-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-11-09-weekly-hours.md)
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
@@ -40,12 +67,16 @@ Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 ## Week of 2026-11-02
 
+[Weekly report](weekly-reports/2026-11-02-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-11-02-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 - [Higgsfield and Claude: Directing AI Video](./2026-11-05-higgsfield-and-claude-directing-ai-video/) — Claude plans and directs, Higgsfield's video models shoot each clip (`HiggsfieldAndClaudeDirectingAIVideo_LikhithR.mp4`)
 - [Grokking: When AI Suddenly Understands](./2026-11-07-grokking-when-ai-suddenly-understands/) — a network memorizes first and generalizes suddenly, many steps later (`GrokkingWhenAISuddenlyUnderstands_LikhithR.mp4`)
 
 ## Week of 2026-10-26
+
+[Weekly report](weekly-reports/2026-10-26-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-10-26-weekly-hours.md)
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
@@ -54,12 +85,16 @@ Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 ## Week of 2026-10-19
 
+[Weekly report](weekly-reports/2026-10-19-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-10-19-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 - [Microduck and Sim-to-Real Training](./2026-10-21-microduck-and-sim-to-real-training/) — how a $399 robot duck learns to walk in simulation first (`MicroduckSimToRealTraining_LikhithR.mp4`)
 - [RAG vs. the Open Knowledge Format](./2026-10-22-rag-vs-the-open-knowledge-format/) — searching a pile of documents versus reading a curated base (`RAGVsOpenKnowledgeFormat_LikhithR.mp4`)
 
 ## Week of 2026-10-12
+
+[Weekly report](weekly-reports/2026-10-12-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-10-12-weekly-hours.md)
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
@@ -68,12 +103,16 @@ Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 ## Week of 2026-10-05
 
+[Weekly report](weekly-reports/2026-10-05-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-10-05-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 - [Docker and Kubernetes for AI](./2026-10-08-docker-and-kubernetes-for-ai/) — packaging a model with Docker and running it at scale with Kubernetes (`DockerAndKubernetesForAI_LikhithR.mp4`)
 - [API Gateways and Rate Limiting](./2026-10-10-api-gateways-and-rate-limiting/) — one front door for many services, and how rate limits protect them (`APIGatewaysAndRateLimiting_LikhithR.mp4`)
 
 ## Week of 2026-09-28
+
+[Weekly report](weekly-reports/2026-09-28-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-09-28-weekly-hours.md)
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
@@ -82,6 +121,8 @@ Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 ## Week of 2026-09-21
 
+[Weekly report](weekly-reports/2026-09-21-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-09-21-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840). Drive: [Brutalist_Likhith](https://drive.google.com/drive/folders/1GmmCuQ6xLISTKUgaon16XUTJCUEZGIiy?usp=sharing) (`landscape/`, `vertical/`).
 
 - [System One Models and Jev](./2026-09-26-system-one-models-and-jev/) — typed, structured decisions instead of generated text (`SystemOneJev_LikhithR.mp4`)
@@ -89,12 +130,16 @@ Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840). Drive:
 
 ## Week of 2026-09-14
 
+[Weekly report](weekly-reports/2026-09-14-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-09-14-weekly-hours.md)
+
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 
 - [How KV Caching Speeds Up LLMs](./2026-09-17-how-kv-caching-speeds-up-llms/) — why text streams fast after the first word, and why long contexts cost memory (`KVCaching_LikhithR.mp4`)
 - [Mixture of Experts](./2026-09-18-mixture-of-experts/) — how a router lets huge models run only a few experts per token (`MixtureOfExperts_LikhithR.mp4`)
 
 ## Week of 2026-09-09
+
+[Weekly report](weekly-reports/2026-09-09-weekly-report-backfill/REPORT.md) · [Hours](weekly-hours/2026-09-09-weekly-hours.md)
 
 Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
 

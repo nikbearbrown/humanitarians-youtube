@@ -1,0 +1,625 @@
+{
+  "metadata": {
+    "slug": "claude-gatekeeper-live-binding",
+    "title": "Cutting The Training Wheels",
+    "topic": "Provenance Gatekeeper",
+    "purpose": "Provenance Gatekeeper Development Log, Week 14 — closing Phase 3 by binding the React dashboard to live data: CORSMiddleware with an explicit origin, a token login flow from the browser, a payload fired end to end, and an honest account of which links in that chain have actually been verified.",
+    "skill": "ai-explainer",
+    "channel": "claude-gatekeeper",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows following the Provenance Gatekeeper build",
+    "playlist": "Provenance Gatekeeper Development Log",
+    "source": "Week 14: Live JWT API Binding & CORS Integration — 5-scene script, supplied 2026-12-09.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. React, FastAPI, n8n and Prometheus are named in narration and render as labelled panels, never their marks or chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "CONTINUITY: the script's Scene 4 states the payload 'triggers an n8n alert.' Week 10 (claude-gatekeeper-false-positive) RETRACTED exactly that claim — the webhook printed success without ever issuing the request — and nothing in Weeks 11-13 reinstated it. This reel does not re-assert it; B05 is about verifying each link of the chain separately. Week 8 built the /token endpoint; this is the browser half of it.",
+    "authoring_note": "ThreeStageBand spark lines ≤18 chars HARD; readyLine/failLine ≤40. Pattern order: Ask, Writer, Code, Band, AlertSplit, Band, Code, Ask, Outro — no consecutive repeats.",
+    "tags": [
+      "CORS",
+      "JWT",
+      "FastAPI",
+      "React",
+      "sessionStorage",
+      "end-to-end",
+      "Provenance Gatekeeper",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-09T20:07:10",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 25,
+      "narration_text": "Hi, I am Onkar Bhujbal. Last week I shipped the React dashboard for the Provenance Gatekeeper and told you plainly that every number on it was one I had typed by hand. This week the mock file comes out: C.O.R.S. configured on FastAPI, the browser authenticating with a real token, and intercepted payloads arriving from the actual backend. That is Phase three closed — and then I want to be careful about what that does and does not prove.",
+      "new_visual_element": "Cold open — the banner comes off",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'checking the data source…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — the import is gone, the fetch is real"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: MOCK DATA REMOVED"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "Provenance Gatekeeper",
+            "segment": "Cutting The Training Wheels",
+            "command": "Where is the dashboard getting its numbers from today — the mock file, or the API?",
+            "runningText": "checking the data source…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "import mockTelemetry  -> deleted",
+              "fetch('/dashboard/summary')  -> live",
+              "MOCK DATA REMOVED."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-10T00:54:03.239006+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 22.25,
+      "render_duration_s": 22.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "The wiring works and I watched it work. What I want to separate carefully is the part I verified from the part I simply saw move on a screen, because this week those are not the same thing.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'I watched it work.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'watched' goes terracotta, deletes, retypes as 'verified'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "I watched it work.\nThose are different claims.",
+            "triggerWords": "watched",
+            "replacementWords": "verified",
+            "seed": "live-binding-2026-12-09",
+            "fontSize": 90,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-10T00:55:19.676651+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are true sentences: 'I watched it work.' and, corrected, 'I verified it work[s].' The swap is the reel's thesis and ties directly to Week 10, where watching something work was exactly the failure.",
+      "actual_duration_s": 10.69,
+      "render_duration_s": 10.708333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — OPENING THE BRIDGE",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "The dashboard runs on port five one seven three and the A.P.I. on eight thousand, so to the browser they are two different origins and it refuses to let one read the other. The fix is to name the dashboard origin explicitly in FastAPI's C.O.R.S. middleware. Note what that line does: it tells browsers which page may read my responses. It is not what keeps strangers off the endpoint — that is the token dependency two lines further down.",
+      "new_visual_element": "The one line, and what it is not",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the middleware reveals — the explicit origin"
+          },
+          {
+            "at": 0.55,
+            "event": "the wildcard alternative appears commented out"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: which line guards which thing"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "app/main.py",
+            "code": "app.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:5173\"],\n    allow_credentials=True,\n    allow_methods=[\"GET\", \"POST\"],\n)\n# not [\"*\"] — and with credentials\n# the spec rejects \"*\" anyway.\n\n@app.get(\"/dashboard/summary\")\ndef summary(user = Depends(verify_token)):\n    ...   # <- THIS guards the endpoint",
+            "sparkLine": "One opens a door. One locks it."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-10T00:56:13.261395+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "CORRECTION to the script, which says whitelisting the origin keeps 'the API locked down against unauthorized cross-site traffic.' CORS is browser-enforced; any non-browser client ignores it. The companion STEM reel this week makes the same correction at length.",
+      "actual_duration_s": 22.57,
+      "render_duration_s": 22.583333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — THE LOGIN FLOW",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Then the sign-in path. The operator submits credentials, React posts them form-encoded to the token endpoint I built back in Week eight, and gets a signed token back. From then on every call to the dashboard summary carries it as a Bearer header. And if FastAPI ever answers four-oh-one, the client clears the session and locks the screen rather than quietly showing whatever it still had in state.",
+      "new_visual_element": "Credentials in, token out, header on every call",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the credential token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 POST /token lights"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 TOKEN HELD lights"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 BEARER ON EVERY CALL lights"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: 401 clears the session"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Sign in. Then prove it.",
+            "payloadLabel": "an operator",
+            "readyLine": "401 clears the session and locks",
+            "stages": [
+              {
+                "index": "01",
+                "name": "POST /token",
+                "detail": "OAuth2 form-encoded — the Week 8 endpoint"
+              },
+              {
+                "index": "02",
+                "name": "TOKEN HELD",
+                "detail": "sessionStorage — readable by any script"
+              },
+              {
+                "index": "03",
+                "name": "BEARER HEADER",
+                "detail": "attached to every dashboard call"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-10T00:57:44.753900+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Panel 02's detail line states the sessionStorage tradeoff without a detour; B06 gives it the full treatment. Spark line is 18 characters exactly.",
+      "actual_duration_s": 20.65,
+      "render_duration_s": 20.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — END TO END",
+      "lane": "remotion",
+      "estimated_duration_s": 25,
+      "narration_text": "And here it is moving. I fire a fabricated financial claim at the endpoint from a terminal. The Gatekeeper evaluates it against the vector store, rejects it, writes the row. Seconds later I hit refresh in the portal and the blocked counter has gone up by one, with the new payload sitting in the ledger beside its ground truth. No mock file anywhere in that path.",
+      "new_visual_element": "The claim lands in the table",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "the test command types into the log panel"
+          },
+          {
+            "at": 0.4,
+            "event": "rows commit — the rejected claim among them"
+          },
+          {
+            "at": 0.62,
+            "event": "on 'the blocked counter has gone up', the portal card lands at full opacity"
+          },
+          {
+            "at": 0.76,
+            "event": "note lands: served by the API, not by a file"
+          }
+        ],
+        "remotion": {
+          "pattern": "AlertSplit",
+          "props": {
+            "sparkLine": "Fired in a terminal. Seen in a browser.",
+            "queryLabel": "GATEKEEPER LOG",
+            "query": "python tests/test_live_claim.py  # magnitude error",
+            "rows": [
+              {
+                "left": "claim_0517",
+                "right": "MAGNITUDE"
+              },
+              {
+                "left": "claim_0518",
+                "right": "DIRECTIONAL"
+              }
+            ],
+            "rowNote": "written by the backend, not by mockTelemetry.js",
+            "alertLabel": "REACT PORTAL",
+            "alertChannel": "/dashboard/summary",
+            "alertTitle": "Hallucinations blocked: 41 → 42",
+            "alertBody": "claim_0517 · stated $4.5M · ledger says $450K",
+            "alertMeta": "Bearer token attached · 200 OK · live"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-10T00:59:43.409771+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "Claim ids and counter values are illustrative of the test run's shape. The VO deliberately claims ONLY the links Onkar observed directly — evaluate, reject, write the row, serve it to the portal. The n8n and Prometheus links the script also asserts are handled in B05.",
+      "actual_duration_s": 18.56,
+      "render_duration_s": 18.583333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:AlertSplit",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 31,
+      "narration_text": "Now, the script I wrote for this said that claim also triggered an n8n alert and incremented a Prometheus counter on its way through. I need to walk that back, because four weeks ago I retracted exactly that webhook claim on this channel — the function printed a success message and never sent the request — and I have not since written the test that would prove it does. What I actually observed today was a counter changing on a screen. That is consistent with the whole chain working, and it is equally consistent with three of five links working and the dashboard reading a number that two of them never touched. A chain is verified link by link or not at all.",
+      "new_visual_element": "Five links, one of them unproven",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "panel 01 THE COUNTER MOVED lights; the token enters"
+          },
+          {
+            "at": 0.42,
+            "event": "connector draws; on 'I need to walk that back', panel 02 takes the terracotta wash and ✕"
+          },
+          {
+            "at": 0.6,
+            "event": "the token STOPS — the inference does not carry"
+          },
+          {
+            "at": 0.72,
+            "event": "panel 03 shows what was actually established"
+          },
+          {
+            "at": 0.82,
+            "event": "mono line lands: assert each link · not the screen"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Five links.",
+            "payloadLabel": "one claim",
+            "failIndex": 1,
+            "failLine": "assert each link · not the screen",
+            "readyLine": "401 clears the session and locks",
+            "stages": [
+              {
+                "index": "01",
+                "name": "THE COUNTER MOVED",
+                "detail": "41 to 42, in the browser, live"
+              },
+              {
+                "index": "02",
+                "name": "SO ALL FIVE RAN",
+                "detail": "does not follow — the webhook is still retracted"
+              },
+              {
+                "index": "03",
+                "name": "WHAT IS PROVEN",
+                "detail": "evaluate · reject · persist · serve"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-10T01:01:13.499726+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. The supplied Scene 4 asserts a five-link chain (ChromaDB → n8n → Prometheus → React) from one observation. Week 10's reel retracted the n8n webhook delivery claim on camera and the retraction has never been lifted, so re-asserting it here would quietly reverse a correction this channel made. The beat states what the observation does support and what it does not.",
+      "actual_duration_s": 34.58,
+      "render_duration_s": 34.583333333333336,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 20,
+      "narration_text": "So close the loop from model to screen — but two honest caveats on the way out. The token sits in session storage, which means any script that gets onto that page can read it; a cookie avoids that and brings its own problem instead. And a counter you watched move is a screenshot, not a test.",
+      "new_visual_element": "The caveats the viewer inherits",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the storage line reveals with its exposure noted"
+          },
+          {
+            "at": 0.55,
+            "event": "the TASK line lands: close the loop from model to screen"
+          },
+          {
+            "at": 0.78,
+            "event": "the last note lands — the assertion that replaces the screenshot"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "api/client.js",
+            "code": "sessionStorage.setItem(\"tok\", jwt);\n// readable by ANY script on this page.\n// httpOnly cookie avoids XSS theft,\n// but then you owe CSRF protection.\n// Pick deliberately. Short expiry either way.\n\n// TASK: close the loop from model to screen.\n\n// Then assert the link, not the pixel:\n//   assert webhook_transport.called\n//   assert counter_after == before + 1",
+            "sparkLine": "A moving number is not a test."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-10T01:02:09.501388+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The sessionStorage/httpOnly tradeoff is stated as a tradeoff, not a verdict — neither option is unconditionally correct. The script presents sessionStorage as a plain implementation detail.",
+      "actual_duration_s": 15.79,
+      "render_duration_s": 15.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 22,
+      "narration_text": "Here is the prompt worth running against your own stack. Describe your pipeline to a model, then ask which links you have evidence for and which you only have a screenshot of. In my case the honest answer was four of five, and I would not have found that by looking at the dashboard, because the dashboard looked perfect.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Provenance Gatekeeper",
+            "segment": "Cutting The Training Wheels",
+            "command": "Here is my pipeline, end to end. For each link, tell me whether I have an assertion that would fail if that link broke — or only a UI I watched change.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-10T01:04:20.077398+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.79,
+      "render_duration_s": 15.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-09T20:07:10"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 12,
+      "narration_text": "Phase three is closed and the mock data is gone — and four links of five is still the honest number. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Cutting The Training Wheels",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · Provenance Gatekeeper Dev Log · Week 14",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-10T01:05:04.508319+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 8.6,
+      "render_duration_s": 8.625,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-09T20:07:10"
+      }
+    }
+  ]
+}

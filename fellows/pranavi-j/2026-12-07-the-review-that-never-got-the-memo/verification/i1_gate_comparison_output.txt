@@ -1,0 +1,56 @@
+=== I1 gate comparison — live query against mycroft_intelligence, localhost:5431 ===
+Run 2026-12-07, this video-build session, read-only (SELECT only, no writes).
+
+--- total rows ---
+   411
+
+--- old re-score gate: urgency_score > 6 ---
+   119
+
+--- new re-score gate: impact_level IN ('Critical','High') ---
+   131
+
+--- newly included (new gate passes, old gate doesn't) ---
+    12
+
+--- newly excluded (old gate passes, new gate doesn't) ---
+     0
+
+--- the 12 newly-covered rows ---
+  id  | impact_level | urgency_score
+------+--------------+---------------
+  112 | High         |             6
+  115 | Critical     |             6
+  153 | Critical     |             5
+  322 | Critical     |             6
+  326 | Critical     |             6
+  338 | High         |             5
+  347 | High         |             5
+  356 | Critical     |             6
+  364 | Critical     |             6
+  483 | High         |             5
+  555 | High         |             5
+ 1008 | High         |             5
+(12 rows)
+
+Note: these are the same 12 row ids H1 (commit ea887d4, 2026-12-02) itself reported unlocking for
+alerting (per H1-VERIFICATION.md / the prior video's own re-verification) — confirmed here as the
+same 12 rows that now move from "alerts but never reviewed" to "alerts and reviewed" under I1's
+fix. The new re-score gate's count (131) is an EXACT match to the alert gate's own count
+(impact_level IN ('Critical','High'), 131 rows per H1's own gate) — i.e. after I1, the set of rows
+reviewed for false positives is now identical to the set of rows that actually alert, restoring the
+parity that existed before H1 changed the alert gate without updating this sibling node.
+
+Commands run (read-only, SELECT-only):
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT count(*) FROM regulatory_feeds;"
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT count(*) FROM regulatory_feeds WHERE urgency_score > 6;"
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT count(*) FROM regulatory_feeds WHERE impact_level IN ('Critical','High');"
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT count(*) FROM regulatory_feeds WHERE impact_level IN ('Critical','High') AND NOT (urgency_score > 6);"
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT count(*) FROM regulatory_feeds WHERE urgency_score > 6 AND NOT (impact_level IN ('Critical','High'));"
+  psql -h localhost -p 5431 -U pranavijs -d mycroft_intelligence -t -c \
+    "SELECT id, impact_level, urgency_score FROM regulatory_feeds WHERE impact_level IN ('Critical','High') AND NOT (urgency_score > 6) ORDER BY id;"

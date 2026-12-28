@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Quiz Update</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap">
+<style>
+
+p, h1, h2, h3, ul, ol, figure, blockquote { margin: 0; }
+section { box-sizing: border-box; }
+
+:root {
+  --ink: #1F2A37;
+  --soft: #4A5568;
+  --paper: #F7F5F0;
+  --paper2: #ECE7DC;
+  --card: #FFFDF9;
+  --teal: #1F6F64;
+  --amber: #A9501A;
+  --amber-tint: #F6E3D3;
+  --line: #C9C3B6;
+}
+section {
+  padding: 128px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Public Sans', Arial, sans-serif;
+  font-size: 32px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: #F1EEE6; }
+h1, h2, h3 { font-family: 'Libre Baskerville', Georgia, serif; color: var(--ink); }
+h1 { font-size: 80px; font-weight: 700; line-height: 1.15; }
+h2 { font-size: 56px; font-weight: 700; line-height: 1.2; margin-bottom: 48px; }
+h3 { font-size: 36px; font-weight: 700; line-height: 1.25; }
+section.dark h1 { color: #F7F5F0; }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--teal); margin-bottom: 24px; }
+.eyebrow.warm { color: var(--amber); }
+section.dark .eyebrow { color: #8FD1C4; }
+.cover-meta { font-size: 28px; color: #C9D3D9; margin-top: 56px; }
+.note { font-size: 30px; color: var(--soft); margin-top: 48px; max-width: 1450px; }
+
+/* flow (how it works) */
+.flow { display: flex; align-items: stretch; gap: 24px; }
+.fnode { flex: 1; background: var(--card); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--line); }
+.fnode.pass { border-top: 6px solid var(--teal); }
+.fnode.fail { border-top: 6px solid var(--amber); }
+.fnum { font-size: 24px; font-weight: 700; color: var(--teal); letter-spacing: 2px; }
+.fnode.fail .fnum { color: var(--amber); }
+.fdesc { font-size: 26px; color: var(--soft); line-height: 1.35; }
+.farrow { width: 44px; height: 26px; background: var(--line); align-self: center; }
+
+/* big numbers */
+.stats { display: flex; gap: 32px; }
+.stat { flex: 1; background: var(--card); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 12px; }
+.stat .big { font-family: 'Libre Baskerville', Georgia, serif; font-size: 80px; font-weight: 700; color: var(--teal); line-height: 1.05; }
+.stat .label { font-size: 28px; color: var(--soft); }
+
+/* figure */
+.figure { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.caption { font-size: 26px; color: var(--soft); max-width: 1500px; }
+
+/* finding cards */
+.cards3 { display: flex; gap: 32px; }
+.fcard { flex: 1; background: var(--card); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px; border-left: 8px solid var(--amber); }
+.fcard .num { font-family: 'Libre Baskerville', Georgia, serif; font-size: 56px; font-weight: 700; color: var(--amber); line-height: 1.05; }
+.fcard .detail { font-size: 26px; color: var(--soft); }
+
+/* pass rule comparison */
+.compare { display: flex; gap: 32px; }
+.opt { flex: 1; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 12px; background: var(--card); }
+.opt.rec { background: var(--card); border: 4px solid var(--teal); }
+.opt .odds { font-family: 'Libre Baskerville', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1.05; color: var(--amber); }
+.opt.rec .odds { color: var(--teal); }
+.opt .otag { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--soft); }
+.opt.rec .otag { color: var(--teal); }
+.opt .odesc { font-size: 28px; color: var(--ink); }
+
+/* confirmation rows */
+.crows { display: flex; flex-direction: column; gap: 14px; }
+.crow { display: flex; align-items: center; gap: 32px; background: var(--card); border-left: 8px solid var(--amber); border-radius: 14px; padding: 20px 32px; }
+.chead { display: flex; gap: 32px; padding: 0 32px 0 40px; margin-bottom: 4px; }
+.chead p { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--soft); }
+.c-id { width: 64px; }
+.c-q { width: 760px; }
+.c-rec { flex: 1; }
+.crow .cid { font-size: 28px; font-weight: 700; color: var(--amber); }
+.crow .cq { font-size: 28px; color: var(--ink); line-height: 1.3; }
+.crow .crec { font-size: 28px; color: var(--teal); font-weight: 600; line-height: 1.3; }
+
+/* decision slide */
+.two { display: flex; gap: 48px; align-items: flex-start; }
+.leftcard { width: 640px; flex: none; box-sizing: border-box; }
+.leftcard .odds { font-size: 72px; }
+.rrows { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.rrow { background: var(--card); border-left: 8px solid var(--amber); border-radius: 14px; padding: 16px 28px; }
+.rrow .rtxt { font-size: 28px; color: var(--ink); line-height: 1.3; }
+
+.lede { font-size: 32px; color: var(--soft); max-width: 1500px; }
+
+/* two-student story */
+.story { display: flex; gap: 32px; }
+.scard { flex: 1; background: var(--card); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 12px; border-top: 8px solid var(--teal); }
+.scard.gap { border-top: 8px solid var(--amber); }
+.scard .sname { font-size: 28px; font-weight: 700; color: var(--ink); }
+.scard .snum { font-family: 'Libre Baskerville', Georgia, serif; font-size: 72px; font-weight: 700; color: var(--teal); line-height: 1.1; }
+.scard.gap .snum { color: var(--amber); }
+.scard .sdesc { font-size: 28px; color: var(--soft); }
+
+/* plain question list */
+.qlist { display: flex; flex-direction: column; gap: 14px; }
+.qitem { display: flex; gap: 28px; align-items: flex-start; background: var(--card); border-radius: 14px; padding: 18px 28px; }
+.qitem .qno { font-family: 'Libre Baskerville', Georgia, serif; font-size: 36px; font-weight: 700; color: var(--amber); min-width: 36px; line-height: 1.2; }
+.qbody { display: flex; flex-direction: column; gap: 4px; }
+.qbody .qtext { font-size: 28px; color: var(--ink); line-height: 1.3; }
+.qbody .qsugg { font-size: 24px; color: var(--teal); font-weight: 600; }
+
+/* next */
+.steps { display: flex; flex-direction: column; gap: 28px; }
+.step { display: flex; gap: 28px; align-items: baseline; }
+.step .n { font-family: 'Libre Baskerville', Georgia, serif; font-size: 40px; font-weight: 700; color: var(--teal); min-width: 56px; }
+.step p { font-size: 32px; }
+.step .sub { color: var(--soft); }
+
+/* week 21: missing-foundation slide */
+.split { display: flex; gap: 56px; align-items: flex-start; }
+.points { width: 600px; flex: none; display: flex; flex-direction: column; gap: 22px; }
+.points .pt { font-size: 28px; color: var(--ink); line-height: 1.4; }
+.points .fix { font-size: 28px; color: var(--teal); font-weight: 700; line-height: 1.4; }
+.figcol { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+/* week 21: format slide */
+.shapes { display: flex; gap: 32px; }
+.shape { flex: 1; background: var(--card); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px; border-top: 8px solid var(--amber); }
+.shape.ok { border-top: 8px solid var(--teal); }
+.shape .slabel { font-size: 26px; font-weight: 700; color: var(--amber); }
+.shape.ok .slabel { color: var(--teal); }
+.shape .code { font-family: 'Courier New', monospace; font-size: 24px; color: var(--ink); white-space: nowrap; line-height: 1.5; }
+.shape .scap { font-size: 26px; color: var(--soft); margin-top: 8px; }
+
+/* week 22: worked example */
+.bands { display: flex; flex-direction: column; gap: 12px; }
+.brow { display: flex; align-items: center; gap: 28px; background: var(--card); border-radius: 14px; padding: 18px 28px; border-left: 8px solid var(--teal); }
+.brow.gap { border-left: 8px solid var(--amber); }
+.brow .bcount { font-family: 'Libre Baskerville', Georgia, serif; font-size: 44px; font-weight: 700; color: var(--teal); min-width: 64px; }
+.brow.gap .bcount { color: var(--amber); }
+.brow .btxt { font-size: 28px; color: var(--ink); line-height: 1.3; }
+.brow .bres { font-size: 28px; color: var(--teal); font-weight: 700; margin-left: auto; white-space: nowrap; }
+.brow.gap .bres { color: var(--amber); }
+.excol { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.plan { background: var(--card); border-radius: 16px; padding: 36px 40px; display: flex; flex-direction: column; gap: 8px; border-top: 8px solid var(--teal); }
+.plan .big { font-family: 'Libre Baskerville', Georgia, serif; font-size: 80px; font-weight: 700; color: var(--teal); line-height: 1.05; }
+.plan .label { font-size: 28px; color: var(--soft); }
+
+/* week 22: trade-off decision */
+.opts { width: 560px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.opts .ohead { font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--amber); }
+.orow { background: var(--card); border-left: 8px solid var(--amber); border-radius: 14px; padding: 16px 24px; }
+.orow .otxt { font-size: 28px; color: var(--ink); line-height: 1.3; }
+.orow .osub { font-size: 24px; color: var(--soft); line-height: 1.3; margin-top: 4px; }
+
+
+html, body { margin: 0; height: 100%; background: #14181f; overflow: hidden; }
+#stage { position: absolute; top: 50%; left: 50%; width: 1920px; height: 1080px; transform-origin: center center; }
+#stage > section { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section.off { display: none !important; }
+#stage aside { display: none !important; }
+x-shape { display: block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-left"]  { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+x-shape[kind="rounded"] { border-radius: 16px; }
+#counter { position: fixed; right: 16px; bottom: 12px; font: 14px Arial, sans-serif; color: #9aa4b2; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 35%; overflow: auto; display: none;
+         background: rgba(20,24,31,.95); color: #e8e4da; font: 18px/1.5 Arial, sans-serif; padding: 16px 24px; }
+body.show-notes #notes { display: block; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; overflow: visible; height: auto; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  #stage > section { position: relative; page-break-after: always; break-after: page; }
+  #stage > section.off { display: flex !important; }
+  #counter, #notes { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="method">
+<p class="eyebrow">THIS WEEK · THE BACKGROUND QUIZ</p>
+<h2>A 30-question quiz that shortens the reading plan</h2>
+<div class="flow">
+<div class="fnode pass"><p class="fnum">1 · SHARE</p><h3>Weight each topic</h3><p class="fdesc">“Read this first” counts 2, “Better to know” counts 1. Curious extras are not quizzed.</p></div>
+<div class="farrow"></div>
+<div class="fnode pass"><p class="fnum">2 · SPLIT</p><h3>Give out 30 questions</h3><p class="fdesc">By each topic’s share, with at least 3 questions per must-read topic.</p></div>
+<div class="farrow"></div>
+<div class="fnode pass"><p class="fnum">3 · SCORE</p><h3>Use your bands</h3><p class="fdesc">Your four bands, from No gaps to Large gaps, per topic and per chapter.</p></div>
+<div class="farrow"></div>
+<div class="fnode pass"><p class="fnum">4 · SHORTEN</p><h3>Leave out only what’s known</h3><p class="fdesc">A topic leaves the plan only at No gaps. Gaps and untested topics stay.</p></div>
+</div>
+<p class="note">It follows the quiz generator’s rules: questions word for word, foundational and intermediate only, separate pre and post forms, no ids on the student form.</p>
+<aside>This is the quiz method I proposed, now built. Every background topic in a student’s plan gets a share of the quiz from its tier in the approved reading order: Read this first counts twice as much as Better to know. The 30 questions follow those shares, with a floor of 3 questions per must-read topic so a score means something. Each topic is scored with your bands, and only a perfect score takes a topic out of the plan.</aside>
+</section>
+<section id="example" class="alt">
+<p class="eyebrow">WORKED EXAMPLE · ONE SIMULATED STUDENT, LNP-siRNA PLAN</p>
+<h2>One gap found: that topic stays in the plan</h2>
+<div class="split">
+<div class="excol">
+<div class="plan"><p class="big">97 → 88</p><p class="label">topics in the plan, before and after the quiz</p></div>
+<div class="plan"><p class="big">10</p><p class="label">must-read topics checked, 3 questions each</p></div>
+</div>
+<div class="figcol">
+<div class="bands">
+<div class="brow"><p class="bcount">9</p><p class="btxt">topics answered 3 of 3</p><p class="bres">No gaps: left out</p></div>
+<div class="brow gap"><p class="bcount">1</p><p class="btxt">Cellular Organelles and Their Functions, 0 of 3</p><p class="bres">Large gaps: kept</p></div>
+<div class="brow gap"><p class="bcount">72</p><p class="btxt">other background topics the quiz did not check</p><p class="bres">kept</p></div>
+</div>
+<p class="caption">Two right out of three would score 67%, Minor gaps, and the topic would stay.</p>
+</div>
+</div>
+<aside>This is a simulated student on the LNP-siRNA sample plan, not a real trainee. The plan has 97 topics: 15 of the project’s own and 82 background. The quiz checked 10 must-read topics. The student got 9 perfect and missed every question on one, so 9 topics leave the plan and the gap stays. Everything the quiz did not check stays too. The plan goes from 97 to 88.</aside>
+</section>
+<section id="tradeoff">
+<p class="eyebrow warm">THE TRADE-OFF · YOUR DECISION</p>
+<h2>30 questions can check 10 topics reliably, or 30 loosely</h2>
+<div class="split">
+<div class="figcol">
+<img src="slides_assets/topic_quiz_tradeoff.png" alt="Two bar charts for the LNP-siRNA plan. Left: topics checked, of 33 must-read: 10 at 3 questions per topic, 15 at 2, 30 at 1. Right: topics a random guesser gets left out by luck: 0.1 at 3 per topic, 0.6 at 2, 7.5 at 1." style="width:1040px;height:451px;object-fit:contain;border-radius:12px;background:#FFFFFF">
+<p class="caption">LNP-siRNA plan, 97 topics. Simulated students only (2,000 random guessers). The photothermal plan shows the same pattern.</p>
+</div>
+<div class="opts">
+<p class="ohead">WHICH WOULD YOU PREFER?</p>
+<div class="orow"><p class="otxt">Keep 3 per topic</p><p class="osub">Reliable, but about 10 topics checked</p></div>
+<div class="orow"><p class="otxt">A longer quiz</p><p class="osub">More topics at 3 questions each</p></div>
+<div class="orow"><p class="otxt">Chapter-level scoring</p><p class="osub">For topics that can’t get 3 questions</p></div>
+</div>
+</div>
+<aside>The LNP plan has 33 must-read topics, so 30 questions can’t give each of them 3. At 3 per topic the quiz checks 10 topics, and a random guesser almost never gets a topic left out by luck. At 1 per topic it checks 30, but a guesser gets about 7 topics left out by luck. I’d like your view on which way to go: keep 3 per topic, make the quiz longer, or score some topics at chapter level the way your quiz does.</aside>
+</section>
+</div>
+<div id="counter"></div>
+<div id="notes"></div>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')];
+const stage = document.getElementById('stage');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle('off', k !== i));
+  document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
+  const a = slides[i].querySelector('aside');
+  document.getElementById('notes').textContent = a ? a.textContent : '(no notes)';
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'ArrowDown'].includes(e.key)) { show(i + 1); e.preventDefault(); }
+  else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { show(i - 1); e.preventDefault(); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes');
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+addEventListener('click', e => { if (e.target.closest('#notes')) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+addEventListener('resize', fit);
+fit(); show(i);
+</script>
+</body>
+</html>

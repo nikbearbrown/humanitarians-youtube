@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "title": "Can AI Read Clinical Notes Safely?",
+    "slug": "ai-explainer-clinical-nlp",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "HAI",
+    "topic": "Irreducibly Human",
+    "folder_chip": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "register": "Plain",
+    "aspect": "16:9",
+    "note": "STEM/AI topic-of-interest video on clinical NLP: extracting structured information from free-text medical notes, why clinical language is hard (abbreviations, negation), and why errors and privacy require human review. Built from the proven ai-explainer-agent-orchestration pattern set: folderLabel set on ClaudeComposerAsk beats, OutroCTA instead of ClaudeTitleOutro, BLUF lines under 50 chars, sparse_by_design only on the BrutalistHesitantWriter beat.",
+    "total_estimated_duration_seconds": 128
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "COLD OPEN",
+      "role_note": "ClaudeComposerAsk — HAI persona, world-language hello (short form only)",
+      "narration_text": "Hi. Most of what a doctor writes down isn't in a neat table. Can AI make sense of it?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"explain how natural language processing extracts structured information from clinical notes and the main risks\"",
+            "topic": "Irreducibly Human",
+            "segment": "AI and Clinical Notes",
+            "greeting": "Hi, HAI",
+            "runningText": "checking the pipeline…",
+            "output": [
+              "clinical note received",
+              "finding conditions and medications",
+              "checking negation",
+              "structured summary produced"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B00.mp3"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "MANDATORY — BrutalistHesitantWriter, executive summary, hesitation = the pedagogy",
+      "narration_text": "Here's the idea. A huge amount of medical information sits in free-text notes, and it seems like AI could simply read them all. That sounds straightforward. It isn't — clinical language is full of shorthand and negation that easily trips models up.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "none",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "AI can simply read every clinical note.\nThat sounds straightforward.\nIt isn't. Clinical shorthand trips it up.",
+            "triggerWords": "simply read every",
+            "replacementWords": "carefully parse each",
+            "seed": "1588",
+            "lead_silence_s": 0.8
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "hesitant-writer typing bookend accumulates one line token by token — mid-beat frames are mostly cream by design (documented exemption case in final_frame_check.py)"
+      },
+      "audio_file": "mp3/beat-B01.mp3"
+    },
+    {
+      "beat_id": "B02",
+      "act": "CONCEPT — structured vs. unstructured data",
+      "role_note": "vox-style illustration (C2/C3), NOT a build-loop beat",
+      "narration_text": "Structured data, like lab values and billing codes, is easy to count and query. But much of the clinical story lives in free-text notes — symptoms, reasoning, what was ruled out. Clinical NLP tries to turn that text into structured information that can actually be analyzed.",
+      "visual_intent": "two cards contrasting structured records and free-text notes",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Tables vs. Notes",
+            "items": [
+              {
+                "label": "Structured Records",
+                "sub": "labs and codes, easy to query"
+              },
+              {
+                "label": "Free-Text Notes",
+                "sub": "symptoms and reasoning, hard to count"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 15,
+      "audio_file": "mp3/beat-B02.mp3"
+    },
+    {
+      "beat_id": "B03",
+      "act": "CONCEPT — why clinical text is hard",
+      "role_note": "C3 concept illustration",
+      "narration_text": "Clinical text is unusually hard. Abbreviations can mean different things in different specialties. Negation matters — 'no chest pain' must not be read as chest pain. And notes are written fast, with typos, fragments, and copied-forward text.",
+      "visual_intent": "description card listing challenges",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Abbreviations change meaning by specialty.",
+              "'No chest pain' is not chest pain.",
+              "Notes are rushed, fragmented, copied forward.",
+              "Small misreads can change the meaning."
+            ],
+            "meta": [
+              "clinical NLP"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE PIPELINE — how extraction works",
+      "role_note": "SourceFlow-style diagram beat",
+      "narration_text": "As a pipeline: a clinical note comes in. The system identifies mentions of conditions, medications, and procedures. It checks context — is this negated, uncertain, or about a family member rather than the patient? Then it maps each finding to a standard code for analysis.",
+      "visual_intent": "four-stage clinical NLP flow",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "drawon",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE SYSTEM",
+            "title": "From Note to Structured Data",
+            "inputLabel": "Clinical Note",
+            "outputLabel": "Structured Record",
+            "phases": [
+              {
+                "label": "Find Clinical Mentions"
+              },
+              {
+                "label": "Check Negation and Context"
+              },
+              {
+                "label": "Separate Patient From Family"
+              },
+              {
+                "label": "Map to Standard Codes"
+              }
+            ],
+            "footerNote": "context checks matter as much as finding the words",
+            "sparkLine": "Finding the word is the easy part."
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B04.mp3"
+    },
+    {
+      "beat_id": "B05",
+      "act": "THE BENEFIT",
+      "role_note": "ILLUSTRATE LAW: UI appears because the interface IS the subject here",
+      "narration_text": "Here's why it's worth doing. It can surface information that's otherwise invisible in structured data, like symptoms that never got a billing code. And it can do that across thousands of records, supporting research and quality checks that would take people months by hand.",
+      "visual_intent": "two benefits of clinical NLP",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "kinetic",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Why This Is Worth Doing",
+            "items": [
+              {
+                "label": "Hidden Information",
+                "sub": "finds what never got coded"
+              },
+              {
+                "label": "Scale",
+                "sub": "reviews thousands of notes quickly"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B05.mp3"
+    },
+    {
+      "beat_id": "B06",
+      "act": "THE HONEST RISK",
+      "role_note": "the lesson, honest about scope — this is where the real limitation lives",
+      "narration_text": "But here's the catch that matters. A misread note can affect a real patient's care, and these notes contain some of the most private information people have. Clinical NLP needs privacy protections and human review — it should support clinicians, not replace their judgment.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "A misread note can affect real patient care.",
+              "Notes hold deeply private information.",
+              "Privacy protection is required, not optional.",
+              "Support clinicians. Don't replace them."
+            ],
+            "meta": [
+              "the honest risk"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B06.mp3"
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — ClaudeComposerAsk, greeting fixed to 'Your turn.', prompt read and discussed aloud",
+      "narration_text": "Your turn. Write a short, made-up clinical sentence with a negation or an abbreviation in it, and ask Claude to extract the findings — then check whether it handled the tricky part correctly.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"extract the conditions from this made-up clinical sentence,\nand mark which ones are negated or uncertain\"",
+            "topic": "Irreducibly Human",
+            "segment": "AI and Clinical Notes",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B07.mp3"
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — title restate, HAI folder chip via OutroCTA (ClaudeTitleOutro is hardcoded to @NikBearBrown, cannot be used)",
+      "narration_text": "Can AI Read Clinical Notes Safely? At Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Can AI Read Clinical Notes Safely?",
+            "handle": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B08.mp3"
+    }
+  ]
+}

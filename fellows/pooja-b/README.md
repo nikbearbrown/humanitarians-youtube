@@ -1,5 +1,7 @@
 # Pooja Bernice Janarathinam
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Project Manager  
 **Project:** Medhavy  
 **GitHub:** [@poojabernice97-prog](https://github.com/poojabernice97-prog)  

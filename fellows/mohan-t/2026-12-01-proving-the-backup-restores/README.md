@@ -19,7 +19,7 @@ A backup only counts once it has been restored and checked.
 ## Evidence of the work
 
 - Restore procedure: step 12 of [sql/staging/README.md](https://github.com/nikbearbrown/humanitarians_html/blob/4fa5909e81ed8670678840a8937b2eea57ad15a4/sql/staging/README.md); `sql/staging/04_restore_check.sql`
-- Results recorded in `docs/timesheets/STAGING-REPORT.md` on the PR #16 branch
+- Results: from my run of the guide in the Neon console (staging database `humanitarians-ledger-staging`). Not committed as `STAGING-REPORT.md` before PR #16 was paused by Professor Nik on 4 Dec 2026
 
 ## Beats
 

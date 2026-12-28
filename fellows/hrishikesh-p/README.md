@@ -1,5 +1,7 @@
 # Hrishikesh P.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 - **Role:** Software Engineer
 - **Project:** Raman Effect
 - **GitHub:** [@hspgit](https://github.com/hspgit)

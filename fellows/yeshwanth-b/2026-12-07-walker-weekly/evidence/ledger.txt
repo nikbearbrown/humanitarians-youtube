@@ -1,0 +1,69 @@
+walker main a596b23b1533c090ea9a862512c2da0e95340e0e
+== gdd/commands/w4.md:27-31
+SOURCES AND LICENSES: one row per asset that ships or appears in a pitch — asset /
+source (hand-made, generated, third-party pack, engine default) / tool or model and
+version / author or provider / license or terms / credit line / hand edits.
+Generated art is labelled as generated in the GDD, the pitch, and the credits.
+UNKNOWN license → `design/decisions.md` with a deadline; it does not ship.
+== gdd/commands/w5.md:25-29
+SOURCES AND LICENSES: one row per sound and music asset — asset / source
+(recorded, composed, generated, sound library, engine default) / tool or model and
+version / author or provider / license or terms / credit line / edits (trim, loop
+point, pitch, layering). Generated audio is labelled as generated in the GDD, the
+pitch, and the credits. UNKNOWN license → `design/decisions.md`; it does not ship.
+== gdd/commands/g1.md:12
+every asset a source and a license; an asset with neither is listed as a gap.
+
+== asset_gen.py: what it knows at call time
+39:VIDEO_MODEL = "grok-imagine-video"
+72:GEMINI_MODEL = "gemini-3.1-flash-image-preview"
+74:GEMINI_COSTS = {"512": 5, "1K": 7, "2K": 10, "4K": 15}
+80:GROK_MODEL = "grok-imagine-image"  # 2¢ flat
+81:GROK_COST = 2
+118:        ref_path = Path(args.image)
+123:    contents.append(args.prompt)
+155:        ref_path = Path(args.image)
+== asset_gen.py: what it reports (result_json)
+def result_json(ok: bool, path: str | None = None, cost_cents: int = 0, error: str | None = None):
+    d = {"ok": ok, "cost_cents": cost_cents}
+    if path:
+        d["path"] = path
+    if error:
+        d["error"] = error
+    print(json.dumps(d))
+
+== asset_gen.py: files it writes besides the asset
+246:def _sidecar_path(output: Path) -> Path:
+247:    return output.with_suffix(output.suffix + ".tripo.json")
+251:    _sidecar_path(output).write_text(json.dumps(data, indent=2) + "\n")
+-- sidecar fields set in cmd_glb
+    sidecar = {
+        "kind": "mesh",
+        "preset": args.quality,
+        "pbr": args.pbr,
+        "status": "pending",
+    }
+== asset-gen/SKILL.md:92 (spend)
+Each generation costs real money, so confirm with the user before generating. Quick reference: texture/simple sprite (Grok) 2¢ · character/ref (Gemini 1K) 7¢ · background 2¢ (Grok) or 10¢ (Gemini 2K) · full 3D asset 37¢ (7¢ image + 30¢ GLB) · rigged character walk/idle/attack ≈ 92¢.
+== asset-gen/SKILL.md:96 (output)
+Each command prints JSON to stdout: `{"ok": true, "path": "...", "cost_cents": 7}`. Progress goes to stderr — redirect it to a temp file and read only on failure to keep context clean:
+== asset-gen/SKILL.md:116-124 (hand-kept manifest)
+
+- 3D models: meters, e.g. `4m long`, `1.8m tall`, `0.3m`
+- Textures: tile size, e.g. `2m tile`
+- Backgrounds: pixel size + behavior, e.g. `1920x1080, fullscreen`
+- Sprites: display pixels, e.g. `128x128 px`
+
+| Name | Description | Size | Path | Cost |
+|------|-------------|------|------|------|
+| car | sedan with spoiler | 4m long | ${RUNTIME_ASSET_DIR}/glb/car.glb | 37¢ |
+
+== searches across asset-gen/ (ledger, prompt/model/license recorded, running total)
+ledger       0 hits
+provenance   0 hits
+total spend  0 hits
+budget       0 hits
+license      0 hits
+== open issues/PRs (GitHub API, 2026-12-08T00:33:16Z)
+#2 PR · open · asset-gen: install CPU onnxruntime on macOS
+#1 issue · open · asset-gen requirements fail to install on macOS (onnxruntime-gpu, nvidia-cudnn-cu12)

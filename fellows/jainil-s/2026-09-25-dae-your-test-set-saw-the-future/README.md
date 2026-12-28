@@ -44,6 +44,7 @@ narration is identical and a single `SCRIPT.md` covers both.
 | `SHOTLIST.md` | Typed work order — what must be on screen in each beat. |
 | `PROMPTS.md` | Beat-prefixed prompts for open slots (none here). |
 | `STATUS.md` / `ToDo.md` | Build ledger. |
+| `FRICTIONAL.md` | Dated record of the process — what was tried, where it resisted, what was accepted or rejected. |
 | `qc/` | GATE V evidence — reports and frames. Both cuts: **BLOCKER 0, MAJOR 0**. |
 
 `FACTCHECK.md`, `SOURCES.md`, `SHOTLIST.md` and `PROMPTS.md` apply to both cuts

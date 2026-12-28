@@ -1,5 +1,7 @@
 # Divij P.
 
+**Agreement end date (per Fellows roster):** November 30, 2026
+
 **Role:** Developer  
 **Project:** _to be filled in_  
 **GitHub:** [@DIVIJ-PAWAR](https://github.com/DIVIJ-PAWAR)

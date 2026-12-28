@@ -1,5 +1,7 @@
 # Bhakti S.
 
+**Agreement end date (per Fellows roster):** October 31, 2026
+
 **Role:** Creative Project Manager | PM  
 **Project:** _to be filled in_  
 **GitHub:** [@savebhakti04-arch](https://github.com/savebhakti04-arch)

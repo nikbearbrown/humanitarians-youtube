@@ -1,0 +1,53 @@
+# replay_test.py — toy replay traffic test (not Netflix code or data)
+# python 3.11.5 on Darwin arm64, seed 1211
+# 10000 production requests, 200 titles, 9 device types
+
+## traffic mix (requests per device)
+  phone-ios       3068
+  phone-android   2757
+  browser         1593
+  tv-2022         1233
+  tablet           666
+  tv-2019          408
+  console          225
+  set-top-box       34
+  tv-2014           16
+
+## catalog changes during the replay window
+  t005  +audio:es  at 1.07 h
+  t047  +audio:es  at 1.17 h
+  t031  +encodes:hevc-1080p  at 1.28 h
+  t029  +audio:es  at 3.13 h
+  t046  +encodes:hevc-1080p  at 3.77 h
+  t053  +encodes:av1-4k  at 4.67 h
+  t006  +encodes:hevc-1080p  at 4.89 h
+  t027  +encodes:hevc-4k  at 4.96 h
+
+## summary
+  production responses   10000
+  replay responses       9962
+  joined by request id   9962
+  lineage differs        135  (discarded)
+  compared               9827
+  matches                9811
+  mismatches             16
+  match rate             0.9984
+
+## mismatches at each step (of joined pairs)
+  raw diff               9962
+  after normalizing      133
+  after lineage check    16
+
+## what the normalized-but-unfiltered mismatches are
+  lineage differs        117
+  same lineage           16
+
+## the mismatches left after the lineage check, by device
+  tv-2014           16   (of 16 requests from this device)
+
+## first remaining mismatch, normalized
+  request   {"id": "r09709", "title": "t180", "device": "tv-2014"}
+  prod      {"title": "t180", "video": ["avc-1080p", "avc-480p"], "audio": ["en", "es", "fr"]}
+  replay    {"title": "t180", "video": ["av1-4k", "avc-1080p", "avc-480p", "hevc-4k"], "audio": ["en", "es", "fr"]}
+
+self-checks passed

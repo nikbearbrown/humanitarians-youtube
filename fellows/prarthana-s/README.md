@@ -1,5 +1,7 @@
 # Prarthana S.
 
+**Agreement end date (per Fellows roster):** November 30, 2026
+
 **Role:** Data Analyst  
 **Project:** _to be filled in_  
 **GitHub:** [@prarthanashetty29](https://github.com/prarthanashetty29)

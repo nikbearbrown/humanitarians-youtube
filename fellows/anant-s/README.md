@@ -1,5 +1,7 @@
 # Anant S. — Humanitarians AI Fellow
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 - **Role:** AI Engineer
 - **Supervisor:** SnajanaRao
 - **Agreement period:** 10/21/2026 to 11/28/2026

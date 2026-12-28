@@ -49,3 +49,6 @@ Training reel, which is why committing it is an open item in
 
 If actual hours differ from these figures they should replace them — the numbers
 must be the volunteer's own reconstruction.
+
+From 1 Nov 2026 (the renewal period), hours are kept one file per week in
+[weekly-hours/](weekly-hours/).

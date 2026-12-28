@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "title": "How Does AI Look Things Up Instead of Guessing?",
+    "slug": "ai-explainer-rag",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "HAI",
+    "topic": "Irreducibly Human",
+    "folder_chip": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "register": "Plain",
+    "aspect": "16:9",
+    "note": "STEM/AI topic-of-interest video on retrieval-augmented generation (RAG): retrieving relevant documents before answering, how the pipeline works, and why retrieval quality limits answer quality. Built from the proven ai-explainer-agent-orchestration pattern set: folderLabel set on ClaudeComposerAsk beats, OutroCTA instead of ClaudeTitleOutro, BLUF lines under 50 chars, sparse_by_design only on the BrutalistHesitantWriter beat.",
+    "total_estimated_duration_seconds": 127
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "COLD OPEN",
+      "role_note": "ClaudeComposerAsk — HAI persona, world-language hello (short form only)",
+      "narration_text": "Hi. How can an AI answer questions about documents it was never trained on?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"explain retrieval-augmented generation and how it lets a model answer from documents it was not trained on\"",
+            "topic": "Irreducibly Human",
+            "segment": "Retrieval Before Answering",
+            "greeting": "Hi, HAI",
+            "runningText": "checking the pipeline…",
+            "output": [
+              "question received",
+              "searching document store",
+              "relevant passages retrieved",
+              "grounded answer returned"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B00.mp3"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "MANDATORY — BrutalistHesitantWriter, executive summary, hesitation = the pedagogy",
+      "narration_text": "Here's the idea. If you want an AI to know your company's documents, it seems like you'd have to retrain it on them. That sounds necessary. It usually isn't — retrieval lets it look up the right passages at question time.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "none",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "To know your documents, an AI needs retraining.\nThat sounds necessary.\nIt usually isn't. It can look them up instead.",
+            "triggerWords": "needs retraining",
+            "replacementWords": "needs a search step",
+            "seed": "7419",
+            "lead_silence_s": 0.8
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "hesitant-writer typing bookend accumulates one line token by token — mid-beat frames are mostly cream by design (documented exemption case in final_frame_check.py)"
+      },
+      "audio_file": "mp3/beat-B01.mp3"
+    },
+    {
+      "beat_id": "B02",
+      "act": "CONCEPT — memory vs. retrieval",
+      "role_note": "vox-style illustration (C2/C3), NOT a build-loop beat",
+      "narration_text": "A model answering from memory only knows what was in its training data, which may be outdated or missing your documents entirely. With retrieval, the system first searches a document collection, pulls the most relevant passages, and hands them to the model to answer from.",
+      "visual_intent": "two cards contrasting memory-only answers with retrieval",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Answering From Memory vs. Retrieval",
+            "items": [
+              {
+                "label": "From Memory",
+                "sub": "limited to training data, may be outdated"
+              },
+              {
+                "label": "With Retrieval",
+                "sub": "searches your documents first, then answers"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 15,
+      "audio_file": "mp3/beat-B02.mp3"
+    },
+    {
+      "beat_id": "B03",
+      "act": "CONCEPT — what RAG actually means",
+      "role_note": "C3 concept illustration",
+      "narration_text": "RAG stands for retrieval-augmented generation. Retrieval finds relevant text. Augmented means that text is added to the prompt. Generation is the model writing its answer — now based on the passages it was handed, not just what it remembers.",
+      "visual_intent": "description card defining RAG",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Retrieval: find the relevant passages.",
+              "Augmented: add them to the prompt.",
+              "Generation: the model writes the answer.",
+              "Answers come from sources, not just memory."
+            ],
+            "meta": [
+              "retrieval-augmented generation"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE PIPELINE — how a RAG system runs",
+      "role_note": "SourceFlow-style diagram beat",
+      "narration_text": "As a pipeline: documents are split into chunks and indexed ahead of time. A question comes in. The system searches for the chunks most similar to the question. Those chunks are added to the prompt, and the model writes an answer that can point back to them.",
+      "visual_intent": "four-stage RAG flow",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "drawon",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE SYSTEM",
+            "title": "One Question, Retrieved Context",
+            "inputLabel": "User Question",
+            "outputLabel": "Sourced Answer",
+            "phases": [
+              {
+                "label": "Chunk and Index Documents"
+              },
+              {
+                "label": "Search for Similar Chunks"
+              },
+              {
+                "label": "Add Chunks to Prompt"
+              },
+              {
+                "label": "Answer With Sources"
+              }
+            ],
+            "footerNote": "the model answers from what retrieval hands it",
+            "sparkLine": "Find first. Then answer."
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B04.mp3"
+    },
+    {
+      "beat_id": "B05",
+      "act": "THE BENEFIT",
+      "role_note": "ILLUSTRATE LAW: UI appears because the interface IS the subject here",
+      "narration_text": "Here's why this helps. Information stays current, because you update the documents instead of retraining the model. And answers become checkable — the system can show which passages it used, so a person can confirm the answer against the source.",
+      "visual_intent": "two benefits of RAG",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "kinetic",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Why Retrieval Helps",
+            "items": [
+              {
+                "label": "Stays Current",
+                "sub": "update documents, not the model"
+              },
+              {
+                "label": "Checkable Answers",
+                "sub": "shows the passages it relied on"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B05.mp3"
+    },
+    {
+      "beat_id": "B06",
+      "act": "THE HONEST RISK",
+      "role_note": "the lesson, honest about scope — this is where the real limitation lives",
+      "narration_text": "But here's the catch that matters. A RAG system is only as good as its search step. If retrieval pulls the wrong passage, or misses the right one, the model will confidently answer from bad context. Most RAG failures are retrieval failures.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "The answer depends on what gets retrieved.",
+              "Wrong passage in, confident wrong answer out.",
+              "Most RAG failures are retrieval failures.",
+              "Check the sources, not just the answer."
+            ],
+            "meta": [
+              "the honest risk"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B06.mp3"
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — ClaudeComposerAsk, greeting fixed to 'Your turn.', prompt read and discussed aloud",
+      "narration_text": "Your turn. When you give an AI a document to answer from, ask it to quote the exact passage behind each part of its answer — and to say clearly when the document doesn't contain the answer.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"answer only from the attached document, quote the passage\nfor each point, and say if the answer is not in it\"",
+            "topic": "Irreducibly Human",
+            "segment": "Retrieval Before Answering",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B07.mp3"
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — title restate, HAI folder chip via OutroCTA (ClaudeTitleOutro is hardcoded to @NikBearBrown, cannot be used)",
+      "narration_text": "How Does AI Look Things Up Instead of Guessing? At Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "How Does AI Look Things Up Instead of Guessing?",
+            "handle": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B08.mp3"
+    }
+  ]
+}

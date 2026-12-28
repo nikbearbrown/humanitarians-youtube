@@ -1,6 +1,10 @@
 # Rushali M.
 
+**Agreement end date (per Fellows roster):** September 30, 2026
+
 **Role:** Software Engineer  
+**Status:** Former contributor  
+**Last day:** September 7, 2026  
 **Project:** _to be filled in_  
 **GitHub:** [@rushalimoteria8](https://github.com/rushalimoteria8)
 

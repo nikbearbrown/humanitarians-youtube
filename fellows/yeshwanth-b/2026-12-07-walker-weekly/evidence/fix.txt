@@ -1,0 +1,49 @@
+walker main a596b23b1533c090ea9a862512c2da0e95340e0e
+PR #2 head (YeshwanthBalaji0412:fix/macos-requirements) 687356cd22bb96718238e4161dbe98c77f161044
+machine: Darwin arm64 · macOS 26.6.2 · Python 3.14.4
+
+== main: asset-gen/tools/requirements.txt
+     1	xai-sdk
+     2	google-genai
+     3	requests
+     4	numpy
+     5	pillow
+     6	rembg
+     7	pymatting
+     8	onnxruntime-gpu
+     9	nvidia-cudnn-cu12==9.*
+== PR: diff against main
+ asset-gen/tools/requirements.txt | 5 +++--
+ setup.md                         | 2 ++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+diff --git a/asset-gen/tools/requirements.txt b/asset-gen/tools/requirements.txt
+index 32ab11a..f7963cc 100644
+--- a/asset-gen/tools/requirements.txt
++++ b/asset-gen/tools/requirements.txt
+@@ -5,5 +5,6 @@ numpy
+ pillow
+ rembg
+ pymatting
+-onnxruntime-gpu
+-nvidia-cudnn-cu12==9.*
++onnxruntime-gpu; platform_system != "Darwin"
++nvidia-cudnn-cu12==9.*; platform_system != "Darwin"
++onnxruntime; platform_system == "Darwin"
+diff --git a/setup.md b/setup.md
+index 9f31afa..1ee0257 100644
+--- a/setup.md
++++ b/setup.md
+@@ -82,6 +82,8 @@ pip install -r asset-gen/tools/requirements.txt
+ pip install google-genai
+ ```
+ 
++On macOS the requirements file installs CPU `onnxruntime` (CoreML-capable) instead of the NVIDIA GPU packages `onnxruntime-gpu` and `nvidia-cudnn-cu12`.
++
+ In a published game repo, the same asset-generation requirements file lives at:
+ 
+ - `.claude/skills/asset-gen/tools/requirements.txt` for Claude Code
+
+== marker check (packaging.markers)
+Linux    -> onnxruntime-gpu, nvidia-cudnn-cu12==9.*
+Windows  -> onnxruntime-gpu, nvidia-cudnn-cu12==9.*
+Darwin   -> onnxruntime

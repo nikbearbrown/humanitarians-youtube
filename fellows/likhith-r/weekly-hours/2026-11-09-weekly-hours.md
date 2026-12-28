@@ -16,3 +16,5 @@
 | **Total** | **22** | **10 GANs + 10 Word2Vec + 2 meeting** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-11-09-weekly-report-backfill/REPORT.md)

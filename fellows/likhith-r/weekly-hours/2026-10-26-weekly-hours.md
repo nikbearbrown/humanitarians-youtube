@@ -15,3 +15,5 @@
 | **Total** | **22** | **11 Quantization + 11 RLHF** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-10-26-weekly-report-backfill/REPORT.md)

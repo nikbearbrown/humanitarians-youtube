@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly report: Nov 27 to Dec 3, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF2F4;
+    --ink: #13293D;
+    --muted: #556677;
+    --teal: #0E6E7A;
+    --rule: #C9D3DA;
+    --row: #E3EAEE;
+    --oct: linear-gradient(90deg, #1b2a8c 0%, #1f9bd6 28%, #3fbf6f 52%, #f2d33c 74%, #e2572b 100%);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .deck { height: 100%; }
+  .slide { display: none; height: 100%; padding: 7vh 8vw 10vh; flex-direction: column; justify-content: center; max-width: 1400px; margin: 0 auto; }
+  .slide.on { display: flex; }
+  h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.1; margin: 0 0 0.4em; font-weight: 700; max-width: 22ch; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.15; margin: 0 0 0.6em; font-weight: 700; max-width: 26ch; }
+  p, li { font-size: clamp(1.15rem, 2vw, 1.7rem); line-height: 1.45; max-width: 46ch; }
+  ul { padding-left: 1.2em; margin: 0; }
+  li { margin-bottom: 0.55em; }
+  .meta { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.35rem); line-height: 1.6; }
+  .big { font-size: clamp(3.5rem, 9vw, 7.5rem); font-weight: 700; line-height: 1; color: var(--teal); margin: 0.1em 0 0.15em; }
+  .big small { font-size: 0.32em; color: var(--muted); font-weight: 400; }
+  .compare { display: flex; gap: 6vw; flex-wrap: wrap; align-items: flex-end; margin-top: 0.4em; }
+  .compare div p { margin: 0; }
+  table { border-collapse: collapse; font-size: clamp(1rem, 1.75vw, 1.5rem); width: 100%; max-width: 1150px; }
+  th, td { text-align: left; padding: 0.5em 0.7em; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 400; }
+  td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.base td { font-weight: 700; }
+  tr.claude td { background: var(--row); font-weight: 700; color: var(--teal); }
+  .compare.three { gap: 4vw; flex-wrap: nowrap; }
+  .compare.three .big { font-size: clamp(2.6rem, 6.2vw, 5.2rem); }
+  td.na { color: var(--muted); font-size: 0.8em; }
+  .note { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.35rem); margin-top: 1em; max-width: 60ch; }
+  .bar { position: fixed; left: 0; bottom: 0; height: 10px; width: 100%; background: var(--rule); }
+  .bar span { display: block; height: 100%; background: var(--oct); background-size: 100vw 100%; width: 0; transition: width 0.35s ease; }
+  .count { position: fixed; right: 2vw; bottom: 22px; color: var(--muted); font-size: 1rem; }
+  .hint { position: fixed; left: 2vw; bottom: 22px; color: var(--muted); font-size: 1rem; }
+  button.nav { position: fixed; top: 0; bottom: 0; width: 18vw; background: transparent; border: 0; cursor: pointer; }
+  button.nav:focus-visible { outline: 3px solid var(--teal); outline-offset: -6px; }
+  #prev { left: 0; } #next { right: 0; }
+  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+  @media print {
+    .slide { display: flex !important; height: 100vh; page-break-after: always; }
+    .bar, .count, .hint, button.nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="slide">
+    <h1>Two ways of helping Claude read glaucoma scans</h1>
+    <p class="meta">Weekly report, November 27 to December 3, 2026<br>
+      Sai Varun Garimella Narasimha<br>
+      Project: Ophthalmology AI &nbsp;|&nbsp; Project manager: Srinivas Sridhar</p>
+  </section>
+
+  <section class="slide">
+    <h2>Both designs landed at the same ceiling</h2>
+    <div class="compare three">
+      <div><p class="meta">Claude, app run</p><p class="big">0.822</p><p class="meta">AUROC, 76.7% accuracy</p></div>
+      <div><p class="meta">Claude Trained V1</p><p class="big">0.825</p><p class="meta">AUROC, 76.3% accuracy</p></div>
+      <div><p class="meta">Our CNN</p><p class="big" style="color:var(--ink)">0.864</p><p class="meta">AUROC, 81.0% accuracy</p></div>
+    </div>
+    <p class="note">All on the same 300 held-out patients. Very different designs giving the same score is the main finding.</p>
+  </section>
+
+  <section class="slide">
+    <h2>Experiment 1: Claude reading cases in the desktop app</h2>
+    <ul>
+      <li>No API credits: Claude Code running on the cluster.</li>
+      <li>300 anonymous case folders, each judged by a fresh reader agent that cannot see other cases.</li>
+      <li>Claude gives its own estimate first, then sees outcome rates from training patients and a vote from 15 similar patients.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Experiment 1 results</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Accuracy</th><th>Glaucoma caught</th><th>Healthy cleared</th><th>AUROC</th></tr></thead>
+      <tbody>
+        <tr class="base"><td>Our CNN</td><td>81.0%</td><td>66.9%</td><td>92.7%</td><td>0.864</td></tr>
+        <tr class="claude"><td>Claude, final answer</td><td>76.7%</td><td>66.2%</td><td>85.4%</td><td>0.822</td></tr>
+        <tr><td>Claude's own estimate only</td><td class="na">not measured</td><td class="na">not measured</td><td class="na">not measured</td><td>0.828</td></tr>
+        <tr><td>Similar-patient vote only</td><td class="na">not measured</td><td class="na">not measured</td><td class="na">not measured</td><td>0.831</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Claude's own reading matched the vote, but combining them did not help. It raised 24 false alarms, down from 29 in the earlier API runs.</p>
+  </section>
+
+  <section class="slide">
+    <h2>Experiment 2: Claude Trained V1</h2>
+    <ul>
+      <li>A helper model built from 63 measurements per scan, trained on the 700 training patients.</li>
+      <li>Pictures of the 4 most similar training patients, with their real diagnosis.</li>
+      <li>Lessons measured on the training patients, written into the instructions.</li>
+      <li>Each patient read twice by fresh agents, answers averaged.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Experiment 2 results</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Accuracy</th><th>Glaucoma caught</th><th>Healthy cleared</th><th>AUROC</th></tr></thead>
+      <tbody>
+        <tr class="base"><td>Our CNN</td><td>81.0%</td><td>66.9%</td><td>92.7%</td><td>0.864</td></tr>
+        <tr class="claude"><td>Claude Trained V1</td><td>76.3%</td><td>62.5%</td><td>87.8%</td><td>0.825</td></tr>
+        <tr><td>Helper model alone</td><td>75.0%</td><td class="na">not measured</td><td class="na">not measured</td><td>0.820</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Claude barely improved on its helper. The two reads were nearly identical (0.825 and 0.823), so more reads would not help.</p>
+  </section>
+
+  <section class="slide">
+    <h2>What I learned, and what comes next</h2>
+    <ul>
+      <li>Claude stays near 0.82 AUROC whatever context it gets. The limit is the input, not the prompt.</li>
+      <li>The helper model was the bottleneck: built from a few measurements, it scored only 0.82.</li>
+      <li>I rejected feeding visual-field hints into the prompt, since the label comes from the visual field.</li>
+      <li>Next: give Claude a much stronger helper built from the whole scan image.</li>
+    </ul>
+  </section>
+
+</div>
+<button class="nav" id="prev" aria-label="Previous slide"></button>
+<button class="nav" id="next" aria-label="Next slide"></button>
+<div class="hint">Use the arrow keys</div>
+<div class="count" id="count"></div>
+<div class="bar" aria-hidden="true"><span id="fill"></span></div>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('fill').style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.getElementById('next').addEventListener('click', () => show(i + 1));
+  document.getElementById('prev').addEventListener('click', () => show(i - 1));
+  show(0);
+</script>
+</body>
+</html>

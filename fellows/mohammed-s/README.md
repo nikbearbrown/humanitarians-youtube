@@ -1,5 +1,7 @@
 # Mohammed S.
 
+**Agreement end date (per Fellows roster):** November 24, 2026
+
 **Role:** Data Engineer  
 **Project:** Mycroft  
 **GitHub:** [@mdhussainshariff](https://github.com/mdhussainshariff)

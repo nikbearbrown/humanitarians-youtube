@@ -1,5 +1,7 @@
 # Varun N.
 
+**Agreement end date (per Fellows roster):** February 8, 2027
+
 **Role:** AI Engineer  
 **Project:** Medhavy  
 **GitHub:** [@Omega-84](https://github.com/Omega-84)  

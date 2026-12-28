@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "title": "How Idempotency Keys Prevent Duplicate Charges",
+    "slug": "how-idempotency-keys-prevent-duplicate-charges-vertical",
+    "topic": "Irreducibly Human",
+    "register": "Teardown-warm",
+    "audience": "backend engineers, software engineers, technical learners",
+    "brand": "claude-hai",
+    "channel_title": "@HumanitariansAI",
+    "creator": "Akshay Chavan",
+    "engine": "kokoro",
+    "palette": "claude",
+    "style_preset": "claude",
+    "style": "claude-cli",
+    "voice_kokoro": "am_onyx",
+    "voice_policy": "fellow-selected",
+    "voice_approval": "PENDING_REVIEW",
+    "aspect_ratio": "9:16",
+    "source_resolution": "2160x3840",
+    "delivery_resolution": "2160x3840",
+    "youtube_required_min_height": 3840,
+    "fps": 24,
+    "total_estimated_duration_seconds": 86,
+    "build": {
+      "at": "2026-12-25T00:18:39",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B00: palette=claude but the cold open is 'un-annotated' Ã¢â‚¬â€ COLD OPEN LAW wants ClaudeComposerAsk",
+        "B08: palette=claude but the outro is 'ClaudeTitleOutro916' Ã¢â‚¬â€ OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "PROBLEM",
+      "narration_text": "When a payment request times out over an unreliable network, the client naturally retries. Without protection, the server processes the charge twice.",
+      "visual_intent": "Client retrying a timed-out $50 payment request and causing a $100 double charge.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B00_DuplicateChargeChaos",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Network timeout retry causing duplicate payment charge."
+      },
+      "actual_duration_s": 8.9,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 8.916666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B00.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CONCEPT",
+      "narration_text": "An idempotency key turns a dangerous retry into a safe replay. The client attaches a unique token so repeated requests produce the exact same result once.",
+      "visual_intent": "Client attaching Idempotency-Key UUID across retries while server charges only once.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B01_IdempotencyKeyConcept",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Idempotency key deduplicating retries to a single execution."
+      },
+      "actual_duration_s": 10.33,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 10.333333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B01.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "CLIENT_UUID",
+      "narration_text": "The client generates a fresh UUID before the first attempt and reuses that exact key on every retry, switching keys only for a brand new purchase.",
+      "visual_intent": "Comparing Order #101 retries reusing uuid-A versus Order #102 using fresh uuid-B.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B02_ClientGeneratedUUID",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Client UUID lifecycle across retries vs new purchases."
+      },
+      "actual_duration_s": 9.24,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 9.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "ATOMIC_LOCK",
+      "narration_text": "When a request arrives, the server atomically inserts the key into a fast store like Redis or Postgres with an in-progress status before touching the ledger.",
+      "visual_intent": "Atomic INSERT key with IN_PROGRESS lock blocking concurrent duplicate requests.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B03_AtomicCheckAndLock",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Atomic in-progress lock preventing concurrent race."
+      },
+      "actual_duration_s": 9.05,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 9.083333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "CACHED_REPLAY",
+      "narration_text": "Once the payment succeeds, the server saves the HTTP status code and JSON body alongside the key. Any later retry skips the ledger and returns the cached response.",
+      "visual_intent": "Server storing 200 OK JSON response and replaying it on retry without hitting payment ledger.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B04_CachedResponseReplay",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Cached HTTP status and JSON body replay on retry."
+      },
+      "actual_duration_s": 10.69,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 10.708333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "PAYLOAD_GUARD",
+      "narration_text": "What if a buggy client reuses the same key with a different dollar amount? The server hashes the request payload and rejects mismatches with a 422 error.",
+      "visual_intent": "Comparing payload hash for $50 vs $99 under the same key and returning 422 error.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B05_PayloadMismatchGuard",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Payload fingerprint mismatch rejecting 422."
+      },
+      "actual_duration_s": 10.07,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 10.083333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "TTL_EXPIRY",
+      "narration_text": "Storing every key forever would bloat memory. Production systems expire idempotency keys after twenty-four hours, balancing retry safety against storage cost.",
+      "visual_intent": "Idempotency store with 24-hour TTL auto-purging expired keys to bound memory.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B06_KeyTTLExpiration",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "24-hour TTL eviction keeping key store bounded."
+      },
+      "actual_duration_s": 9.94,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 9.958333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B06.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "PRODUCTION_PATTERN",
+      "narration_text": "Payment platforms like Stripe and Adyen combine atomic locks, payload fingerprints, and cached responses to make financial APIs safe under any network failure.",
+      "visual_intent": "Three-pillar production idempotency architecture.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "annotate",
+        "scene_class": "B07_ProductionIdempotencyFlow",
+        "lane": "manim"
+      },
+      "estimated_duration_s": 10,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Three-pillar production idempotency architecture."
+      },
+      "actual_duration_s": 9.86,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 9.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\B07.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-25T00:18:39"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "For more deep dives into high-performance distributed systems, subscribe to Humanitarians AI.",
+      "visual_intent": "Branded Humanitarians AI closing card.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro916",
+          "props": {
+            "title": "How Idempotency Keys Prevent Duplicate Charges",
+            "handle": "@HumanitariansAI",
+            "subline": "with Akshay Chavan | Distributed Systems"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-25T08:06:09.309496+00:00"
+          }
+        }
+      },
+      "estimated_duration_s": 6,
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "voice_kokoro": "am_onyx",
+      "qc": {
+        "full_bleed": true
+      },
+      "actual_duration_s": 6.14,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 6.166666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro916",
+        "at": "2026-12-25T00:18:39"
+      }
+    }
+  ]
+}

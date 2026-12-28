@@ -1,0 +1,687 @@
+{
+  "metadata": {
+    "topic": "Computational Skepticism",
+    "register": "Teardown",
+    "audience": "Claude",
+    "brand": "claude",
+    "voice": "HumanitariansAI",
+    "folderLabel": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "fit": "crop",
+    "playlist": "Fellows Research",
+    "series": "Open-model architecture teardowns (weekly)",
+    "title": "Muse Glimmer 1.5, 1M Tokens on 24 GB?",
+    "slug": "muse-glimmer-1-5",
+    "greeting": "Sawubona, Ritik",
+    "greeting_note": "hello lexicon: Zulu 'Sawubona' (rotating off Turkish 'Merhaba' from 2026-12-07-qwen4-35b-a3b). Persona is the presenter named in B01 (Ritik); channel is @HumanitariansAI. Wagwan is Bear's alone and never applies here.",
+    "color_semantics": "Claude fidelity skin throughout. Terracotta marks exactly one thing per beat: the global-layer row (B02), the all-files bar (B03), the card row (B04), the 4-bit cache bar (B05), the 1M-total bar (B06), the Glimmer 1.5 bar (B07), the dense row (B08), the verdict's key line. Everything else is warm ink on cream.",
+    "note": "Toolkit-only: every beat uses an existing pattern with a registered 916 twin (ClaudeComposerAsk, ReelExecSummary, ReelFramework, BlipLadder, ClaudeVerdictArtifact, ClaudeTitleOutro), so it builds with no new scene code. PROOF structure: B01's roadmap is the series' reusable three-step audit (read the config · compute the cost · check the claim) and every body beat's spark line names the step it applies. B04 asks the viewer to predict (does a million-token cache still fit under 24 GB?) and B05–B06 settle it by counting bytes. Every number on screen carries its source in the same frame; computed figures are labelled as computed. 9:16 twin is emitted mechanically from the same beat list.",
+    "tags": [
+      "Muse Glimmer 1.5",
+      "Muse Glimmer",
+      "Meta Superintelligence Labs",
+      "dense transformer",
+      "sliding-window attention",
+      "KV cache",
+      "NVFP4",
+      "speculative decoding",
+      "local agents",
+      "Humanitarians AI"
+    ],
+    "sources": [
+      {
+        "label": "Muse Glimmer 1.5 model card (Dec 10, 2026) — overview, local-deployment table, benchmark table",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+        "label": "Muse Glimmer 1.5 config.json — layer_types, layer_rope_theta, num_key_value_heads, sliding_window",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json"
+      },
+      {
+        "label": "Weight files — 12 BF16 safetensors shards (headers read for the parameter count)",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/main"
+      },
+      {
+        "label": "Muse Glimmer 1.5 Getting Started — download sizes per format, hybrid KV cache",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md"
+      },
+      {
+        "label": "NVFP4 weights — 5 safetensors shards, 17.40 GB, vision encoder included",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4/tree/main"
+      },
+      {
+        "label": "DFlash-2 drafter (NVFP4) — config.json (5 sliding-window layers) and 1.87 GB of weights",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant"
+      },
+      {
+        "label": "Muse Glimmer 1.0 (Aug 2026) — 29,776,626,688 parameters per the Hub's safetensors metadata",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+      }
+    ],
+    "companion_reel": "muse-glimmer-1-5-916",
+    "build": {
+      "at": "2026-12-20T12:26:07",
+      "cut": "master",
+      "filled": 12,
+      "of": 12,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration": "Muse Glimmer one point five: Meta's open thirty-billion model for local agents. Its four-bit weights are built for twenty-four gigabyte hardware, and its context reaches a million tokens. Do both fit at once?",
+      "narration_text": "Muse Glimmer 1.5: Meta's dense 30B for local agents — 4-bit weights for 24/32 GB hardware, 1M-token context. (1) Read config.json, (2) compute weights and cache, (3) check each claim — and say what would break it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Sawubona, Ritik",
+            "topic": "Computational Skepticism",
+            "segment": "Dense 30B, local",
+            "command": "Muse Glimmer 1.5: Meta's dense 30B for local agents — 4-bit weights for 24/32 GB hardware, 1M-token context. (1) Read config.json, (2) compute weights and cache, (3) check each claim — and say what would break it.",
+            "runningText": "reading config.json · huggingface.co/meta-models/Muse-Glimmer-1.5-30B…",
+            "placeholder": "Type / for skills",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "STORED   29.78B in 12 weight files · the same count as Glimmer 1.0",
+              "MEMORY   1M tokens at 4-bit: 23.3 GB of weights + cache (computed)",
+              "CLAIMS   “shorter reasoning traces” + the scoreboard — checked"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 11.6,
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 12.48,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "SUMMARY",
+      "narration": "Twenty-four gigabytes and a million tokens. Don't take either on faith. Run three checks that work on any open model. Read the config. Compute the cost. Check each claim against its evidence, and what would break it.",
+      "narration_text": "Twenty-four gigabytes and a million tokens. Don't take either on faith. Run three checks that work on any open model. Read the config. Compute the cost. Check each claim against its evidence, and what would break it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelExecSummary",
+          "props": {
+            "spark": "Three checks, any open model.",
+            "eyebrow": "HUMANITARIANS AI · OPEN-MODEL TEARDOWNS",
+            "title": "Muse Glimmer 1.5, 1M Tokens on 24 GB?",
+            "presenter": "with Ritik",
+            "thesis": [
+              "Meta's dense 30B for local agents, sold for 24 GB hardware with a 1M context —",
+              "audited with three checks you can reuse on any open model."
+            ],
+            "roadmap": [
+              {
+                "label": "Read the config",
+                "body": "What is stored, and what each token touches — straight from config.json."
+              },
+              {
+                "label": "Compute the cost",
+                "body": "Weights follow what's stored; the cache follows what each layer keeps."
+              },
+              {
+                "label": "Check the claim",
+                "body": "Put each claim beside its evidence. Then ask what would break it."
+              }
+            ],
+            "source": "HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) · config.json (HF meta-models/Muse-Glimmer-1.5-30B)",
+            "durationS": 11.24
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 12.9,
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 11.24,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "MECHANISM",
+      "narration": "Step one: read the config, the file every open model ships, and count what's in it. First, fifty-two layers: three local, then one global, thirteen times. Thirty-two query heads share just two key-value heads. Local layers see only the last two thousand forty-eight tokens. The thirteen global layers see every token, up to a million.",
+      "narration_text": "Step one: read the config, the file every open model ships, and count what's in it. First, fifty-two layers: three local, then one global, thirteen times. Thirty-two query heads share just two key-value heads. Local layers see only the last two thousand forty-eight tokens. The thirteen global layers see every token, up to a million.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 1 · Read the config.",
+            "heading": "52 layers — only 13 keep every token",
+            "moves": [
+              {
+                "label": "LAYOUT",
+                "detail": "13 × (3 local + 1 global) = 52 layers, 6,656 wide. Dense: no experts.",
+                "receipt": "layer_types"
+              },
+              {
+                "label": "KV HEADS",
+                "detail": "32 query heads share 2 key-value heads, 128 wide each.",
+                "receipt": "num_kv_heads"
+              },
+              {
+                "label": "LOCAL",
+                "detail": "39 layers see the last 2,048 tokens; only they use RoPE.",
+                "receipt": "sliding_window"
+              },
+              {
+                "label": "GLOBAL",
+                "detail": "13 layers see every token, up to 1,048,576 — no RoPE.",
+                "receipt": "max_position"
+              }
+            ],
+            "accentIndex": 3,
+            "keepNote": "Only the 13 global layers grow with context. That's the cache to count.",
+            "source": "config.json (HF meta-models/Muse-Glimmer-1.5-30B): layer_types · layer_rope_theta · num_key_value_heads 2 · sliding_window 2048",
+            "durationS": 17.83
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18.9,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 17.83,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "WORKED-EXAMPLE",
+      "narration": "Step two: compute the cost. Add up every tensor in the twelve weight files. The feed-forward blocks: twenty point seven billion. Attention and its gates: twenty-five point two. Embeddings and the output head: twenty-seven point nine. Vision: twenty-nine point seven eight in all. Glimmer one point oh's files hold the same count, to the parameter.",
+      "narration_text": "Step two: compute the cost. Add up every tensor in the twelve weight files. The feed-forward blocks: twenty point seven billion. Attention and its gates: twenty-five point two. Embeddings and the output head: twenty-seven point nine. Vision: twenty-nine point seven eight in all. Glimmer one point oh's files hold the same count, to the parameter.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 2 · Compute the cost.",
+            "heading": "Card: ~29.6B · weight files: 29.78B",
+            "bars": [
+              {
+                "label": "Feed-forward",
+                "sub": "52 × 3 × 6,656 × 19,968 = 20.73B",
+                "value": 20.73
+              },
+              {
+                "label": "+ attention, gates",
+                "sub": "q, k, v, o 3.01B + output gates 1.42B = 25.16B",
+                "value": 25.16
+              },
+              {
+                "label": "+ embeddings, head",
+                "sub": "2 × 202,048 × 6,656 = 2.69B → 27.85B language model",
+                "value": 27.85
+              },
+              {
+                "label": "+ vision = all files",
+                "sub": "ViT-G/14 1.85B + adapter 0.07B = 29.78B",
+                "value": 29.78,
+                "accent": true
+              }
+            ],
+            "refValue": 29.6,
+            "floor": 0,
+            "ceil": 35,
+            "axisNote": "B parameters",
+            "exception": "Glimmer 1.0: 29,776,626,688 parameters — 1.5 matches it exactly. Same size, as the card says.",
+            "source": "Computed from the 12 safetensors headers (1,436 tensors) · Hub metadata for Muse-Glimmer-30B · card",
+            "durationS": 18.26
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 18.9,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 18.26,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "FRICTION",
+      "narration": "Now the tension, in three published facts. First, the card says its four-bit weights are optimized for twenty-four and thirty-two gigabyte hardware. The four-bit files weigh seventeen point four gigabytes, vision included. The speed-up drafter adds one point eight seven. Guess first: add a million-token cache. Still under twenty-four?",
+      "narration_text": "Now the tension, in three published facts. First, the card says its four-bit weights are optimized for twenty-four and thirty-two gigabyte hardware. The four-bit files weigh seventeen point four gigabytes, vision included. The speed-up drafter adds one point eight seven. Guess first: add a million-token cache. Still under twenty-four?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 2 · Will it fit?",
+            "heading": "A million tokens in 24 GB?",
+            "moves": [
+              {
+                "label": "CARD",
+                "detail": "4-bit weights “optimized for inference on 24/32 GB consumer hardware”.",
+                "receipt": "card"
+              },
+              {
+                "label": "WEIGHTS",
+                "detail": "NVFP4 files: 17.40 GB, vision encoder included.",
+                "receipt": "NVFP4 repo"
+              },
+              {
+                "label": "DRAFTER",
+                "detail": "DFlash-2 drafter for faster decoding: 1.87 GB more.",
+                "receipt": "-assistant"
+              }
+            ],
+            "accentIndex": 0,
+            "keepNote": "Guess first: add a million-token cache. Still under 24 GB?",
+            "source": "HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) — Released Artifacts · NVFP4 repo file sizes · meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant",
+            "durationS": 17.54
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 16.9,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 17.54,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "CLAIM-CHECK",
+      "narration": "Step three: count the cache. If all fifty-two layers kept every token, in sixteen-bit, a million tokens would take fifty-five point eight gigabytes. Glimmer keeps them in thirteen: fourteen. Stored at four bits: three point nine. The local layers stop at two thousand forty-eight tokens: under a tenth of a gigabyte.",
+      "narration_text": "Step three: count the cache. If all fifty-two layers kept every token, in sixteen-bit, a million tokens would take fifty-five point eight gigabytes. Glimmer keeps them in thirteen: fourteen. Stored at four bits: three point nine. The local layers stop at two thousand forty-eight tokens: under a tenth of a gigabyte.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 3 · Check the claim.",
+            "heading": "KV cache at 1,048,576 tokens",
+            "bars": [
+              {
+                "label": "If all 52 were global",
+                "sub": "52 × 2 KV heads × 128 × K+V × 2 bytes = 53,248 bytes a token",
+                "value": 55.83
+              },
+              {
+                "label": "13 global, 16-bit",
+                "sub": "13,312 bytes a token × 1,048,576 = 13.96 GB",
+                "value": 13.96
+              },
+              {
+                "label": "13 global, 4-bit",
+                "sub": "NVFP4: 4 bits + an 8-bit scale per 16 = 4.5 bits → 3.93 GB",
+                "value": 3.93,
+                "accent": true
+              },
+              {
+                "label": "39 local layers",
+                "sub": "capped at 2,048 tokens, 16-bit: 0.08 GB at any length",
+                "value": 0.08
+              }
+            ],
+            "refValue": 24.0,
+            "floor": 0,
+            "ceil": 60,
+            "axisNote": "GB at 1,048,576 tokens (computed)",
+            "exception": "The 3-local-to-1-global mix cuts 55.8 GB to 14.0; 4-bit storage cuts it to 3.9 (computed).",
+            "source": "config.json (HF meta-models/Muse-Glimmer-1.5-30B): layer_types · num_key_value_heads 2 · head_dim 128 · HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) — LLM KV cache row",
+            "durationS": 16.79
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 17.6,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 16.79,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "FALSIFIABILITY",
+      "narration": "Now add it up, from the sizes of Meta's files and the cache we just counted. The four-bit weights: seventeen point four gigabytes. With the drafter: nineteen point three. Add the million-token cache: twenty-three point three. Under twenty-four, on paper. Only a real run can break it, because all of that is before activations and the runtime itself.",
+      "narration_text": "Now add it up, from the sizes of Meta's files and the cache we just counted. The four-bit weights: seventeen point four gigabytes. With the drafter: nineteen point three. Add the million-token cache: twenty-three point three. Under twenty-four, on paper. Only a real run can break it, because all of that is before activations and the runtime itself.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 3 · What would break it?",
+            "heading": "Card: “24/32 GB consumer hardware”",
+            "bars": [
+              {
+                "label": "4-bit weights",
+                "sub": "NVFP4 files, vision encoder included: 17.40 GB",
+                "value": 17.4
+              },
+              {
+                "label": "+ drafter",
+                "sub": "DFlash-2, 5 layers, NVFP4: 1.87 GB",
+                "value": 19.27
+              },
+              {
+                "label": "+ 1M-token cache",
+                "sub": "3.93 global + 0.08 local = 4.01 GB → 23.28 GB",
+                "value": 23.28,
+                "accent": true
+              }
+            ],
+            "refValue": 24.0,
+            "floor": 0,
+            "ceil": 30,
+            "axisNote": "GB (computed) · line = 24 GB",
+            "exception": "23.3 GB on paper — before activations and the runtime itself. Only a real run can break it.",
+            "source": "NVFP4 + -assistant repo file sizes · cache from B05 · GETTING_STARTED.md (same repo)",
+            "durationS": 17.92
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 19.9,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 17.92,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "EDGE-CASE",
+      "narration": "Next claim: shorter reasoning traces. Count output tokens per task. Glimmer one point five: sixty-six thousand. Inkling 2 Mini: a hundred fifty-two thousand. Qwen4: two hundred five thousand. But Glimmer one point oh: twenty-six thousand. Shorter than its rivals, not than its predecessor, which ran at lower effort.",
+      "narration_text": "Next claim: shorter reasoning traces. Count output tokens per task. Glimmer one point five: sixty-six thousand. Inkling 2 Mini: a hundred fifty-two thousand. Qwen4: two hundred five thousand. But Glimmer one point oh: twenty-six thousand. Shorter than its rivals, not than its predecessor, which ran at lower effort.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "BlipLadder",
+          "props": {
+            "spark": "Step 3 · Claim beside evidence.",
+            "heading": "Card: “shorter reasoning traces”",
+            "bars": [
+              {
+                "label": "Glimmer 1.5",
+                "sub": "xhigh effort · 66.2K output tokens per task",
+                "value": 66.2,
+                "accent": true
+              },
+              {
+                "label": "Inkling 2 Mini",
+                "sub": "xhigh · 151.8K",
+                "value": 151.8
+              },
+              {
+                "label": "Qwen4-35B-A3B",
+                "sub": "xhigh · 205.1K",
+                "value": 205.1
+              },
+              {
+                "label": "Glimmer 1.0",
+                "sub": "high effort · 26.1K",
+                "value": 26.1
+              }
+            ],
+            "refValue": 66.2,
+            "floor": 0,
+            "ceil": 220,
+            "axisNote": "K output tokens per task (Artificial Analysis, card table)",
+            "exception": "Shorter than its rivals; 2.5× longer than Glimmer 1.0 — which ran at high, not xhigh.",
+            "source": "HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) — benchmark table, “Output Token per Task (AA)” row",
+            "durationS": 17.58
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 16.6,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 17.58,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "EDGE-CASE",
+      "narration": "Last: the scoreboard, from the card's own table, both models at the same effort setting. Glimmer wins twenty-five of twenty-six scored rows against Qwen4-35B-A3B. Now the cost. It's dense: each token runs about twenty-six and a half billion weights; Qwen4 runs three point three. Even with a third of the tokens, a task takes about two point six times the weight multiplies.",
+      "narration_text": "Last: the scoreboard, from the card's own table, both models at the same effort setting. Glimmer wins twenty-five of twenty-six scored rows against Qwen4-35B-A3B. Now the cost. It's dense: each token runs about twenty-six and a half billion weights; Qwen4 runs three point three. Even with a third of the tokens, a task takes about two point six times the weight multiplies.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ReelFramework",
+          "props": {
+            "spark": "Step 3 · Claim beside evidence.",
+            "heading": "It wins almost every row — at what cost?",
+            "moves": [
+              {
+                "label": "WINS",
+                "detail": "25 of 26 scored rows vs Qwen4-35B-A3B; 23 of 25 vs Inkling 2 Mini.",
+                "receipt": "card table"
+              },
+              {
+                "label": "LOSSES",
+                "detail": "Screenspot Pro ×2 to Inkling 2 Mini; AA-Omniscience to Qwen4.",
+                "receipt": "card table"
+              },
+              {
+                "label": "DENSE",
+                "detail": "Each token runs ~26.5B weights; Qwen4-35B-A3B runs 3.32B — 8× more.",
+                "receipt": "computed"
+              },
+              {
+                "label": "PER TASK",
+                "detail": "26.5B × 66.2K tokens vs 3.32B × 205.1K: ~2.6× the multiplies.",
+                "receipt": "computed"
+              }
+            ],
+            "accentIndex": 2,
+            "keepNote": "Fewer tokens, each 8× the work — on one lab's table, one run per model.",
+            "source": "HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) — benchmark table (xhigh) · weight headers · Qwen4-35B-A3B per-token count from week 15",
+            "durationS": 21.31
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 21.3,
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 21.31,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "VERDICT",
+      "narration": "The verdict. Twenty-nine point seven eight billion, the same as one point oh: verified. A million tokens in twenty-three point three gigabytes: computed, on paper. Shorter traces: against rivals, not one point oh. The scoreboard: lab-only, at more compute per task.",
+      "narration_text": "The verdict. Twenty-nine point seven eight billion, the same as one point oh: verified. A million tokens in twenty-three point three gigabytes: computed, on paper. Shorter traces: against rivals, not one point oh. The scoreboard: lab-only, at more compute per task.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict — Muse Glimmer 1.5",
+            "artifactHeading": "Scoring the claims",
+            "artifactLines": [
+              "VERIFIED — 29.78B in 12 files, the same count as Glimmer 1.0.",
+              "COMPUTED — 1M tokens at 4-bit: 17.40 + 1.87 + 3.93 + 0.08 = 23.3 GB.",
+              "MIXED — traces shorter than rivals; 2.5× longer than 1.0 (high vs xhigh).",
+              "LAB-ONLY — 25 of 26 rows vs Qwen4, at ~2.6× the multiplies per task."
+            ],
+            "sourceNote": "weight-file headers · config.json (HF meta-models/Muse-Glimmer-1.5-30B) · HF model card meta-models/Muse-Glimmer-1.5-30B (Dec 10, 2026) · NVFP4 + drafter repos"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 14.3,
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 14.55,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "HANDOFF",
+      "narration": "Your turn. Paste this. Load the four-bit weights and the drafter on a twenty-four gigabyte card, and fill the context to a million. Good: it runs. Flag: out of memory first.",
+      "narration_text": "Run Muse Glimmer 1.5 at 4-bit (NVFP4 on Blackwell, GGUF elsewhere) with the DFlash-2 drafter on a 24 GB card. Fill the context to 128K, 512K and 1M tokens; record peak GPU memory and tokens/s at each. Does 1M fit, as the arithmetic says (23.3 GB before activations), and what does the drafter buy in speed?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Computational Skepticism",
+            "segment": "Test The Budget",
+            "command": "Run Muse Glimmer 1.5 at 4-bit (NVFP4 on Blackwell, GGUF elsewhere) with the DFlash-2 drafter on a 24 GB card. Fill the context to 128K, 512K and 1M tokens; record peak GPU memory and tokens/s at each. Does 1M fit, as the arithmetic says (23.3 GB before activations), and what does the drafter buy in speed?",
+            "runningText": "your move…",
+            "placeholder": "Type / for skills",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "GOOD   1M tokens load · peak ≤ 24 GB · the drafter speeds decoding",
+              "FLAG   out of memory before 1M → the runtime is the budget"
+            ]
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 10.9,
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 9.66,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "OUTRO",
+      "narration": "Twenty-three point three gigabytes, on paper. Do the math, then run it.",
+      "narration_text": "Muse Glimmer 1.5, 1M Tokens on 24 GB? Do the Math.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "reveal",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Muse Glimmer 1.5, 1M Tokens on 24 GB? Do the Math.",
+            "handle": "@HumanitariansAI",
+            "subline": "Computational Skepticism"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": ""
+          }
+        }
+      },
+      "estimated_duration_s": 4.6,
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 4.42,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-20T12:26:07"
+      }
+    }
+  ]
+}

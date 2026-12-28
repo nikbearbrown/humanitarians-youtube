@@ -1,0 +1,1672 @@
+{
+  "metadata": {
+    "slug": "research-assistant-part-7",
+    "title": "A Cache Needs No Migrations",
+    "topic": "Irreducibly Human",
+    "logline": "Part 7 of building an AI research assistant — Stage 2 redo (2A + 2B): why Alembic was dropped (every table is a copy of arXiv), and what rebuilding ingestion and PDF processing by hand caught the second time",
+    "purpose": "Part 7 — Building a Research Assistant (Stage 2 redo, 2A + 2B: ingestion and PDF processing without Alembic)",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "Rishabh",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Ciao, Rishabh",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_sarah",
+    "palette": "claude",
+    "aspect": "16:9",
+    "aspect_ratio": "16:9",
+    "clock": "narration",
+    "audience": "Students and early-career engineers building their first real AI system",
+    "playlist": "Building a Research Assistant",
+    "playlist_short": "Shorts",
+    "source": "/Users/rishabh_hm/Documents/Projects/AI-Research-Assistant — personal/Documentation/Stage 2 - Data Pipeline.md (Why Redo; Part 2A + 2B, Steps 0–10), commits f8ba3c7..707d8a1 (Oct 26–30), scripts/ingest_papers.py @45cd841, tests/test_arxiv_client.py @807c45a, src/repositories/paper.py @48209a6",
+    "house_rules": "HOUSE-RULES.local.md — greeting/sign-off + 1.0s beat gap (pad_beats.local.py)",
+    "notes": "First person, build-log framing; no course or reference mentioned. No credit line. Only the Oct 26–30 redo work cited; first-pass (parts 4–5) results and Stage 2C left out. LOGO LAW: arXiv, Airflow, Docling, PostgreSQL, Docker marks.",
+    "build": {
+      "at": "2026-10-30T20:18:42",
+      "cut": "master",
+      "filled": 18,
+      "of": 18,
+      "slates": [],
+      "skin_warnings": [
+        "B17: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Ciao — this is Rishabh for Humanitarians AI. Part seven. Stage two already worked. This week I threw it away and built it again by hand, without the migration tool. Here's why, and what the second pass caught that the first one missed.",
+      "new_visual_element": "Cold open — composer ask, answered",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "greeting 'Ciao, Rishabh'; the ask types itself"
+          },
+          {
+            "at": 0.55,
+            "event": "running indicator"
+          },
+          {
+            "at": 0.78,
+            "event": "three output lines land"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Ciao, Rishabh",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Building a Research Assistant · Part 7",
+            "command": "Stage 2 works, with Alembic. Should I rebuild it without migrations?",
+            "runningText": "reading the stage 2 log…",
+            "output": [
+              "Every table is a copy of arXiv.",
+              "Any table re-ingests in minutes.",
+              "So migrations protect nothing yet."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-10-30T23:43:55.237981+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 15.29,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 15.291666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "OPEN",
+      "estimated_duration_s": 16,
+      "narration_text": "Here's the whole video. Migrations protect data worth keeping. My database is only a copy of arXiv, so I rebuilt stage two without them, and the second pass caught bugs the first had hidden.",
+      "new_visual_element": "Executive summary — written and corrected on screen",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "writer types 'Every database needs migrations.'"
+          },
+          {
+            "at": 0.3,
+            "event": "'Every database' turns terracotta"
+          },
+          {
+            "at": 0.45,
+            "event": "retyped as 'Data worth keeping'"
+          },
+          {
+            "at": 0.7,
+            "event": "the claim completes"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Every database\nneeds migrations.\nMine is a copy,\nso I rebuilt without.",
+            "triggerWords": "Every database",
+            "replacementWords": "Data worth keeping",
+            "seed": "research-assistant-p7",
+            "face": "serif",
+            "fontSize": 175,
+            "lineSpacing": 1.45,
+            "align": "center",
+            "charMs": 34,
+            "mistakeRate": 0,
+            "hesitateWithin": 0,
+            "hesitateBetween": 2
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-10-30T23:45:02.031014+00:00"
+          }
+        }
+      },
+      "lead_silence_s": 0.8,
+      "actual_duration_s": 13.2,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 13.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "I — Why Redo",
+      "estimated_duration_s": 20,
+      "narration_text": "Start with what's in the database. Every row came from arXiv, and arXiv still has it. Drop any table, run the ingest again, and minutes later it's back. So what were my migrations protecting? Nothing yet.",
+      "new_visual_element": "arXiv → Postgres (a copy) → drop → re-ingest in minutes",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "source → copy → drop → re-ingest build in spoken order"
+          },
+          {
+            "at": 0.6,
+            "event": "'Re-ingest · minutes' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "A Copy Of arXiv",
+            "sparkLine": "Nothing to protect yet.",
+            "note": "Every table can be rebuilt from its source.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "The Source",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/arxiv-wordmark.svg"
+              },
+              {
+                "id": "p",
+                "label": "Postgres",
+                "sub": "a copy",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/postgresql-01.svg"
+              },
+              {
+                "id": "d",
+                "label": "Drop Table",
+                "sub": "any table",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "r",
+                "label": "Re-ingest",
+                "sub": "minutes",
+                "col": 3,
+                "row": 0,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "p",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "p",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "d",
+                "to": "r",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "r",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-10-31T00:02:26.375267+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 13.33,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 13.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "I — Why Redo",
+      "estimated_duration_s": 22,
+      "narration_text": "And migrations aren't free. Alembic needed its own container, a migrations folder, a review of every generated revision, and an image rebuild for each one. All of that, to protect data I can fetch again. So I wrote down when it comes back: when the database holds something expensive to recreate.",
+      "new_visual_element": "Alembic's costs vs. create_all",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the Alembic row builds: container, review, rebuild"
+          },
+          {
+            "at": 0.5,
+            "event": "the create_all row builds beneath it"
+          },
+          {
+            "at": 0.8,
+            "event": "'Drop, Rebuild, Re-ingest' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "What Migrations Cost",
+            "sparkLine": "Cost without protection.",
+            "note": "Alembic returns when data is expensive to recreate.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "Alembic",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "Migrate Container",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "Review Each Revision",
+                "sub": "plus an image rebuild",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "b1",
+                "label": "create_all",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "Every Entry Point",
+                "sub": "creates missing tables",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "Drop, Rebuild, Re-ingest",
+                "sub": "the schema change",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-10-30T23:46:22.338192+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 19.26,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 19.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "I — Why Redo",
+      "estimated_duration_s": 20,
+      "narration_text": "Here's what replaced them. Before touching the database, every entry point calls create tables: the API, both scripts, and the DAG. It creates whatever is missing and changes nothing else. A schema change is three steps: drop the table, rebuild the API, re-ingest.",
+      "new_visual_element": "The real create_tables call in the ingest script",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real ingest script reveals"
+          },
+          {
+            "at": 0.25,
+            "event": "the create_tables line lights terracotta on 'create tables'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "Create What's Missing",
+            "sparkLine": "Every entry point.",
+            "filename": "scripts/ingest_papers.py   (excerpt from main)",
+            "language": "python",
+            "code": "settings = get_settings()\ndatabase = Database(settings)\ndatabase.startup()\ncreate_tables(database.engine)\ntry:\n    with ArxivClient(settings.arxiv) as client:\n        ingest_metadata(client, database, args.from_date, args.to_date or args.from_date)\nfinally:\n    database.teardown()",
+            "highlight": [
+              4
+            ],
+            "highlightAtSeconds": 4.7,
+            "revealSeconds": 1.4,
+            "lineNumbers": true,
+            "note": "Also called by the API, the seed script and the DAG.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-10-31T00:12:22.936618+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.92,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 17.958333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "II — Built Twice",
+      "estimated_duration_s": 22,
+      "narration_text": "The first pass stays on its own branch. Main went back to the end of stage one, and I wiped Docker, so nothing stale could hide a mistake. Then every step again: I talked the reasoning through with Claude, wrote a rough version myself, compared it with the first pass, verified it, and committed.",
+      "new_visual_element": "explore_alembic kept; main reset → each step rebuilt by hand",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the first-pass branch, kept"
+          },
+          {
+            "at": 0.35,
+            "event": "main resets; the rebuild steps follow in order"
+          },
+          {
+            "at": 0.7,
+            "event": "'Compare' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Built Twice, By Hand",
+            "sparkLine": "No cherry-picking.",
+            "note": "Docker wiped first: containers, volumes, images.",
+            "nodes": [
+              {
+                "id": "k1",
+                "label": "First Pass",
+                "sub": "explore_alembic",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "k2",
+                "label": "Kept",
+                "sub": "to compare against",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "m1",
+                "label": "main",
+                "sub": "reset to Stage 1",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "m2",
+                "label": "Write It",
+                "sub": "rough, by hand",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "m3",
+                "label": "Compare",
+                "sub": "with the first pass",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "m4",
+                "label": "Verify, Commit",
+                "sub": "",
+                "col": 3,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "k1",
+                "to": "k2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "m1",
+                "to": "m2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "m2",
+                "to": "m3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "m3",
+                "to": "m4",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "m3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-10-30T23:47:31.083878+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.26,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 17.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "II — Built Twice",
+      "estimated_duration_s": 20,
+      "narration_text": "The reset found something on day one. Two stage one fixes lived only in the first pass. The paper model overrode its timestamps, with no defaults. And git ignored every test file, so my stage one tests had never been committed. Both went back in before anything else.",
+      "new_visual_element": "Two Stage 1 fixes the reset removed",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.15,
+            "event": "the timestamp row builds"
+          },
+          {
+            "at": 0.45,
+            "event": "the .gitignore row builds"
+          },
+          {
+            "at": 0.6,
+            "event": "'Ignored test_*.py' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "The Reset Found Two Bugs",
+            "sparkLine": "Fix the base first.",
+            "note": "Re-applied on Oct 26, before any Stage 2 code.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "Paper Model",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "Own Timestamps",
+                "sub": "no defaults",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "Inherit The Mixin",
+                "sub": "fixed",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "b1",
+                "label": ".gitignore",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "Ignored test_*.py",
+                "sub": "tests never committed",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "Tests Committed",
+                "sub": "plus test_dag.py",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b2",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-10-30T23:48:03.719786+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 17.26,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 17.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "III — Ingestion, Again",
+      "estimated_duration_s": 22,
+      "narration_text": "Then ingestion, over two days. Settings that refuse a rate limit under three seconds. A parser that keeps one row per paper. One rate limiter every request goes through, with retries. And this time the client tests came with the code, instead of later.",
+      "new_visual_element": "settings → parser → client → upsert → DAG",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the five steps build in spoken order"
+          },
+          {
+            "at": 0.75,
+            "event": "'Client · one rate limiter' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Ingestion, Again",
+            "sparkLine": "Tests with the code.",
+            "note": "Oct 26 and 28: settings, parser, client, upsert, DAG.",
+            "nodes": [
+              {
+                "id": "s",
+                "label": "Settings",
+                "sub": "delay ≥ 3 s",
+                "col": 0,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "p",
+                "label": "Parser",
+                "sub": "one row per paper",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/arxiv-wordmark.svg"
+              },
+              {
+                "id": "c",
+                "label": "Client",
+                "sub": "one rate limiter",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "u",
+                "label": "Upsert",
+                "sub": "ON CONFLICT",
+                "col": 3,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/postgresql-01.svg"
+              },
+              {
+                "id": "d",
+                "label": "DAG",
+                "sub": "manual trigger",
+                "col": 4,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/airflow-01.svg"
+              }
+            ],
+            "edges": [
+              {
+                "from": "s",
+                "to": "p",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "p",
+                "to": "c",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "u",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "u",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "c",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-10-30T23:48:37.947470+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.19,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 16.208333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "III — Ingestion, Again",
+      "estimated_duration_s": 22,
+      "narration_text": "Writing the error tests caught a lazy fake. A curl showed arXiv sends its errors with an XML header, and the client only reads the message when it sees one. My fake four hundred had no header, so the test failed, until it got one too. A fake has to copy the real response, headers included.",
+      "new_visual_element": "The real client test with arXiv's Content-Type header",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real test reveals"
+          },
+          {
+            "at": 0.45,
+            "event": "the header line lights terracotta on 'an XML header'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "A Fake Copies The Real Thing",
+            "sparkLine": "Headers included.",
+            "filename": "tests/test_arxiv_client.py   (Oct 28, one line wrapped)",
+            "language": "python",
+            "code": "def test_client_error_is_not_retried_and_explains_why():\n    client, requests, _ = make_client(\n        [httpx.Response(400, text=ERROR_FEED,\n                        headers={\"Content-Type\": \"application/atom+xml; charset=utf-8\"})]\n    )\n\n    with pytest.raises(ArxivAPIError, match=\"incorrect id format\"):\n        client.search(\"id:1234\")\n    assert len(requests) == 1",
+            "highlight": [
+              4
+            ],
+            "highlightAtSeconds": 5.5,
+            "revealSeconds": 1.6,
+            "lineNumbers": true,
+            "note": "Checked with curl: arXiv sends errors as application/atom+xml.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-10-31T00:07:26.834013+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 19.11,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 19.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "III — Ingestion, Again",
+      "estimated_duration_s": 22,
+      "narration_text": "Saving is one statement per batch. And when a paper's PDF link changes, that's a new version: its status goes back to pending, with zero attempts. Otherwise, on conflict, it just updates the arXiv fields. Running the same day twice kept two hundred forty-seven rows, so it's idempotent.",
+      "new_visual_element": "The real version-aware upsert",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "the real upsert reveals"
+          },
+          {
+            "at": 0.25,
+            "event": "the two version-reset lines light terracotta on 'a new version'"
+          },
+          {
+            "at": 0.85,
+            "event": "note"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeFile",
+          "props": {
+            "title": "One Statement, Safe To Repeat",
+            "sparkLine": "Idempotent by design.",
+            "filename": "src/repositories/paper.py   (excerpt from upsert_many, comments trimmed)",
+            "language": "python",
+            "code": "stmt = insert(Paper).values([paper.model_dump() for paper in unique.values()])\nnew_version = Paper.pdf_url != stmt.excluded.pdf_url\nstmt = stmt.on_conflict_do_update(\n    index_elements=[Paper.arxiv_id],\n    set_={\n        **{column: stmt.excluded[column] for column in ARXIV_METADATA_COLUMNS},\n        \"pdf_status\": case((new_version, PdfStatus.pending.value), else_=Paper.pdf_status),\n        \"pdf_attempts\": case((new_version, 0), else_=Paper.pdf_attempts),\n        \"updated_at\": func.now(),\n    },\n)",
+            "highlight": [
+              7,
+              8
+            ],
+            "highlightAtSeconds": 6.0,
+            "revealSeconds": 1.6,
+            "lineNumbers": true,
+            "note": "Same day twice: 247 rows, 246 refreshed. No duplicates.",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-10-31T00:08:01.848043+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 18.86,
+      "audio_file": "mp3/beat-B09.mp3",
+      "render_duration_s": 18.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:ClaudeCodeFile",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "IV — PDFs, Again",
+      "estimated_duration_s": 22,
+      "narration_text": "Then PDFs. Docling only goes into the Airflow image, pinned to one version, with CPU-only PyTorch and its models baked in, so it parses BERT fully offline. The API image never gets it. One unsaved Dockerfile made it ten and a half gigabytes. Saved, it's four hundred sixteen megabytes.",
+      "new_visual_element": "Docling in Airflow only; API image 416 MB",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the Airflow row builds"
+          },
+          {
+            "at": 0.5,
+            "event": "the API row builds beneath it"
+          },
+          {
+            "at": 0.8,
+            "event": "'416 MB' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Docling Lives In Airflow",
+            "sparkLine": "Heavy code, one place.",
+            "note": "Pinned to docling 2.144.0 in both places, after it drifted to 2.159.0.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "Airflow Image",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal",
+                "logo": "logos/airflow-01.svg"
+              },
+              {
+                "id": "a2",
+                "label": "Docling",
+                "sub": "pinned, offline",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/docling-01.svg"
+              },
+              {
+                "id": "a3",
+                "label": "Parses Offline",
+                "sub": "BERT: 16 pages, 31 sections",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "b1",
+                "label": "API Image",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal",
+                "logo": "logos/docker-01.svg"
+              },
+              {
+                "id": "b2",
+                "label": "No Pipeline Group",
+                "sub": "--no-default-groups",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "416 MB",
+                "sub": "was 10.5 GB, unsaved file",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-10-31T00:08:35.062816+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 20.05,
+      "audio_file": "mp3/beat-B10.mp3",
+      "render_duration_s": 20.083333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "IV — PDFs, Again",
+      "estimated_duration_s": 22,
+      "narration_text": "Adding the PDF columns tested the recipe, and it bit. I dropped the table and restarted the API, and the old schema came back. The API image copies the source in, so a restart runs the old models. Airflow mounts the source, so it sees changes at once. Drop again, rebuild, and the new columns appear.",
+      "new_visual_element": "restart vs. --build after DROP TABLE",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the restart row builds"
+          },
+          {
+            "at": 0.35,
+            "event": "'Old Schema' lights terracotta"
+          },
+          {
+            "at": 0.75,
+            "event": "the rebuild row builds beneath it"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "Restart Is Not Rebuild",
+            "sparkLine": "Know what copies code.",
+            "note": "The API copies src/; Airflow mounts it.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "DROP TABLE",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "Restart API",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "Old Schema",
+                "sub": "src baked in the image",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b1",
+                "label": "DROP TABLE",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "up --build api",
+                "sub": "",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "New Columns",
+                "sub": "pdf_status, sections",
+                "col": 2,
+                "row": 1,
+                "kind": "terminal"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "a3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-10-31T00:12:56.994407+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 19.65,
+      "audio_file": "mp3/beat-B11.mp3",
+      "render_duration_s": 19.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "IV — PDFs, Again",
+      "estimated_duration_s": 20,
+      "narration_text": "Every paper now carries its own PDF status. A run takes pending papers, plus failures with attempts left, one transaction each, so one bad PDF fails alone. By Friday it parsed three papers by hand, and two more from the DAG.",
+      "new_visual_element": "pending → parse → parsed / failed → retry",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "pending → parse builds"
+          },
+          {
+            "at": 0.4,
+            "event": "the parsed and failed branches split"
+          },
+          {
+            "at": 0.6,
+            "event": "the retry arc loops back; 'Failed' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "A Queue In The Table",
+            "sparkLine": "One bad PDF fails alone.",
+            "note": "Oct 30: 3 parsed by hand, then 2 from the DAG.",
+            "nodes": [
+              {
+                "id": "p",
+                "label": "Pending",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "x",
+                "label": "Parse",
+                "sub": "one transaction each",
+                "col": 1,
+                "row": 0,
+                "kind": "node",
+                "logo": "logos/docling-01.svg"
+              },
+              {
+                "id": "ok",
+                "label": "Parsed",
+                "sub": "sections saved",
+                "col": 2,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "f",
+                "label": "Failed",
+                "sub": "attempts left → retried",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "p",
+                "to": "x",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "x",
+                "to": "ok",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "x",
+                "to": "f",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "f",
+                "to": "p",
+                "style": "loop",
+                "label": ""
+              }
+            ],
+            "accentId": "f",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-10-31T00:13:29.667543+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 16.64,
+      "audio_file": "mp3/beat-B12.mp3",
+      "render_duration_s": 16.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "V — The Second Pass",
+      "estimated_duration_s": 20,
+      "narration_text": "So what did building it twice buy? No migration machinery. Tests written with the code, not deferred. Docling pinned to one version everywhere. A small API image. And two lost fixes back in the base.",
+      "new_visual_element": "First pass vs. redo",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the first-pass row builds"
+          },
+          {
+            "at": 0.4,
+            "event": "the redo row builds beneath it, side by side"
+          },
+          {
+            "at": 0.65,
+            "event": "'Tests With Code' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "The Second Pass",
+            "sparkLine": "Same pipeline, fewer parts.",
+            "note": "14 commits, Oct 26 – 30.",
+            "nodes": [
+              {
+                "id": "a1",
+                "label": "First Pass",
+                "sub": "",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "a2",
+                "label": "Alembic",
+                "sub": "migrate container",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a3",
+                "label": "Tests Deferred",
+                "sub": "",
+                "col": 2,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "a4",
+                "label": "Docling ≥",
+                "sub": "drifted",
+                "col": 3,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "b1",
+                "label": "Redo",
+                "sub": "",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "b2",
+                "label": "create_all",
+                "sub": "drop and re-ingest",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b3",
+                "label": "Tests With Code",
+                "sub": "",
+                "col": 2,
+                "row": 1,
+                "kind": "node"
+              },
+              {
+                "id": "b4",
+                "label": "Docling ==",
+                "sub": "2.144.0 everywhere",
+                "col": 3,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a1",
+                "to": "a2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a2",
+                "to": "a3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "a3",
+                "to": "a4",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b1",
+                "to": "b2",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b2",
+                "to": "b3",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "b3",
+                "to": "b4",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "b3",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-10-30T23:52:00.376671+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 13.44,
+      "audio_file": "mp3/beat-B13.mp3",
+      "render_duration_s": 13.458333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "VI — When Not To",
+      "estimated_duration_s": 16,
+      "narration_text": "When is this the wrong call? If your database holds anything you can't fetch again, like user data or hours of embeddings, keep the migrations. Dropping a table is only free when the source still has it.",
+      "new_visual_element": "Copy of a source → drop it; anything you can't re-fetch → keep migrations",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "illustration",
+        "show": [
+          {
+            "at": 0.15,
+            "event": "the copy row builds"
+          },
+          {
+            "at": 0.5,
+            "event": "the can't-re-fetch row builds"
+          },
+          {
+            "at": 0.7,
+            "event": "'Keep Migrations' lights terracotta"
+          }
+        ],
+        "remotion": {
+          "pattern": "AgenticPatternDiagram",
+          "props": {
+            "title": "When Not To",
+            "sparkLine": "Know what it costs to lose.",
+            "note": "Dropping a table is free only when the source still has it.",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "A Copy",
+                "sub": "the source still has it",
+                "col": 0,
+                "row": 0,
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "Drop, Re-ingest",
+                "sub": "",
+                "col": 1,
+                "row": 0,
+                "kind": "node"
+              },
+              {
+                "id": "c",
+                "label": "Can't Re-fetch",
+                "sub": "user data, embeddings",
+                "col": 0,
+                "row": 1,
+                "kind": "terminal"
+              },
+              {
+                "id": "d",
+                "label": "Keep Migrations",
+                "sub": "",
+                "col": 1,
+                "row": 1,
+                "kind": "node"
+              }
+            ],
+            "edges": [
+              {
+                "from": "a",
+                "to": "b",
+                "style": "straight",
+                "label": ""
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "style": "straight",
+                "label": ""
+              }
+            ],
+            "accentId": "d",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-10-30T23:52:32.290049+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 12.78,
+      "audio_file": "mp3/beat-B14.mp3",
+      "render_duration_s": 12.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:AgenticPatternDiagram",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 18,
+      "narration_text": "So that's stage two again: the same pipeline with fewer moving parts, and a base that's actually complete. Next, the daily schedule, rebuilt the same way.",
+      "new_visual_element": "Verdict artifact page — seven rules",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "artifact page opens; seven rules land in order"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Building a Research Assistant — Part 7",
+            "artifactHeading": "The verdict",
+            "brandLabel": "@HumanitariansAI",
+            "artifactLines": [
+              "Ask what your migrations protect before you add them.",
+              "If every table is a copy, drop it and re-ingest.",
+              "Write down when the migration tool comes back.",
+              "A reset can quietly undo fixes. Re-apply them first.",
+              "A fake copies the real response, headers included.",
+              "Pin heavy dependencies to one version, everywhere.",
+              "A restart keeps old code. A rebuild copies new code."
+            ]
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-10-30T23:54:04.811044+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.26,
+      "audio_file": "mp3/beat-B15.mp3",
+      "render_duration_s": 10.291666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "VII — Verdict",
+      "estimated_duration_s": 36,
+      "narration_text": "Your turn. Before you add a migration tool, paste this into Claude, with your schema underneath. Here is my database schema and where each table's data comes from, below. Don't change anything. For each table, tell me whether I could rebuild it from its source, and roughly how long that would take. Then ask me which table would hurt most to lose. Notice it's not asking which tool to use. It's asking what your data costs to lose.",
+      "new_visual_element": "Handoff — the viewer's prompt",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the prompt types itself into the composer"
+          },
+          {
+            "at": 0.75,
+            "event": "prompt sits complete while the voice discusses it"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "folderLabel": "@HumanitariansAI",
+            "topic": "Irreducibly Human",
+            "segment": "Your turn",
+            "command": "Here is my database schema and where each table's data comes from, below. Don't change anything. For each table, tell me whether I could rebuild it from its source, and roughly how long that would take. Then ask me which table would hurt most to lose.",
+            "runningText": "paste this into Claude…",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-10-30T23:55:27.816909+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.34,
+      "audio_file": "mp3/beat-B16.mp3",
+      "render_duration_s": 24.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-10-30T20:18:42"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "OUTRO",
+      "estimated_duration_s": 6,
+      "narration_text": "A cache needs no migrations. Rishabh, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "title restates with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; handle and subline land"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "A Cache Needs No Migrations",
+            "handle": "@HumanitariansAI",
+            "subline": "Building a Research Assistant · Part 7",
+            "credit": "",
+            "titleSize": 260
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-10-30T23:55:48.722284+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 5.35,
+      "audio_file": "mp3/beat-B17.mp3",
+      "render_duration_s": 5.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-10-30T20:18:42"
+      }
+    }
+  ]
+}

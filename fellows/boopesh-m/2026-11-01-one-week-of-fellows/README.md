@@ -52,8 +52,8 @@ HAI progress video, week of 25–31 October 2026: what the Humanitarians AI fell
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:24 — SHA-256: 6d542b29610e6ecbc86219d0ffc35c8d5fe6bb9114a04dc76dde56914bcf243b (−14.1 LUFS; verified master 77457fd9…815c3 with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:47 — SHA-256: 357bf5ed9dbd3ff86969d789c6536accb7a394c5edc1421582a7c6c511ab70d2 (−14.3 LUFS; verified master 76bb6736…01a24 with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:24 — SHA-256: 6d542b29610e6ecbc86219d0ffc35c8d5fe6bb9114a04dc76dde56914bcf243b (−14.1 LUFS; verified master 77457fd9…815c3 with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:47 — SHA-256: 357bf5ed9dbd3ff86969d789c6536accb7a394c5edc1421582a7c6c511ab70d2 (−14.3 LUFS; verified master 76bb6736…01a24 with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - YouTube 4K processing check: pending upload
 - Professors' publication decision: pending

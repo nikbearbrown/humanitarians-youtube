@@ -55,8 +55,8 @@ plus my own contribution.
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:15 — SHA-256: a4330f9c97a218b6b72f7ca860c694338cbf9fdce8fc478fb924884f2c7ded22 (−14.1 LUFS; verified master 2cfbd322…2bd018c with audio loudness-normalised, video stream copied)
-- Vertical Drive link (add) — 2160×3840 — 0:50 — SHA-256: 6690c00e32da881e5980da187fd3c7cfd7ac61bf53ec07f2cb42e157bc727b08 (−14.1 LUFS; verified master 5a073933…81a3565 with audio loudness-normalised, video stream copied)
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:15 — SHA-256: a4330f9c97a218b6b72f7ca860c694338cbf9fdce8fc478fb924884f2c7ded22 (−14.1 LUFS; verified master 2cfbd322…2bd018c with audio loudness-normalised, video stream copied)
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:50 — SHA-256: 6690c00e32da881e5980da187fd3c7cfd7ac61bf53ec07f2cb42e157bc727b08 (−14.1 LUFS; verified master 5a073933…81a3565 with audio loudness-normalised, video stream copied)
 - PM review status: pending
 - YouTube 4K processing check: pending upload
 - Professors' publication decision: pending

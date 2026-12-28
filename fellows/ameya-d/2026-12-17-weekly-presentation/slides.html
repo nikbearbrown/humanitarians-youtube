@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESCI GraphRAG</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"><style>html,body{margin:0;height:100%;background:#2A2722;overflow:hidden}:root{--ink:#3D3929;--bg:#FAF9F5;--accent:#D97757;--good:#4A7C59;--mute:#6B6556;--line:#DED7C7;--dark:#2A2722;}
+section{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',Arial,sans-serif;padding:128px;box-sizing:border-box;}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:24px;}
+h1{font-size:96px;line-height:1.03;font-weight:700;margin:.08em 0;}
+h2{font-size:60px;line-height:1.06;font-weight:700;margin:0 0 .35em;}
+p,li{font-size:30px;line-height:1.42;}
+.lead{font-size:38px;color:var(--mute);line-height:1.3;}
+.mute{color:var(--mute);} .mono{font-family:'JetBrains Mono',monospace;}
+.rule{width:120px;height:8px;background:var(--accent);border:0;border-radius:4px;margin:26px 0;}
+.cards{display:flex;gap:30px;margin-top:14px;}
+.card{flex:1;background:#fff;border:3px solid var(--line);border-radius:20px;padding:36px;}
+.card .num{font-size:60px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace;line-height:1;}
+.card .lbl{font-size:25px;color:var(--mute);margin-top:12px;line-height:1.3;}
+table{width:100%;border-collapse:collapse;font-size:29px;margin-top:8px;}
+th,td{text-align:left;padding:18px 22px;border-bottom:2px solid var(--line);}
+th{color:var(--mute);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.05em;}
+td.win{color:var(--good);font-weight:700;}
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;}
+.step{background:#fff;border:3px solid var(--line);border-radius:14px;padding:16px 20px;font-size:24px;font-weight:600;}
+.arrow{color:var(--accent);font-size:30px;font-weight:700;}
+section.dark{background:var(--dark);color:#F5F1E8;} section.dark h1{color:#F5F1E8;} section.dark .lead{color:#C9C1B0;}
+section.accent{background:var(--accent);color:#fff;} section.accent h1{color:#fff;} section.accent .lead{color:#FFF3EC;}.stage{position:fixed;width:1920px;height:1080px;transform-origin:top left}section{position:absolute;inset:0;width:1920px;height:1080px;display:none}section.on{display:block}.nav{position:fixed;bottom:12px;right:16px;color:#C9C1B0;font-family:sans-serif;font-size:14px}.nav .kbd{border:1px solid #6B6556;border-radius:5px;padding:1px 7px}</style></head><body><div class="stage" id="stage"><section id="s1"><div class="eyebrow">Humanitarians AI · Measured RAG</div>
+<h1>ESCI GraphRAG</h1><hr class="rule">
+<p class="lead">Does a product knowledge graph actually improve e-commerce search? A measured answer on Amazon’s Shopping Queries (ESCI) dataset.</p>
+<p class="mono" style="margin-top:40px;font-size:26px;color:var(--ink)">Ameya Deshmukh · @HumanitariansAI</p></section>
+<section id="s2"><div class="eyebrow">The question</div><h2>Ask it, then measure it</h2>
+<p class="lead" style="max-width:1450px">Knowledge graphs are assumed to help retrieval. I tested whether they do, on a real benchmark, with held-out queries and confidence intervals, instead of a demo.</p>
+<div class="cards"><div class="card"><div class="num">350</div><div class="lbl">held-out test queries</div></div>
+<div class="card"><div class="num">150</div><div class="lbl">separate dev queries for tuning</div></div>
+<div class="card"><div class="num">10,522</div><div class="lbl">pooled product corpus</div></div></div></section>
+<section id="s3"><div class="eyebrow">The pipeline</div><h2>From product text to a graph-aware agent</h2>
+<div class="flow"><span class="step">LLM extract (Nova Lite)</span><span class="arrow">→</span>
+<span class="step">Entity resolution</span><span class="arrow">→</span><span class="step">Neo4j graph</span><span class="arrow">→</span>
+<span class="step">Query linking</span><span class="arrow">→</span><span class="step">Rerank + expand</span><span class="arrow">→</span>
+<span class="step">MCP server</span><span class="arrow">→</span><span class="step">LangGraph agent</span></div>
+<p class="mute" style="margin-top:46px;max-width:1500px">Extraction runs at temperature 0, cached, with a closed-vocabulary guardrail. The agent plans, acts, answers, and runs a grounding check.</p></section>
+<section id="s4"><div class="eyebrow">The graph</div><h2>A real product knowledge graph</h2>
+<div class="cards"><div class="card"><div class="num">10.5K</div><div class="lbl">products</div></div>
+<div class="card"><div class="num">5.4K</div><div class="lbl">brands</div></div>
+<div class="card"><div class="num">2.0K</div><div class="lbl">types</div></div>
+<div class="card"><div class="num">1.3K</div><div class="lbl">models</div></div></div>
+<p style="margin-top:40px;max-width:1500px">Plus substitute and complement edges mined from training queries only, so no test leakage.</p></section>
+<section id="s5"><div class="eyebrow">Results</div><h2>What the numbers say</h2>
+<table><tr><th>System</th><th>nDCG@10</th><th>Recall@100</th><th>vs hybrid (95% CI)</th></tr>
+<tr><td>Hybrid (RRF), baseline</td><td>0.599</td><td>0.898</td><td class="mute">baseline</td></tr>
+<tr><td>+ graph rerank</td><td>0.604</td><td>0.898</td><td>+0.005 [-0.005, +0.016]</td></tr>
+<tr><td>+ graph expand (type)</td><td>0.604</td><td class="win">0.905</td><td class="win">Recall +0.0065 [+0.0025, +0.0111]</td></tr></table>
+<p style="margin-top:26px;max-width:1520px">Graph reranking does not significantly move nDCG overall; I report that plainly. Type expansion gives a small but significant recall gain.</p></section>
+<section id="s6" class="accent"><div class="eyebrow" style="color:#FFF3EC">The honest finding</div>
+<h1>The graph helps where it<br>understands the query.</h1><hr class="rule" style="background:#fff">
+<p class="lead" style="max-width:1400px">On the 80 test queries with a linked brand, nDCG@10 improves +0.027. Where the query links cleanly, the graph pays off; where it does not, it adds nothing.</p></section>
+<section id="s7"><div class="eyebrow">The ceiling</div><h2>Error analysis points the next move</h2>
+<p class="lead" style="max-width:1500px">Of the 275 Exact products the baseline misses, many are typos or vague queries like “yukelele for kids” or “primes.”</p>
+<p style="margin-top:24px;max-width:1500px">So the next real gain is <b>spelling robustness</b>, not more graph. The measurement told me where to stop adding graph and what to build instead.</p></section>
+<section id="s8" class="dark"><div class="eyebrow">Serving and takeaway</div><h2>Shipped behind an MCP server and an agent</h2>
+<p class="lead" style="max-width:1480px">5 read-only MCP tools over the graph, and a LangGraph shopping agent that links the query, searches, and grounds its answer.</p>
+<p style="margin-top:22px;max-width:1480px">Takeaway: a knowledge graph is not a free win. Measured honestly, it helps on linkable queries and for recall, and the data says where to invest next.</p>
+<p class="mono" style="margin-top:26px;font-size:24px;color:#C9C1B0">github.com/Ameya-Deshmukh26/esci-graphrag · @HumanitariansAI</p></section></div><div class="nav"><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> <span id="c"></span></div><script>var S=[].slice.call(document.querySelectorAll("section")),i=0,c=document.getElementById("c"),st=document.getElementById("stage");function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform="scale("+s+")";st.style.left=((innerWidth-1920*s)/2)+"px";st.style.top=((innerHeight-1080*s)/2)+"px";}function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(x,k){x.classList.toggle("on",k===i)});c.textContent=(i+1)+" / "+S.length;}addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key===" ")show(i+1);else if(e.key==="ArrowLeft")show(i-1);});addEventListener("click",function(e){show(i+(e.clientX<innerWidth/2?-1:1));});addEventListener("resize",fit);fit();show(0);</script></body></html>

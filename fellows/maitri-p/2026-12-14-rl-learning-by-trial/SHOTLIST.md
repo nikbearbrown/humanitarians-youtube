@@ -1,0 +1,2 @@
+# SHOTLIST
+B00 Composer (hook) · B01 LessonExcerpt (my grid demo: agent, goal +10, wall −1, step −0.1) · B02 AgentToolLoop (see state → pick move → get reward → update table, loops back) · B03 LessonExcerpt (explore then exploit, games 1–10 numbers) · B04 LessonExcerpt (rewards spread back, real table values) · B05 EvidenceBars (average steps 71.9 / 15.0 / 8.6) · B06 LessonExcerpt (the point) · B07 handoff · B08 outro. No open slots. Target length: under 1:20 (narration 73.0 s).

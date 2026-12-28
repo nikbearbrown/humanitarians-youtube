@@ -1,0 +1,620 @@
+{
+  "metadata": {
+    "slug": "claude-gatekeeper-nginx-stack",
+    "title": "Ship The Build, Not The Server",
+    "topic": "Provenance Gatekeeper",
+    "purpose": "Provenance Gatekeeper Development Log, Week 15 — Phase 4 opens: the React portal containerised with a multi-stage Dockerfile, nginx as a reverse proxy collapsing the stack onto one origin, the whole thing up on one command, and the configuration that is now frozen inside the bundle.",
+    "skill": "ai-explainer",
+    "channel": "claude-gatekeeper",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows following the Provenance Gatekeeper build",
+    "playlist": "Provenance Gatekeeper Development Log",
+    "source": "Week 15: Production Full-Stack Docker & Nginx Reverse Proxy — 5-scene script, supplied 2026-12-10.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. nginx, Docker, Vite, Redis, Prometheus and n8n are named in narration and render as labelled panels, never their marks or chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "CONTINUITY: the script lists five containers coming up green, including n8n. Week 10 retracted the n8n webhook DELIVERY claim and it has never been reinstated — a container running is not that claim, so B04 says 'running', not 'working', and does not re-assert delivery. Week 14 configured CORS; this week's single origin removes the browser's need for it, which the reel states rather than leaving the earlier reel dangling.",
+    "authoring_note": "ThreeStageBand spark lines COUNTED at ≤18 chars; readyLine/failLine ≤40. Pattern order: Ask, Writer, Compare, Band, Code, Band, Code, Ask, Outro — no consecutive repeats.",
+    "tags": [
+      "nginx",
+      "reverse proxy",
+      "multi-stage build",
+      "Docker Compose",
+      "Vite",
+      "production",
+      "Provenance Gatekeeper",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-10T21:40:59",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 25,
+      "narration_text": "Hi, I am Onkar Bhujbal. Last week the React dashboard started talking to the live, token-protected backend, and it worked — with one window running Docker Compose and a second window running the Vite dev server by hand. That second window is not architecture, it is me. This week opens Phase four: the portal gets a multi-stage Dockerfile, and nginx goes in front of the whole stack.",
+      "new_visual_element": "Cold open — the terminal that was holding it together",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'checking what is serving the UI…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — a dev server, run by hand"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: DEV SERVER ONLY"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "Provenance Gatekeeper",
+            "segment": "Ship The Build, Not The Server",
+            "command": "If I close every terminal on this machine, what is still serving the dashboard?",
+            "runningText": "checking what is serving the UI…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "containers: still up",
+              "the dashboard: gone — it was `npm run dev`",
+              "DEV SERVER ONLY."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T02:20:34.068127+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 20.27,
+      "render_duration_s": 20.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "The dashboard stops being a process I start and becomes a file I built. That is the whole change — and it brings one consequence I want to be explicit about, because it catches people later.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'The dashboard is a process.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'process' goes terracotta, deletes, retypes as 'artefact'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The dashboard is a process.\nNow it is a file on disk.",
+            "triggerWords": "process",
+            "replacementWords": "build",
+            "seed": "nginx-stack-2026-12-10",
+            "fontSize": 88,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-11T02:39:21.516182+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are true sentences: 'The dashboard is a process.' (before) and, corrected, 'The dashboard is an artefact.' (after). Line 2 holds for either and sets up B05.",
+      "actual_duration_s": 10.75,
+      "render_duration_s": 10.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — THE MULTI-STAGE BUILD",
+      "lane": "remotion",
+      "estimated_duration_s": 26,
+      "narration_text": "Ship Node and node modules inside a frontend container and you get an eight hundred megabyte image full of tools the running server never calls. So: two stages. Stage one is Node twenty-two Alpine, and it compiles the Vite bundle into static H.T.M.L., C.S.S. and JavaScript. Stage two throws Node away entirely and copies only that dist folder into an Alpine nginx image. Everything that did the building is discarded before anything ships.",
+      "new_visual_element": "Eight hundred megabytes, then twenty-five",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: what a one-stage frontend image holds"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'never calls', the node_modules weight highlights terracotta IN PLACE"
+          },
+          {
+            "at": 0.4,
+            "event": "note lands beneath: needed to build, never needed to serve"
+          },
+          {
+            "at": 0.54,
+            "event": "right panel reveals the two-stage Dockerfile"
+          },
+          {
+            "at": 0.74,
+            "event": "ink stamp lands: ~25 MB"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "The build tools do not deploy.",
+            "leftLabel": "ONE STAGE",
+            "leftText": "node:22           ~ 180 MB\nnode_modules      ~ 600 MB\ndist/             ~   2 MB\n---------------------------\nshipped           ~ 800 MB",
+            "leftHot": "node_modules      ~ 600 MB",
+            "hotNote": "required to build the bundle, never required to serve it",
+            "rightLabel": "dashboard/Dockerfile",
+            "code": "FROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build        # -> /app/dist\n\nFROM nginx:1.27-alpine\nCOPY --from=build /app/dist \\\n     /usr/share/nginx/html\nCOPY nginx.conf /etc/nginx/conf.d/default.conf",
+            "stampText": "~25 MB",
+            "stampBlocked": false,
+            "stampSub": "stage one never reaches the registry"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-11T02:24:11.292257+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The 800 MB / 25 MB figures are the script's own, shown as an itemised estimate rather than a measured image size.",
+      "actual_duration_s": 26.79,
+      "render_duration_s": 26.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — ONE ORIGIN",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Then nginx takes the front. Everything the browser asks for arrives on port three thousand. A normal path returns the React interface from disk; anything under slash A.P.I. is forwarded across Docker's private network to the FastAPI container on eight thousand. And notice what that does to last week's work — the browser is now talking to a single origin, so there is no cross-origin request left for C.O.R.S. to permit or refuse.",
+      "new_visual_element": "Two destinations, one address bar",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the browser token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 PORT 3000 lights"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 STATIC OR /api/ lights"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 INSIDE THE NETWORK lights"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: one origin, no preflight at all"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "One origin.",
+            "payloadLabel": "the browser",
+            "readyLine": "one origin · no preflight at all",
+            "stages": [
+              {
+                "index": "01",
+                "name": "PORT 3000",
+                "detail": "the only address the browser knows"
+              },
+              {
+                "index": "02",
+                "name": "STATIC OR /api/",
+                "detail": "nginx decides by path, not by host"
+              },
+              {
+                "index": "03",
+                "name": "INSIDE THE NETWORK",
+                "detail": "proxy_pass to gatekeeper:8000"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-11T02:25:44.422885+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "The CORS consequence is stated rather than left implicit — Week 14 was spent configuring it, and a viewer following the series should be told why it stopped mattering for the browser. The middleware still belongs there for any non-proxied caller.",
+      "actual_duration_s": 22.76,
+      "render_duration_s": 22.791666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — ONE COMMAND",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "With the dashboard service added to the compose file, one command brings the whole thing up: the portal, the Gatekeeper, Redis, Prometheus and the automation container. No second terminal, no local Node version to match. I want to be precise about what I am claiming there, though — that is five containers reported running. Running is a statement about processes, not about whether each of them is doing its job.",
+      "new_visual_element": "The config, and the command",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the nginx location blocks reveal"
+          },
+          {
+            "at": 0.55,
+            "event": "the compose service lands beneath"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: running is not working"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "nginx.conf + docker-compose.yml",
+            "code": "location / {\n    try_files $uri $uri/ /index.html;   # SPA\n}\nlocation /api/ {\n    proxy_pass http://gatekeeper:8000/;\n}\n\n# ---- compose ----\ndashboard:\n  build: ./dashboard\n  ports: [\"3000:80\"]\n  depends_on: [gatekeeper]\n\n# $ docker compose up -d --build\n# 5 containers RUNNING. not 5 WORKING.",
+            "sparkLine": "One command. Five processes."
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-11T02:26:44.821491+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The script describes five green containers including n8n. Week 10 retracted the n8n webhook DELIVERY claim and it has not been reinstated, so the reel reports the containers as RUNNING and makes no claim about the alert path. The `try_files` line is the reel's addition — without it a deep link into a single-page app returns 404 from nginx.",
+      "actual_duration_s": 20.46,
+      "render_duration_s": 20.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 30,
+      "narration_text": "Now the consequence I flagged at the start. A Vite build inlines its environment variables into the JavaScript at compile time. So the A.P.I. address, the feature flags, anything prefixed V.I.T.E. — those are not read when the container starts, they are baked into the file during stage one. Which means this image is not configurable; it is configured. Point it at a staging backend instead and you are not changing a setting, you are rebuilding the artefact. And the other half: port three thousand is plain H.T.T.P. One command and production-ready are different sentences, and I have only earned the first one.",
+      "new_visual_element": "The setting that is already inside the file",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "panel 01 ONE COMMAND lights; the token enters"
+          },
+          {
+            "at": 0.42,
+            "event": "connector draws; on 'not configurable, configured', panel 02 takes the terracotta wash and ✕"
+          },
+          {
+            "at": 0.6,
+            "event": "the token STOPS — the value was fixed in stage one"
+          },
+          {
+            "at": 0.72,
+            "event": "panel 03 shows what is still missing"
+          },
+          {
+            "at": 0.82,
+            "event": "mono line lands: rebuild per env · terminate TLS"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Frozen at build.",
+            "payloadLabel": "a setting",
+            "failIndex": 1,
+            "failLine": "rebuild per env · terminate TLS",
+            "readyLine": "one origin · no preflight at all",
+            "stages": [
+              {
+                "index": "01",
+                "name": "ONE COMMAND",
+                "detail": "the stack comes up, reproducibly"
+              },
+              {
+                "index": "02",
+                "name": "SO IT TRAVELS",
+                "detail": "VITE_* was inlined into dist/ at build"
+              },
+              {
+                "index": "03",
+                "name": "AND NO TLS",
+                "detail": "port 3000 is plain HTTP today"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-11T02:28:20.249355+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. The script calls the result 'a clean, production-ready web portal at port 3000.' Two things narrow that: a Vite bundle freezes VITE_* at compile time, so the image is environment-specific rather than environment-configurable (the standard fix is a runtime config.json fetched by the app, or a rebuild per environment); and there is no TLS termination, so the public surface is plain HTTP.",
+      "actual_duration_s": 33.27,
+      "render_duration_s": 33.291666666666664,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 19,
+      "narration_text": "So never deploy a development server: compile in stage one, serve in stage two, and unify behind a proxy. And if you want the image to travel between environments, read the configuration at runtime instead of welding it in at build.",
+      "new_visual_element": "The runtime config the viewer adds",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the build-time inline reveals, struck out"
+          },
+          {
+            "at": 0.55,
+            "event": "the runtime fetch lands"
+          },
+          {
+            "at": 0.8,
+            "event": "the TASK line lands: ship static builds, not dev servers"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "config at runtime, not at build",
+            "code": "// const API = import.meta.env.VITE_API_URL\n//   ^ frozen into dist/ during stage one\n\nconst cfg = await fetch(\"/config.json\")\n                  .then(r => r.json());\nconst API = cfg.apiUrl;\n\n// config.json is MOUNTED into the\n// container, so one image serves\n// dev, staging and production.\n\n// TASK: ship static builds, not dev servers.",
+            "sparkLine": "One image, many environments."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-11T02:29:18.504788+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "The runtime-config pattern is the reel's addition and the direct countermeasure to B05's first failure. It costs one extra request at startup.",
+      "actual_duration_s": 13.38,
+      "render_duration_s": 13.416666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 21,
+      "narration_text": "Here is the prompt worth running against your own frontend image. Ask a model which values in your built bundle were fixed at compile time and would need a rebuild to change. The list is usually longer than people expect, and every item on it is a thing you cannot configure in production.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Provenance Gatekeeper",
+            "segment": "Ship The Build, Not The Server",
+            "command": "Here is my Dockerfile and my frontend source. Which values are baked into the bundle at build time and would require a rebuild — not a restart — to change in production?",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-11T02:31:41.733449+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.68,
+      "render_duration_s": 15.708333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T21:40:59"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 11,
+      "narration_text": "Compile in stage one, serve in stage two — and know which settings you welded shut on the way. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "Ship The Build, Not The Server",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · Provenance Gatekeeper Dev Log · Week 15",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-11T02:32:29.287503+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 8.17,
+      "render_duration_s": 8.208333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-10T21:40:59"
+      }
+    }
+  ]
+}

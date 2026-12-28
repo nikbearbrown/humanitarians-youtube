@@ -1,5 +1,7 @@
 # Charitha V.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** AWS Specialist  
 **Project:** _to be filled in_  
 **GitHub:** [@VelCharitha77](https://github.com/VelCharitha77)
@@ -44,6 +46,18 @@ Weekly episodes use `YYYY-MM-DD-kebab-title/`. Final masters live on **Google Dr
 
 - [Why one agent can't polish seventeen physics chapters](./2026-09-07-why-one-agent-cant-polish-seventeen-physics-chapters/)
 - [What shipped when Chapter 4's sim contract went book-wide](./2026-09-07-what-shipped-when-chapter-4s-sim-contract-went-book-wide/)
+
+### Fellowship renewal (Nov 23)
+
+- [Fellowship renewal report](./2026-11-23-fellowship-renewal/)
+
+### MoE Causal Atlas weekly reports (Nov 23 – Dec 13)
+
+Each folder has a README (period covered, what I did, commit links as evidence), a `FRICTIONAL.md` and a `slides.html` meeting deck.
+
+- [Nov 23 – 29: Making the pruning hook work on every MoE architecture](./2026-11-23-pruning-hook-on-every-architecture/) (backfilled Dec 13)
+- [Nov 30 – Dec 6: Harness verified, G1 pilot run, design fixed before the lock](./2026-11-30-harness-verified-and-g1-pilot/) (backfilled Dec 13)
+- [Dec 7 – 13: Pre-registration locked and the first confirmatory results](./2026-12-07-lock-and-first-results/)
 
 ## Rebuild toolkit (brutalist.art)
 

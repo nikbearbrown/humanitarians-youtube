@@ -1,0 +1,186 @@
+{
+  "_": "AI Debt Tracker, WEEK 9. Every on-screen number in this reel is read from here by build_beat_sheet.py. Nothing is typed into a scene. Transcribed from the author's own saved results: adt-w9-fixes.svg, adt-w9-dev.svg, adt-w9-test.svg, adt-w9-gains.svg, the note block and source table in narration_script.md, report.md and FRICTIONAL.md. Every bar across the four figures was recomputed as a ratio and had to agree with its printed value before the number here was accepted.",
+
+  "week": {
+    "n": 9,
+    "what": "error analysis and one improvement round",
+    "last_week": "Version 1 lost to the simplest baseline on data it had never seen.",
+    "this_week": "Every remaining failure was sorted by cause, five causes were fixed on practice data only, and the result was frozen as version 2 and run once on the same 400 unseen quarters.",
+    "shape": "It got better. It is still not the best."
+  },
+
+  "fixes": {
+    "n": 5,
+    "what": "five causes, found by sorting every remaining failure by cause",
+    "how": "The failure classes are computed by code, on practice and test data.",
+    "rows": [
+      { "id": "P69", "label": "A due year in its own column", "wrong": "Bonds were read without their due year", "now": "A due year printed in its own column is read", "hot": false },
+      { "id": "P72", "label": "Header dates written as numbers", "wrong": "\"6/30/2024\" was not read as a date, so IBM's amounts came from last year's column", "now": "Numeric header dates name the right column", "hot": false },
+      { "id": "P70", "label": "Totals from the wrong lines", "wrong": "Total debt was summed from the wrong balance-sheet lines", "now": "A total under half the bonds read is replaced, and both are kept", "hot": false },
+      { "id": "P68", "label": "Repayments past what was owed", "wrong": "Repayments were subtracted past the loans held, giving negative totals", "now": "A repayment is capped at the loans held; a negative total is withheld and flagged", "hot": false },
+      { "id": "P73", "label": "Look back to the annual report", "wrong": "Companies that list their bonds one by one only in the annual report started with few bonds or none", "now": "Looks back to the last annual report, except when the latest report already lists offerings", "hot": true }
+    ],
+    "planned": "Last week's diagnosis pointed at the due years (P69). With P68, P69, P70 and P72 in, practice recall was unchanged at 85.8%: those fixes changed records the grader does not reach.",
+    "found": "Sorting the failures by cause found the real one.",
+    "concentration": { "bonds": 70, "of": 83, "companies": 3, "who": "Oracle, Intel and Cipher Mining", "what": "quarterly reports that do not list bonds one by one" },
+    "twice": "The look-back went wrong twice before it was right: first it subtracted Dell's and Oracle's 2024 bonds from a total that already left them out; then Meta's notes sat beside the offerings that already contain them and $18.5 bn was counted twice.",
+    "meta": "After checking Meta's 2023 annual report I decided the look-back must not apply when the latest report already lists offerings.",
+    "label_year": "A lone year in a bond's name stays unread: it can be a series year, not a due date (Mastercard's \"2024 USD Notes\")."
+  },
+
+  "dev": {
+    "name": "practice data",
+    "quarters": 95,
+    "metric": "Bonds found (recall), on the 95 development quarters",
+    "rows": [
+      { "key": "v2", "label": "Version 2", "note": "the five fixes, made on this data", "hot": true, "recall": 0.962, "lo": 0.941, "hi": 0.980, "precision": 0.937 },
+      { "key": "b0", "label": "Copy last quarter forward (B0)", "note": "the floor", "hot": false, "recall": 0.909, "precision": 0.928 },
+      { "key": "v1", "label": "Version 1", "note": "last week's frozen agent", "hot": false, "recall": 0.858, "precision": 0.938 }
+    ],
+    "vs_b0": { "point": 5.3, "lo": 3.0, "hi": 7.9, "name": "v2 − copy forward, on practice data" },
+    "vs_v1": { "point": 10.5, "name": "v2 − v1, on practice data" },
+    "missed": { "before": 83, "after": 22, "what": "bonds missed, before P73 and after" },
+    "caveat": "These fixes were made on this data, so it is not an independent measurement."
+  },
+
+  "freeze": {
+    "label": "frozen, then opened once",
+    "files": 53,
+    "model": "qwen3:4b",
+    "model_note": "the same model as version 1, the same digest",
+    "approved": "2026-12-10",
+    "where": "manifests/v2_freeze.json",
+    "quarters": 400,
+    "of": 400,
+    "crashes": 0,
+    "minutes": 30.6,
+    "why_fast": "last week's filing readings were reused",
+    "once": "No fix was made on this data, and it ran once.",
+    "contract": { "refused": 0, "of": 400, "v1_refused": 2, "label": "records the output check refused" }
+  },
+
+  "test": {
+    "name": "the test split, held back since week 1",
+    "quarters": 400,
+    "graded_n": 329,
+    "td_of": 358,
+    "td_label": "Total debt within 2%",
+    "td_note": "a different population",
+    "intervals": "paired 95% bootstrap intervals",
+    "metric": "Bonds found (recall), on 400 quarters nobody had opened",
+    "rows": [
+      { "key": "b1", "label": "B1 regex, applied naively", "note": "B0's starting ledger, then the filings the triage kept, read by regex", "hot": false, "recall": 0.957, "ai": 0.960, "other": 0.956, "precision": 0.927, "td": 174 },
+      { "key": "b0", "label": "B0 carry forward", "note": "last quarter's report, copied forward. The floor.", "hot": false, "recall": 0.916, "ai": 0.892, "other": 0.922, "precision": 0.926, "td": 163 },
+      { "key": "v2", "label": "v2, the fixed agent", "note": "frozen after the fixes, run once on this data", "hot": true, "recall": 0.791, "ai": 0.927, "other": 0.759, "precision": 0.891, "td": 135 },
+      { "key": "v1", "label": "v1, last week's agent", "note": "exactly as frozen in week 7", "hot": false, "recall": 0.738, "ai": 0.829, "other": 0.716, "precision": 0.910, "td": 133 }
+    ],
+    "gain": { "name": "v2 − v1, bonds found", "point": 5.3, "lo": 2.3, "hi": 9.0, "read": "entirely above zero", "hot": true },
+    "floor": { "name": "v2 − copy forward, bonds found", "point": -12.5, "lo": -16.7, "hi": -8.5, "read": "entirely below zero", "hot": false },
+    "cost": { "name": "v2 − v1, precision", "point": -2.0, "lo": -4.3, "hi": -0.3, "read": "entirely below zero" },
+    "scale": { "min": -20, "max": 12 },
+    "zero_label": "no difference",
+    "verdict": "Better than version 1, and still below the floor.",
+    "shown": "The gain is clear of zero, so it is shown. The gap to copying forward is clear of zero too, so that is shown as well."
+  },
+
+  "groups": {
+    "metric": "Bonds found (recall), version 2 against copying forward",
+    "rows": [
+      {
+        "label": "The 25 AI companies", "note": "100 quarters · every fix to the opening reader was made on their development reports",
+        "v2": 0.927, "b0": 0.892, "v1": 0.829,
+        "point": 3.6, "lo": -0.6, "hi": 8.3,
+        "crosses": true, "verdict": "no difference shown"
+      },
+      {
+        "label": "The 75 other companies", "note": "300 quarters · the tracker had never read any of them",
+        "v2": 0.759, "b0": 0.922, "v1": 0.716,
+        "point": -16.3, "lo": -21.4, "hi": -11.9,
+        "crosses": false, "verdict": "16.3 points behind"
+      }
+    ],
+    "crosses_note": "The AI-25 interval crosses zero: on those 25 version 2 is LEVEL with the baseline, not better than it.",
+    "reading": "Fitting the AI-25's tables is the author's reading, not a measurement.",
+    "was": "Last week the same subgroup was 82.9% against 89.2%, and that interval crossed zero too."
+  },
+
+  "gains": {
+    "metric": "Bonds matched, change from version 1 to version 2, on the test split",
+    "companies": 7,
+    "worse": 0,
+    "rows": [
+      { "label": "Gilead", "n": 74, "why": "the reading fixes", "hot": false },
+      { "label": "Carnival", "n": 43, "why": "the reading fixes", "hot": false },
+      { "label": "Oracle", "n": 36, "why": "the annual-report look-back", "hot": false },
+      { "label": "Intel", "n": 33, "why": "the annual-report look-back", "hot": false },
+      { "label": "Corteva", "n": 6, "why": "", "hot": false },
+      { "label": "Hertz", "n": 2, "why": "", "hot": false },
+      { "label": "Sunrun", "n": 1, "why": "", "hot": false }
+    ],
+    "none_worse": "Seven companies gained matched bonds. None lost any.",
+    "cost": {
+      "who": "Hertz",
+      "n": 59,
+      "label": "extra bonds the answer key does not hold",
+      "what": "Hertz's car-fleet financing notes — asset-backed securitisation series, taken from its annual report by the look-back.",
+      "others": { "n": 23, "who": "Verizon, Core Scientific and Corteva" },
+      "key": "The answer key leaves securitisation series out by design, from week 1.",
+      "real": "They are real debt. They are not what this tracker is graded on."
+    }
+  },
+
+  "scope": {
+    "when": "2026-12-11",
+    "decision": "Hertz's car-fleet financing notes are out of scope for the tracker, as in the answer key.",
+    "logged": "P75",
+    "stands": "Version 2's result stands as it ran. Nothing was re-scored after the decision.",
+    "lesson": "Scope has to be decided by a person. It cannot be inferred from what the code can read.",
+    "mine": "My decision, not a measurement."
+  },
+
+  "limits": {
+    "one_pass": "One test pass. Nothing here can be tuned on, and the split is opened once more at most.",
+    "dev_promised": "Practice data promised +10.5 points and the test gave +5.3. That is what practice data does.",
+    "precision": "Precision fell 2.0 points, and that interval does not cross zero either. The gain was not free.",
+    "remaining": "The largest failure class is unchanged in kind: 626 bonds are in the starting report but missing from the opening record (749 last week).",
+    "p75": "How much P75 will recover, once the look-back skips securitisation series, is not known.",
+    "ablations": "Whether the follow-up investigators are worth keeping is still not known: they added nothing measurable last week and were not tested again this week.",
+    "open": "Open defects: P74, P75, P66, P67, P71.",
+    "tag": "The version 2 git tag is made when the week's work is committed.",
+    "reading": "The failure classes are computed by code. Which filings matter and what each one announces are the model's judgments."
+  },
+
+  "remaining": {
+    "n": 626,
+    "was": 749,
+    "what": "bonds in the starting report but missing from the opening record",
+    "where": "the 75 companies outside AI",
+    "label": "the biggest gap left"
+  },
+
+  "server": {
+    "name": "debt_signals",
+    "what": "a read-only server that answers four questions about the record",
+    "tools": 4,
+    "largest_kb": 2.8,
+    "page": 20,
+    "refused": "Records the output check refused are not served."
+  },
+
+  "gate": {
+    "state": "CLEARED",
+    "by": "Om Mali, after manual review",
+    "where": "manifests/week9_gate.json, 2026-12-11",
+    "note": "I set the week's plan and its check from the design and used Claude Code to write the code and run the jobs. I reviewed the code changes and both reports, made the week's decisions, approved the freeze and the single test run, and cleared the gate (recorded 2026-12-11)."
+  },
+
+  "judgments": {
+    "note": "Which filings matter, which table rows are instruments, and what each filing announces are qwen3:4b's judgments, flagged in every record. The grades and the failure classes are computed by code."
+  },
+
+  "next": {
+    "what": "Read the starting record on companies outside AI — the 626 bonds that are in the starting report and missing from the opening record.",
+    "detail": "Then P75: stop the look-back taking securitisation series.",
+    "then": "All on development data only, and then the test split once more, as v3, with every version's result recorded."
+  }
+}

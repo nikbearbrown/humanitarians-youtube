@@ -25,3 +25,13 @@ Figures are my own per-week estimates, not timesheet records.
 | 4 (22–28 Nov) | Timesheet redesign — PR #16 brought up to date with main, staging kit | 20 |
 | 5 (29 Nov–5 Dec) | Timesheet redesign — staging database set up, restore test, Mailtrap test inbox | 20 |
 | | **Total so far** | **116** |
+
+## December 2026 (to my last working day, 15 Dec)
+
+| Week | Work | Hours |
+|---|---|---:|
+| 6–12 Dec | Agents & Jobs website review and testing ([report](2026-12-06-agents-and-jobs-site-review/REPORT.md)) | 20 |
+| 13–15 Dec | Rest of the site tested, and handover ([report](2026-12-14-final-site-review-and-handover/REPORT.md)) | 6 |
+| | **Total** | **26** |
+
+**All periods, 10 Sep – 15 Dec 2026: 324 hours.**

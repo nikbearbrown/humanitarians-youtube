@@ -1,0 +1,46 @@
+def verify(citations: List[Citation], chunks: List[Dict], retrieved_ids: Optional[List[str]] = None) -> List[Check]:
+    """Check each citation's quote against the text of the section it cites."""
+    retrieved = set(retrieved_ids or [])
+    out: List[Check] = []
+    for c in citations:
+        frags = _fragments(c.quote)
+        if sum(len(f.split()) for f in frags) < MIN_QUOTE_WORDS:
+            out.append(Check(c, False, "quote_too_short"))
+            continue
+        sec = clean_section(c.section)
+        same = [ch for ch in chunks
+                if _policy_matches(c.policy_id, ch["policy_id"]) and _section_matches(sec, ch["section"])]
+        hit = next((ch for ch in same if _find(frags, section_text(ch, sec)) >= 0), None)
+        if hit is not None:
+            at = _find(frags, hit["text"])
+            norm = normalise(hit["text"])
+            # Keep the verified citation in the document's own form: its policy ID, a bare
+            # section number, the quote on one line
+            c = c.model_copy(update={"policy_id": hit["policy_id"], "section": sec,
+                                     "quote": " ".join(c.quote.split())})
+            out.append(Check(c, True, "verified", hit.get("source"), hit.get("page"),
+                             norm[max(0, at - 80): at + len(" ".join(frags)) + 80],
+                             f"{hit['policy_id']} §{hit['section']}" in retrieved))
+        elif not same:
+            out.append(Check(c, False, "section_not_found"))
+        elif any(_find(frags, ch["text"]) >= 0 for ch in chunks):
+            out.append(Check(c, False, "quote_in_other_section"))
+        else:
+            out.append(Check(c, False, "quote_not_found"))
+    return out
+
+
+# ── app/sage/grounding.py lines 28-40 at 5927166 ──
+
+from pydantic import BaseModel, Field
+
+Verdict = Literal["complies", "violates", "requires_action", "not_covered"]
+RiskLevel = Literal["Low", "Medium", "High", "N/A"]
+
+MIN_QUOTE_WORDS = 4
+NOT_COVERED_TEXT = "The uploaded policy documents do not address this specific topic."
+ABSTAIN_TEXT = ("SAGE could not find text in the loaded documents that settles this question, "
+                "so it is not giving a verdict. Treat it as REQUIRES ACTION: confirm with {contact} "
+                "before you proceed.")
+
+

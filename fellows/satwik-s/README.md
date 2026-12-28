@@ -1,5 +1,7 @@
 # Satwik Reddy Sripathi
 
+**Agreement end date (per Fellows roster):** February 5, 2027
+
 **Role:** Research Data Scientist<br>
 **Project:** Personalized, Project-Driven Reading Roadmaps (CaNCURE)<br>
 **Group:** Medhavy team<br>

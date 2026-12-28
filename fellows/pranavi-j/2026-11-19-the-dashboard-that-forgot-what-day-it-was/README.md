@@ -11,8 +11,8 @@ directly against the real, live `mycroft_intelligence` Postgres DB.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1TzbZPSfsO6bf7mN4FjJW0zNjgweoihAT)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1BflapO0gbuVD17P7jrRsyAKZQ48KZjxX)
 
 This video covers a bug found and fixed this week (F1) in Project 29's regulatory intelligence
 dashboard backend. D1 (2026-11-03) fixed which column the dashboard's severity breakdown reads, and

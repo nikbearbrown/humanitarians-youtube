@@ -47,8 +47,8 @@ Week 2 project update (Brutalist team), week of 18–24 October 2026.
   ```
 
 ## Watch and review
-- Landscape Drive link (add) — 3840×2160 — 2:13 — SHA-256: 422523e93bcca5aa68c3568b62b7950c136cc23d59e3c671028bdc764a34b54c
-- Vertical Drive link (add) — 2160×3840 — 0:40 — SHA-256: 038e3a478d5522ef60112b530672d0c4fe226d63733704bec9c0e2f3150508b9
+- Landscape: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 3840×2160 — 2:13 — SHA-256: 422523e93bcca5aa68c3568b62b7950c136cc23d59e3c671028bdc764a34b54c
+- Vertical: [Google Drive](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing) — 2160×3840 — 0:40 — SHA-256: 038e3a478d5522ef60112b530672d0c4fe226d63733704bec9c0e2f3150508b9
 - PM review status: pending
 - YouTube 4K processing check: pending upload
 - Professors' publication decision: pending

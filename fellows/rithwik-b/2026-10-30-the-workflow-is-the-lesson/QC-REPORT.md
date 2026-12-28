@@ -18,3 +18,10 @@ Frames were also read by eye at 15 / 50 / 85% of every beat (B01 at 50 / 70 / 90
 
 Remaining: 0 BLOCKER, 0 MAJOR. One SKIN LINT warning stands deliberately: the outro is a
 `ShowTellCard` layout, because `ClaudeTitleOutro` hardcodes another channel's handle.
+
+## 2026-12-14 — B07 eyebrow corrected
+
+B07's eyebrow read "FILM 1 BUILD", a label hardcoded in `build_films.py`. This film's
+B07 shows the films 2–4 build loop, so it now reads "FILMS 2–4 BUILD". B07 re-rendered and the review cut recompiled:
+GATE V 0 BLOCKER / 0 MAJOR, and B07 checked by eye. Films 2–4 keep "FILM 1 BUILD":
+their B07 really is film 1's build.

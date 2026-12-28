@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "title": "Why Can Accuracy Be Misleading?",
+    "slug": "ai-explainer-precision-recall",
+    "skill": "ai-explainer",
+    "channel": "claude-hai",
+    "persona": "HAI",
+    "topic": "Irreducibly Human",
+    "folder_chip": "@HumanitariansAI",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "register": "Plain",
+    "aspect": "16:9",
+    "note": "STEM/AI topic-of-interest video on precision, recall, and decision thresholds: why accuracy misleads on imbalanced problems and how threshold choice trades missed cases against false alarms. Built from the proven ai-explainer-agent-orchestration pattern set: folderLabel set on ClaudeComposerAsk beats, OutroCTA instead of ClaudeTitleOutro, BLUF lines under 50 chars, sparse_by_design only on the BrutalistHesitantWriter beat.",
+    "total_estimated_duration_seconds": 126
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "COLD OPEN",
+      "role_note": "ClaudeComposerAsk — HAI persona, world-language hello (short form only)",
+      "narration_text": "Hi. Can a model be ninety-nine percent accurate and still miss almost everything that matters?",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"explain precision, recall, and decision thresholds, and why accuracy can mislead on imbalanced data\"",
+            "topic": "Irreducibly Human",
+            "segment": "Precision vs. Recall",
+            "greeting": "Hi, HAI",
+            "runningText": "checking the pipeline…",
+            "output": [
+              "model evaluated",
+              "accuracy: 99%",
+              "positives caught: very few",
+              "accuracy was misleading"
+            ],
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 5,
+      "audio_file": "mp3/beat-B00.mp3"
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "MANDATORY — BrutalistHesitantWriter, executive summary, hesitation = the pedagogy",
+      "narration_text": "Here's the idea. A ninety-nine percent accurate model sounds excellent. That feels like the number to trust. It isn't always — if the thing you're looking for is rare, a model can be highly accurate while catching almost none of it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "none",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "99% accuracy means a great model.\nThat feels like the number to trust.\nIt isn't always. Rare cases can be missed.",
+            "triggerWords": "a great model",
+            "replacementWords": "an incomplete picture",
+            "seed": "3672",
+            "lead_silence_s": 0.8
+          }
+        }
+      },
+      "estimated_duration_s": 11,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "hesitant-writer typing bookend accumulates one line token by token — mid-beat frames are mostly cream by design (documented exemption case in final_frame_check.py)"
+      },
+      "audio_file": "mp3/beat-B01.mp3"
+    },
+    {
+      "beat_id": "B02",
+      "act": "CONCEPT — why accuracy misleads",
+      "role_note": "vox-style illustration (C2/C3), NOT a build-loop beat",
+      "narration_text": "Imagine one in a hundred transactions is fraud. A model that labels everything 'not fraud' is ninety-nine percent accurate — and catches zero fraud. Accuracy counts all correct answers equally, so when one class is rare, it hides the failures that matter.",
+      "visual_intent": "two cards showing how accuracy hides missed rare cases",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "The Accuracy Trap",
+            "items": [
+              {
+                "label": "What Accuracy Says",
+                "sub": "99% correct overall"
+              },
+              {
+                "label": "What It Hides",
+                "sub": "0 of the rare cases caught"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 15,
+      "audio_file": "mp3/beat-B02.mp3"
+    },
+    {
+      "beat_id": "B03",
+      "act": "CONCEPT — precision and recall",
+      "role_note": "C3 concept illustration",
+      "narration_text": "Two better questions. Precision: when the model flags something, how often is it right? Recall: of all the real cases out there, how many did it catch? A model can be strong on one and weak on the other.",
+      "visual_intent": "description card defining precision and recall",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "Precision: when it flags, is it right?",
+              "Recall: of all real cases, how many caught?",
+              "A model can be strong on one, weak on other.",
+              "You need both to judge it."
+            ],
+            "meta": [
+              "precision and recall"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B03.mp3"
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE PIPELINE — how the threshold decides",
+      "role_note": "SourceFlow-style diagram beat",
+      "narration_text": "As a pipeline: the model gives each case a score. A threshold decides which scores count as a flag. Raise the threshold and the model flags fewer cases — more precise, but it misses more. Lower it and it catches more — but raises more false alarms.",
+      "visual_intent": "four-stage flow from score to threshold to tradeoff",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "drawon",
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "THE SYSTEM",
+            "title": "How the Threshold Shapes Results",
+            "inputLabel": "Model Score",
+            "outputLabel": "Flag or Not",
+            "phases": [
+              {
+                "label": "Model Scores Each Case"
+              },
+              {
+                "label": "Threshold Sets the Cutoff"
+              },
+              {
+                "label": "Higher Cutoff: Fewer Flags"
+              },
+              {
+                "label": "Lower Cutoff: More Caught"
+              }
+            ],
+            "footerNote": "the same model can behave very differently at different cutoffs",
+            "sparkLine": "The cutoff is a choice, not a fact."
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B04.mp3"
+    },
+    {
+      "beat_id": "B05",
+      "act": "THE REAL DECISION",
+      "role_note": "ILLUSTRATE LAW: UI appears because the interface IS the subject here",
+      "narration_text": "Here's the real decision. A missed case and a false alarm rarely cost the same. In disease screening, missing a sick patient is usually worse, so you favor recall. In flagging someone's account as fake, a wrong accusation may be worse, so you favor precision.",
+      "visual_intent": "two kinds of error and their cost",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "kinetic",
+        "remotion": {
+          "pattern": "FormBCard",
+          "props": {
+            "title": "Which Mistake Costs More?",
+            "items": [
+              {
+                "label": "Missed Cases",
+                "sub": "favor recall when misses are costly"
+              },
+              {
+                "label": "False Alarms",
+                "sub": "favor precision when wrong flags hurt"
+              }
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B05.mp3"
+    },
+    {
+      "beat_id": "B06",
+      "act": "THE HONEST RISK",
+      "role_note": "the lesson, honest about scope — this is where the real limitation lives",
+      "narration_text": "But here's the catch that matters. There's no threshold that's correct in general. A default cutoff of fifty percent is a convenience, not a decision. The right setting depends on who's affected by each kind of mistake — and that has to be chosen deliberately.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "isotype",
+        "remotion": {
+          "pattern": "FormACard",
+          "props": {
+            "lines": [
+              "No threshold is correct in general.",
+              "A 50% default is convenience, not a decision.",
+              "The right cutoff depends on who's affected.",
+              "Choose it deliberately, with real examples."
+            ],
+            "meta": [
+              "the honest risk"
+            ],
+            "dark": false
+          }
+        }
+      },
+      "estimated_duration_s": 17,
+      "audio_file": "mp3/beat-B06.mp3"
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW — ClaudeComposerAsk, greeting fixed to 'Your turn.', prompt read and discussed aloud",
+      "narration_text": "Your turn. If you're evaluating a classifier, don't stop at accuracy. Ask Claude to help you work out precision and recall from your confusion matrix, and which mistake costs more in your setting.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "claude \"here is my confusion matrix, calculate precision and recall,\nand help me decide which error matters more here\"",
+            "topic": "Irreducibly Human",
+            "segment": "Precision vs. Recall",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 16,
+      "audio_file": "mp3/beat-B07.mp3"
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "role_note": "OUTRO LAW — title restate, HAI folder chip via OutroCTA (ClaudeTitleOutro is hardcoded to @NikBearBrown, cannot be used)",
+      "narration_text": "Why Can Accuracy Be Misleading? At Humanitarians AI.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "remotion": {
+          "pattern": "OutroCTA",
+          "props": {
+            "line": "Why Can Accuracy Be Misleading?",
+            "handle": "@HumanitariansAI"
+          }
+        }
+      },
+      "estimated_duration_s": 7,
+      "audio_file": "mp3/beat-B08.mp3"
+    }
+  ]
+}

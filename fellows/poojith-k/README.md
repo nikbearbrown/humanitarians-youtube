@@ -1,5 +1,7 @@
 # Poojith K.
 
+**Agreement end date (per Fellows roster):** February 28, 2027
+
 **Role:** Fellow
 **Project:** Relief Dispatch (the RL Environment project)
 **GitHub:** [@Poojith-Kotipalli](https://github.com/Poojith-Kotipalli)

@@ -1,5 +1,7 @@
 # Tanmay K.
 
+**Agreement end date (per Fellows roster):** February 20, 2027
+
 **Role:** Financial Analyst  
 **Project:** Mycroft  
 **GitHub:** [@Tanmay-Kulk](https://github.com/Tanmay-Kulk)
@@ -115,6 +117,12 @@ the standing choice, and `af_bella` is the one carried as history.
 | 2026-11-22 | [`2026-11-22-step-two-was-the-last-one-i-built-mycroft`](./2026-11-22-step-two-was-the-last-one-i-built-mycroft/) | Step Two Was the Last One I Built — two recipe sentences that stood in for unbuilt steps, one deliberately wrong file, and the two questions the stand-in never asked |
 | 2026-11-29 | [`2026-11-29-the-input-grew-by-one-digit-stem-video`](./2026-11-29-the-input-grew-by-one-digit-stem-video/) | The Input Grew by One Digit — a knapsack program's work follows the value of its capacity, not the digits that write it down: ten times the cells for every zero added, counted by a program of my own, and where the idea stops |
 | 2026-11-29 | [`2026-11-29-predict-the-ripple-mycroft`](./2026-11-29-predict-the-ripple-mycroft/) | Predict the Ripple — write down which checks should react before you break one: a whole-run audit for the Portfolio Price Fetcher recipe, 18 deliberate changes to it, and my first list right 7 times |
+| 2026-12-06 | [`2026-12-06-the-average-says-nothing-is-there-stem-video`](./2026-12-06-the-average-says-nothing-is-there-stem-video/) | The Average Says Nothing Is There — a small simulated magnet is about 91% lined up at every moment while its long-run average is about zero, because it hops between two equal resting states: a program of my own, two humps, two free-energy valleys, and hops that get roughly threefold rarer per two rows added |
+| 2026-12-06 | [`2026-12-06-weight-on-paper-mycroft`](./2026-12-06-weight-on-paper-mycroft/) | Weight on Paper — what the What-If Simulation Agent's answer depends on: a run audit, then an input sensitivity map; growth, sentiment, price-to-earnings, debt-to-equity and risk appetite move the recommendation, five inputs never do |
+| 2026-12-13 | [`2026-12-13-how-wide-is-a-straight-line-stem-video`](./2026-12-13-how-wide-is-a-straight-line-stem-video/) | How Wide Is a Straight Line? — a power law is a claim about a range: a straight line fitted to the energy spectrum of turbulence I simulated myself gave slopes from -2.7 to -6.6 depending on where the window sat, never the predicted -5/3, and bigger grids moved it toward -5/3; a program of my own, seven self-tests, and the check of dividing the spectrum by the line |
+| 2026-12-13 | [`2026-12-13-one-name-two-places-mycroft`](./2026-12-13-one-name-two-places-mycroft/) | One Name, Two Places — a value written into a page lands in a table cell and in a quoted string in the chart's script, and each place has its own rule for what ends it: a render check and a run audit (256 comparisons, 163 agree, 0 differ) for the Portfolio Dashboard recipe, and a landing map you can draw for your own page |
+| 2026-12-20 | [`2026-12-20-counted-twice-stem-video`](./2026-12-20-counted-twice-stem-video/) | Counted Twice — haircuts measured one cause at a time each carry the causes that travel with them, so stacking three overshoots the true correction by one plus the correlation for each other cause (1.8 times at a correlation of 0.41); a rule built on them accepted 42% of good deals against 97% for the right correction. A simulation of my own, the rule 1 + (k-1) r checked for two to six causes, the case where it breaks, the fix (measure the causes together and report the total with its range), and a three-question check you can run on any list of adjustments |
+| 2026-12-20 | [`2026-12-20-the-day-moves-the-line-mycroft`](./2026-12-20-the-day-moves-the-line-mycroft/) | The Day Moves the Line — the Risk Management Agent's stop-loss line is widened by one day's price move, so on one invented position the verdict is SELL up to a move of 5.62 and TRIM 25% from 5.63: a bigger day, a milder answer; a Python version that matches the workflow's own code on 824 runs, a test of the rule at two other prices, and a three-step check for any threshold built from the number it judges |
 
 ## Two lanes
 

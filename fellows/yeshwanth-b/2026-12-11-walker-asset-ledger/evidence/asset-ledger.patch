@@ -1,0 +1,316 @@
+diff --git a/asset-gen/SKILL.md b/asset-gen/SKILL.md
+index 07ea01a..552261f 100644
+--- a/asset-gen/SKILL.md
++++ b/asset-gen/SKILL.md
+@@ -102,6 +102,16 @@ result=$(python3 ${ASSET_GEN_SKILL_DIR}/tools/asset_gen.py image --prompt "..."
+ 
+ Generate independent images in parallel (multiple Bash calls in one message).
+ 
++## Ledger
++
++Every call that saves a file or spends money appends one JSON line to `design/asset-ledger.jsonl` under the working directory: time, command, path, provider, model, prompt, reference inputs, parameters, cost, and the error for a charged failure. It is the project's only record of where each generated asset came from and what was spent, and it survives context compaction — append-only, committed with the game, never hand-edited.
++
++```bash
++python3 ${ASSET_GEN_SKILL_DIR}/tools/asset_gen.py ledger    # free
++```
++
++prints the sources-and-licenses table for `/gdd w4` (one row per recorded file still on disk, with its cost including retries) and the total spend. License reads `UNKNOWN` until a person confirms the provider's terms; that goes in the GDD table, not the ledger.
++
+ ## Visual pitfalls
+ 
+ Generators and vision checks have weak spatial sense — verify from screenshots when it matters.
+diff --git a/asset-gen/tools/asset_gen.py b/asset-gen/tools/asset_gen.py
+index 3795eba..da3f1da 100644
+--- a/asset-gen/tools/asset_gen.py
++++ b/asset-gen/tools/asset_gen.py
+@@ -8,8 +8,10 @@ Subcommands:
+   rig       Convert a PNG to a rigged biped GLB (preset + 25¢)
+   retarget  Apply a biped preset animation to a rigged GLB (10¢)
+   resume    Resume a timed-out Tripo3D job (glb/rig/retarget) from its sidecar — no extra cost
++  ledger    Print the sources table and total spend from design/asset-ledger.jsonl
+ 
+-Output: JSON to stdout. Progress to stderr.
++Output: JSON to stdout (`ledger` prints Markdown). Progress to stderr.
++Every call that saves a file or spends money appends a record to the ledger.
+ """
+ 
+ import argparse
+@@ -25,7 +27,9 @@ from google import genai
+ from google.genai import types
+ from PIL import Image
+ 
++import ledger
+ from tripo3d import (
++    MODEL_V31,
+     create_image_to_model_task,
+     create_prerigcheck_task,
+     create_retarget_task,
+@@ -58,6 +62,9 @@ RIG_COST_CENTS = 25
+ RETARGET_COST_CENTS = 10
+ 
+ 
++_ARGS: argparse.Namespace | None = None  # the running command, for its ledger record
++
++
+ def result_json(ok: bool, path: str | None = None, cost_cents: int = 0, error: str | None = None):
+     d = {"ok": ok, "cost_cents": cost_cents}
+     if path:
+@@ -65,6 +72,36 @@ def result_json(ok: bool, path: str | None = None, cost_cents: int = 0, error: s
+     if error:
+         d["error"] = error
+     print(json.dumps(d))
++    if _ARGS is not None and (ok or cost_cents):
++        ledger.append(_ledger_record(_ARGS, d))
++
++
++def _ledger_record(args, result: dict) -> dict:
++    """Provenance for one call: what made the file, from what, for how much."""
++    cmd = args.command
++    rec = {"command": cmd, "ok": result["ok"], "path": result.get("path") or args.output,
++           "cost_cents": result["cost_cents"]}
++    if cmd == "image":
++        rec |= {"provider": "Google" if args.model == "gemini" else "xAI",
++                "model": GEMINI_MODEL if args.model == "gemini" else GROK_MODEL,
++                "prompt": args.prompt, "refs": [args.image] if args.image else [],
++                "params": {"size": args.size, "aspect_ratio": args.aspect_ratio}}
++    elif cmd == "video":
++        rec |= {"provider": "xAI", "model": VIDEO_MODEL, "prompt": args.prompt, "refs": [args.image],
++                "params": {"duration": args.duration, "resolution": args.resolution}}
++    elif cmd in ("glb", "rig"):
++        rec |= {"provider": "Tripo3D",
++                "model": f"tripo3d {MODEL_V31}" + (" + animate_rig biped" if cmd == "rig" else ""),
++                "refs": [args.image],
++                "params": {"quality": args.quality, "pbr": args.pbr, "face_limit": args.face_limit}}
++    elif cmd == "retarget":
++        rec |= {"provider": "Tripo3D", "model": "tripo3d animate_retarget", "refs": [args.rigged],
++                "params": {"animation": args.animation}}
++    elif cmd == "resume":
++        rec["provider"] = "Tripo3D"
++    if result.get("error"):
++        rec["error"] = result["error"]
++    return rec
+ 
+ 
+ # --- Image backends ---
+@@ -377,7 +414,8 @@ def cmd_rig(args):
+         rig_result = poll_task(rig_id)
+         download_model(rig_result, output)
+     except TimeoutError as e:
+-        result_json(False, error=f"{e}. {_resume_hint(output)}", cost_cents=0)
++        charged = total_cost if "animate_rig_task_id" in sidecar else preset["cost_cents"]
++        result_json(False, error=f"{e}. {_resume_hint(output)}", cost_cents=charged)
+         sys.exit(1)
+     except Exception as e:
+         result_json(False, error=str(e))
+@@ -521,7 +559,16 @@ def cmd_resume(args):
+     result_json(True, path=str(output), cost_cents=0)
+ 
+ 
++def cmd_ledger(args):
++    path = Path(args.ledger)
++    if not path.exists():
++        print(f"No ledger at {path}: nothing has been generated from this directory.", file=sys.stderr)
++        sys.exit(1)
++    print(ledger.render(ledger.read(path)))
++
++
+ def main():
++    global _ARGS
+     parser = argparse.ArgumentParser(description="Asset Generator — images (Gemini / xAI Grok) and GLBs (Tripo3D)")
+     sub = parser.add_subparsers(dest="command", required=True)
+ 
+@@ -578,7 +625,13 @@ def main():
+     p_res.add_argument("-o", "--output", required=True, help="Output path whose .tripo.json sidecar holds the pending task id(s)")
+     p_res.set_defaults(func=cmd_resume)
+ 
++    p_led = sub.add_parser("ledger", help="Print the sources table and total spend from the asset ledger (free)")
++    p_led.add_argument("--ledger", default=str(ledger.LEDGER_PATH), help=f"Ledger file. Default: {ledger.LEDGER_PATH}")
++    p_led.set_defaults(func=cmd_ledger)
++
+     args = parser.parse_args()
++    if args.command != "ledger":
++        _ARGS = args
+     args.func(args)
+ 
+ 
+diff --git a/gdd/SKILL.md b/gdd/SKILL.md
+index 685ec73..3a1b9ee 100644
+--- a/gdd/SKILL.md
++++ b/gdd/SKILL.md
+@@ -31,8 +31,9 @@ nearest ids and stop; never guess.
+ 2. Resolve the command in `${GDD_SKILL_DIR}/commands.yaml`; read
+    `${GDD_SKILL_DIR}/commands/<id>.md`.
+ 3. Read the project's `design/` folder if it exists: `GAME-BRIEF.md`,
+-   `sections/*.md`, `decisions.md`, `DESIGN-STATUS.json`. If it does not exist and
+-   the command writes files, create it from `${GDD_SKILL_DIR}/templates/`.
++   `sections/*.md`, `decisions.md`, `DESIGN-STATUS.json`. If `DESIGN-STATUS.json`
++   does not exist and the command writes files, create the missing files from
++   `${GDD_SKILL_DIR}/templates/`.
+ 4. Check the gate named in the spec against `DESIGN-STATUS.json`. Interactive and
+    unsigned: ask the gate question from `persona.md` and stop. `silent`: proceed
+    and note it in the output header.
+diff --git a/gdd/commands/g1.md b/gdd/commands/g1.md
+index 88e50b5..47c3e80 100644
+--- a/gdd/commands/g1.md
++++ b/gdd/commands/g1.md
+@@ -9,9 +9,11 @@ characters / art direction / sound and music / features / out of scope / technic
+ risks / open questions log.
+ Sections are read from `design/sections/`; missing ones are listed, not invented.
+ Art direction must show the real art, and the art and sound sections must give
+-every asset a source and a license; an asset with neither is listed as a gap.
++every asset a source and a license; an asset with neither is listed as a gap, and
++so is a file in `python3 ${ASSET_GEN_SKILL_DIR}/tools/asset_gen.py ledger` with no row
++in either section.
+ VERSION BLOCK required at the header (version, date, author, revision id from
+-`design/DESIGN-STATUS.json`).
++`design/DESIGN-STATUS.json`, total spend from the ledger).
+ Phase 4 gate question first (interactive): "Anything decided in conversation but
+ not written into a section yet?"
+ After compiling, ask: "The GDD is compiled. Do you want a production task
+diff --git a/gdd/commands/reverse.md b/gdd/commands/reverse.md
+index 588c3ee..2d34989 100644
+--- a/gdd/commands/reverse.md
++++ b/gdd/commands/reverse.md
+@@ -15,7 +15,8 @@ PASS 1 — INVENTORY (read only, no design opinions yet)
+   - scripts and the classes, exported vars, signals they declare
+   - input actions (`[input]` in project.godot or equivalent), collision layers
+   - resources, save/load code, scene-transition code
+-  - assets by category with counts and maturity guess (L0–L4)
++  - assets by category with counts and maturity guess (L0–L4); when
++    `design/asset-ledger.jsonl` exists, `python3 ${ASSET_GEN_SKILL_DIR}/tools/asset_gen.py ledger`
+   - README, docs, comments, TODOs, and `git log --oneline` for design history
+   Write `design/IMPLEMENTATION-MAP.md`: one row per discovered feature with its
+   actual scene/script paths and line references.
+diff --git a/gdd/commands/w4.md b/gdd/commands/w4.md
+index db5c748..7b3381e 100644
+--- a/gdd/commands/w4.md
++++ b/gdd/commands/w4.md
+@@ -28,13 +28,17 @@ SOURCES AND LICENSES: one row per asset that ships or appears in a pitch — ass
+ source (hand-made, generated, third-party pack, engine default) / tool or model and
+ version / author or provider / license or terms / credit line / hand edits.
+ Generated art is labelled as generated in the GDD, the pitch, and the credits.
+-UNKNOWN license → `design/decisions.md` with a deadline; it does not ship.
++Rows for generated assets come from
++`python3 ${ASSET_GEN_SKILL_DIR}/tools/asset_gen.py ledger`, never from memory;
++license and hand edits are filled in by hand. UNKNOWN license →
++`design/decisions.md` with a deadline; it does not ship.
+ CONSISTENCY RULES: what stays identical across assets (proportions, outline
+ weight, light direction, pixel or texel density, palette). These are the L4 art
+ acceptance criteria in `p3`.
+ From `reverse`: image, model, and texture files under `res://` are `[OBSERVED]`
+ with counts; style intent and licenses are `[MISSING]` unless a `SOURCES.md`,
+-asset log, or credits file states them.
++asset log, or credits file states them. `design/asset-ledger.jsonl` makes source,
++model, and provider `[OBSERVED]` for the files it lists; license stays `[MISSING]`.
+ 
+ ## Contract
+ 
+--- /dev/null
++++ b/asset-gen/tools/ledger.py
+@@ -0,0 +1,106 @@
++"""Asset ledger: an append-only record of every generated asset and its cost.
++
++One JSON object per line in design/asset-ledger.jsonl, relative to the working
++directory (asset_gen.py runs from the project root). `render` turns the ledger
++into the sources-and-licenses table that /gdd w4 asks for, plus the total spend.
++"""
++
++import json
++import os
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++LEDGER_PATH = Path("design") / "asset-ledger.jsonl"
++
++# Fields a `resume` record lacks; taken from the earlier record for the same file.
++_CARRY = ("provider", "model", "prompt", "refs", "params")
++
++
++def append(record: dict, ledger: Path = LEDGER_PATH) -> None:
++    """Append one record. Never raises: a ledger failure must not lose a paid asset."""
++    record = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), **record}
++    line = (json.dumps(record, ensure_ascii=False) + "\n").encode()
++    try:
++        ledger.parent.mkdir(parents=True, exist_ok=True)
++        fd = os.open(ledger, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
++        try:
++            os.write(fd, line)  # one write per record keeps parallel calls from interleaving
++        finally:
++            os.close(fd)
++    except OSError as e:
++        print(f"WARNING: could not write {ledger}: {e}", file=sys.stderr)
++
++
++def read(ledger: Path = LEDGER_PATH) -> list[dict]:
++    records = []
++    for n, raw in enumerate(ledger.read_text().splitlines(), 1):
++        if not raw.strip():
++            continue
++        try:
++            records.append(json.loads(raw))
++        except json.JSONDecodeError:
++            print(f"WARNING: {ledger}:{n} is not valid JSON; skipped", file=sys.stderr)
++    return records
++
++
++def _cents(c: int) -> str:
++    return f"{c}¢" if c < 100 else f"${c / 100:.2f}"
++
++
++def _cell(value) -> str:
++    return str(value).replace("|", "\\|").replace("\n", " ")
++
++
++def render(records: list[dict]) -> str:
++    """Markdown sources table (one row per file) followed by the spend summary."""
++    assets: dict[str, dict] = {}
++    total = 0
++    paid_calls = 0
++
++    for r in records:
++        cost = int(r.get("cost_cents") or 0)
++        total += cost
++        if cost:
++            paid_calls += 1
++        path = r.get("path")
++        if not path:
++            continue
++        key = os.path.normpath(path)
++        a = assets.setdefault(key, {"path": path, "cost": 0, "ok": False})
++        a["cost"] += cost
++        for field in _CARRY:
++            if r.get(field) and (r.get("command") != "resume" or not a.get(field)):
++                a[field] = r[field]
++        if r.get("ok"):
++            a["ok"] = True
++
++    rows = []
++    missing = 0
++    for key, a in assets.items():
++        if not a["ok"]:
++            continue
++        if not Path(key).exists():
++            missing += 1
++            continue
++        model = a.get("model") or "unknown"
++        provider = a.get("provider") or "unknown"
++        rows.append(
++            f"| {_cell(a['path'])} | generated | {_cell(model)} | {_cell(provider)} | UNKNOWN "
++            f"| Generated with {_cell(model)} ({_cell(provider)}) | none recorded | {_cents(a['cost'])} |"
++        )
++
++    out = [
++        "| Asset | Source | Tool or model | Provider | License | Credit line | Hand edits | Cost |",
++        "|---|---|---|---|---|---|---|---|",
++        *rows,
++        "",
++        f"Total spend: {_cents(total)} across {paid_calls} paid call{'s' if paid_calls != 1 else ''}",
++    ]
++    if missing:
++        many = missing != 1
++        out.append(
++            f"{missing} recorded file{'s are' if many else ' is'} no longer on disk and left out of the "
++            f"table; {'their' if many else 'its'} cost is in the total."
++        )
++    return "\n".join(out)

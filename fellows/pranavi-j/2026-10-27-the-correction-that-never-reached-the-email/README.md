@@ -13,8 +13,8 @@ really does read the LLM's correction.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1BUkhpZPT9WkuVhYHyn2n2zn1SgkzTvCJ)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1yiYscfxahXFBSaebYvkF7hUy1yY0quwK)
 
 This video covers a bug found and fixed this week (C3) in Project 29's regulatory intelligence
 pipeline: `Layer 2 - LLM Re-Score` reviews any item with `urgency_score > 6` and writes back

@@ -24,8 +24,8 @@ take.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1c_SPYgJGI_kR8E40gbZSQKXtelgG_HZg)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1CmqM7LLMe5AbU0jRdhKR0-zxnbCfECXu)
 
 This video covers a bug found and fixed today (H1) in Project 29's regulatory intelligence
 pipeline. D1 (2026-11-03), F1 (2026-11-19), and G1 (2026-11-24) all fixed bugs where a different

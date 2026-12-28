@@ -17,3 +17,5 @@
 | **Total** | **28** | **8 BERT + 10 Project update + 8 pipeline work + 2 meetings** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-11-23-weekly-report-backfill/REPORT.md)

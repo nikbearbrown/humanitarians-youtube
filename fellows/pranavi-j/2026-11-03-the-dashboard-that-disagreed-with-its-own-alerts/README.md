@@ -12,8 +12,8 @@ documented before/after counts exactly.
 
 ## Watch
 
-- Landscape (4K 16:9): [pending Drive upload — publishing not authorized this session]
-- Vertical (4K 9:16): [pending Drive upload — publishing not authorized this session]
+- Landscape (4K 16:9): [Drive folder](https://drive.google.com/drive/folders/1Lt5-DhXwu2zAlxS18VbUvcGRDBamCMB2)
+- Vertical (4K 9:16): [Drive folder](https://drive.google.com/drive/folders/1Y9ZEjggQVMKqjgMaN4Lr6sSHlH03xB20)
 
 This video covers a bug found and fixed this week (D1) in Project 29's regulatory intelligence
 dashboard backend: `FeedCRUD.get_stats()` computes its own severity breakdown completely

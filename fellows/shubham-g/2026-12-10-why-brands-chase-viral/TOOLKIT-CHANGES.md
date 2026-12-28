@@ -1,0 +1,8 @@
+# TOOLKIT-CHANGES — why-brands-chase-viral
+
+This reel was **not** built with the brutalist.art/Remotion toolkit, so there are no toolkit patches. It uses a standalone pipeline, copied into `scenes/` as it stood at build time:
+- `scenes/content.py` — copy and narration for all four reels in this batch (this reel: `v2_viral`).
+- `scenes/tts.py` — Windows SAPI narration per beat (`System.Speech`, 24 kHz mono).
+- `scenes/render.py` — Pillow layouts + ffmpeg encode (24 fps, libx264 CRF 20, AAC 192k, quiet ambient pad).
+- `scenes/render_b.py` — brutalist theme over `render.py` (flat colour, hard borders/shadows, Impact + Consolas).
+Requires Python 3.12 with `numpy` and `Pillow`, ffmpeg, and Windows system fonts.

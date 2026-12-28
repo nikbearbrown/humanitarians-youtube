@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint 17 — The check that said yes to the wrong company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --ink:#2a1a0e; --red:#C8102E;
+  --secondary:#545454; --border:#D4D4D4; --ochre:#C8860E;
+  --display:'EB Garamond','Garamond',Georgia,serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--white);color:var(--ink);font-family:var(--body);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#deck{width:100%;max-width:1180px;aspect-ratio:16/9;max-height:100vh;position:relative}
+.slide{
+  position:absolute;inset:0;padding:clamp(28px,4.2vw,64px);
+  display:none;flex-direction:column;justify-content:center;gap:0.9em;
+}
+.slide.on{display:flex}
+.kicker{
+  font-size:clamp(10px,1.05vw,13px);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--red);font-weight:600;margin-bottom:.4em;
+}
+h1{font-family:var(--display);font-size:clamp(34px,5.4vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.015em}
+h2{font-family:var(--display);font-size:clamp(26px,3.6vw,50px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+p{font-size:clamp(14px,1.55vw,21px);line-height:1.5;max-width:60ch;color:var(--ink)}
+p.sub{color:var(--secondary);font-size:clamp(13px,1.35vw,18px)}
+.lede{font-family:var(--display);font-size:clamp(19px,2.3vw,31px);line-height:1.34;max-width:34ch}
+ul{list-style:none;display:flex;flex-direction:column;gap:.62em;max-width:62ch}
+li{font-size:clamp(13px,1.5vw,20px);line-height:1.45;padding-left:1.15em;position:relative}
+li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:1px;background:var(--red)}
+.rule{height:1px;background:var(--border);margin:.2em 0}
+.big{font-family:var(--display);font-size:clamp(52px,10vw,132px);line-height:.92;color:var(--red);font-weight:600;letter-spacing:-.03em}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,3.4vw,54px);margin-top:.3em}
+.stat{display:flex;flex-direction:column;gap:.18em}
+.stat .n{font-family:var(--display);font-size:clamp(30px,4.6vw,60px);line-height:1;font-weight:600}
+.stat .n.accent{color:var(--red)}
+.stat .l{font-size:clamp(10px,1.05vw,13px);letter-spacing:.09em;text-transform:uppercase;color:var(--secondary)}
+code,.mono{font-family:var(--mono);font-size:.88em;background:#F7F4F0;padding:.1em .34em;border:1px solid var(--border);border-radius:3px}
+.note{border-left:3px solid var(--ochre);padding-left:.9em;color:var(--secondary);font-size:clamp(12px,1.3vw,17px);line-height:1.45;max-width:58ch}
+table{border-collapse:collapse;font-size:clamp(12px,1.4vw,19px);max-width:46em}
+th,td{text-align:left;padding:.42em .95em .42em 0;border-bottom:1px solid var(--border)}
+th{font-size:clamp(10px,1vw,12px);letter-spacing:.09em;text-transform:uppercase;color:var(--secondary);font-weight:600}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.hi{color:var(--red);font-weight:600}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--red);transition:width .22s ease}
+#count{
+  position:fixed;right:18px;bottom:14px;font-family:var(--mono);font-size:11px;
+  color:var(--secondary);letter-spacing:.06em;
+}
+a.commit{color:var(--red);text-decoration:none;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.86em}
+a.commit:hover{border-bottom-color:var(--red)}
+#hint{position:fixed;left:18px;bottom:14px;font-size:11px;color:var(--secondary);letter-spacing:.04em}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --white:#17120d; --ink:#F2EDE6; --secondary:#A69B8E; --border:#3A2F25; --red:#FF5C73;
+  }
+  :root:not([data-theme="light"]) code,:root:not([data-theme="light"]) .mono{background:#221a13}
+}
+@media print{
+  body{overflow:visible;display:block}
+  #deck{max-width:none;aspect-ratio:auto;height:auto}
+  .slide{display:flex!important;position:static;page-break-after:always;min-height:95vh}
+  #bar,#count,#hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main id="deck">
+  <section class="slide on">
+    <div class="kicker">Mycroft &middot; Adaptive Model Routing &amp; Inference Gateway</div>
+    <h1>The check that said yes<br>to the wrong company</h1>
+    <div class="rule"></div>
+    <p class="sub">Sprint 17 of 17 &middot; Simbaremuteuro Chinombe &middot; PM Durga Sai Tanmay Sangam</p>
+    <p class="sub"><a class="commit" href="https://github.com/nikbearbrown/mycroft/commit/2aca68240d415f8961d6f966261300716183938a">github.com/nikbearbrown/mycroft &middot; commit 2aca682</a></p>
+  </section>
+  <section class="slide">
+    <div class="kicker">Progress &middot; what happened</div>
+    <h2>Before buying the repeats, I checked what they would measure</h2>
+    <ul>
+      <li><strong>Seven task types. Six have an answer key.</strong> The seventh, <span class="mono">contradiction_report</span>, had none &mdash; and it is the only one serving real traffic. So &ldquo;passed&rdquo; meant four fields were <em>present</em>, not right.</li>
+      <li><strong>Every rate Sprints 14 and 16 compared came from that check</strong>, including the break-even rule the recommendation turns on: start cheap only if <span class="mono">p_cheap</span> clears 56.0%, against an observed 45.5%.</li>
+      <li><strong>11 fixtures, derived not typed.</strong> Identity values are lifted from each request header by a script, and a test re-reads all 11 sources and re-derives them. No model output was consulted &mdash; and no model was called all sprint.</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <div class="kicker">Progress &middot; result</div>
+    <table>
+      <tr><th>answer given to <span class="mono">FXA</span>&rsquo;s request</th><th>required_keys</th><th>answer key</th></tr>
+      <tr><td>the right report</td><td class="num">passed</td><td class="num">correct</td></tr>
+      <tr><td>a well-formed report about <strong>FXD</strong></td><td class="num hi">passed</td><td class="num">wrong &times;3</td></tr>
+    </table>
+    <p>A report carrying Delta&rsquo;s ticker, company and resolve id, answering Alpha&rsquo;s request, passes. <strong>302 tests</strong> (was 290), conformance clean on 88 files.</p>
+    <p class="note"><strong>Not measured yet, deliberately.</strong> All 11 fixtures are <span class="mono">UNREVIEWED</span> with no expected tier. A machine derived them; a machine may not label them. And the key still cannot require <em>both</em> flags on the two requests that carry two &mdash; held open by a test, not smoothed over.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">STEM topic</div>
+    <h2>Sparse attention: most of that matrix is zero</h2>
+    <p class="lede">Attention compares every token with every other token, so doubling the context quadruples the work &mdash; and almost all of those comparisons score near zero. The obvious fix is to skip them. The obvious fix does not work.</p>
+    <p>On a densely-trained model, the <strong>top 20%</strong> of attention scores covers only about <strong>70%</strong> of the total attention mass. Drop the other 80% and you discard roughly a third of the signal, not none of it. That one number killed seven years of bolt-on sparsity.</p>
+    <p class="note">What works is training the sparsity <em>in</em>. NSA skims the whole history in compressed blocks, reads the top 16 blocks at full resolution, and always keeps the last 512 tokens &mdash; and on identical backbones trained on the same 270B tokens, <strong>it beat full attention on 7 of 9 benchmarks</strong> (avg 0.456 vs 0.443). Efficiency results do not usually go that direction.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">STEM topic &middot; the takeaway</div>
+    <table>
+      <tr><th>claim</th><th>status</th></tr>
+      <tr><td>9.0&times; forward, 6.0&times; backward at 64k</td><td class="num">timed</td></tr>
+      <tr><td>11.6&times; decoding at 64k</td><td class="num hi">derived</td></tr>
+    </table>
+    <p>The decoding figure is arithmetic on memory access &mdash; 65,536 tokens read becomes 5,632. The paper&rsquo;s table calls it <em>expected</em> speedup; the prose four lines above just says 11.6&times;. <strong>The table is the careful one.</strong></p>
+    <p class="note"><strong>And the quadratic term never leaves.</strong> Core attention drops to <span class="mono">O(L&middot;k)</span>, but something must score every past token to choose the k &mdash; and DeepSeek-V3.2 states plainly that its indexer is still <span class="mono">O(L&sup2;)</span>. Sparse attention demotes the quadratic work to a cheap FP8 kernel. It does not remove it.</p>
+  </section>
+</main>
+<div id="count"></div>
+<div id="hint">← → to navigate</div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0,
+      bar=document.getElementById('bar'),c=document.getElementById('count');
+  function go(n){
+    i=Math.max(0,Math.min(s.length-1,n));
+    s.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    bar.style.width=((i+1)/s.length*100)+'%';
+    c.textContent=(i+1)+' / '+s.length;
+    try{location.hash=i?'#'+(i+1):''}catch(e){}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(s.length-1)}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    go(e.clientX<innerWidth*0.28?i-1:i+1);
+  });
+  var h=parseInt((location.hash||'').slice(1),10);
+  go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>

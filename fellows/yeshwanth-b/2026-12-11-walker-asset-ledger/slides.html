@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker — The Asset Ledger, Built and Tested</title>
+<style>
+  :root {
+    --paper: #f1efe8;
+    --ink: #0a0a0a;
+    --accent: #ff3d00;
+    --rule: 0.9vmin;
+    --sans: "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--ink); }
+  body { font-family: var(--sans); color: var(--ink); overflow: hidden; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    padding: 4vmin 6vmin 5vmin;
+  }
+  .slide.active { display: flex; }
+  .slide.inv { background: var(--ink); color: var(--paper); border-color: var(--accent); }
+  .slide.hot { background: var(--accent); color: var(--ink); }
+
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 0.4vmin solid currentColor; padding-bottom: 1.2vmin;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3vmin; padding-top: 3vmin; }
+
+  h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; }
+  h1 { font-size: clamp(40px, 15vmin, 220px); }
+  h2 { font-size: clamp(30px, 8.5vmin, 120px); }
+  h2 .a, h1 .a, .a { color: var(--accent); }
+  .inv .a { color: var(--accent); }
+  .hot .a { color: var(--paper); }
+
+  p.lead { font-size: clamp(18px, 3.6vmin, 46px); font-weight: 700; line-height: 1.2; max-width: 80vw; }
+  .mono, code { font-family: var(--mono); }
+  code { background: var(--ink); color: var(--paper); padding: 0.1em 0.35em; font-size: 0.9em; }
+  .inv code { background: var(--paper); color: var(--ink); }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-weight: 700;
+    font-size: clamp(12px, 2vmin, 24px); text-transform: uppercase; letter-spacing: 0.1em;
+    border: 0.4vmin solid currentColor; padding: 0.6vmin 1.4vmin; align-self: flex-start;
+  }
+
+  .rows { display: flex; flex-direction: column; border-top: 0.5vmin solid currentColor; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 3vmin; align-items: center;
+    border-bottom: 0.5vmin solid currentColor; padding: 1.6vmin 0;
+    font-size: clamp(16px, 3.4vmin, 42px); font-weight: 700;
+  }
+  .row .v { font-family: var(--mono); font-size: 0.8em; }
+  .row .v.ok { background: var(--ink); color: var(--paper); padding: 0.3vmin 1.2vmin; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vmin; }
+  .box { border: 0.6vmin solid currentColor; padding: 2.4vmin; }
+  .box .k { font-family: var(--mono); font-size: clamp(11px, 1.8vmin, 20px); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1vmin; }
+  .box .t { font-size: clamp(16px, 3.4vmin, 40px); font-weight: 800; line-height: 1.15; }
+  .box.fill { background: var(--ink); color: var(--paper); }
+
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .flow .step {
+    font-family: var(--mono); font-weight: 700; font-size: clamp(13px, 2.6vmin, 32px);
+    border: 0.5vmin solid var(--ink); background: var(--paper); padding: 1.2vmin 2vmin;
+  }
+  .flow .step.fill { background: var(--ink); color: var(--paper); }
+  .flow .step.hot { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+  .flow .arrow { font-family: var(--mono); font-weight: 900; font-size: clamp(14px, 2.6vmin, 30px); padding: 0.3vmin 0 0.3vmin 2.4vmin; line-height: 1; }
+
+  .huge-num { font-size: clamp(60px, 26vmin, 360px); font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; }
+  .strike { text-decoration: line-through; text-decoration-thickness: 1.2vmin; text-decoration-color: var(--accent); }
+
+  .foot { font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 0.9vmin; background: var(--accent); z-index: 10; transition: width 0.15s linear; }
+  #hint { position: fixed; right: 2vmin; bottom: 2.2vmin; font-family: var(--mono); font-size: 11px; color: #888; z-index: 10; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    .slide { display: flex !important; position: relative; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+    #progress, #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 -->
+<section class="slide inv">
+  <div class="bar"><span>Humanitarians AI · Fellows</span><span>Week of Dec 7, 2026</span></div>
+  <div class="body">
+    <h1>Walker<span class="a">.</span></h1>
+    <h2>The asset<br>ledger</h2>
+    <p class="lead">Yeshwanth B. · AI Engineer<br><span class="mono" style="font-weight:400">Reports to: Nik Bear Brown · Issue #3</span></p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Asset ledger</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">Last week: proposal</span>
+    <h1>Built<span class="a">.</span><br>Tested<span class="a">.</span></h1>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide">
+  <div class="bar"><span>Where it started</span><span class="n"></span></div>
+  <div class="body">
+    <h2>asset-gen <span class="a">has</span><br>every detail.</h2>
+    <p class="lead">Model. Prompt. References. Cost.</p>
+    <h2>Now it's<br><span class="a">saved.</span></h2>
+    <p class="foot">The GDD needs source · model · provider · license per asset · now read from a record</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="slide inv">
+  <div class="bar"><span>Spend</span><span class="n"></span></div>
+  <div class="body">
+    <div class="grid2">
+      <div class="box"><div class="k">Per call</div><div class="t">2¢ – 60¢<br><span class="mono" style="font-size:0.6em">Grok · Gemini · Tripo3D</span></div></div>
+      <div class="box"><div class="k">Total spend</div><div class="t a">Now totalled.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="bar"><span>Built · The ledger</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Every asset<span class="a">→</span><br>one receipt<span class="a">.</span></h2>
+    <p class="lead mono" style="font-weight:700">design/asset-ledger.jsonl</p>
+    <p class="mono" style="font-size:clamp(11px,1.9vmin,22px);background:var(--ink);color:var(--paper);padding:2vmin;line-height:1.5">{"time": "2026-12-11T23:15:41+00:00", "command": "image", "ok": true,<br>&nbsp;"path": "assets/img/robot.png", "cost_cents": 7, "provider": "Google",<br>&nbsp;"model": "gemini-3.1-flash-image-preview",<br>&nbsp;"prompt": "small robot hero, 3/4 view, solid white background",<br>&nbsp;"refs": [], "params": {"size": "1K", "aspect_ratio": "1:1"}}</p>
+    <p class="foot">evidence/e2e-gdd/asset-ledger.jsonl line 2 · append-only · committed with the game</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="bar"><span>Built · How it flows</span><span class="n"></span></div>
+  <div class="body">
+    <div class="flow">
+      <div class="step">You approve a paid generation <span style="font-weight:400">(unchanged)</span></div>
+      <div class="arrow">↓</div>
+      <div class="step">asset_gen.py image | video | glb | rig | retarget</div>
+      <div class="arrow">↓</div>
+      <div class="step fill">ledger · time · path · provider · model · prompt · refs · cost</div>
+      <div class="arrow">↓</div>
+      <div class="step">asset_gen.py ledger <span style="font-weight:400">(free)</span></div>
+      <div class="arrow">↓</div>
+      <div class="step hot">SOURCES TABLE + TOTAL SPEND</div>
+      <div class="arrow">↓</div>
+      <div class="step">/gdd w4 · /gdd g1 · /gdd reverse</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide">
+  <div class="bar"><span>Built · The output</span><span class="n"></span></div>
+  <div class="body">
+    <h2>One command<span class="a">.</span></h2>
+    <div class="rows">
+      <div class="row"><span class="mono">assets/img/crate.png · grok-imagine-image · xAI</span><span class="v">2¢</span></div>
+      <div class="row"><span class="mono">assets/img/robot.png · gemini-3.1-flash-image · Google</span><span class="v">7¢</span></div>
+      <div class="row"><span class="mono">assets/glb/robot.glb · tripo3d v3.1 · Tripo3D</span><span class="v">30¢</span></div>
+      <div class="row"><span class="mono">assets/img/bg.png · gemini-3.1-flash-image · Google</span><span class="v">10¢</span></div>
+      <div class="row"><span>Total spend · 5 paid calls · incl. a deleted draft</span><span class="v ok">51¢</span></div>
+    </div>
+    <p class="foot">evidence/e2e-gdd/ledger_command_output.md</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="slide inv">
+  <div class="bar"><span>Built · Human in the loop</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">License</span>
+    <h2><span class="a">UNKNOWN</span><br>until a person<br>confirms it<span class="a">.</span></h2>
+    <p class="lead">Walker's licensing rule stays exactly as it is.</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="bar"><span>Built · Scope</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Small<span class="a">.</span></h2>
+    <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
+      <div><div class="huge-num">1</div><p class="lead">new file<br><span class="mono" style="font-weight:400">ledger.py · 106 lines</span></p></div>
+      <div><div class="huge-num">6</div><p class="lead">files edited<br><span class="mono" style="font-weight:400">+80 −9</span></p></div>
+      <div><div class="huge-num a">0</div><p class="lead">new dependencies</p></div>
+    </div>
+    <p class="foot">asset_gen.py · asset-gen/SKILL.md · gdd/SKILL.md · gdd w4 · g1 · reverse · existing output unchanged</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Asset ledger</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">Part 2</span>
+    <h1>The<br>proof<span class="a">.</span></h1>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="bar"><span>Tested · Results</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Tested<span class="a">.</span></h2>
+    <div class="rows">
+      <div class="row"><span>Edge cases</span><span class="v ok">19 / 19</span></div>
+      <div class="row"><span>Parallel writes · ~3 KB each</span><span class="v ok">60 / 60 valid</span></div>
+      <div class="row"><span>publish.sh · Godot Bevy Babylon × Claude Codex</span><span class="v ok">6 / 6</span></div>
+      <div class="row"><span>Mac install + background removal</span><span class="v ok">exit 0</span></div>
+      <div class="row"><span>End-to-end /gdd w4</span><span class="v ok">passed</span></div>
+    </div>
+    <p class="foot">Apple Silicon · Python 3.14.4 · combined branch: Mac fix + ledger · evidence/tests/</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="bar"><span>Tested · End to end</span><span class="n"></span></div>
+  <div class="body">
+    <h2>A fresh agent<br>found it <span class="a">by itself.</span></h2>
+    <div class="flow">
+      <div class="step">Published test game · ledger filled · design/ holds only the ledger</div>
+      <div class="arrow">↓</div>
+      <div class="step fill">/gdd w4 silent · agent not told about the ledger</div>
+      <div class="arrow">↓</div>
+      <div class="step hot">4 rows + 51¢ copied unchanged · 3 licenses → decisions</div>
+    </div>
+    <p class="foot">Templates created too: the gdd/SKILL.md fix works · evidence/e2e-gdd/</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide inv">
+  <div class="bar"><span>Tested · Improvement</span><span class="n"></span></div>
+  <div class="body">
+    <h2>Rig timeout<span class="a">.</span></h2>
+    <div class="grid2">
+      <div class="box"><div class="k">When</div><div class="t">A Tripo3D rig job<br>times out</div></div>
+      <div class="box" style="border-color:var(--accent)"><div class="k">Now · 1 line</div><div class="t">55¢ charged cost<br>+ model recorded</div></div>
+    </div>
+    <p class="foot">Same behaviour as glb · evidence/tests/rig_timeout_before_after.txt</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="bar"><span>Next step</span><span class="n"></span></div>
+  <div class="body">
+    <span class="tag">Live check</span>
+    <h2>A 2¢ <span class="a">live</span><br>call<span class="a">.</span></h2>
+    <p class="lead">Tests ran offline with simulated provider responses · 0 paid credits used.<br>Each record is built from the command's own details, so the same code runs live.</p>
+    <p class="foot">Steps: RECORD.md §6</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="bar"><span>Decisions</span><span class="n"></span></div>
+  <div class="body">
+    <div class="rows">
+      <div class="row"><span>Spend cap</span><span class="v">record only</span></div>
+      <div class="row"><span>Charged calls that end in an error</span><span class="v">recorded</span></div>
+      <div class="row"><span>Deleted files</span><span class="v">out of table · in total</span></div>
+      <div class="row"><span>/gdd w5 (audio)</span><span class="v">unchanged · no audio gen</span></div>
+      <div class="row"><span>Why not the README manifest?</span><span class="v">tool, not memory</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Asset ledger</span><span class="n"></span></div>
+  <div class="body">
+    <h1>Record<span class="a">→</span><br>Test<span class="a">→</span><br>PR<span class="a">.</span></h1>
+    <p class="foot" style="opacity:1">github.com/nikbearbrown/walker · issue #3 · evidence: fellows/yeshwanth-b/2026-12-11-walker-asset-ledger</p>
+  </div>
+</section>
+
+<div id="progress"></div>
+<div id="hint">← → to navigate</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const n = s.querySelector('.bar .n');
+    if (n) n.textContent = pad(i + 1) + ' / ' + pad(total);
+  });
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(total - 1);
+  });
+  document.addEventListener('click', e => show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)));
+  window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

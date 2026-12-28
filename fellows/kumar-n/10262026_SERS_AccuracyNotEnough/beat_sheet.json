@@ -1,0 +1,435 @@
+{
+  "metadata": {
+    "title": "Why Accuracy Isn't Enough",
+    "slug": "accuracy-not-enough",
+    "topic": "ML · EVALUATION METRICS",
+    "register": "Explainer",
+    "brand": "claude",
+    "engine": "kokoro",
+    "voice_kokoro": "am_liam",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect": "16:9",
+    "greeting": "Shalom, Liam",
+    "greeting_note": "hello lexicon: Hebrew.",
+    "build": {
+      "at": "2026-12-10T23:02:12",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Shalom. I'm Liam, in for Kumar Karthik. Your contaminant detector is ninety-five percent accurate. Sounds great. But what if only five percent of your samples were contaminated to begin with? Is ninety-five percent good, or does it mean nothing at all?",
+      "new_visual_element": "Composer: is 95% good?",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Shalom, Liam",
+            "topic": "ML · EVALUATION METRICS",
+            "segment": "Beyond Accuracy",
+            "command": "/explain is 95% accuracy good if only 5% of samples are positive?",
+            "runningText": "counting the misses…",
+            "folderLabel": "@KumarKarthik",
+            "output": [
+              "1. 95% can mean catching zero",
+              "2. Report sensitivity and specificity",
+              "3. Sweep the threshold: ROC"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-11T03:55:42.320086+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 13.33,
+      "render_duration_s": 13.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "narration_text": "Accuracy alone isn't enough. When positives are rare, a high score can hide the very cases you care about.",
+      "new_visual_element": "always → not",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "A 95%\naccuracy is\nalways\nenough.",
+            "triggerWords": "always",
+            "replacementWords": "not",
+            "face": "mono",
+            "fontSize": 245,
+            "lineSpacing": 0.9,
+            "seed": "accuracy-bluf",
+            "lead_silence_s": 0.4,
+            "mistakeRate": 3,
+            "hesitateWithin": 1,
+            "hesitateBetween": 5,
+            "charMs": 30
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-11T03:56:24.467780+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 6.0,
+      "render_duration_s": 6.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "THE TRAP",
+      "narration_text": "Here's why. A hundred samples, five of them contaminated. Now take a detector that does nothing: it calls every sample clean. It's right ninety-five times out of a hundred. Ninety-five percent accuracy. And it caught zero of the five contaminated samples, the only ones you actually cared about.",
+      "new_visual_element": "95% and 0 of 5",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "100 dots"
+          },
+          {
+            "at": 2.0,
+            "event": "5 contaminated"
+          },
+          {
+            "at": 4.4,
+            "event": "always-clean model"
+          },
+          {
+            "at": 6.4,
+            "event": "accuracy 95%"
+          },
+          {
+            "at": 8.6,
+            "event": "misses boxed; 0 of 5"
+          },
+          {
+            "at": 12.3,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B02_TheTrap",
+        "production_viz": {
+          "label": "The do-nothing detector",
+          "mechanic": "Dot grid; 5 contaminated; all called clean; misses boxed",
+          "note": "Exact arithmetic: 95/100 correct, 0/5 positives detected."
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 15.98,
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "THE MATRIX",
+      "narration_text": "So split the results by what really happened. Here's a working detector on synthetic data: a thousand samples, fifty contaminated. It caught forty-one of the fifty. That's sensitivity, eighty-two percent. It cleared seven hundred ninety-six of nine hundred fifty clean samples. That's specificity, eighty-four percent. Its accuracy is lower than doing nothing, yet it's far more useful.",
+      "new_visual_element": "Confusion matrix",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "2x2 cells"
+          },
+          {
+            "at": 3.8,
+            "event": "counts fill in"
+          },
+          {
+            "at": 5.6,
+            "event": "sensitivity"
+          },
+          {
+            "at": 7.6,
+            "event": "specificity"
+          },
+          {
+            "at": 9.6,
+            "event": "accuracy vs do-nothing"
+          },
+          {
+            "at": 12.2,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B03_TheMatrix",
+        "production_viz": {
+          "label": "Confusion matrix",
+          "mechanic": "Four cells fill with real counts; sensitivity/specificity computed beside",
+          "note": "Synthetic scores (seed 11), threshold 1.0: TP 41, FN 9, FP 154, TN 796. Sens 82%, spec 84%, accuracy 84%."
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 18.82,
+      "render_duration_s": 18.833333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "THE THRESHOLD",
+      "narration_text": "Those numbers depend on a threshold. The detector gives each sample a score, and anything above the line gets flagged. Raise the threshold, and accuracy climbs to ninety-six percent, but sensitivity falls to thirty. Lower it, and you catch more contamination, at the cost of more false alarms. The threshold is a choice, not a fact.",
+      "new_visual_element": "Moving threshold",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "two score distributions"
+          },
+          {
+            "at": 3.7,
+            "event": "threshold 1.0 + readout"
+          },
+          {
+            "at": 6.3,
+            "event": "threshold 2.5"
+          },
+          {
+            "at": 10.3,
+            "event": "threshold 0.5"
+          },
+          {
+            "at": 14.3,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B04_TheThreshold",
+        "production_viz": {
+          "label": "The threshold is a choice",
+          "mechanic": "Dashed threshold slides across two score curves; counts update",
+          "note": "Threshold 2.5: 15/50 caught (30%), 5 false alarms, accuracy 96%. Threshold 0.5: 45/50 caught (90%), 297 false alarms, accuracy 70%."
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 17.2,
+      "render_duration_s": 17.208333333333332,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "ROC",
+      "narration_text": "The ROC curve shows every choice at once. Sweep the threshold, and plot the share of contaminated samples caught against the share of clean samples falsely flagged. The do-nothing detector sits at the corner, catching nothing. Here, the area under the curve is zero point nine one. One more check: at eighty-two percent sensitivity, only about one alarm in five is real. That's precision.",
+      "new_visual_element": "ROC + AUC",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "lane": "manim",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title + footer"
+          },
+          {
+            "at": 0.8,
+            "event": "ROC axes + chance diagonal"
+          },
+          {
+            "at": 2.1,
+            "event": "ROC curve traced"
+          },
+          {
+            "at": 4.9,
+            "event": "do-nothing at corner"
+          },
+          {
+            "at": 7.3,
+            "event": "threshold 1.0 point; AUC 0.91"
+          },
+          {
+            "at": 11.0,
+            "event": "precision 21%"
+          },
+          {
+            "at": 14.2,
+            "event": "kicker"
+          }
+        ]
+      },
+      "graphic": {
+        "engine": "manim",
+        "manim": "B05_ROC",
+        "production_viz": {
+          "label": "Every threshold at once",
+          "mechanic": "ROC curve grows; corner point; AUC and precision readouts",
+          "note": "ROC from all thresholds on the synthetic scores; AUC 0.907 (trapezoid). Precision at threshold 1.0 = 41/195 = 21%."
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 19.48,
+      "render_duration_s": 19.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "VERDICT",
+      "narration_text": "Here's the verdict. Always check how rare your positive class is. Report sensitivity and specificity, show the confusion matrix, and say which threshold you used. And when positives are rare, report precision too.",
+      "new_visual_element": "Verdict card",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Beyond Accuracy",
+            "artifactHeading": "Count the misses",
+            "artifactLines": [
+              "Check the class balance before trusting accuracy.",
+              "Predicting the majority class can score high and catch nothing.",
+              "Report sensitivity and specificity, with the confusion matrix.",
+              "The threshold trades one against the other: report it.",
+              "The ROC curve and its AUC summarise every threshold.",
+              "With rare positives, report precision too."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-11T03:57:35.036783+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 11.8,
+      "render_duration_s": 11.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "HANDOFF",
+      "narration_text": "Your turn. Ask for the confusion matrix behind your accuracy, and see how many positives your model actually caught.",
+      "new_visual_element": "Your turn",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "ML · EVALUATION METRICS",
+            "segment": "Check Your Matrix",
+            "command": "/show the confusion matrix for my classifier, not just accuracy",
+            "runningText": "tallying the four cells…",
+            "folderLabel": "@KumarKarthik"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-11T03:58:29.237099+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 6.34,
+      "render_duration_s": 6.375,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-10T23:02:12"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "Why accuracy isn't enough. I'm Liam, in for Kumar Karthik.",
+      "new_visual_element": "Title outro",
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why Accuracy Isn't Enough",
+            "slug": "accuracy-not-enough"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-11T03:58:44.240105+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 3.82,
+      "render_duration_s": 3.8333333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-10T23:02:12"
+      }
+    }
+  ]
+}

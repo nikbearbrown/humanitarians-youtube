@@ -1,5 +1,7 @@
 # Rohan V.
 
+**Agreement end date (per Fellows roster):** January 31, 2027
+
 **Role:** Project Manager  
 **Project:** Lyrical Literacy  
 **GitHub:** [@rohanvijaykumar](https://github.com/rohanvijaykumar)  
@@ -20,7 +22,7 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 - [Renewal request](./RENEWAL.md) (sent 2026-09-28, approved) · [renewal index](./renewal-requests/README.md)
 - [Weekly hours](./weekly-hours/README.md): one file per week · [summary table](./HOURS.md)
 - [Research and project plan](./research-plan.md), with status
-- Latest week: [2026-12-04](#week-of-2026-12-04) · late: [2026-11-27](#week-of-2026-11-27-late)
+- Latest week: [2026-12-25](#week-of-2026-12-25)
 
 ## How this folder is built
 
@@ -31,6 +33,43 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Renders (narration, beat clips and the 4K masters) go to Google Drive, one dated folder per week, and each work folder's README links its own. Anything used to *build* a video (captures, pantry stills, sfx, evidence data) is committed beside it, per the [fellows README](../README.md).
 
 Every master is 4K: `./art final <reel>` (3840×2160) and `./art final <reel>/vertical --height 3840` (2160×3840).
+
+## Week of 2026-12-25
+
+Two explainers about AI agents, built Wed 23 Dec. Both 16:9 (3840×2160) and native 9:16 (2160×3840), in HyperFrames with three.js
+scenes, each built on a test run for it with a small open model on my own computer.
+Masters in Drive, [`2026-12-25/`](https://drive.google.com/drive/folders/1pgdfqKC4GDC63iwHS8tIN-djRS9CIQ5D) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-21-weekly-hours.md).
+Weekly presentation: [2026-12-25-weekly-presentation/](./2026-12-25-weekly-presentation/).
+
+- [How Prompt Injection Works](./2026-12-23-how-prompt-injection-works/): one line planted in an email got a small model to write to a stranger in 86 of 200 tries; marking the email, a phrase filter and a check outside the AI, compared on the same emails (`PromptInjection_RohanV.mp4`)
+- [How AI Agents Are Scored](./2026-12-23-how-ai-agents-are-scored/): the same 400 runs scored by the agent's steps, by what it says and by the result it left, and why one good run or a short test can mislead (`AgentScoring_RohanV.mp4`)
+
+## Week of 2026-12-18 (late)
+
+Late submission: these two were built on Wed 23 Dec, after the week ended. The folders carry their real build date
+(2026-12-23), not the week's. Two explainers, no progress video this week. Both 16:9 (3840×2160) and native 9:16
+(2160×3840), in HyperFrames with three.js scenes, each built on a program written and run for it.
+Masters in Drive, [`2026-12-18/`](https://drive.google.com/drive/folders/1z8Xc_Hv-Oh6oIuLd0WeZNgaLNsXFTJmQ) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-14-weekly-hours.md).
+Weekly presentation: [2026-12-23-weekly-presentation/](./2026-12-23-weekly-presentation/).
+
+- [How Touchscreens Work](./2026-12-23-how-touchscreens-work/): a hidden grid of wires, how a finger lowers the signal at a crossing, how a weighted average beats the grid, why two fingers need every crossing, and why gloves fail, on a screen simulated from a 3D field solve (`Touchscreens_RohanV.mp4`)
+- [How ZIP Files Work](./2026-12-23-how-zip-files-work/): "go back and copy" notes, short codes for common letters, what shrinks and what can't, measured with a ZIP maker written from the specification and checked by three other programs (`ZIPFiles_RohanV.mp4`)
+
+## Week of 2026-12-11
+
+The week our team finished the We Will Be music video for Homes of Hope: I made the song in Suno and did the lyrics
+with [motion-lyrics](https://github.com/rohanvijaykumar/motion-lyrics); three of us made the visuals in Midjourney and
+our video editor cut the film. The Kannada and Tamil versions are done and with native speakers for pronunciation and
+translation (stated by me; no files in a repository). Two videos, both 16:9 (3840×2160) and native 9:16 (2160×3840),
+built in HyperFrames with three.js scenes on Fri 11 Dec.
+Masters in Drive, [`2026-12-11/`](https://drive.google.com/drive/folders/1zFAZQY8o07wvXnepRuwTYYJeKlYOObMR) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-07-weekly-hours.md).
+Weekly presentation: [2026-12-11-weekly-presentation/](./2026-12-11-weekly-presentation/).
+
+- [Finishing the We Will Be Music Video](./2026-12-11-finishing-the-we-will-be-music-video/): my weekly progress: who made what, and what motion-lyrics did on the finished film (99 lines, 343 words, the lines it flagged and I checked, two cuts), with every number from the final project's own files and lyric text only (`WeWillBe_RohanV.mp4`)
+- [How Green Screens Work](./2026-12-11-how-green-screens-work/): alpha, a yes-or-no key against a colour-difference key, green spill, why green, and why the screen must be lit evenly, measured on a made-up studio shot where the right answer for every pixel is known (`GreenScreens_RohanV.mp4`)
 
 ## Week of 2026-12-04
 

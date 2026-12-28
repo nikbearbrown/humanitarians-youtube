@@ -1,0 +1,30 @@
+"""
+B7 workflow: the answer path as explicit steps in a LangGraph graph, with state that survives
+restarts and an optional human review before a "violates" verdict is released.
+
+    start ─▶ retrieve ─▶ route ─▶ analyze ◀──┐
+      │         │                    │       │ one retry with the failed quotes
+      ▼         ▼                    ▼       │
+    finish ◀────┴──── (refused)    verify ───┘
+      ▲                              │
+      └── review ◀── output guard ◀── score risk
+
+  start       input guards and the spending cap (sage/guards.py, sage/budget.py)
+  retrieve    one search; stops here if the documents have nothing relevant
+  route       fast or full (sage/router.py): one search and one answer, or the tool-using agent
+  analyze     a structured answer (grounding.ComplianceAnswer), by the direct call or the agent
+  verify      every quote checked against the cited clause; one retry with the reasons
+  score risk  verdict and risk checked against each other and the answer text (sage/risk.py)
+  output guard  instruction leaks withheld, images removed
+  review      reviewer mode only: a "violates" verdict, or one the risk check flagged, waits for
+              a person (LangGraph interrupt); approve, override the verdict, or reject
+  finish      citations, scores, audit entry; the same result dict as SAGEPipeline.query
+
+Off by default (SAGE_WORKFLOW=graph turns it on; SAGE_REVIEW_MODE=1 adds the review step). It
+was not measured against the B6 gpt-4o baseline (B7 had no API budget), so the agent path stays
+the default. Conversation history and paused reviews are kept by a LangGraph checkpointer:
+Postgres when SAGE_DATABASE_URL is a Postgres URL, else a local SQLite file (SAGE_STATE_DB).
+
+Every state value is plain data (dicts, lists, strings, LangChain messages), so a checkpoint
+can be read back by a new process.
+"""

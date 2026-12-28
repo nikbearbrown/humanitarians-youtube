@@ -17,3 +17,5 @@
 | **Total** | **24** | **10 Docker and Kubernetes + 9 API Gateways + 3 review pipeline + 2 meetings** |
 
 Per-video totals are actual; the split within each video is estimated.
+
+Weekly report: [REPORT.md](../weekly-reports/2026-10-05-weekly-report-backfill/REPORT.md)
