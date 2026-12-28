@@ -20,9 +20,3 @@ Wrote three smoke tests (all passing) and a demo runbook so someone else can run
 - Run the external validation on a separate dataset the model has never seen.
 - Prepare a status update for Komal.
 
-## Placeholder for evidence
-
-- FastAPI backend code: [ADD LINK]
-- Streamlit dashboard (screenshot / demo): [ADD LINK]
-- Smoke tests + demo runbook: [ADD LINK]
-- Instagram series video: [ADD LINK]
