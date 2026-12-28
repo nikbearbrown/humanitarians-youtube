@@ -20,8 +20,3 @@ These are in-sample numbers, since the folds all come from the same pool of data
 - Build the backend service and the reviewer dashboard around the model.
 - Find an independent dataset for an external validation test.
 
-## Placeholder for evidence
-
-- Feature engineering notebook: [ADD LINK]
-- Model comparison and cross-validation results: [ADD LINK]
-- Instagram series video: [ADD LINK]
