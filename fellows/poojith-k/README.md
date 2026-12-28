@@ -8,6 +8,7 @@
 
 ## Work by date
 
+- [December 21–27 · Weekly report and December 24 slides](2026-12-24-weekly-presentation/README.md) — [Lost in the middle and the Relief Dispatch update](2026-12-24-weekly-presentation/README.md#public-evidence).
 - [October 26–November 1 · Weekly report](2026-11-01-weekly-report/README.md) — Project selection and the first team presentation.
 - [November 2–8 · Weekly report](2026-11-08-weekly-report/README.md) — Simulator, scoring verifier and first video releases.
 - [November 9–15 · Weekly report](2026-11-15-weekly-report/README.md) — Replay checks, the follow-up runner and the live dispatch demo.
