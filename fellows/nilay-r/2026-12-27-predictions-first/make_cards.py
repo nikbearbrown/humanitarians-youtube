@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""make_cards.py — draw one card per beat, natively at 4K, in both aspect ratios.
+
+Reads beat_sheet.json (on_screen_text = each card's headline). Every card is a
+STILL slot for brutalist.art's compile.py (shot.motion = "hold").
+
+    python3 make_cards.py              # 16:9, 3840x2160 -> media/<BID>.png
+    python3 make_cards.py --portrait   # 9:16, 2160x3840 -> pantry/<BID>-916.png
+
+Layout numbers are in 1920x1080 (landscape) or 1080x1920 (portrait) units, drawn S = 2 times larger.
+Cards: B01 many analyses, B02 order of work, B03 four predictions (lenient-auroc-results.md),
+B04 with and without a record, B05 three steps.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+FONTS = Path.home() / "Projects/brutalist.art/runtime/fonts"
+SERIF = FONTS / "EB_Garamond/static/EBGaramond-Medium.ttf"
+SERIF_REG = FONTS / "EB_Garamond/static/EBGaramond-Regular.ttf"
+SERIF_ITALIC = FONTS / "EB_Garamond/static/EBGaramond-Italic.ttf"
+
+S = 2
+INK, CREAM, WHITE = (47, 42, 38), (243, 235, 221), (255, 255, 255)
+BLUE, ORANGE = (0x25, 0x7d, 0xe0), (0xf4, 0x72, 0x30)       # same pair as last week's chart
+GREY = (205, 196, 182)                                        # neutral "text line" bars
+TINT = {"blue": (204, 224, 248), "orange": (252, 215, 196), "grey": (222, 214, 200), None: None}
+
+
+def font(path, size):
+    return ImageFont.truetype(str(path), size * S)
+
+
+class Card:
+    """A cream canvas plus drawing helpers that take layout units."""
+
+    def __init__(self, portrait):
+        self.P = portrait
+        self.W, self.H = (1080, 1920) if portrait else (1920, 1080)
+        self.img = Image.new("RGB", (self.W * S, self.H * S), CREAM)
+        self.d = ImageDraw.Draw(self.img)
+        self.tw = 900 if portrait else 1500          # default max text width
+
+    def _p(self, xy):
+        return tuple(v * S for v in xy)
+
+    def text(self, xy, s, f, fill=INK, anchor="mm"):
+        self.d.text(self._p(xy), s, font=f, fill=fill, anchor=anchor)
+
+    def tl(self, s, f):
+        return self.d.textlength(s, font=f) / S
+
+    def wrap(self, s, f, w):
+        """Greedy word wrap: add words until the line would be wider than w."""
+        lines, cur = [], ""
+        for word in s.split():
+            trial = (cur + " " + word).strip()
+            if self.tl(trial, f) <= w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = word
+        return lines + ([cur] if cur else [])
+
+    def bwrap(self, s, f, w):
+        """Balanced wrap: same line count as wrap(), lines as even as possible."""
+        n = len(self.wrap(s, f, w))
+        while w > 200 and len(self.wrap(s, f, w - 10)) == n:
+            w -= 10
+        return self.wrap(s, f, w)
+
+    def block(self, lines, f, y, cx=None, gap=1.25, fill=INK):
+        """Centered lines whose vertical middle sits at y."""
+        cx = self.W / 2 if cx is None else cx
+        lh = f.size / S * gap
+        top = y - lh * len(lines) / 2 + lh / 2
+        for i, ln in enumerate(lines):
+            self.text((cx, top + i * lh), ln, f, fill=fill)
+
+    def head(self, s, y, size=None):
+        f = font(SERIF, size or (68 if self.P else 72))
+        self.block(self.bwrap(s, f, self.tw), f, y)
+
+    def rect(self, x0, y0, x1, y1, fill=None, outline=None, width=4, radius=14):
+        self.d.rounded_rectangle(self._p((x0, y0, x1, y1)), radius=radius * S, fill=fill,
+                                 outline=outline, width=round(width * S))
+
+    def box(self, cx, cy, w, h, lines=(), f=None, fill=None, gap=1.2):
+        self.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, fill=fill, outline=INK)
+        if lines:
+            self.block(list(lines), f, cy, cx=cx, gap=gap)
+
+    def arrow(self, x0, y0, x1, y1):
+        """Straight line plus a filled triangular head pointing at (x1, y1)."""
+        self.d.line(self._p((x0, y0, x1, y1)), fill=INK, width=4 * S)
+        ang = math.atan2(y1 - y0, x1 - x0)
+        L, s = 22, 0.45
+        p1 = (x1 - L * math.cos(ang - s), y1 - L * math.sin(ang - s))
+        p2 = (x1 - L * math.cos(ang + s), y1 - L * math.sin(ang + s))
+        self.d.polygon([self._p(p) for p in ((x1, y1), p1, p2)], fill=INK)
+
+    def rich(self, x, y, segments, f, w, lh=None):
+        """Left-aligned wrapped text where some phrases sit on a coloured tint.
+        segments = [(text, tint_name_or_None), ...]. Returns the y after the last line."""
+        lh = lh or f.size / S * 1.38
+        words = [(wd, tint) for txt, tint in segments for wd in txt.split()]
+        lines, cur = [], []
+        for wd, tint in words:
+            trial = " ".join(t for t, _ in cur + [(wd, tint)])
+            if cur and self.tl(trial, f) > w:
+                lines.append(cur)
+                cur = []
+            cur.append((wd, tint))
+        lines.append(cur)
+        space = self.tl(" ", f)
+        for ln in lines:
+            cx = x
+            for i, (wd, tint) in enumerate(ln):
+                ww = self.tl(wd, f)
+                if TINT[tint]:
+                    nxt = ln[i + 1][1] if i + 1 < len(ln) else None
+                    ext = space if nxt == tint else 0     # join tints across spaces
+                    self.rect(cx - 4, y - lh * 0.40, cx + ww + ext + 4, y + lh * 0.40,
+                              fill=TINT[tint], radius=6)
+                self.text((cx, y), wd, f, anchor="lm")
+                cx += ww + space
+            y += lh
+        return y
+
+
+def text_bars(c, x0, y0, w, n, hl=None):
+    """n grey 'lines of text' inside a box; line hl is orange (the hallucination)."""
+    widths = (1.0, 0.86, 0.94, 0.62, 0.9)
+    for i in range(n):
+        y = y0 + i * 44
+        c.rect(x0, y, x0 + w * widths[i % 5], y + 18, fill=ORANGE if i == hl else GREY, radius=6)
+
+
+# ── cards ──
+
+def title_card(c, beat):
+    title, sub = beat["on_screen_text"].split("\n")
+    if c.P:
+        tf = font(SERIF, 84)
+        c.block(c.bwrap(title, tf, c.tw), tf, 760)
+        c.block(sub.split(" · "), font(SERIF_REG, 52), 1120, gap=1.4)
+        c.block(CREDIT, font(SERIF_REG, 44), 1700, gap=1.4)
+    else:
+        tf = font(SERIF, 96)
+        c.block(c.bwrap(title, tf, c.tw), tf, 430)
+        c.block([sub], font(SERIF_REG, 52), 640)
+        c.block([" · ".join(CREDIT)], font(SERIF_REG, 40), 940)
+
+
+def mark(c, x, y, state):
+    """A 56-unit box: 'yes' = blue tick, 'no' = orange cross, 'todo' = empty."""
+    c.rect(x, y, x + 56, y + 56, outline=INK, width=4, radius=8)
+    if state == "yes":
+        c.d.line([c._p(p) for p in ((x + 12, y + 30), (x + 24, y + 44), (x + 46, y + 14))], fill=BLUE, width=7 * S)
+    elif state == "no":
+        for a, b in (((x + 14, y + 14), (x + 42, y + 42)), ((x + 42, y + 14), (x + 14, y + 42))):
+            c.d.line([c._p(a), c._p(b)], fill=ORANGE, width=7 * S)
+
+
+def accent(c, cx, cy, w, h, lines, f, tint, gap=1.2):
+    """A box whose colour is a thick border, not a fill (keeps text contrast high)."""
+    col = {"orange": ORANGE, "blue": BLUE}.get(tint, INK)
+    c.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, outline=col, width=4 if col == INK else 10)
+    c.block(list(lines), f, cy, cx=cx, gap=gap)
+
+
+def foot(c, s, y):
+    f = font(SERIF_ITALIC, 42)
+    c.block(c.bwrap(s, f, 900 if c.P else 1550), f, y, gap=1.35)
+
+
+CREDIT = ["Narrated with an AI voice (Kokoro)"]
+
+
+def problem_card(c, beat):
+    """B01: one dataset, many ways to measure it, one looks interesting."""
+    bf, sf = font(SERIF, 50), font(SERIF_REG, 46)
+    if c.P:
+        c.head(beat["on_screen_text"], 250)
+        c.box(540, 520, 460, 140, ["One dataset"], bf)
+        c.arrow(540, 595, 540, 690)
+        ys, x, w = [770 + i * 170 for i in range(5)], 540, 760
+    else:
+        c.head(beat["on_screen_text"], 140)
+        c.box(380, 580, 420, 160, ["One dataset"], bf)
+        ys, x, w = [310 + i * 135 for i in range(5)], 1300, 760
+        for y in ys:
+            c.arrow(595, 580, x - w / 2 - 12, y)
+    for i, y in enumerate(ys):
+        hit = i == 3
+        c.box(x, y, w, 120 if c.P else 100, [f"Way {i + 1}: " + ("looks interesting!" if hit else "nothing")], bf if hit else sf,
+              fill=TINT["orange"] if hit else None)
+
+
+def steps(c, items, tints):
+    bf = font(SERIF, 52)
+    for i, (t, tint) in enumerate(zip(items, tints)):
+        if c.P:
+            y = 560 + i * 350
+            accent(c, 540, y, 720, 210, t, bf, tint)
+            if i:
+                c.arrow(540, y - 240, 540, y - 118)
+        else:
+            x = 370 + i * 590
+            accent(c, x, 500, 440, 230, t, bf, tint)
+            if i:
+                c.arrow(x - 362, 500, x - 232, 500)
+
+
+def fix_card(c, beat):
+    """B02: order of work."""
+    c.head(beat["on_screen_text"], 260 if c.P else 170)
+    steps(c, (["Write prediction", "and plan"], ["Commit it"], ["Run the analysis"]), (None, "blue", None))
+    foot(c, "Further reading: Nosek et al. (2018), The preregistration revolution, PNAS", 1590 if c.P else 850)
+
+
+PRED = (("yes", "Checker ranking stays the same"), ("no", "Every score moves less than 0.02"),
+        ("yes", "Leaving them out never lowers a score"), ("no", "LettuceDetect is closest to a coin flip"))
+
+
+def example_card(c, beat):
+    """B03: the four predictions and what happened."""
+    lf = font(SERIF_REG, 52)
+    x, y0, dy = (110, 480, 230) if c.P else (400, 300, 140)
+    c.head(beat["on_screen_text"], 250 if c.P else 150)
+    for i, (st, t) in enumerate(PRED):
+        y = y0 + i * dy
+        mark(c, x, y, st)
+        for k, ln in enumerate(ls := c.wrap(t, lf, 760 if c.P else 1300)):
+            c.text((x + 95, y + 28 + (k - (len(ls) - 1) / 2) * 66), ln, lf, anchor="lm")
+    foot(c, "Four checkers on RAGTruth train. AI-run analysis, not yet verified by me.", 1570 if c.P else 920)
+
+
+def info_card(c, beat):
+    """B04: the same miss, without and with a record."""
+    bf, lf = font(SERIF, 54), font(SERIF_REG, 50)
+    c.head(beat["on_screen_text"], 260 if c.P else 160)
+    cols = (("No record", ["The misses", "get forgotten"], "grey"), ("Written down first", ["The misses are", "part of the result"], "blue"))
+    for i, (h, t, tint) in enumerate(cols):
+        cx, cy = (540, 720 + i * 560) if c.P else (520 + i * 880, 600)
+        c.text((cx, cy - 205), h, bf)
+        accent(c, cx, cy, 740, 270, t, lf, tint, gap=1.35)
+
+
+def close_card(c, beat):
+    """B05: three words."""
+    c.head(beat["on_screen_text"], 260 if c.P else 170)
+    steps(c, (["1. Predict"], ["2. Commit"], ["3. Look"]), (None, "blue", None))
+
+
+CARDS = {"B00": title_card, "B01": problem_card, "B02": fix_card, "B03": example_card,
+         "B04": info_card, "B05": close_card}
+
+
+def main():
+    portrait = "--portrait" in sys.argv
+    sheet = json.loads((HERE / "beat_sheet.json").read_text())
+    out = HERE / ("pantry" if portrait else "media")
+    out.mkdir(exist_ok=True)
+    for beat in sheet["beats"]:
+        bid = beat["beat_id"]
+        c = Card(portrait)
+        CARDS[bid](c, beat)
+        name = f"{bid}-916.png" if portrait else f"{bid}.png"
+        c.img.save(out / name)
+        print("wrote", out / name)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:00,923
+I'm Nilay R.
+
+2
+00:00:00,923 --> 00:00:04,923
+I finished my M.S. in Information Systems
+at Northeastern in May.
+
+3
+00:00:04,923 --> 00:00:08,799
+This is the research I want to do as a
+Humanitarians AI fellow:
+
+4
+00:00:08,799 --> 00:00:12,307
+figuring out when LLM hallucination checks
+actually work,
+
+5
+00:00:12,307 --> 00:00:14,583
+and when they only look like they do.
+
+6
+00:00:14,583 --> 00:00:18,466
+Teams ship hallucination detectors and
+report a single accuracy number.
+
+7
+00:00:18,466 --> 00:00:22,622
+But a detector can do well on one kind of
+error and fail quietly on another.
+
+8
+00:00:22,622 --> 00:00:26,833
+If you don't know which errors it catches,
+that number tells you very little.
+
+9
+00:00:26,833 --> 00:00:31,786
+In my Aegis project, an LLM gateway, I
+tested a paraphrase-consistency check.
+
+10
+00:00:31,786 --> 00:00:34,680
+Ask the model the same question several
+ways,
+
+11
+00:00:34,680 --> 00:00:37,703
+and flag the answer when the versions
+disagree.
+
+12
+00:00:37,703 --> 00:00:40,083
+It's close in spirit to SelfCheckGPT.
+
+13
+00:00:40,083 --> 00:00:44,418
+A small pilot suggested it catches prompts
+built on a fabricated premise,
+
+14
+00:00:44,418 --> 00:00:47,268
+like questions about events that never
+happened.
+
+15
+00:00:47,268 --> 00:00:50,000
+Those answers tend to drift between
+phrasings.
+
+16
+00:00:50,000 --> 00:00:54,589
+The early signs were that it doesn't carry
+over to ordinary factual mistakes.
+
+17
+00:00:54,589 --> 00:00:59,000
+A model can be consistently wrong, and a
+consistency check can't see that.
+
+18
+00:00:59,000 --> 00:01:02,099
+When I audited my own evaluation, I found
+a deeper problem.
+
+19
+00:01:02,099 --> 00:01:03,727
+My labels described the prompt,
+
+20
+00:01:03,727 --> 00:01:06,196
+not whether the response actually
+hallucinated.
+
+21
+00:01:06,196 --> 00:01:09,925
+Some of the "misses" were the model
+correctly refusing a false premise.
+
+22
+00:01:09,925 --> 00:01:12,446
+And the per-prompt results were never
+committed,
+
+23
+00:01:12,446 --> 00:01:16,333
+so the numbers aren't reproducible yet. I
+won't quote them until they are.
+
+24
+00:01:16,333 --> 00:01:20,030
+So the next step is source-grounded
+verification in a RAG system.
+
+25
+00:01:20,030 --> 00:01:24,750
+Split each answer into individual claims.
+Match each claim to the passage it cites.
+
+26
+00:01:24,750 --> 00:01:28,162
+Then check whether that passage supports
+it, contradicts it,
+
+27
+00:01:28,162 --> 00:01:29,583
+or says nothing about it.
+
+28
+00:01:29,583 --> 00:01:31,040
+Here's a made-up example.
+
+29
+00:01:31,040 --> 00:01:34,945
+The passage says the Eiffel Tower, in
+Paris, was completed in 1889.
+
+30
+00:01:34,945 --> 00:01:39,258
+The answer says it was completed in 1889,
+in Lyon, and is 500 meters tall.
+
+31
+00:01:39,258 --> 00:01:41,823
+The date is supported. Lyon is
+contradicted.
+
+32
+00:01:41,823 --> 00:01:44,037
+The height isn't in the source at all.
+
+33
+00:01:44,037 --> 00:01:48,583
+And if the model says Lyon every time, a
+consistency check sees nothing wrong.
+
+34
+00:01:48,583 --> 00:01:51,156
+This time, the labels describe the
+response.
+
+35
+00:01:51,156 --> 00:01:55,016
+I'll start from public benchmarks with
+response-level annotations,
+
+36
+00:01:55,016 --> 00:01:56,010
+such as RAGTruth,
+
+37
+00:01:56,010 --> 00:02:00,279
+and compare the new check against the
+consistency check on the same data,
+
+38
+00:02:00,279 --> 00:02:01,917
+to see where each one fails.
+
+39
+00:02:01,917 --> 00:02:05,863
+The goal isn't a new detector. It's this
+table, filled in with evidence:
+
+40
+00:02:05,863 --> 00:02:09,481
+which check catches which kind of error,
+and where each one fails.
+
+41
+00:02:09,481 --> 00:02:12,167
+Right now, only one cell has even a pilot
+signal.
+
+42
+00:02:12,167 --> 00:02:14,570
+Each week ends with something you can
+check.
+
+43
+00:02:14,570 --> 00:02:17,957
+Week one: the Aegis pilot re-run, with
+every output committed.
+
+44
+00:02:17,957 --> 00:02:21,399
+Week two: a baseline claim-level verifier
+on a RAGTruth sample.
+
+45
+00:02:21,399 --> 00:02:25,004
+Week three: both checks on the same data,
+with a failure analysis.
+
+46
+00:02:25,004 --> 00:02:28,172
+Week four: that table, filled in, and an
+integration plan.
+
+47
+00:02:28,172 --> 00:02:30,958
+And every week, a repo update and a
+progress video.
+
+48
+00:02:30,958 --> 00:02:34,241
+If there's room, Medhavy could be a good
+place to test this.
+
+49
+00:02:34,241 --> 00:02:37,415
+I haven't studied it in depth yet, so I'd
+value your read.
+
+50
+00:02:37,415 --> 00:02:40,534
+Otherwise, I'd build it as a standalone
+check for Popper.
+
+51
+00:02:40,534 --> 00:02:44,583
+I'm also open to a different direction if
+another project needs help more.
+
+52
+00:02:44,583 --> 00:02:48,469
+Everything will live in its own repo, with
+sources, a fact-check,
+
+53
+00:02:48,469 --> 00:02:51,458
+and limitations written down. Thanks for
+watching.
