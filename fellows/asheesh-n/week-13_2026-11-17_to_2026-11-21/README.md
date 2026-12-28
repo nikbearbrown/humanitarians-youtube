@@ -20,7 +20,3 @@ Continued the Instagram video series with an episode on the data and ground-trut
 - Finish the Instagram-focused training set and engineer the profile-level features.
 - Train an explainable baseline and a stronger model and compare them with cross-validation.
 
-## Placeholder for evidence
-
-- Baseline model notebook (TwiBot-20): [ADD LINK]
-- Instagram series video: [ADD LINK]
