@@ -1,9 +1,11 @@
 # FACTCHECK — On Main, On Time (16:9 + Short)
 
 - **Week covered:** 13–19 Dec 2026
-- **Built:** 18–19 Dec 2026
+- **Built:** 18–19 Dec 2026; corrected render 28 Dec 2026
 
 Status: checked 2026-12-19 (UTC; evening of Fri 18 Dec, New York) by Claude (Claude Code) for Boopesh M.
+Re-checked 28 Dec 2026 (New York time) for the corrected render: only row 18 changed (B60 and Short B30 had
+said "I presented my work this week", which was false); the row 19 quote was updated to the report's current wording.
 
 Every repository number and time in the narration and on screen comes from `code/results.json`, written by
 `code/week_stats.py` (log: `code/run.log`; run twice, byte-identical, `code/determinism.txt`). `make_sheet.py`
@@ -50,8 +52,8 @@ evidence only.
 | 15 | B50 | 96 new folders named for a week or a report, from 20 fellows (a name check) | PASS | name rule in week_stats.py (a word starting "week" or "report", no "hours"); every match listed in run.log | — |
 | 16 | B50 | 20 new slides.html files, from 15 fellows | PASS | files named slides.html under fellows/ at the end snapshot and not at the start (run.log lists all 20) | — |
 | 17 | B60, Short B30 | Kept reviewing videos and code for Raman Effect and AI+1 | EXEMPT | my own account (labelled on screen); weekly report: "Video and code review for Raman Effect and AI+1 … (stated by me)" | — |
-| 18 | B60, Short B30 | Presented my work this week | EXEMPT | my own account (labelled); weekly report "Presented my work this week (stated by me)"; audience not stated | — |
-| 19 | B60, Short B30 | Did not meet my new project manager this week | EXEMPT | my own account (labelled); weekly report "No meeting with my new Project Manager, Tanmay, this week (stated by me)". Not named in the film (fellow-name rule) | — |
+| 18 | B60, Short B30 | My week ten slides are ready, but I have not presented them yet (card: "Slides ready / not presented yet") | EXEMPT | my own account (labelled); weekly report "Presentation: not yet … The slides below are ready, and I will present them later (stated by me)"; its `slides.html` + `slides.pdf` reached main in `d5f77f3f` (Fri 18 Dec, 10:31 pm New York); still not presented as of 28 Dec (correction relayed by the coordinator) | Corrected 28 Dec: the first render said "I presented my work this week" (false) |
+| 19 | B60, Short B30 | Did not meet my new project manager this week | EXEMPT | my own account (labelled); weekly report "I did not meet my new Project Manager, Tanmay, this week" (stated by me). Not named in the film (fellow-name rule) | — |
 | 20 | B60 | This week's STEM video, "Can AI Forecast Volatility?", is being built alongside this one | PASS | the coordinator's brief (built in parallel on 18–19 Dec); named in the weekly report. No result of it is shown | — |
 | 21 | B00, B90 | Narration is an AI voice (Kokoro am_onyx) | PASS | beat sheets `voice_kokoro`; approval recorded by the coordinator in both sheets (reviewed_at 2026-12-19T02:27:26Z) from Boopesh's chat answer "Yes, approve am_onyx" on 18 Dec | — |
 

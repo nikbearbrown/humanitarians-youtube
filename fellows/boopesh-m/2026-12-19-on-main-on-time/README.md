@@ -1,16 +1,20 @@
 # On Main, On Time — Boopesh M.
 
 **Week covered:** 13–19 Dec 2026
-**Built:** 18–19 Dec 2026
+**Built:** 18–19 Dec 2026; corrected render 28 Dec 2026
 
 Week 10 progress update, in two native 4K formats: a 16:9 film and its own 9:16 Short. Narration is an AI voice
 (Kokoro `am_onyx`) reading my script. Built during the week it covers; the week was not over at build time, so
 every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time**.
 
-> **Note (18 Dec, 11 pm New York time):** the narration and a card say "I presented my work this week". When this
-> video was built I had not presented yet: the slides were ready, and I will present them later (see the weekly report).
+> **Correction (28 Dec 2026, New York time):** this is a corrected render, made on 28 Dec 2026 to replace the first
+> render (18–19 Dec). The first render wrongly said "I presented my work this week" (16:9 beat B60; the Short's B30
+> said "I presented my work"), in the narration and on a card. I did not present in week 10 and have not presented
+> yet. The narration now says "My week ten slides are ready, but I have not presented them yet." and the card reads
+> "Slides ready / not presented yet".
+> Nothing else in the story or the numbers changed.
 
-**Status:** rendered and verified. The 16:9 runs 2:05.5 and the Short 0:43.0. Both passed `./art final` (GATE T, then the final frame check; `.verified.json` status `ready`). Delivery files are normalised to −14.2 LUFS (16:9) and −14.1 LUFS (Short), true peak −1.0 dBTP.
+**Status:** corrected render made and verified on 28 Dec 2026. The 16:9 runs 2:06.8 and the Short 0:44.8. Both passed `./art final` (GATE T, then the final frame check; `.verified.json` status `ready`). Delivery files are normalised to −14.2 LUFS (both), true peak −1.0 dBTP.
 
 ## This week's contribution
 - **Week 9 report and work merged into main (Thu 17 Dec).** My 6–12 Dec report sat in an open pull request for
@@ -46,10 +50,10 @@ every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/on-main-on-time-master.mp4` (+ `.verified.json`) | not uploaded | 125.46 s | `92058472540cde38bf0c838dce13f48f5574c54b4112355ff1cdaa9664b9e414` |
-| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 125.50 s | `30984fef46865829ce357284e35304c7c887618e9a94fe9ea72de4d1127a7976` |
-| 9:16 master `vertical/on-main-on-time-short-master.mp4` (+ `.verified.json`) | not uploaded | 42.92 s | `9addf5afb9b81f0f6e3a68fc2eb767e381276510f9368707e8b3b560500314e6` |
-| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 43.00 s | `6f8ddb308095e96fe5d42bce1c78397d4c1910a8707a9ed189a8f06cffb087d7` |
+| 16:9 master `landscape/on-main-on-time-master.mp4` (+ `.verified.json`), corrected render | not uploaded | 126.75 s | `243859723af2f222a1d375329b9e1811306f552cba059acdbb7d64b7f896eba3` |
+| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec; it holds the first render — the corrected file replaces it in the same folder once Boopesh uploads it) | 126.80 s | `970fba03b91d9096fbf9edc67aee626576837b194e97dfd3a6755d6fc44cd5ed` |
+| 9:16 master `vertical/on-main-on-time-short-master.mp4` (+ `.verified.json`), corrected render | not uploaded | 44.75 s | `1d46c3775da08066eb4f6e546825ff6bb843c8c8f58df113032b80cace536c4b` |
+| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec; it holds the first render — the corrected file replaces it in the same folder once Boopesh uploads it) | 44.80 s | `8294f9b61514cd38db96a54d9599e0e24a5d270f4f8e4cd7eb71d44db9216a03` |
 
 ## Reproduce
 - **Brutalist version:** `brutalist.art` @ `a99b5323`, not upgraded.
