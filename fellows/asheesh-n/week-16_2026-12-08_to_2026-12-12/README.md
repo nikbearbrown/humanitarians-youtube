@@ -20,9 +20,3 @@ The practical conclusion is that the model is sound, but the threshold has to be
 - Write a full end-to-end report on VeriScope.
 - Restructure weekly reports so each clearly states its reporting period.
 
-## Placeholder for evidence
-
-- External validation notebook + results: [ADD LINK]
-- Status update slide: [ADD LINK]
-- Email update to Komal: [ADD LINK]
-- VeriScope status video: [ADD LINK]
