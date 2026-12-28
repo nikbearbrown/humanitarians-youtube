@@ -24,11 +24,13 @@ Boopesh's split, as he describes it:
 | Nov 29 – Dec 5 *(backfill, written Dec 7)* | Raman Effect and AI+1 review; research and planning for the series; no PM meeting this week | — | none finished in the week; backfill videos made Dec 7: [Market Regime](../2026-12-07-backfill-nov-29-dec-5-spotting-a-market-regime/README.md) · [Slides Required](../2026-12-07-backfill-nov-29-dec-5-slides-became-required/README.md) | — | 20 | [weekly report](../2026-12-05-weekly-report-backfill/README.md) · [log](../2026-12-05-weekly-report-backfill/FRICTIONAL.md) |
 | Dec 6–12 *(backfill: written Dec 12, on main Dec 17)* | Raman Effect and AI+1 review; met PM Fri 11 Dec and presented weeks 8 and 9; backfill reports, videos and slides for Nov 22 – Dec 5 (7 Dec); started this week's two videos | — | none finished in the week | — | 20 | [weekly report](../2026-12-12-weekly-report/README.md) · [log](../2026-12-12-weekly-report/FRICTIONAL.md) |
 | Dec 13–19 *(written Dec 18, during the week)* | Raman Effect and AI+1 review; slides prepared, to be presented later; no meeting with new PM Tanmay; week 9 work merged to main (Dec 17) | 10 | [Can AI Forecast Volatility?](../2026-12-19-can-ai-forecast-volatility/README.md) · [On Main, On Time](../2026-12-19-on-main-on-time/README.md) | 10 | 20 | [weekly report](../2026-12-19-weekly-report/README.md) · [log](../2026-12-19-weekly-report/FRICTIONAL.md) |
-| Dec 20–26 | *week in progress* | | | | | |
-| **To date (Oct 13 – Dec 19)** | | **80**¹ | | **60**¹ | **200** | |
+| Dec 20–26 *(backfill, written Dec 28)* | Video review: review-log rows 51–53, 8 videos; no meeting with PM Tanmay, no presentation | — | backfill videos built Dec 28 *(links added when finished)* | — | 20 | [weekly report](../2026-12-26-weekly-report-backfill/README.md) · [log](../2026-12-26-weekly-report-backfill/FRICTIONAL.md) |
+| Dec 27 – Jan 2 | *week in progress* | | | | | |
+| **To date (Oct 13 – Dec 26)** | | **80**¹ | | **60**¹ | **220** | |
 
 ¹ The review / own-video split is recorded for Oct 13 – Nov 21 and Dec 13–19. For Nov 22 – Dec 12 only the weekly total was
-recorded, so those 60 hours are in the total only. Dec 13–19 is split 10 / 10 again.
+recorded, so those 60 hours are in the total only. Dec 13–19 is split 10 / 10 again. For Dec 20–26 only the total (20 h, review and
+video work, my own figure) was recorded.
 
 **Evidence:** review work is in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) (Google Sheet, open to everyone in the
 organisation), logged by Boopesh at the end of each week. Rendered videos are in the
