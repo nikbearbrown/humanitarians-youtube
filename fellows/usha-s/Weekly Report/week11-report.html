@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Progress Report · 12-27-2026</title>
+<style>
+  :root{
+    --orange:#D97757; --orange-dk:#B85C3E; --cream:#FAF9F5; --white:#FFFFFF;
+    --ink:#141413; --muted:#5E5D59; --b:3px solid var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--cream);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  a{color:var(--ink);font-weight:700;text-decoration:none;background:var(--orange);
+    padding:.1rem .35rem;border:2px solid var(--ink)}
+  a:hover{background:var(--ink);color:var(--white)}
+  .btn{display:inline-block;padding:.7rem 1rem;box-shadow:5px 5px 0 var(--ink);font-size:.95rem;
+    background:var(--white);border:var(--b);margin:.3rem .6rem .3rem 0}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink);background:var(--orange);color:var(--ink)}
+
+  .deck{position:relative;height:100vh;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:4vh 5vw 9vh;display:flex;flex-direction:column;
+    opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto}
+  .slide.active{opacity:1;pointer-events:auto}
+
+  .bar{display:flex;justify-content:space-between;align-items:center;border-bottom:var(--b);
+    padding-bottom:.7rem;margin-bottom:2.5vh;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .bar .pg{background:var(--ink);color:var(--white);padding:.25rem .6rem}
+
+  h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.9;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+  h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:.95;font-weight:900;letter-spacing:-.02em;
+    text-transform:uppercase;margin-bottom:2vh}
+  h3{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+  p,li{font-size:clamp(.92rem,1.15vw,1.05rem);line-height:1.5}
+  ul,ol{padding-left:1.2rem} li{margin:.3rem 0}
+
+  .box{background:var(--white);border:var(--b);box-shadow:7px 7px 0 var(--ink);padding:1.1rem 1.2rem}
+  .box.or{background:var(--orange)}
+  .box.ink{background:var(--ink);color:var(--white)}
+  .box.ink h3{color:var(--orange)}
+  .grid{display:grid;gap:1.4rem}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+
+  /* page 1 */
+  .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;flex:1;align-items:center}
+  .tagline{display:inline-block;background:var(--orange);border:var(--b);padding:.4rem .8rem;
+    font-size:clamp(1rem,1.8vw,1.5rem);font-weight:800;text-transform:uppercase;margin:1.5rem 0 1rem;
+    box-shadow:5px 5px 0 var(--ink)}
+  .email{font-size:1rem}
+  table{width:100%;border-collapse:collapse;border:var(--b);background:var(--white);box-shadow:8px 8px 0 var(--ink)}
+  th,td{padding:.85rem 1rem;border-bottom:var(--b);text-align:left;font-size:1.05rem}
+  th{background:var(--ink);color:var(--white);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  td.h{text-align:right;font-weight:900;font-size:1.3rem;border-left:var(--b);width:7rem}
+  tr.total td{background:var(--orange);border-bottom:none;font-weight:900}
+
+  /* flow */
+  .flow{display:flex;gap:0;margin:.6rem 0 0;flex-wrap:wrap}
+  .step{flex:1;min-width:120px;border:var(--b);margin-right:-3px;padding:.8rem;background:var(--white)}
+  .step b{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+  .step.hot{background:var(--orange)}
+  .step p{font-size:.9rem}
+
+  .num{display:inline-block;background:var(--ink);color:var(--white);width:1.6rem;text-align:center;
+    margin-right:.5rem;font-weight:700}
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);border:var(--b);background:var(--white)}
+  .tl div{padding:.6rem .7rem;border-right:var(--b)} .tl div:last-child{border-right:none;background:var(--orange)}
+  .tl b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  .tl p{font-size:.85rem}
+
+  .big-link{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-content:center}
+  .big-link .box{padding:2rem;display:flex;flex-direction:column;justify-content:space-between;min-height:34vh}
+  .big-link .box h3{font-size:1rem}
+  .big-link .box .t{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:900;text-transform:uppercase;line-height:1;margin:.6rem 0 1.2rem}
+
+  /* chrome */
+  .nav{position:fixed;bottom:2.5vh;right:5vw;display:flex;gap:.6rem;align-items:center;z-index:5}
+  .nav button{background:var(--white);border:var(--b);box-shadow:4px 4px 0 var(--ink);
+    font-size:1.1rem;font-weight:900;padding:.4rem .9rem;cursor:pointer}
+  .nav button:hover{background:var(--orange)}
+  .nav button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .dots{display:flex;gap:.4rem;margin-right:.5rem}
+  .dots span{width:14px;height:14px;border:2px solid var(--ink);background:var(--white);cursor:pointer}
+  .dots span.on{background:var(--orange)}
+
+  @media (max-width:900px){.hero,.g2,.g3,.big-link,.tl{grid-template-columns:1fr}}
+  @media print{
+    .slide{position:relative;opacity:1;page-break-after:always;height:100vh}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- PAGE 1 -->
+  <section class="slide">
+    <div class="bar mono"><span>Weekly Progress Report · Week ending 12-27-2026</span><span class="pg">01 / 04</span></div>
+    <div class="hero">
+      <div>
+        <h1>Usha<br>Sharma</h1>
+        <div class="tagline">Project: AI for ESG</div>
+        <p class="email mono">✉ sharma.us@northeastern.edu</p>
+      </div>
+      <div>
+        <h3 class="mono">This week · Time log</h3>
+        <table>
+          <tr><th>#</th><th>Task</th><th style="text-align:right">Hours</th></tr>
+          <tr><td class="mono">01</td><td>Video review</td><td class="h">4</td></tr>
+          <tr><td class="mono">02</td><td>STEM &amp; AI video</td><td class="h">6</td></tr>
+          <tr><td class="mono">03</td><td>Research &amp; progress</td><td class="h">10</td></tr>
+          <tr class="total"><td></td><td>TOTAL</td><td class="h">20</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="slide">
+    <div class="bar mono"><span>01 · Video review · 4 hrs</span><span class="pg">02 / 04</span></div>
+    <h2>Video Review</h2>
+    <p style="max-width:60ch">Reviewed 4 videos from <b>Raman Effect</b>. My scores and notes are in the review sheet, and the videos are in the Drive folder.</p>
+    <div class="big-link">
+      <div class="box or">
+        <div><h3 class="mono">Review sheet</h3><div class="t">Humanitarians AI<br>Video Review Sheet</div></div>
+        <div><a class="btn mono" href="https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820" target="_blank">Open sheet ↗</a></div>
+      </div>
+      <div class="box">
+        <div><h3 class="mono">Videos</h3><div class="t">Raman Effect<br>×4 videos</div></div>
+        <div><a class="btn mono" href="https://drive.google.com/drive/folders/1yf3ZJ9NfDJvdDAiuPiWEwKDjdkQMEh0g" target="_blank">Open Drive folder ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="slide">
+    <div class="bar mono"><span>02 · STEM &amp; AI video · 6 hrs</span><span class="pg">03 / 04</span></div>
+    <h2>Can AI Detect<br>GHG Leaks?</h2>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;align-items:start">
+      <div>
+        <h3 class="mono">Central idea</h3>
+        <p style="margin-bottom:.6rem">Methane is invisible, but it absorbs specific wavelengths of sunlight.</p>
+        <div class="flow">
+          <div class="step"><b class="mono">Absorb</b><p>Methane absorbs specific wavelengths of sunlight</p></div>
+          <div class="step"><b class="mono">Measure</b><p>Satellites measure that light from orbit</p></div>
+          <div class="step"><b class="mono">Detect</b><p>AI sifts huge volumes of data to find plumes</p></div>
+          <div class="step hot"><b class="mono">Attribute</b><p>Map the plume and match it to a likely facility</p></div>
+        </div>
+        <p style="margin-top:1rem">This tells operators which leaks need investigating, before anyone visits the site.</p>
+      </div>
+      <div class="box ink">
+        <h3 class="mono">Friction point</h3>
+        <p style="font-size:1.4rem;font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:.7rem">Detection isn't action</p>
+        <p>A satellite and AI can spot a plume and send an alert, but it only helps if an operator or government investigates and fixes the leak.</p>
+      </div>
+    </div>
+    <h3 class="mono" style="margin-top:2.5vh">The handoff · shown in the video</h3>
+    <div class="flow">
+      <div class="step"><b class="mono">Alert</b><p>Satellite + AI flag a plume</p></div>
+      <div class="step hot"><b class="mono">Investigate</b><p>Operator or government follows up</p></div>
+      <div class="step hot"><b class="mono">Repair</b><p>Leak gets fixed</p></div>
+      <div class="step"><b class="mono">Verify</b><p>Satellite confirms it's gone</p></div>
+    </div>
+    <div style="margin-top:2.5vh">
+      <a class="btn mono" href="https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/usha-s/STEM%20Videos/12-27-2026_" target="_blank">GitHub · STEM video files ↗</a>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="slide">
+    <div class="bar mono"><span>03 · Research &amp; progress · 10 hrs</span><span class="pg">04 / 04</span></div>
+    <h2>Just Ask for Calibration</h2>
+    <p class="mono" style="margin:-1vh 0 2vh;font-size:.85rem">Literature review · Tian et al. (2023)</p>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="box">
+        <h3 class="mono">✓ What works for us</h3>
+        <p><span class="num">1</span>Asking the model for its confidence is a usable method.</p>
+        <p style="margin-top:.4rem"><span class="num">2</span>It gives us a baseline to beat: verbalized confidence roughly halved calibration error compared with probability-based confidence.</p>
+        <p style="margin-top:.4rem"><span class="num">3</span>The measurement toolkit carries over. We can reuse the paper's evaluation logic and only change the data.</p>
+        <p style="margin-top:.4rem"><span class="num">4</span>Prompt design matters, and we can test that.</p>
+      </div>
+      <div class="box or">
+        <h3 class="mono">✕ What doesn't carry over</h3>
+        <p><b>It needs a known right answer.</b> Many ESG conclusions have no single verifiable answer. “Did water efficiency improve?” depends on baselines, boundaries and methods.</p>
+        <p style="margin-top:.6rem"><b>There's no evidence in the prompt.</b> The model answers from memory. In our setting it would be given a disclosure or report, and its confidence should depend on what that document does and doesn't contain.</p>
+      </div>
+    </div>
+
+    <h3 class="mono" style="margin-top:2.5vh"><span class="num">5</span>It continues our story</h3>
+    <div class="tl">
+      <div><b class="mono">Wk 8 · Guo et al.</b><p>Models are miscalibrated.</p></div>
+      <div><b class="mono">Wk 9 · Kadavath et al.</b><p>Models partly know what they know.</p></div>
+      <div><b class="mono">Wk 10 · Xiong et al.</b><p>Models can express uncertainty in words.</p></div>
+      <div><b class="mono">Wk 11 · Tian et al.</b><p>Asking for confidence beats token probabilities.</p></div>
+    </div>
+
+    <div class="box ink" style="margin-top:2.5vh">
+      <h3 class="mono">→ Week 12 · Call to action</h3>
+      <p style="margin-bottom:.4rem"><b>Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback</b> (Tian et al., 2023), to answer:</p>
+      <ol style="columns:2;column-gap:2rem">
+        <li>How do researchers measure whether AI confidence is reliable?</li>
+        <li>Why can verbal confidence be better calibrated than token probabilities?</li>
+        <li>Can calibration methods work when there is no straightforward ground-truth answer?</li>
+        <li>Does calibration account for missing or contradictory environmental evidence?</li>
+        <li>Can confidence calibration help determine when an AI should abstain?</li>
+      </ol>
+    </div>
+
+    <div style="margin-top:2.5vh">
+      <a class="btn mono" href="https://github.com/nikbearbrown/humanitarians-youtube/tree/main/fellows/usha-s/Weekly%20Progress%20Videos/12-27-2026%20progress" target="_blank">GitHub · Weekly progress files ↗</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <div class="dots" id="dots"></div>
+  <button id="prev" aria-label="Previous page">←</button>
+  <button id="next" aria-label="Next page">→</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=document.getElementById('dots');
+  slides.forEach((_,k)=>{const d=document.createElement('span');d.onclick=()=>show(k);dots.appendChild(d)});
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+  });
+  show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
