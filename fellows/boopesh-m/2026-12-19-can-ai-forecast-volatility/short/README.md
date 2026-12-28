@@ -17,4 +17,4 @@ Key numbers are the same as the 16:9, from `../code/results.json`. See ../README
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
 | 9:16 master `vertical/can-ai-forecast-volatility-short-master.mp4` (+ `.verified.json`) | not uploaded | 48.54 s | `676f96975b7bae44be256edb02322a0fdf2e7c7c51df470170d0c431d81d6420` |
-| 9:16 delivery `vertical/CanAIForecastVolatility_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | uploaded by Boopesh on 19 Dec; link added here once uploaded | 48.60 s | `f4c4781da6acfb1f382d17ff71f196124ca72aaa854f5e80a66e29ab431f3d03` |
+| 9:16 delivery `vertical/CanAIForecastVolatility_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 48.60 s | `f4c4781da6acfb1f382d17ff71f196124ca72aaa854f5e80a66e29ab431f3d03` |

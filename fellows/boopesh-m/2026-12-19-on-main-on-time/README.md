@@ -47,9 +47,9 @@ every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
 | 16:9 master `landscape/on-main-on-time-master.mp4` (+ `.verified.json`) | not uploaded | 125.46 s | `92058472540cde38bf0c838dce13f48f5574c54b4112355ff1cdaa9664b9e414` |
-| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | to be added when uploaded | 125.50 s | `30984fef46865829ce357284e35304c7c887618e9a94fe9ea72de4d1127a7976` |
+| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 125.50 s | `30984fef46865829ce357284e35304c7c887618e9a94fe9ea72de4d1127a7976` |
 | 9:16 master `vertical/on-main-on-time-short-master.mp4` (+ `.verified.json`) | not uploaded | 42.92 s | `9addf5afb9b81f0f6e3a68fc2eb767e381276510f9368707e8b3b560500314e6` |
-| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | to be added when uploaded | 43.00 s | `6f8ddb308095e96fe5d42bce1c78397d4c1910a8707a9ed189a8f06cffb087d7` |
+| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 43.00 s | `6f8ddb308095e96fe5d42bce1c78397d4c1910a8707a9ed189a8f06cffb087d7` |
 
 ## Reproduce
 - **Brutalist version:** `brutalist.art` @ `a99b5323`, not upgraded.
