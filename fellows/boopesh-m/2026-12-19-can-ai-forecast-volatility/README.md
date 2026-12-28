@@ -38,9 +38,9 @@ The experiment was run twice with byte-identical output (`code/determinism.txt`)
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
 | 16:9 master `landscape/can-ai-forecast-volatility-master.mp4` (+ `.verified.json`) | not uploaded | 141.92 s | `51f14cd26c98914dc92f66847a5d3daa2324bae00bf6d167a055b413662ed38d` |
-| 16:9 delivery `landscape/CanAIForecastVolatility_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | uploaded by Boopesh on 19 Dec; link added here once uploaded | 142.00 s | `cabfb8b61be52423bbab3263e8786625ff87e9587e0335d182f70ba5cc3be202` |
+| 16:9 delivery `landscape/CanAIForecastVolatility_BoopeshM.mp4` (−14.1 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 142.00 s | `cabfb8b61be52423bbab3263e8786625ff87e9587e0335d182f70ba5cc3be202` |
 | 9:16 master `vertical/can-ai-forecast-volatility-short-master.mp4` (+ `.verified.json`) | not uploaded | 48.54 s | `676f96975b7bae44be256edb02322a0fdf2e7c7c51df470170d0c431d81d6420` |
-| 9:16 delivery `vertical/CanAIForecastVolatility_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | uploaded by Boopesh on 19 Dec; link added here once uploaded | 48.60 s | `f4c4781da6acfb1f382d17ff71f196124ca72aaa854f5e80a66e29ab431f3d03` |
+| 9:16 delivery `vertical/CanAIForecastVolatility_BoopeshM.mp4` (−14.2 LUFS, TP −1.0) | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec) | 48.60 s | `f4c4781da6acfb1f382d17ff71f196124ca72aaa854f5e80a66e29ab431f3d03` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy, identical stream MD5) and a two-pass `loudnorm` audio track (I −14, TP −1, LRA 11), AAC 320k, faststart.

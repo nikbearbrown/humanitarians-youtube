@@ -13,7 +13,7 @@ Boopesh to read, correct and add his own notes._
   "merged into main and checked there".
 - **What Claude contributed:** the report, the video builds and the merge. Boopesh gave the facts about his week, his
   hours and the voice approval.
-- **Still open:** the Google Drive link for this week's videos, added when uploaded.
+- **Still open:** none. The Google Drive link was added on 28 Dec, after the week (Boopesh was away over Christmas).
 
 ## 2026-12-18, 11 pm New York time — correction: not presented yet
 
