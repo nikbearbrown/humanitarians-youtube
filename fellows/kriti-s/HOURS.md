@@ -1,6 +1,6 @@
 # Weekly hours — Kriti S.
 
-Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Weeks 11 to 13 have 20 hours each: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
+Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on engineering and research, 4 on reporting (progress video, explainer and documentation). Weeks 11 to 14 have 20 hours each: 15 on engineering and research and 5 on reporting, which includes 1 hour of auditing with the Frictional tool.
 
 | Week | Project work | Eng. hrs | Topic explainer | Reporting hrs | Total |
 |---|---|---|---|---|---|
@@ -17,9 +17,10 @@ Logged weekly, in the week it happened. Weeks 1–10 have 20 hours each: 16 on e
 | 30 Nov – 6 Dec | [Week 11 — Milestone 3 close-out (3D demo, role analysis) and the first step of a production simulation service](2026-12-06-week-11-project-update/README.md) | 15 | [KubeRay](2026-12-06-kuberay/README.md) | 5 | 20 |
 | 7–13 Dec | [Week 12 — Phase 1 of the production simulation service: job queue, Ray execution, live 3D web page, containers](2026-12-13-week-12-project-update/README.md) | 15 | [Ray autoscaler](2026-12-13-ray-autoscaler/README.md) | 5 | 20 |
 | 14–20 Dec | [Week 13 — Phase 2 of the production simulation service: Kubernetes, autoscaling, monitoring, load test, one-command checks](2026-12-20-week-13-project-update/README.md) | 15 | [Prometheus](2026-12-20-prometheus/README.md) | 5 | 20 |
-| **To date** | | **205** | | **55** | **260** |
+| 21–27 Dec | [Week 14 — own repository with checks on every pull request, complete web page, AWS base, new finance research project](2026-12-27-week-14-project-update/README.md) | 15 | [AWS services](2026-12-27-aws-services/README.md) | 5 | 20 |
+| **To date** | | **220** | | **60** | **280** |
 
-**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, in weeks 11 to 13, the Frictional tool audit.
+**Eng. hrs** is engineering and research on the memory architectures and multi-agent physics simulations. **Reporting hrs** is the weekly progress report, explainer production, documentation and, in weeks 11 to 14, the Frictional tool audit.
 
 Evidence for each week's work (reports, videos, Frictional logs) is in [README.md](README.md).
 
@@ -182,4 +183,17 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Build the one-command checks (`make ci`) and run all four checks | 2 | [Checks](2026-12-20-week-13-project-update/README.md#48-one-command-checks-step-4) |
 | Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-20-week-13-project-update/beat_sheet.json) · [Prometheus](2026-12-20-prometheus/README.md) |
 | Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-20-week-13-project-update/README.md) |
+| **Total** | **20** | **15 engineering + 5 reporting hours** |
+
+### Week 14 · 21–27 Dec
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Brainstorm the finance project, compare five research areas, scope the research question, and share the title with the project managers | 5 | [Finance project](2026-12-27-week-14-project-update/README.md#48-new-research-project-in-finance) |
+| A3 part 1: build the model into the image, add S3 replay storage, make the images safer, run the Docker checks, and create and test the AWS base with Terraform | 5 | [Images and storage](2026-12-27-week-14-project-update/README.md#45-images-and-storage-a3-part-1) · [AWS base](2026-12-27-week-14-project-update/README.md#47-the-aws-base) |
+| Finish the web page (episode tiles, job list, queue position) and add its automatic checks, including the browser test | 3 | [Web page](2026-12-27-week-14-project-update/README.md#43-the-complete-web-page-a1) · [Page checks](2026-12-27-week-14-project-update/README.md#44-automatic-checks-for-the-page-a2) |
+| Move the project to its own repository, set up the GitHub checks, and fix the failing test | 1 | [Checks on GitHub](2026-12-27-week-14-project-update/README.md#42-checks-on-github) |
+| Compare Render, Amplify and AWS, review costs, and approve the AWS plan | 1 | [Running on AWS](2026-12-27-week-14-project-update/README.md#46-running-on-aws-the-decisions) |
+| Weekly progress reports and explainer adaptation | 2 | [Progress report & beat sheet](2026-12-27-week-14-project-update/beat_sheet.json) · [AWS services](2026-12-27-aws-services/README.md) |
+| Organize links, documentation and audit with Frictional tool | 3 | [Evidence index](2026-12-27-week-14-project-update/README.md) |
 | **Total** | **20** | **15 engineering + 5 reporting hours** |
