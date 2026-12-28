@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaucoma OCT: ensemble evaluation (Nov 30 – Dec 6, 2026)</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dde5; --accent:#2f5d8a; --good:#2e7d4f; --warn:#a15c12; --bg:#fbfbf9; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:#e9ebef; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); }
+  .deck { height:100%; display:flex; align-items:center; justify-content:center; }
+  section { display:none; width:min(1100px,94vw); aspect-ratio:16/9; background:var(--bg); padding:3.2vw 4vw; border-radius:10px; box-shadow:0 6px 30px rgba(0,0,0,.12); overflow:hidden; flex-direction:column; }
+  section.active { display:flex; }
+  h1 { font-size:clamp(26px,3.4vw,44px); margin:0 0 .4em; line-height:1.15; }
+  h2 { font-size:clamp(20px,2.4vw,32px); margin:0 0 .6em; color:var(--accent); }
+  p, li { font-size:clamp(14px,1.45vw,20px); line-height:1.45; }
+  ul { margin:.2em 0; padding-left:1.2em; }
+  li { margin:.25em 0; }
+  .muted { color:var(--muted); }
+  .kicker { text-transform:uppercase; letter-spacing:.08em; font-size:clamp(11px,1vw,14px); color:var(--muted); margin-bottom:.8em; }
+  table { border-collapse:collapse; width:100%; font-size:clamp(13px,1.35vw,19px); margin:.3em 0 .8em; }
+  th, td { text-align:left; padding:.45em .6em; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background:#eef3f9; }
+  .verdict { display:inline-block; padding:.15em .55em; border-radius:5px; background:#fbeee0; color:var(--warn); font-weight:700; }
+  .callout { border-left:4px solid var(--accent); padding:.4em .9em; background:#f1f5fa; margin-top:auto; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; }
+  .bar { height:1.1em; background:var(--accent); border-radius:3px; }
+  .barrow { display:grid; grid-template-columns:9em 1fr 4em; align-items:center; gap:.6em; font-size:clamp(13px,1.3vw,18px); margin:.35em 0; }
+  .footer { position:fixed; bottom:14px; left:0; right:0; text-align:center; font-size:13px; color:var(--muted); }
+  .title-slide { justify-content:center; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="title-slide">
+  <div class="kicker">Weekly update · Nov 30 – Dec 6, 2026</div>
+  <h1>Glaucoma detection from 3D OCT:<br>does an ensemble beat the single CNN?</h1>
+  <p class="muted">Sakshi K. · Project: Development AI Agents for Ophthalmology Diagnostics · PM: Prof. Sri</p>
+</section>
+
+<section>
+  <h2>The task and the starting point</h2>
+  <ul>
+    <li>Classify each 3D optic-nerve OCT scan as glaucoma or healthy. 1,110 scans, about 76% glaucoma.</li>
+    <li>Split by patient, so the same person is never in both training and testing.</li>
+  </ul>
+  <table>
+    <tr><th>Model (5-fold, all 1,110 scans)</th><th class="num">Accuracy</th><th class="num">Glaucoma caught</th><th class="num">Healthy correct</th><th class="num">AUC</th></tr>
+    <tr class="hl"><td>3D CNN (~0.22M params)</td><td class="num">78.6%</td><td class="num">81%</td><td class="num">73%</td><td class="num">0.906</td></tr>
+    <tr><td>Qwen2.5-VL 7B, zero-shot</td><td class="num">75.9%</td><td class="num">99%</td><td class="num">1%</td><td class="num">0.430</td></tr>
+    <tr><td>Always say "glaucoma"</td><td class="num">76.3%</td><td class="num">100%</td><td class="num">0%</td><td class="num">0.500</td></tr>
+  </table>
+  <div class="callout">The small trained CNN clearly beats a large general model. Qwen called almost every eye glaucoma.</div>
+</section>
+
+<section>
+  <h2>Ran the <code>ensemble</code> tool: two tests</h2>
+  <p class="muted">Metric: AUC. Minimum gain worth a second model: 0.01, set before training.</p>
+  <table>
+    <tr><th>Test</th><th>Compared</th><th>Verdict</th></tr>
+    <tr><td><code>tabular</code></td><td>Linear, boosted trees and random forest on 546 hand-crafted features</td><td><span class="verdict">NOT SHOWN</span></td></tr>
+    <tr><td><code>cnn_vs_lr</code></td><td>3D CNN alone vs. CNN + logistic regression (+ brightness)</td><td><span class="verdict">NOT SHOWN</span></td></tr>
+  </table>
+  <ul>
+    <li>The tool dropped the brightness model because it made the blend worse.</li>
+    <li>Best blend: about ⅔ CNN + ⅓ logistic regression.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Holdout results: 224 scans from 125 patients</h2>
+  <table>
+    <tr><th>Model</th><th class="num">Accuracy at 0.5</th><th class="num">AUC (sorting)</th></tr>
+    <tr><td>Do-nothing (always "glaucoma")</td><td class="num">78.1%</td><td class="num">0.500</td></tr>
+    <tr><td>3D CNN alone</td><td class="num">81.3%</td><td class="num">0.907</td></tr>
+    <tr class="hl"><td>Blend</td><td class="num">88.8%</td><td class="num">0.920</td></tr>
+  </table>
+  <ul>
+    <li>AUC gain <b>+0.013</b>. The 95% interval (patient-level bootstrap) runs from <b>−0.016 to +0.045</b>.</li>
+    <li>The interval includes zero, so the verdict is <span class="verdict">NOT SHOWN</span>: no evidence that the gain is real, so keep the single model.</li>
+    <li>Caveat: the fold 0–3 models had seen fold 4 in training, so the gain may be slightly optimistic.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Why higher scores still mean "NOT SHOWN"</h2>
+  <p>Each grade measured from its own floor (from Prof. Bear's analysis):</p>
+  <div class="barrow"><span>Sorting: CNN</span><div class="bar" style="width:81%"></div><span>81%</span></div>
+  <div class="barrow"><span>Sorting: blend</span><div class="bar" style="width:84%"></div><span>84%</span></div>
+  <div class="barrow"><span>Yes/no: CNN</span><div class="bar" style="width:14%;background:var(--warn)"></div><span>14%</span></div>
+  <div class="barrow"><span>Yes/no: blend</span><div class="bar" style="width:49%;background:var(--warn)"></div><span>49%</span></div>
+  <p class="muted">Share of the possible improvement over the floor: coin flip for sorting, always-"glaucoma" for yes/no.</p>
+  <div class="callout">The models sort almost equally well. The accuracy jump comes mostly from <b>where the 0.5 line falls</b>, and both models are underconfident (scores near 0.84 were 100% glaucoma). The CNN's line is in the wrong place.</div>
+</section>
+
+<section>
+  <h2>What the two records say together</h2>
+  <table>
+    <tr><th>Test</th><th class="num">Gain in development</th><th class="num">Gain on holdout</th><th class="num">Interval width</th></tr>
+    <tr><td><code>cnn_vs_lr</code></td><td class="num">+0.012</td><td class="num">+0.013</td><td class="num">about ±0.03</td></tr>
+    <tr><td><code>tabular</code></td><td class="num">+0.015</td><td class="num">−0.012</td><td class="num">about ±0.03</td></tr>
+  </table>
+  <ul>
+    <li>With about 125 patients, an AUC difference of 0.01 is <b>below what this data can resolve</b>.</li>
+    <li>Showing a gain that size needs about <b>5× as many patients</b> for even odds, and <b>11×</b> for an 80% chance.</li>
+    <li>The fold leakage leans in the ensemble's favour, and it still wasn't shown to help. The conclusion stands, and the opened holdout won't be refit and rerun.</li>
+  </ul>
+  <div class="callout">Calibration: <code>tabular</code> models ECE 0.05 vs. <code>cnn_vs_lr</code> 0.18. The CNN blend's scores sort well but are too timid, which is another reason to choose the cutoff from data.</div>
+</section>
+
+<section>
+  <h2>Next steps (fixed before running)</h2>
+  <ul>
+    <li><b>First:</b> confirm that the fold 4 predictions came from models that never trained on fold 4. If not, the CNN's holdout numbers are inflated too.</li>
+    <li><b>Hold off on the second model.</b></li>
+    <li><b>Threshold plan:</b> choose the cutoff from out-of-fold development scores for a target miss rate (e.g. catch 95% of glaucoma).</li>
+    <li><b>Report:</b> misses out of 175 and false alarms out of 49, each with a patient-level interval. Expect a wide false-alarm interval.</li>
+    <li>The 78% always-"glaucoma" rule isn't the bar here, because it has zero misses.</li>
+    <li>Run it <b>once</b>, and note that it's a second use of the same 224 scans.</li>
+  </ul>
+</section>
+
+</div>
+<div class="footer"><span id="n"></span> · ← → or click to navigate</div>
+<script>
+  const s = document.querySelectorAll('section'); let i = 0;
+  function show(k){ i = Math.max(0, Math.min(s.length-1, k)); s.forEach((e,j)=>e.classList.toggle('active', j===i)); document.getElementById('n').textContent = (i+1)+' / '+s.length; }
+  document.addEventListener('keydown', e => { if (['ArrowRight','PageDown',' '].includes(e.key)) show(i+1); if (['ArrowLeft','PageUp'].includes(e.key)) show(i-1); });
+  document.addEventListener('click', e => show(e.clientX > innerWidth/2 ? i+1 : i-1));
+  show(0);
+</script>
+</body>
+</html>
