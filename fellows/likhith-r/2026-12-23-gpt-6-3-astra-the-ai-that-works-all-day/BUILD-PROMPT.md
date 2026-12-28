@@ -1,0 +1,7 @@
+# BUILD-PROMPT — GPT-6.3 Astra: The AI That Works All Day
+
+> **Paths in this file:** `renders/`, `_qc/`, `mp3/`, `media/` and `runtime/` refer to the brutalist.art toolkit and the reel folder, not this repository. The masters are on Drive (links in [README.md](README.md)), the scene code is copied in [`scenes/`](scenes/), and the runs, logs and gate results are in [`evidence/`](evidence/).
+
+Paste into Claude Code at the toolkit root:
+
+> Rebuild youtube/brutalist/claude-hai-gpt-6-3-astra-persistent as a review cut in 16:9 and 9:16. Re-run `.venv/bin/python -I <reel>/evidence/astra_run.py > <reel>/evidence/run.log`, then `evidence/make_scene_data.py`, which regenerates runtime/remotion/src/astraData.ts, the only source of numbers for Astra.tsx. Narration lives in `evidence/build_sheets.py` (writes both sheets). If narration changed: regenerate those beats with `generate_audio_kokoro.py <reel> --speed 1.25 --only <id>`, delete their `mp3/_raw/` copies, then run `evidence/balance_audio.py` (frames sum to 1440). Whisper every regenerated beat (`evidence/whisper_beats.py <reel> base.en`; re-check misses with small.en). If B01's text changes, re-simulate with evidence/hw_sim.ts. Render with `python3 runtime/scripts/remotion_scenes.py <reel>[/vertical] --force`, compile with `./art run <reel>` and `./art run <reel>/vertical --height 3840`, run `runtime/scripts/type_check.py` per aspect, sample frames into `_qc/`, read them, fix any BLOCKER/MAJOR and log it in `_qc/REPORT.md`. Never publish.

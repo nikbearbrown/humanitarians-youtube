@@ -1,0 +1,24 @@
+TOY MODELS: every input is assumed. Not measured data, not GPT-6.3 Astra's numbers.
+
+(a) ERROR COMPOUNDING (assumed: slip 1 % per step, check catches 90 %, up to 2 retries)
+    per-step failure: plain 0.0100, with check-and-retry 0.001010
+     10 steps: finish without checks  90.4%   with check-and-retry  99.0%
+     50 steps: finish without checks  60.5%   with check-and-retry  95.1%
+    100 steps: finish without checks  36.6%   with check-and-retry  90.4%
+    200 steps: finish without checks  13.4%   with check-and-retry  81.7%
+    Monte Carlo, 100,000 runs of 100 steps: without checks 36.3%, with check-and-retry 90.3%
+
+(b) CHECKPOINTS (assumed: 10 h of work, 24 h window, an interruption every 2 h on average,
+    5 min to restart, a checkpoint every 30 min of work)
+    10,000 runs, same interruptions for both strategies
+    finished within 24 h: restart from scratch 5.0%   resume from checkpoint 100.0%
+    resume: median finish 11.7 h; interruptions in 24 h: median 12
+    typical run #6954: resume finishes at 11.7 h; restart not finished; best restart progress 5.1 h of 10
+
+(c) CONTEXT (assumed: 200,000-token limit, 10,000-token prompt, ~3,000 tokens per step,
+    condensed to a 20,000-token summary, 400 steps)
+    without condensing: stops after step 57 (of 400)
+    with condensing: all 400 steps, condensed 6 times, at steps [57, 113, 173, 235, 304, 357]
+
+wrote evidence/astra.json
+wrote evidence/toy_a.png, toy_b.png, toy_c.png

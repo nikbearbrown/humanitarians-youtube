@@ -1,0 +1,106 @@
+totp_run.py  |  Python 3.15.3  |  stdlib only (hmac, hashlib, struct, base64)
+No network access; RFC tables are read from the local copies in evidence/sources/.
+
+==============================================================================
+(a) From-scratch TOTP vs the official RFC test tables
+==============================================================================
+RFC 6238 Appendix B, Table 1: 18 rows parsed from evidence/sources/rfc6238/rfc6238.txt
+Time step X = 30, T0 = 0, 8 digits.
+    time (s)           T (hex)    mode  expected      ours  result
+          59  0000000000000001    SHA1  94287082  94287082  PASS
+          59  0000000000000001  SHA256  46119246  46119246  PASS
+          59  0000000000000001  SHA512  90693936  90693936  PASS
+  1111111109  00000000023523EC    SHA1  07081804  07081804  PASS
+  1111111109  00000000023523EC  SHA256  68084774  68084774  PASS
+  1111111109  00000000023523EC  SHA512  25091201  25091201  PASS
+  1111111111  00000000023523ED    SHA1  14050471  14050471  PASS
+  1111111111  00000000023523ED  SHA256  67062674  67062674  PASS
+  1111111111  00000000023523ED  SHA512  99943326  99943326  PASS
+  1234567890  000000000273EF07    SHA1  89005924  89005924  PASS
+  1234567890  000000000273EF07  SHA256  91819424  91819424  PASS
+  1234567890  000000000273EF07  SHA512  93441116  93441116  PASS
+  2000000000  0000000003F940AA    SHA1  69279037  69279037  PASS
+  2000000000  0000000003F940AA  SHA256  90698825  90698825  PASS
+  2000000000  0000000003F940AA  SHA512  38618901  38618901  PASS
+ 20000000000  0000000027BC86AA    SHA1  65353130  65353130  PASS
+ 20000000000  0000000027BC86AA  SHA256  77737706  77737706  PASS
+ 20000000000  0000000027BC86AA  SHA512  47863826  47863826  PASS
+RFC 6238 vectors: 18/18 PASS
+
+RFC 4226 Appendix D (HOTP, 6 digits): HMAC, truncated value and code for counts 0-9
+  count 0: HMAC cc93cf18508d94934c64b65d8ba7667fb7cde4b0  trunc 1284755224  code 755224  PASS
+  count 1: HMAC 75a48a19d4cbe100644e8ac1397eea747a2d33ab  trunc 1094287082  code 287082  PASS
+  count 2: HMAC 0bacb7fa082fef30782211938bc1c5e70416ff44  trunc  137359152  code 359152  PASS
+  count 3: HMAC 66c28227d03a2d5529262ff016a1e6ef76557ece  trunc 1726969429  code 969429  PASS
+  count 4: HMAC a904c900a64b35909874b33e61c5938a8e15ed1c  trunc 1640338314  code 338314  PASS
+  count 5: HMAC a37e783d7b7233c083d4f62926c7a25f238d0316  trunc  868254676  code 254676  PASS
+  count 6: HMAC bc9cd28561042c83f219324d3c607256c03272ae  trunc 1918287922  code 287922  PASS
+  count 7: HMAC a4fb960c0bc06e1eabb804e5b397cdc4b45596fa  trunc   82162583  code 162583  PASS
+  count 8: HMAC 1b3c89f65e6c9e883012052823443f048b4332db  trunc  673399871  code 399871  PASS
+  count 9: HMAC 1637409809a679dc698207310c8c7fc07290d9e5  trunc  645520489  code 520489  PASS
+RFC 4226 Appendix D: 10/10 PASS
+
+RFC 4226 section 5.4 example: offset 10 (0xa), 4 bytes 50ef7f19, code 872921  PASS
+
+ALL OFFICIAL VECTORS: PASS
+
+==============================================================================
+(b) Worked example (FAKE DEMO SECRET, never used anywhere real)
+==============================================================================
+Demo secret (ASCII): DEMO-SECRET-NOT-REAL   <- FAKE, labelled as such on screen
+Demo secret (hex):   44454d4f2d5345435245542d4e4f542d5245414c
+Demo secret (Base32, as a QR code carries it): IRCU2TZNKNCUGUSFKQWU4T2UFVJEKQKM
+QR payload: otpauth://totp/Demo:demo@example.com?secret=IRCU2TZNKNCUGUSFKQWU4T2UFVJEKQKM&issuer=Demo
+
+Step 1  Clock: 2026-01-01T09:00:12+00:00 = Unix time 1,767,258,012 s
+        1,767,258,012 / 30 = 58,908,600.4 -> window number T = 58,908,600 (seconds into window: 12)
+        T as 8 bytes (big-endian): 000000000382dfb8
+Step 2  HMAC-SHA1(secret, T) = 7c471e72db7e1e7d2d31282f961ebfcb820d9f75  (20 bytes)
+        bytes: 00:7c 01:47 02:1e 03:72 04:db 05:7e 06:1e 07:7d 08:2d 09:31 10:28 11:2f 12:96 13:1e 14:bf 15:cb 16:82 17:0d 18:9f 19:75
+Step 3  Last byte = 0x75; its low 4 bits = 0x5 -> offset = 5
+Step 4  Bytes 5-8: 7e1e7d2d = 2,115,927,341
+        Drop the top bit (& 0x7fffffff): 2,115,927,341  (top bit was 0, so unchanged)
+Step 5  2,115,927,341 mod 1,000,000 = 927341  -> code 927341
+
+Phone computes 927341; server, with its own copy of the secret and its own clock, computes 927341: MATCH
+Same secret + same window, 1,000 runs: 1 distinct HMAC result(s)
+Secret with ONE bit flipped ('DEMO-SECRET-NOT-REAM'): HMAC 67d0743a485a8b990f56bfced3a865640e0d4ed1
+        74 of 160 HMAC bits differ; code 794376 instead of 927341
+
+Neighbouring windows (what a server that allows +/-1 step would also accept):
+  T-1 = 58,908,599  08:59:30-08:59:59 UTC  code 825513
+  T+0 = 58,908,600  09:00:00-09:00:29 UTC  code 927341
+  T+1 = 58,908,601  09:00:30-09:00:59 UTC  code 737403
+
+Six consecutive windows (the phone's display, one per 30 s): 09:00:00 927341, 09:00:30 737403, 09:01:00 468543, 09:01:30 007852, 09:02:00 777164, 09:02:30 805639
+
+==============================================================================
+(c) Guessing arithmetic
+==============================================================================
+6 digits -> 1,000,000 possible codes. One random guess: 1 in 1,000,000 (0.0001 %).
+RFC 4226 A.4.2 bias check: (q, r) = divmod(2^31, 10^6) = (2,147, 483,648); best single guess = (q+1)/2^31 = 0.000001000 = 1.00024045 / 10^6 (still 1 in 999,760)
+Windows per day: 86,400 / 30 = 2,880
+- 1 try per window, all day: tries/window 1, codes accepted 1, tries/day 2,880
+    P(success in one window) = 1e-06 (0.0001 %)
+    P(success within a day)  = 0.00287586 (0.2876 %)   [one guess every 30 s for 24 h]
+- 3 tries per window, all day: tries/window 3, codes accepted 1, tries/day 8,640
+    P(success in one window) = 3e-06 (0.0003 %)
+    P(success within a day)  = 0.0086028 (0.8603 %)   [a few tries per window, no other limit]
+- 3 tries per window, all day, +/-1 window accepted: tries/window 3, codes accepted 3, tries/day 8,640
+    P(success in one window) = 9e-06 (0.0009 %)
+    P(success within a day)  = 0.0255871 (2.559 %)   [same, server also accepts the neighbouring windows]
+- No limit, 100 guesses/s: tries/window 3000, codes accepted 1, tries/day 8,640,000
+    P(success in one window) = 0.003 (0.3 %)
+    P(success within a day)  = 0.999825 (99.98 %)   [assumption: 100 guesses per second, never blocked]
+- No limit, 100 guesses/s, +/-1 window accepted: tries/window 3000, codes accepted 3, tries/day 8,640,000
+    P(success in one window) = 0.009 (0.9 %)
+    P(success within a day)  = 1 (100 %)   [same, with +/-1 window]
+- No limit, 34,000 guesses/s: tries/window 1020000, codes accepted 1, tries/day 2,937,600,000
+    P(success in one window) = 1 (100 %)
+    P(success within a day)  = 1 (100 %)   [34,000 x 30 = 1,020,000 tries per window: every code can be tried before it changes]
+- Lockout after 100 failures in total, +/-1 window accepted: tries/window -, codes accepted 3, tries/day 100
+    P(success in one window) = n/a
+    P(success, total)       = 0.0003 (0.03 %)   [NIST SP 800-63B cap: at most 100 consecutive failed tries on the account; value is the TOTAL chance, not per day]
+- Lockout after 100 failures in total, exact window: tries/window -, codes accepted 1, tries/day 100
+    P(success in one window) = n/a
+    P(success, total)       = 0.0001 (0.01 %)   [same cap, exact window only; TOTAL chance]

@@ -6,6 +6,7 @@ One report per week, Monday to Sunday (the first week runs from the agreement st
 
 | Week | Hours | Report | Work |
 |---|---:|---|---|
+| 2026-12-21–2026-12-27 | 27 | [2026-12-21-weekly-report](./2026-12-21-weekly-report/REPORT.md) | [GPT-6.3 Astra: The AI That Works All Day](../2026-12-23-gpt-6-3-astra-the-ai-that-works-all-day/README.md) · [How Your Login Codes Work: One Secret, One Clock](../2026-12-23-how-your-login-codes-work-one-secret-one-clock/README.md) · Pipeline meetings with Vikhyat · Analytics meeting with Heet K. and Varun N. · Upload check · Dry-run test files and draft revision email |
 | 2026-12-14–2026-12-20 | 22 | [2026-12-14-weekly-report](./2026-12-14-weekly-report/REPORT.md) | [OpenAI Skydive: ChatGPT Takes the Mouse](../2026-12-15-openai-skydive-chatgpt-takes-the-mouse/README.md) · [ARTEX: Faster Attacks, Same Fixes](../2026-12-18-artex-faster-attacks-same-fixes/README.md) · Meeting with Vikhyat (new PM) · Preflight plan |
 | 2026-12-07–2026-12-13 | 21 | [2026-12-07-weekly-report](./2026-12-07-weekly-report/REPORT.md) | [RSA: The Math Behind the Padlock](../2026-12-09-rsa-the-math-behind-the-padlock/README.md) · [Merkle Trees: One Hash to Check Them All](../2026-12-10-merkle-trees-one-hash-to-check-them-all/README.md) · Testing the Part 2 pipeline (YouTube publishing script) |
 | 2026-11-30–2026-12-06 (backfill) | 23 | [2026-11-30-weekly-report-backfill](./2026-11-30-weekly-report-backfill/REPORT.md) | [Constrained Decoding: Forcing Valid JSON](../2026-12-04-constrained-decoding-forcing-valid-json/README.md) · [How Google Flow Makes Realistic Video](../2026-12-05-how-google-flow-makes-realistic-video/README.md) · Setting up Part 2 (YouTube publishing script) with Sanjana · Meeting about the review pipeline |
@@ -21,6 +22,6 @@ One report per week, Monday to Sunday (the first week runs from the agreement st
 | 2026-09-21–2026-09-27 (backfill) | 23 | [2026-09-21-weekly-report-backfill](./2026-09-21-weekly-report-backfill/REPORT.md) | [System One Models and Jev](../2026-09-26-system-one-models-and-jev/README.md) · [Spec-Driven Development](../2026-09-26-spec-driven-development/README.md) · Meeting with Sanjana and Vikhyat on YouTube review-pipeline automation |
 | 2026-09-14–2026-09-20 (backfill) | 21 | [2026-09-14-weekly-report-backfill](./2026-09-14-weekly-report-backfill/REPORT.md) | [How KV Caching Speeds Up LLMs](../2026-09-17-how-kv-caching-speeds-up-llms/README.md) · [Mixture of Experts](../2026-09-18-mixture-of-experts/README.md) |
 | 2026-09-09–2026-09-13 (backfill) | 22 | [2026-09-09-weekly-report-backfill](./2026-09-09-weekly-report-backfill/REPORT.md) | [Why MCP Exists](../2026-09-10-why-mcp-exists/README.md) · [RAG Pipelines, End to End](../2026-09-11-rag-pipelines-end-to-end/README.md) · Understanding the Brutalist toolkit |
-| **Total** | **338** | | |
+| **Total** | **365** | | |
 
 Each folder holds `REPORT.md` (the report) and `FRICTIONAL.md` (how it was put together). Hours detail: [../weekly-hours/](../weekly-hours/README.md).
