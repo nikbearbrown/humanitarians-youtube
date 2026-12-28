@@ -20,8 +20,3 @@ Following Nik's request, restructured the weekly reports in the fellows folder s
 - Improve coverage of edge cases such as private accounts, celebrities, and coordinated engagement.
 - Security, access control, and deployment hardening, followed by ongoing monitoring for model drift.
 
-## Placeholder for evidence
-
-- VeriScope end-to-end report: [ADD LINK]
-- Updated weekly reports in fellows/asheesh-n: [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]
