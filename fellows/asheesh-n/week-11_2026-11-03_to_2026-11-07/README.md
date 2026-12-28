@@ -20,8 +20,3 @@ Also set up the project repository and integrated the existing Instagram scraper
 - Pick a labeled ground-truth dataset to train and evaluate a classifier against.
 - Plan the feature set based on what profile-level data is actually available.
 
-## Placeholder for evidence
-
-- Competitive analysis (10 platforms): [ADD LINK]
-- Project repository link: [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]
