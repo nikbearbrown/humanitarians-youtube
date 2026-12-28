@@ -20,7 +20,3 @@ Alongside the close-out, started looking for the next problem to work on within 
 - Define the new project with Karishma and get input from Prof. Nina.
 - Finish the remaining SurveyMind video episodes.
 
-## Placeholder for evidence
-
-- SurveyMind README with 'Status: Closed' section: [ADD LINK]
-- Final SurveyMind video episode: [ADD LINK]
