@@ -6,7 +6,7 @@
 **GitHub:** [@NilayRaut](https://github.com/NilayRaut)
 **Group:** Brutalist
 **Kokoro voice:** am_onyx (pending approval)
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-27
 
 ## Quick Review
 
@@ -34,6 +34,12 @@
 | [2026-12-20-checking-a-fact-checker/](2026-12-20-checking-a-fact-checker/README.md) | Brutalist video: how do you check a fact-checker? (16:9 + 9:16) |
 | [2026-12-20-weekly-presentation/](2026-12-20-weekly-presentation/README.md) | Weekly presentation slides for the week of 2026-12-14 |
 | [2026-12-20-weekly-report/](2026-12-20-weekly-report/REPORT.md) | Weekly report for the week of 2026-12-14 |
+| [2026-12-23-test-audit-prep-and-lenient-rule/](2026-12-23-test-audit-prep-and-lenient-rule/README.md) | Test-split audit made ready (counts, codebook, audit tool), and a train result: the lenient scoring rule barely changes checker AUROC (code in the research repo) |
+| [2026-12-23-paper-draft/](2026-12-23-paper-draft/README.md) | Paper: preliminary empirical draft, evidence ledger and review pass (in the research repo) |
+| [2026-12-27-progress-week-of-12-21/](2026-12-27-progress-week-of-12-21/README.md) | Brutalist video: progress update, week of 2026-12-21 (16:9 + 9:16) |
+| [2026-12-27-predictions-first/](2026-12-27-predictions-first/README.md) | Brutalist video: why write your predictions down first? (16:9 + 9:16) |
+| [2026-12-27-weekly-presentation/](2026-12-27-weekly-presentation/README.md) | Weekly presentation slides for the week of 2026-12-21 |
+| [2026-12-27-weekly-report/](2026-12-27-weekly-report/REPORT.md) | Weekly report for the week of 2026-12-21 |
 
 ## Frictional Logs
 
