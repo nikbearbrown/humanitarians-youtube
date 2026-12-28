@@ -22,9 +22,3 @@ One risk stayed open: the custom Jennrich test had not yet been cross-checked ag
 - Locate SurveyMind's actual synthetic respondent output so it can be run through the pipeline.
 - Cross-check the Jennrich implementation against R when time allows.
 
-## Placeholder for evidence
-
-- Retroactive Software Design Document (Gru submission): [ADD LINK]
-- Intra-trait correlation check results: [ADD LINK]
-- Substack article on dual test-case validation: [ADD LINK]
-- Compiled weekly reports document: [ADD LINK]
