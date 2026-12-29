@@ -38,6 +38,7 @@ and its paperwork; the rendered mp4s are not committed.
 | [`2026-11-30-the-ad-in-the-answer`](2026-11-30-the-ad-in-the-answer/) | The Ad in the Answer. | 12 | 2:32.5 | 16:9 + 9:16, both 4K |
 | [`2026-12-07-the-twin-youll-never-meet`](2026-12-07-the-twin-youll-never-meet/) | The Twin You'll Never Meet. | 12 | 2:41.2 | 16:9 + 9:16, both 4K |
 | [`2026-12-08-invisible-not-removed`](2026-12-08-invisible-not-removed/) | Invisible, Not Removed. | 12 | 2:44.9 | 16:9 + 9:16, both 4K |
+| [`2026-12-29-the-model-who-isnt-there`](2026-12-29-the-model-who-isnt-there/) | The Model Who Isn't There. | 12 | 2:36.2 | 16:9 + 9:16, both 4K |
 
 ## What a beat sheet is
 

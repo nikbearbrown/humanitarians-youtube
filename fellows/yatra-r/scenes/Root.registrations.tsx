@@ -830,3 +830,62 @@ import {TblBluf916, TblSide916, TblTable916, TblInterview916, TblWalk916, TblTru
         defaultProps={{data: {durationS: 10} as any}}
         calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
       {/* ── INV-END ── */}
+      {/* ── MDL-BEGIN yatra-the-model-who-isnt-there — Mdl* scenes, each at 1920×1080 and as <id>916 at 1080×1920.
+           Length is a PROP: calculateMetadata reads data.durationS (the MEASURED Kokoro length). ── */}
+      <Composition id="MdlBluf" component={MdlBluf as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlBluf916" component={MdlBluf as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlFeed" component={MdlFeed as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlFeed916" component={MdlFeed as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlBrands" component={MdlBrands as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlBrands916" component={MdlBrands as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlDemand" component={MdlDemand as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlDemand916" component={MdlDemand as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlLaw" component={MdlLaw as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlLaw916" component={MdlLaw as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlQuestion" component={MdlQuestion as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlQuestion916" component={MdlQuestion as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlLimits" component={MdlLimits as any}
+        durationInFrames={300} fps={30} width={1920} height={1080}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      <Composition id="MdlLimits916" component={MdlLimits as any}
+        durationInFrames={300} fps={30} width={1080} height={1920}
+        defaultProps={{data: {durationS: 10} as any}}
+        calculateMetadata={({props}: any) => ({durationInFrames: Math.max(1, Math.round(((props?.data?.durationS) ?? 10) * 30))})} />
+      {/* ── MDL-END ── */}
