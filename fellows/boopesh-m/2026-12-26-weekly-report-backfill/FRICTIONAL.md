@@ -12,4 +12,4 @@ and add his own notes._
   date (28 Dec). Each piece is pushed to main as it is finished, not in one batch at the end.
 - **What Claude contributed:** the report, the toolkit reinstall and the video builds. Boopesh gave the review rows,
   his hours, the PM status and the voice approval (am_onyx, 28 Dec).
-- **Still open:** links to the two videos and slides; the Drive link for them.
+- **Still open:** the Google Drive link for the two videos (added when uploaded).
