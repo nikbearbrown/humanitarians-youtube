@@ -3,7 +3,7 @@
 **Project:** Verifier Frontier (vertical: Intelligence Measurement)
 **Project Manager:** Shilpa V., under Dhruv and Dev supervision
 **Week covered:** Friday 2026-12-18 to Thursday 2026-12-24
-**Status:** written on 2026-12-18, updated on 2026-12-19 after the Part 7 runs finished and were checked.
+**Status:** written on 2026-12-18, updated on 2026-12-19 after the Part 7 runs finished and were checked, and closed on 2026-12-28.
 **Reviewer who merges pull requests:** Dhruv
 
 ## What I worked on
@@ -30,10 +30,11 @@ Finishing Part 6, which asks whether a cheap, error-prone checker is better or w
   - Checking one round late cost 0.26 (interval 0.20 to 0.33).
   - Keeping data for two rounds instead of one came out "not resolved": -0.099 against a -0.10 line. Shorter retention was better in every domain.
 - 2026-12-19: wrote `K_REPORT.md`, added Part 7 to the practitioner guide and the dashboard, and added the Part 7 results to pull request #56.
+- 2026-12-24: the reviewer merged pull request #55 (Part 4) into main. Pull request #56 (Parts 5 to 7) was merged the same day into its base branch, the Part 4 branch, after that branch had already been merged, so the Parts 5 to 7 commits did not reach main. I found this on 2026-12-28; the Part 8 pull request carries them to main.
 
-## Running now
+## Running at the end of the week
 
-Nothing is running. No Part 8 is registered.
+Nothing ran from 2026-12-20 to 2026-12-24. No Part 8 was registered in this week.
 
 ## Evidence
 
