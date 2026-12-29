@@ -139,3 +139,64 @@ Not done or not verified:
 - The two papers were not read.
 - Boopesh has not reviewed the claims or the script.
 - Nothing was uploaded to Drive.
+
+## Re-render, 28 Dec 2026 (New York time; 00:30–01:15 UTC on 29 Dec)
+**re-render 28 Dec: build date removed from the video at Boopesh's request; recorded here and in README.**
+The video no longer says when it was made. It still says "backfill" and names the week it covers. The real build
+date (28 Dec 2026, New York time) stays in the records: README, this log, FACTCHECK/PROOF/FRICTIONAL and the
+beat sheets' `metadata.built`/`date`. Nothing else in the content was changed: same data, seed, numbers, scenes
+and voice.
+
+What changed:
+- Narration B00, 16:9: "…a backfill for the week of December twentieth to twenty-sixth. Can AI find…" (the words
+  "made on December twenty-eighth" were removed). Short B00: "…This backfill covers December twentieth to
+  twenty-sixth: can AI find…". No Remotion prop or composer text carried the date.
+- On screen: 16:9 B90 outro credit line is now "Backfill for 20–26 Dec 2026" (it said "…, made 28 Dec 2026").
+  The Short's outro already read "Backfill: 20–26 Dec 2026" and was not changed.
+- `description.txt` and `short/description.txt`: the "Built: 28 Dec 2026" line and "made on 28 Dec" / "made 28 Dec"
+  were removed; chapter timestamps were updated to the new cut. The FACTCHECK quoted-claim rows (16:9 rows 1 and 34,
+  Short row 1) and the SHOTLIST rows and beat starts were updated so they quote what the video now says.
+- `make_sheet.py` now asserts that no narration contains "twenty-eighth", "28" or "made on", that B00 still says
+  "backfill" and "December twentieth to twenty-sixth", and that no Remotion prop contains the date. (It had no
+  assert on the old phrase.)
+
+Rebuilt only what changed:
+1. `make_sheet.py` re-run; `./art approvals` exit 0 on both sheets (voice approval preserved; its subject is the
+   voice only, so the narration edit did not invalidate it). No approval was written.
+2. Audio, B00 only (Kokoro am_onyx, speed 1.0): 16:9 **10.03 s** (was 11.62), Short **9.74 s** (was 11.11). Totals:
+   16:9 136.83 s (inside 2:00–2:40), Short 46.48 s (inside 0:40–0:55). `make_sheet.py` re-run so B00 props use the
+   measured duration.
+3. Remotion B00 (`ClaudeComposerAsk`) and Short B00 (`ClaudeComposerAsk916`), `--force`, exit 0. `remotion_scenes.py`
+   also updated `runtime/remotion/_bench/consumers.json` in the toolkit (untracked bench file; toolkit `git status`
+   unchanged apart from the pre-existing package-lock.json note above).
+4. 16:9 `manim/B90.mp4` moved aside so `./art run` re-rendered it (3840×2160). `media/texts` cleared in both.
+5. `./art run` 16:9 `--height 1080`: Gates L, A, W clean on B90; layout audit (Gate B) 9 snapshots CLEAN. Short
+   `--height 1920`: nothing to render, recompiled; Gate L clean. Gate V on the review cuts: 20/20 and 12/12
+   BLOCKERs, all `edge-bleed` from burned-in review labels (the known false positive, same as the first build).
+6. GATE T: PASS on both (16:9 10 beats, 0 FAILs, B90 smallest run 77 px ≥ 41; Short 6 beats, 0 FAILs).
+7. `./art final` 16:9 `--height 2160` and Short `--height 3840`: both exit 0, `.verified.json` status `ready`.
+   Masters renamed to `<slug>-master.mp4` / `<slug>-short-master.mp4`, overwriting the first build's.
+8. Delivery: video stream copied (stream MD5 identical to master: 16:9 `8bc0fd7b…`, Short `0ce549b4…`); two-pass
+   loudnorm I −14 / LRA 11 / TP target −1.5 (as in the first build), AAC 320k 48 kHz, faststart.
+
+   | | master in | delivery out (ebur128 / loudnorm measure) | duration |
+   |---|---|---|---|
+   | 16:9 | −24.52 LUFS, TP −3.64 | **−14.2 LUFS** (−14.22), TP −1.5 (−1.46) | 137.00 s master / 137.10 s delivery |
+   | Short | −23.83 LUFS, TP −2.96 | **−14.2 LUFS** (−14.28), TP −1.5 (−1.47) | 46.54 s master / 46.60 s delivery |
+9. Looked at: frames of B00 (3, 6, 9.8 s) and B90 (131, 134, 136.8 s) of the 16:9, B00 and B90 of the Short, and 8
+   evenly spaced frames of each delivery. No date on screen; outro reads "Backfill for 20–26 Dec 2026"; no
+   clipping or overlap; numbers unchanged (0.97 / 0.92 / 0.71, 1.13% / 0.68% / −40% / −67%, 200 of 200, 0.08,
+   1.00 · 0.99 · 0.94 then 0.52).
+10. `description.txt` copied again to `/home/user/weekly-submission/HiddenDrivers-description.txt`.
+    `factcheck_check.py` clean on both.
+
+Hashes after the re-render (they replace the video rows in the table above):
+| File | SHA-256 |
+|---|---|
+| landscape/can-ai-find-hidden-drivers-master.mp4 (137.00 s) | 0f3f442b5b6aa89cdd44a58470d4e6b569476907b5f5fefae868fa8c1dfd852a |
+| landscape/HiddenDrivers_BoopeshM.mp4 (137.10 s) | 51c4015c9128d3b4e6b0237c4091961146934d1f70d4f7bb576631ff9588661c |
+| vertical/can-ai-find-hidden-drivers-short-master.mp4 (46.54 s) | 84ca8ed156f86a22ed20dbd2615e813a5d629f33f903b4db8d7c541a51e1fe50 |
+| vertical/HiddenDrivers_BoopeshM.mp4 (46.60 s) | a5a19c0858092482f770cbf2a759312ab18fddbd306d99e29308c0475d467d21 |
+| HiddenDrivers-description.txt | 7db93b5363eecbc9732aeeacb4248aa385bff55c857e7b2a2ca868451d903f2a |
+
+Still not verified: no person has listened to the new B00 narration.

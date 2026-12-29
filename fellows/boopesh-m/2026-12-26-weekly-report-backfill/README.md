@@ -15,9 +15,9 @@ Items marked *(stated by me)* have no file in a repository.
   - row 52: *From Rules to RAG*, 2 videos;
   - row 53: *Why AI Can't Count Letters*, 2 videos.
 - **Two backfill videos for this week, built on 28 Dec** (16:9 4K + native 9:16 4K Short each):
-  - *Can AI Find a Market's Hidden Drivers?* (STEM, 2:19 + Short 0:48):
+  - *Can AI Find a Market's Hidden Drivers?* (STEM, 2:17 + Short 0:47):
     [README](../2026-12-28-backfill-dec-20-26-hidden-drivers/README.md) · [code](../2026-12-28-backfill-dec-20-26-hidden-drivers/code/) · [results.json](../2026-12-28-backfill-dec-20-26-hidden-drivers/code/results.json)
-  - *A Quiet Week, On the Record* (progress, 2:25 + Short 0:47):
+  - *A Quiet Week, On the Record* (progress, 2:13 + Short 0:44):
     [README](../2026-12-28-backfill-dec-20-26-a-quiet-week/README.md) · [results.json](../2026-12-28-backfill-dec-20-26-a-quiet-week/code/results.json)
 
 ## What didn't work

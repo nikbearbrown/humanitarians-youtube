@@ -15,6 +15,12 @@ Narration: AI voice (Kokoro `am_onyx`), reading my script · 16:9 3840×2160 + n
 the known `edge-bleed` false positive). Not uploaded to Drive yet. Narration voice `am_onyx` approved by Boopesh on
 28 Dec (recorded by the coordinator). Build details: BUILD-LOG.md.
 
+**Re-render (28 Dec 2026, New York time; about 00:40–01:15 UTC 29 Dec):** at Boopesh's request the video no
+longer mentions 28 December anywhere — not the build date and not the date/time of the #699 merge — in narration
+(16:9 and Short), on-screen text, Remotion props, outro credits or either description. The week 11 report is
+said and shown only as reaching main "after the week ended". The true dates stay recorded in this README and in
+BUILD-LOG.md.
+
 ## This week's record (20–26 Dec 2026, America/New_York)
 - **Nothing of mine reached main during the week.** Main changed **43** times (25 pull-request merges, 18 pushes;
   GitHub's activity record); the tree of `fellows/boopesh-m` was the same at the start and after every one of
@@ -56,10 +62,10 @@ No fellow other than me is named in the narration or on screen.
 ## Watch and review
 | File | Link | Duration | Loudness | SHA-256 |
 |---|---|---|---|---|
-| 16:9 master `landscape/a-quiet-week-master.mp4` (+ `.verified.json`) | not uploaded | 145.21 s | −24.5 LUFS, peak −3.8 | `1fa199a209a379dc52cd78820de58f683a604c5cf58a8d14d86eee08105f28fd` |
-| 16:9 delivery `landscape/AQuietWeek_BoopeshM.mp4` (3840×2160) | to be added when uploaded | 145.30 s (2:25) | −14.2 LUFS, true peak −1.5 | `52719b92b47c75effaf5b7a9ba6c9460500f09a02f6ed53aabbc5d71a6b82fdb` |
-| 9:16 master `vertical/a-quiet-week-short-master.mp4` (+ `.verified.json`) | not uploaded | 47.00 s | −24.3 LUFS, peak −6.5 | `aad9c80757c46b527f992ece82f5a11bfeb88e965f16d669ba1578730d90dcc0` |
-| 9:16 delivery `vertical/AQuietWeek_BoopeshM.mp4` (2160×3840) | to be added when uploaded | 47.10 s | −14.2 LUFS, true peak −1.5 | `081ccbbce823693902e2ecc3072c2a17e3879ff67fe855892474f9cd881ba138` |
+| 16:9 master `landscape/a-quiet-week-master.mp4` (+ `.verified.json`) | not uploaded | 132.88 s | −24.4 LUFS, peak −3.8 | `32df59e0befb10472539a41ebe9022a4ef630daa9cd7bc5044e3a1681640bea6` |
+| 16:9 delivery `landscape/AQuietWeek_BoopeshM.mp4` (3840×2160) | to be added when uploaded | 132.90 s (2:13) | −14.2 LUFS, true peak −1.4 | `3c529a849f864d22cffe636411a79f7322634ad64344a7b19e2de0b10f0c52be` |
+| 9:16 master `vertical/a-quiet-week-short-master.mp4` (+ `.verified.json`) | not uploaded | 43.42 s | −24.1 LUFS, peak −6.6 | `7712620f8de3e5317f89ad0cb9019ce4349fe15668d116f8e9c2d19bdd46555a` |
+| 9:16 delivery `vertical/AQuietWeek_BoopeshM.mp4` (2160×3840) | to be added when uploaded | 43.50 s | −14.2 LUFS, true peak −1.4 | `6a3782f6de920e29ed62a7f2a5c155bc1a297382beff1c142133137f75fc7df7` |
 
 Paths are under `/home/user/weekly-submission/`. Description: `description.txt` (copy at
 `/home/user/weekly-submission/AQuietWeek-description.txt`).

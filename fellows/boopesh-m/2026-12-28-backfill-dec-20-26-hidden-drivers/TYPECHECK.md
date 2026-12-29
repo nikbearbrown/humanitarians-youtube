@@ -1,6 +1,6 @@
 # TYPECHECK.md — GATE T
 
-Reel: `can-ai-find-hidden-drivers`  |  Checked: 2026-12-28T23:56  |  Overall: PASS  |  Beats checked: 10  |  FAILs: 0
+Reel: `can-ai-find-hidden-drivers`  |  Checked: 2026-12-29T00:56  |  Overall: PASS  |  Beats checked: 10  |  FAILs: 0
 
 Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-height.  Contrast: 4.5:1 WCAG.  Kern threshold: 3.5× expected advance.  Wordy budget: 2 elements.
 

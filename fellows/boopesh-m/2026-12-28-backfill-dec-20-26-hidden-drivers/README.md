@@ -11,7 +11,7 @@ cover that week. Nothing in it was made during 20–26 Dec.
 **Boopesh M. · Humanitarians AI Fellow · Brutalist team** · weekly STEM explainer (AI in finance)
 Narration: AI voice (Kokoro `am_onyx`) · 16:9 3840×2160 + native 9:16 2160×3840 Short
 
-**Status:** rendered and verified (evening of 28 Dec 2026, New York time). The 16:9 runs 2:18.7 and the Short 0:48.0. Both passed `./art final` (GATE T, then the final frame check). Delivery files are normalised to −14.2 LUFS (16:9 and Short), true peak −1.4 dBTP (16:9) and −1.5 dBTP (Short).
+**Status:** rendered and verified (evening of 28 Dec 2026, New York time); re-rendered on the evening of 28 Dec 2026 (New York time; 29 Dec UTC) with the build date removed from the video at Boopesh's request (see BUILD-LOG.md). The 16:9 runs 2:17.1 and the Short 0:46.6. Both passed `./art final` (GATE T, then the final frame check). Delivery files are normalised to −14.2 LUFS (16:9 and Short), true peak −1.5 dBTP (16:9 and Short).
 
 ## What it is
 Stock returns move together because a few hidden forces push many stocks at once. In a **synthetic market** of 50
@@ -42,10 +42,10 @@ The experiment was run twice with byte-identical output (`code/determinism.txt`)
 ## Watch and review
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
-| 16:9 master `landscape/can-ai-find-hidden-drivers-master.mp4` (+ `.verified.json`) | not uploaded | 138.58 s | `a1e4757eb3876b59858187b105c48a15d842d80a81ff378609f3a1c0c4c0ca08` |
-| 16:9 delivery `landscape/HiddenDrivers_BoopeshM.mp4` (−14.2 LUFS, TP −1.4) | to be added when uploaded | 138.70 s | `ccf18efdf96a2c558cc2af4e256404bab2cb796826be232577f56268723fe17b` |
-| 9:16 master `vertical/can-ai-find-hidden-drivers-short-master.mp4` (+ `.verified.json`) | not uploaded | 47.92 s | `bfa83001478b16573f9090e560cc2f8e2fe1a34097855e879be4e98601575876` |
-| 9:16 delivery `vertical/HiddenDrivers_BoopeshM.mp4` (−14.2 LUFS, TP −1.5) | to be added when uploaded | 48.00 s | `a1f69bc58226307f080dbccdbf203102e223a8ac3765dbd675afa857f4174fd3` |
+| 16:9 master `landscape/can-ai-find-hidden-drivers-master.mp4` (+ `.verified.json`) | not uploaded | 137.00 s | `0f3f442b5b6aa89cdd44a58470d4e6b569476907b5f5fefae868fa8c1dfd852a` |
+| 16:9 delivery `landscape/HiddenDrivers_BoopeshM.mp4` (−14.2 LUFS, TP −1.5) | to be added when uploaded | 137.10 s | `51c4015c9128d3b4e6b0237c4091961146934d1f70d4f7bb576631ff9588661c` |
+| 9:16 master `vertical/can-ai-find-hidden-drivers-short-master.mp4` (+ `.verified.json`) | not uploaded | 46.54 s | `84ca8ed156f86a22ed20dbd2615e813a5d629f33f903b4db8d7c541a51e1fe50` |
+| 9:16 delivery `vertical/HiddenDrivers_BoopeshM.mp4` (−14.2 LUFS, TP −1.5) | to be added when uploaded | 46.60 s | `a5a19c0858092482f770cbf2a759312ab18fddbd306d99e29308c0475d467d21` |
 
 The files live in `/home/user/weekly-submission/`. Delivery files carry the master's video stream unchanged
 (stream copy) and a two-pass `loudnorm` audio track (I −14, LRA 11, true-peak target −1.5 so the measured

@@ -18,11 +18,17 @@ main on Mon 28 Dec, 5:34 pm New York (#699), two days after the week ended, labe
 report goes up before the Monday standup (from 4 Jan). Narration: AI voice (Kokoro `am_onyx`), approved by
 Boopesh on 28 Dec 2026 (recorded by the coordinator).
 
+**Re-render (28 Dec 2026, New York time; about 00:40–01:15 UTC 29 Dec):** at Boopesh's request the video no
+longer mentions 28 December anywhere — not the build date and not the date/time of the #699 merge — in narration
+(16:9 and Short), on-screen text, Remotion props, outro credits or either description. The week 11 report is
+said and shown only as reaching main "after the week ended". The true dates stay recorded in this README and in
+BUILD-LOG.md.
+
 ## Watch and review
 | File | Link | Duration | Loudness | SHA-256 |
 |---|---|---|---|---|
-| master `vertical/a-quiet-week-short-master.mp4` (+ `.verified.json`) | not uploaded | 47.00 s | −24.3 LUFS, peak −6.5 | `aad9c80757c46b527f992ece82f5a11bfeb88e965f16d669ba1578730d90dcc0` |
-| delivery `vertical/AQuietWeek_BoopeshM.mp4` (2160×3840) | to be added when uploaded | 47.10 s | −14.2 LUFS, true peak −1.5 | `081ccbbce823693902e2ecc3072c2a17e3879ff67fe855892474f9cd881ba138` |
+| master `vertical/a-quiet-week-short-master.mp4` (+ `.verified.json`) | not uploaded | 43.42 s | −24.1 LUFS, peak −6.6 | `7712620f8de3e5317f89ad0cb9019ce4349fe15668d116f8e9c2d19bdd46555a` |
+| delivery `vertical/AQuietWeek_BoopeshM.mp4` (2160×3840) | to be added when uploaded | 43.50 s | −14.2 LUFS, true peak −1.4 | `6a3782f6de920e29ed62a7f2a5c155bc1a297382beff1c142133137f75fc7df7` |
 
 Status: rendered and verified, 28 Dec 2026 (GATE T PASS; details in `../BUILD-LOG.md`).
 

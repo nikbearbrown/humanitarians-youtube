@@ -108,3 +108,64 @@ README index was not edited. The 11 modified files in `../2026-12-19-on-main-on-
 - Repository counts depend on GitHub's activity record for main; the local clone is shallow and its first-parent
   line is rewired, so they could not be cross-checked by a first-parent walk.
 - The files are not uploaded to Drive; the README's Drive links are blank until Boopesh uploads them.
+
+## 28 Dec 2026 (New York time) — re-render: the 28 Dec date removed from the video
+
+re-render 28 Dec: the 28 Dec date removed from the video at Boopesh's request; recorded here and in README.
+Session clock about 00:35–01:20 UTC 29 Dec = 19:35–20:20 Mon 28 Dec, New York time. Same toolkit (`a99b5323`,
+untouched), same results.json (hash unchanged; no number changed), render lock held for every heavy step, no git
+write command.
+
+**What changed in the video (and only that):**
+- Narration — 16:9 B00 drops "made on December twenty-eighth, after the week ended" (keeps "a backfill … for
+  December twentieth to twenty-sixth"); B40 drops "These two videos were built on December twenty-eighth, after
+  the build machine was reset…" (keeps "No video was made during the week."); B50 "reached main on Monday,
+  December twenty-eighth, at five thirty-four in the afternoon, two days after the week ended" → "reached main
+  after the week ended"; B80 "from my project manager's email of December twenty-eighth" → "from my project
+  manager's email". Short B00 drops "made on December twenty-eighth"; Short B10 "on Monday, December
+  twenty-eighth, two days after the week ended" → "after the week ended". ("two days after" was dropped with the
+  date, since it pins the day.)
+- On screen — B00/Short B00 composer line "week 11 report on main · Mon 28 Dec, 5:34 pm (#699)" → "· after the
+  week (#699)"; B10 context card "Built: Mon 28 Dec 2026 (backfill)" → "Backfill: for week 11"; B40 teal "Built
+  Mon 28 Dec 2026 …" card removed (three cards enlarged to fill); B50 week 11 strip: the two dated cells after
+  the week → one undated "after" cell, ringed, label "#699 · after the week ended", subtitle "Inside the week,
+  and after it"; B80 kicker drops ", 28 DEC" and the "(28 Dec postponed: holiday)" line; B90 credit → "Backfill ·
+  week covered 20–26 Dec 2026"; Short B10 "Mon 28 Dec, 5:34 pm" → "after the week ended"; Short B90 "built Mon 28
+  Dec 2026" line removed.
+- description.txt / short/description.txt: "Built: 28 Dec" line, "made on 28 Dec", the B40 sentence, the #699
+  date/time and "of 28 Dec" removed; chapters re-timed (0:00, 0:13, 0:20, 0:35, 0:53, 1:03, 1:16, 1:35, 1:45,
+  2:05). Copied to `/home/user/weekly-submission/AQuietWeek-description.txt`.
+- Records kept true: README/BUILD-LOG/FACTCHECK/PROOF/FRICTIONAL and beat-sheet metadata keep the real dates.
+  FACTCHECK rows 1, 9, 10, 12, 20 (+ short rows 1, 4), SHOTLIST rows and PROOF row 13 reworded to describe what
+  the video now says. `make_sheet.py`: B00 assert no longer requires "December twenty-eighth"; new `NO_28` assert
+  over every narration, shot/props, visual_intent and the scene files' non-comment text.
+
+**Rebuild:** `./art approvals` exit 0 on both before audio, before `./art final` (voice subject depends only on
+engine + voice; approval preserved, not written). Audio regenerated (am_onyx, 1.0): 16:9 B00 13.54 · B40 9.91 ·
+B50 13.06 · B80 20.64 → total **132.66 s**; Short B00 8.47 · B10 9.79 → total **43.31 s**. make_sheet.py re-run.
+Pre-checks (isolated copies, 1920×1080 / 1080×1920): Gate A, W, B clean on B40/B50/B80/B90 and Short B10/B90
+(B40 first had 2 safe-area warnings for the right-hand labels → cards narrowed/moved); fill check BLOCKER 0.
+Remotion re-rendered (one per call, `--force`): B00, B10, Short B00; last frames looked at. Manim B40, B50, B80,
+B90, Short B10, B90 deleted and re-rendered by `./art run`. `./art run`: Gate L clean, Gate A/W clean, Gate B
+0 errors/0 warnings, slots 10/10 and 5/5; Gate V review cut 20/20 and 10/10 `edge-bleed` BLOCKERs (known
+burned-label false positive; run exit 2 as before). GATE T **PASS** both (smallest runs 16:9 45 px B30 vs 41;
+Short 82 px B90 vs 72). `./art final` both exit 0, status `ready`; masters renamed `-master`.
+Delivery (video stream copied, video MD5 identical to master; two-pass loudnorm I −14 / TP −1.5 / LRA 11):
+
+| | master (ebur128) | delivery (ebur128) | duration |
+|---|---|---|---|
+| 16:9 3840×2160 | −24.4 LUFS, peak −3.8, LRA 5.5 | **−14.2 LUFS**, peak −1.4, LRA 3.5 | 132.88 s master / 132.90 s delivery |
+| Short 2160×3840 | −24.1 LUFS, peak −6.6, LRA 4.8 | **−14.2 LUFS**, peak −1.4, LRA 3.9 | 43.42 s master / 43.50 s delivery |
+
+Looked at 8 evenly spaced frames of each delivery and the last frame of every beat: no clipping, overlap or
+wrapped line; no 28 Dec anywhere; numbers match results.json.
+
+| File (re-render) | SHA-256 |
+|---|---|
+| landscape/a-quiet-week-master.mp4 (132.88 s) | 32df59e0befb10472539a41ebe9022a4ef630daa9cd7bc5044e3a1681640bea6 |
+| landscape/AQuietWeek_BoopeshM.mp4 (132.90 s) | 3c529a849f864d22cffe636411a79f7322634ad64344a7b19e2de0b10f0c52be |
+| vertical/a-quiet-week-short-master.mp4 (43.42 s) | 7712620f8de3e5317f89ad0cb9019ce4349fe15668d116f8e9c2d19bdd46555a |
+| vertical/AQuietWeek_BoopeshM.mp4 (43.50 s) | 6a3782f6de920e29ed62a7f2a5c155bc1a297382beff1c142133137f75fc7df7 |
+
+The hashes table above (first build) is superseded by this one. Not verified: as before; additionally no person has
+listened to the four re-voiced 16:9 beats or the two Short beats.

@@ -471,7 +471,7 @@ class B90_Outro(Scene):
             T("Narration: AI voice (Kokoro am_onyx)", 26, MUTED),
             T("Data: synthetic market (code/hidden_drivers.py)", 26, MUTED),
             T("Ideas: Connor & Korajczyk (1986), Avellaneda & Lee (2010)", 26, MUTED),
-            T("Backfill for 20–26 Dec 2026, made 28 Dec 2026", 26, MUTED),
+            T("Backfill for 20–26 Dec 2026", 26, MUTED),
         ).arrange(DOWN, buff=0.1).move_to([0, -2.17, 0])
         self.add(title)
         c.run(FadeIn(logo, shift=UP * 0.2), FadeIn(handle), rt=0.7)
