@@ -1,5 +1,6 @@
 """scenes.py -- Manim scenes for "A Quiet Week, On the Record" (16:9, Boopesh M., week 11 progress, BACKFILL).
-Week covered: Sun 20 - Sat 26 Dec 2026. Built: Mon 28 Dec 2026, New York time (after the week ended).
+Week covered: Sun 20 - Sat 26 Dec 2026. Built after the week ended (dates in README.md / BUILD-LOG.md);
+at Boopesh's request no build date and no week 11 merge date appear on screen.
 
 House look: cream ground, mono kicker over a serif headline top-left, PANEL cards, teal data,
 the accent for the one thing that matters, one dark lesson beat (B70), Manim outro (B90).
@@ -47,7 +48,7 @@ def fit(mob, max_w):
 
 
 def ny(s):
-    """'Mon 2026-12-28 17:34 EST' -> datetime (naive, New York wall clock)"""
+    """'Fri 2026-12-18 21:22 EST' -> datetime (naive, New York wall clock)"""
     return datetime.strptime(s[:20], "%a %Y-%m-%d %H:%M")
 
 
@@ -235,34 +236,28 @@ class B40_NotDone(Scene):
     def construct(self):
         c = Clock(self, "B40")
         head = header("WHAT DID NOT HAPPEN · 20–26 DEC", "No meeting, no presentation, no video")
-        items = [("No meeting with my new PM", "my own account", 1.05),
-                 ("No presentation", "my week 10 slides are still not presented · my own account", -0.05),
-                 ("No video made during the week", "both week 11 videos were built after it", -1.15)]
+        # re-render: the teal "built on" card was removed (no build date in the video); the three
+        # cards are taller and spread over the freed space
+        items = [("No meeting with my new PM", "my own account", 1.0),
+                 ("No presentation", "my week 10 slides are still not presented · my own account", -0.55),
+                 ("No video made during the week", "both week 11 videos were built after it", -2.1)]
         cards, txt, ghosts, stripes = [], [], [], []
         for a, b, y in items:
-            cards.append(card(8.4, 0.95).move_to([-2.0, y, 0]))
-            ghosts.append(ghost(8.4, 0.95).move_to([-2.0, y, 0]))
+            cards.append(card(9.0, 1.3).move_to([-1.7, y, 0]))
+            ghosts.append(ghost(9.0, 1.3).move_to([-1.7, y, 0]))
             stripes.append(stripe_for(cards[-1]))
-            txt.append(VGroup(T(a, 34, INK, SERIF).move_to([-5.95, y + 0.17, 0], aligned_edge=LEFT),
-                              fit(T(b, 24, MUTED), 7.9).move_to([-5.95, y - 0.22, 0], aligned_edge=LEFT)))
-        cross = VGroup(*[T("0", 54, ACCENT, SERIF).move_to([3.0, y, 0]) for _, _, y in items])
-        cross_l = VGroup(T("meetings", 24, MUTED), T("presentations", 24, MUTED), T("videos made", 24, MUTED))
+            txt.append(VGroup(T(a, 40, INK, SERIF).move_to([-5.85, y + 0.22, 0], aligned_edge=LEFT),
+                              fit(T(b, 26, MUTED), 8.2).move_to([-5.85, y - 0.3, 0], aligned_edge=LEFT)))
+        cross = VGroup(*[T("0", 64, ACCENT, SERIF).move_to([3.45, y, 0]) for _, _, y in items])
+        cross_l = VGroup(T("meetings", 26, MUTED), T("presentations", 26, MUTED), T("videos made", 26, MUTED))
         for t_, (_, _, y) in zip(cross_l, items):
-            t_.move_to([3.45, y, 0], aligned_edge=LEFT)
-        built = card(12.4, 1.2, TEAL).move_to([0, -2.6, 0])
-        built_g = ghost(12.4, 1.2).move_to(built)
-        bt = VGroup(T(f"Built Mon 28 Dec 2026: these two videos (backfill)", 30, ON_DARK, SANS, "BOLD"),
-                    T("the build machine was reset; the video toolkit was reinstalled that day", 26, ON_DARK)
-                    ).arrange(DOWN, buff=0.12)
-        fit(bt, 11.8).move_to(built)
+            t_.move_to([3.9, y, 0], aligned_edge=LEFT)
 
-        self.add(head, *ghosts, built_g)
+        self.add(head, *ghosts)
         for k, phrase in enumerate(("I did not meet", "I did not present", "No video was made")):
             c.until(phrase)
             c.run(FadeOut(ghosts[k]), FadeIn(cards[k]), GrowFromEdge(stripes[k], UP), FadeIn(txt[k]),
                   FadeIn(cross[k]), FadeIn(cross_l[k]), rt=0.6)
-        c.until("These two videos")
-        c.run(FadeOut(built_g), FadeIn(built), FadeIn(bt), rt=0.7)
         c.pad()
 
 
@@ -270,7 +265,7 @@ class B40_NotDone(Scene):
 class B50_TwoReports(Scene):
     def construct(self):
         c = Clock(self, "B50")
-        head = header("WHEN EACH REPORT REACHED MAIN · NEW YORK TIME", "Inside the week, and two days after")
+        head = header("WHEN EACH REPORT REACHED MAIN · NEW YORK TIME", "Inside the week, and after it")
         x0, x1 = -6.0, 6.0
         per = (x1 - x0) / 9
 
@@ -285,7 +280,9 @@ class B50_TwoReports(Scene):
                 else:
                     cells.add(RoundedRectangle(corner_radius=0.08, width=per - 0.08, height=0.72,
                                                stroke_color=GHOST, stroke_width=2, fill_opacity=0).move_to([x, y, 0]))
-                labs.add(T(d.strftime("%a ") + str(d.day), 24, INK if k < 7 else MUTED).move_to([x, y, 0]))
+                # re-render: the cell after the week carries no date (no 28 Dec on screen)
+                labs.add(T(d.strftime("%a ") + str(d.day) if k < 7 else "after", 24, INK if k < 7 else MUTED)
+                         .move_to([x, y, 0]))
             lab = T(label, 26, MUTED, MONO, "BOLD").move_to([x0, y + 0.62, 0], aligned_edge=LEFT)
             extra = VGroup()
             if n_after:
@@ -293,7 +290,7 @@ class B50_TwoReports(Scene):
             return cells, labs, lab, extra
 
         def ring(start, y, when, color):
-            k = (when.date() - start.date()).days
+            k = min((when.date() - start.date()).days, 7)      # any day after the week -> the one "after" cell
             return RoundedRectangle(corner_radius=0.1, width=per - 0.02, height=0.8, stroke_color=color,
                                     stroke_width=7, fill_opacity=0).move_to([x0 + per * (k + 0.5), y, 0])
 
@@ -301,13 +298,12 @@ class B50_TwoReports(Scene):
         m10, m11 = ny(P650["merged_ny"]), ny(P699["merged_ny"])
         y10, y11 = 1.0, -0.85
         c10, l10, h10, a10 = strip(s10, y10, "WEEK 10 · 13–19 DEC", 0)
-        c11, l11, h11, a11 = strip(s11, y11, "WEEK 11 · 20–26 DEC", 2)
+        c11, l11, h11, a11 = strip(s11, y11, "WEEK 11 · 20–26 DEC", 1)
+        assert not P699["inside_its_week"] and m11.date() > (s11 + timedelta(days=6)).date()
         mk10, mk11 = ring(s10, y10, m10, TEAL), ring(s11, y11, m11, ACCENT)
         t10 = T(f"#650 · {dlabel(m10)}, {hm(m10)} · inside its week", 28, TEAL, SANS, "BOLD")
         t10.move_to([mk10.get_right()[0], y10 - 0.68, 0], aligned_edge=RIGHT)
-        days_after = P699["calendar_days_after_last_day"]
-        t11 = T(f"#699 · {dlabel(m11)}, {hm(m11)} · {days_after} days after the week ended", 28, ACCENT, SANS,
-                "BOLD")
+        t11 = T("#699 · after the week ended", 28, ACCENT, SANS, "BOLD")
         t11.move_to([mk11.get_right()[0], y11 - 0.68, 0], aligned_edge=RIGHT)
         q1 = T(ME["report_20_26_title"].lstrip("# ").replace(" (backfill)", ""), 28, INK, MONO)
         q2 = T("(backfill)", 28, ACCENT, MONO, "BOLD")
@@ -317,7 +313,7 @@ class B50_TwoReports(Scene):
         q.move_to(box)
         cap = T("the week 11 report's title line, on main", 24, MUTED).next_to(box, DOWN, buff=0.12)
         g10 = ghost(per * 7, 0.85, r=0.1).move_to([x0 + per * 3.5, y10, 0])
-        g11 = ghost(per * 9, 0.85, r=0.1).move_to([0, y11, 0])
+        g11 = ghost(per * 8, 0.85, r=0.1).move_to([x0 + per * 4, y11, 0])
 
         self.add(head, g10, g11, box_g)
         c.until("My week ten report")
@@ -407,7 +403,7 @@ class B70_Lesson(Scene):
         c.pad()
 
 
-# ── B80: what is next (from my PM's email of 28 Dec, my own account) ─────────
+# ── B80: what is next (from my PM's email, my own account) ─────────────────
 class B80_Next(Scene):
     def construct(self):
         c = Clock(self, "B80")
@@ -415,13 +411,12 @@ class B80_Next(Scene):
         first = datetime.strptime(nx["standup_first"], "%Y-%m-%d")
         hh, mm = (int(v) for v in nx["standup_time_eastern"].split(":"))
         when = f"{hh % 12 or 12}{'' if mm == 0 else ':%02d' % mm} {'PM' if hh >= 12 else 'AM'} Eastern"
-        head = header("WHAT'S NEXT · MY OWN ACCOUNT OF MY PM'S EMAIL, 28 DEC", "A Monday standup, a report before it")
+        head = header("WHAT'S NEXT · MY OWN ACCOUNT OF MY PM'S EMAIL", "A Monday standup, a report before it")
         su = card(5.1, 2.9, TEAL).move_to([-3.65, 0.05, 0])
         su_g = ghost(5.1, 2.9).move_to(su)
         su_t = VGroup(T("Weekly team standup", 30, ON_DARK, SANS, "BOLD"),
                       T(f"{nx['standup_weekday']}s · {when}", 30, ON_DARK),
-                      T(f"from {dlabel(first)} {first.year}", 28, ON_DARK),
-                      T("(28 Dec postponed: holiday)", 28, ON_DARK)).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
+                      T(f"from {dlabel(first)} {first.year}", 28, ON_DARK)).arrange(DOWN, aligned_edge=LEFT, buff=0.16)
         fit(su_t, 4.7).move_to(su)
         rep = card(6.6, 2.9).move_to([2.8, 0.05, 0])
         rep_g = ghost(6.6, 2.9).move_to(rep)
@@ -469,7 +464,7 @@ class B90_Outro(Scene):
             T("Narration: AI voice (Kokoro am_onyx)", 26, MUTED),
             T(f"Data: humanitarians-youtube main @ {RES['ref'][:8]} + GitHub PR records (code/week_stats.py)", 26,
               MUTED),
-            T("Backfill · week covered 20–26 Dec 2026 · built Mon 28 Dec 2026, New York", 26, MUTED),
+            T("Backfill · week covered 20–26 Dec 2026", 26, MUTED),
         ).arrange(DOWN, buff=0.16).move_to([0, -2.3, 0])
         fit(cr, 12.4)
         self.add(title)

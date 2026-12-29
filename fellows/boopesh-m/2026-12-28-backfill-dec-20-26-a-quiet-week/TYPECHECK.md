@@ -1,6 +1,6 @@
 # TYPECHECK.md — GATE T
 
-Reel: `a-quiet-week`  |  Checked: 2026-12-29T00:05  |  Overall: PASS  |  Beats checked: 10  |  FAILs: 0
+Reel: `a-quiet-week`  |  Checked: 2026-12-29T01:07  |  Overall: PASS  |  Beats checked: 10  |  FAILs: 0
 
 Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-height.  Contrast: 4.5:1 WCAG.  Kern threshold: 3.5× expected advance.  Wordy budget: 2 elements.
 
@@ -10,7 +10,7 @@ Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-heigh
 | B10 | ? | light | min-size §8.1: min text-run height 88px >= floor 41px | PASS | — |
 | B20 | ? | light | min-size §8.1: min text-run height 86px >= floor 41px | PASS | — |
 | B30 | ? | light | min-size §8.1: min text-run height 45px >= floor 41px | PASS | — |
-| B40 | ? | light | min-size §8.1: min text-run height 54px >= floor 41px | PASS | — |
+| B40 | ? | light | min-size §8.1: min text-run height 63px >= floor 41px | PASS | — |
 | B50 | ? | light | min-size §8.1: min text-run height 85px >= floor 41px | PASS | — |
 | B60 | ? | light | min-size §8.1: min text-run height 86px >= floor 41px | PASS | — |
 | B70 | ? | dark | min-size §8.1: min text-run height 54px >= floor 41px | PASS | — |

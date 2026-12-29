@@ -47,8 +47,8 @@ Rendered MP4s are on Google Drive, not in GitHub.
 | Dec 6–12 (built 7–12 Dec) | [2026-12-13-five-papers-one-lesson/](2026-12-13-five-papers-one-lesson/README.md) | Progress: a review of the AI-in-finance series, one result per paper (2:33 + Short 0:56) |
 | Dec 13–19 (built 18 Dec) | [2026-12-19-can-ai-forecast-volatility/](2026-12-19-can-ai-forecast-volatility/README.md) | STEM / AI in finance: GARCH and a learned model forecasting volatility on a synthetic market (2:22 + Short 0:49) |
 | Dec 13–19 (built 18 Dec) | [2026-12-19-on-main-on-time/](2026-12-19-on-main-on-time/README.md) | Progress: getting every weekly report onto main (2:06 + Short 0:43) |
-| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-hidden-drivers/](2026-12-28-backfill-dec-20-26-hidden-drivers/README.md) | STEM / AI in finance: PCA finds a synthetic market's hidden drivers (2:19 + Short 0:48) |
-| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-a-quiet-week/](2026-12-28-backfill-dec-20-26-a-quiet-week/README.md) | Progress: Christmas week from the repository's record (2:25 + Short 0:47) |
+| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-hidden-drivers/](2026-12-28-backfill-dec-20-26-hidden-drivers/README.md) | STEM / AI in finance: PCA finds a synthetic market's hidden drivers (2:17 + Short 0:47) |
+| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-a-quiet-week/](2026-12-28-backfill-dec-20-26-a-quiet-week/README.md) | Progress: Christmas week from the repository's record (2:13 + Short 0:44) |
 | Weekly reports | [2026-11-28-weekly-report-backfill/](2026-11-28-weekly-report-backfill/README.md) · [2026-12-05-weekly-report-backfill/](2026-12-05-weekly-report-backfill/README.md) | Backfilled weekly reports for 22–28 Nov and 29 Nov – 5 Dec (week 8 slides included) |
 
 All ten folders were built and delivered in their weeks. Their commits are dated 2026-11-24, because

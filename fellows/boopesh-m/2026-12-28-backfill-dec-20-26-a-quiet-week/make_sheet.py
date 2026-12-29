@@ -3,7 +3,9 @@
 "A Quiet Week, On the Record" (Boopesh M., week 11 progress update, BACKFILL).
 
 Week covered: Sun 20 - Sat 26 Dec 2026 (New York time). Built: Mon 28 Dec 2026 (New York time), two
-days after the week ended: no video was made during the week. The narration says so in its first beat.
+days after the week ended: no video was made during the week. The narration says "backfill" in its first
+beat. At Boopesh's request (re-render, 28 Dec) the video itself never states the build date or the date
+of the week 11 report merge; the dates stay in README.md, BUILD-LOG.md and this sheet's metadata.
 
 Every number spoken or shown comes from code/results.json (written by code/week_stats.py) and is
 asserted here. Boopesh's own account of his week (reviews, hours, no PM meeting, no presentation, what
@@ -28,7 +30,7 @@ NX = ST["next"]
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen " \
        "fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-ORD = {4: "fourth", 18: "eighteenth", 20: "twentieth", 26: "twenty-sixth", 28: "twenty-eighth"}
+ORD = {4: "fourth", 18: "eighteenth", 20: "twentieth", 26: "twenty-sixth"}
 
 
 def w(n):
@@ -62,8 +64,8 @@ P650, P699 = ME["650"], ME["699"]
 D650, T650 = clock(P650["merged_ny"])
 D699, T699 = clock(P699["merged_ny"])
 assert (D650, T650) == ("Fri 18 Dec", "9:22 pm") and P650["inside_its_week"]          # "inside its own week"
-assert (D699, T699) == ("Mon 28 Dec", "5:34 pm") and not P699["inside_its_week"]      # "five thirty-four"
-assert P699["calendar_days_after_last_day"] == 2                                     # "two days after the week ended"
+assert (D699, T699) == ("Mon 28 Dec", "5:34 pm") and not P699["inside_its_week"]      # "after the week ended" (date not said)
+assert P699["calendar_days_after_last_day"] == 2                                     # record only; not said in the video
 assert ME["report_20_26_marked_backfill"] and all(ME["report_phrases"].values()) \
     and all(ME["frictional_phrases"].values())
 RV = ST["reviews"]
@@ -123,8 +125,9 @@ META = {
     ],
     "visual_policy": "Every number is read from code/results.json at render time. No fellow other than Boopesh "
                      "is named in narration or on screen (his PM and the makers of the reviewed videos are not "
-                     "named). Boopesh's own items carry a 'my own account' tag. Backfill and the 28 Dec build "
-                     "date are said in B00 and shown on screen.",
+                     "named). Boopesh's own items carry a 'my own account' tag. Backfill is said in B00. At "
+                     "Boopesh's request the video never states the build date (28 Dec) or the date of the week "
+                     "11 report merge; those dates are kept in README.md, BUILD-LOG.md and this metadata.",
     "library_check": "./art scenes searched for an empty-week strip, a two-report on-time/late timeline, a "
                      "next-steps checklist and a review-log count: no data-bound match (hits were brand "
                      "timelines and install checklists). Bookends reuse ClaudeComposerAsk, "
@@ -149,21 +152,20 @@ def man(bid, act, narration, scene, intent, show):
 
 ASK = 'claude "check main: did anything from my folder land during 20–26 Dec, New York time?"'
 ASK_OUT = [f"20–26 Dec · {N['updates']} updates to main · my folder: {N['my_changes']} changes",
-           f"week 11 report on main · {D699}, {T699} (#699)",
+           "week 11 report on main · after the week (#699)",
            f"week 10 report on main · {D650}, {T650} (#650)"]
 HW = {"text": "A quiet week can skip its report.", "face": "serif", "fontSize": 104, "lineSpacing": 1.3,
       "align": "center", "ink": "#2B2A26", "accent": "#A64B2A", "bg": "#FAF9F5",
       "triggerWords": "can skip", "replacementWords": "still needs", "mistakeRate": 4, "charMs": 45,
       "hesitateBetween": 15, "seed": "boopesh-quiet-week", "yOffset": -40, "contextTitle": TITLE,
       "contextItems": [{"label": "Week covered", "detail": "20–26 Dec 2026"},
-                       {"label": "Built", "detail": "Mon 28 Dec 2026 (backfill)"},
+                       {"label": "Backfill", "detail": "for week 11"},
                        {"label": "My folder on main", "detail": f"{N['my_changes']} changes that week"}]}
 
 LANDSCAPE = [
     rem("B00", "INTRO",
         "Hi, I am Boopesh M. This video is a backfill: my week eleven progress update, for December twentieth "
-        "to twenty-sixth, made on December twenty-eighth, after the week ended. This is an AI voice reading my "
-        "script. I asked Claude to check main, the repository's shared branch, for that week.",
+        "to twenty-sixth. This is an AI voice reading my script. I asked Claude to check main, the repository's shared branch, for that week.",
         "ClaudeComposerAsk",
         dict(COMPOSER, greeting="Hi, Boopesh", command=ASK, runningText="reading main…", output=ASK_OUT),
         [{"at": 0.1, "event": "the ask types into the composer under 'Hi, Boopesh'"},
@@ -199,22 +201,20 @@ LANDSCAPE = [
          {"at": "of Why AI", "event": "row 53 card"}, {"at": "In all", "event": "'20 hours' tile"}]),
     man("B40", "WHAT DID NOT HAPPEN",
         "Here is what did not happen. I did not meet my new project manager, and I did not present, so my week "
-        "ten slides are still not presented. No video was made during the week. These two videos were built on "
-        "December twenty-eighth, after the build machine was reset and the video tools were reinstalled.",
+        "ten slides are still not presented. No video was made during the week.",
         "B40_NotDone",
         "Three cards with accent stripes (no meeting with my new PM; no presentation, week 10 slides still not "
-        "presented; no video made during the week); then a teal card 'Built Mon 28 Dec: machine reset, toolkit "
-        "reinstalled'.",
+        "presented; no video made during the week).",
         [{"at": "I did not meet", "event": "card 1"}, {"at": "I did not present", "event": "card 2"},
-         {"at": "No video was made", "event": "card 3"}, {"at": "These two videos", "event": "teal card"}]),
+         {"at": "No video was made", "event": "card 3"}]),
     man("B50", "TWO REPORTS",
         "The difference shows on the record. My week ten report reached main on Friday, December eighteenth, "
-        "inside its own week. My week eleven report reached main on Monday, December twenty-eighth, at five "
-        "thirty-four in the afternoon, two days after the week ended. So it is labelled backfill, and so are "
+        "inside its own week. My week eleven report reached main after the week ended. So it is labelled backfill, and so are "
         "these two videos.",
         "B50_TwoReports",
         "Two week strips: week 10 (13-19 Dec) with the #650 marker inside, Fri 9:22 pm; week 11 (20-26 Dec) "
-        "with the #699 marker outside, Mon 28 Dec 5:34 pm, 'two days after the week ended'; a '(backfill)' tag.",
+        "with the #699 marker in one cell after the week, '#699 · after the week ended' (no date shown); a "
+        "'(backfill)' tag.",
         [{"at": "My week ten report", "event": "week 10 strip + marker inside"},
          {"at": "My week eleven report", "event": "week 11 strip + marker outside"},
          {"at": "labelled backfill", "event": "'(backfill)' in accent"}]),
@@ -240,7 +240,7 @@ LANDSCAPE = [
         [{"at": "The honest lesson", "event": "headline"}, {"at": "In a holiday week", "event": "two rows"},
          {"at": "So from now on", "event": "rule box"}]),
     man("B80", "WHAT'S NEXT",
-        "What is next, from my project manager's email of December twenty-eighth. A weekly team standup, on "
+        "What is next, from my project manager's email. A weekly team standup, on "
         "Mondays at eleven A M Eastern, starts on January fourth. Before each call, my dated weekly report must "
         f"be live in my fellows folder, in under {w(NX['report_max_words'])} words: what I shipped, what didn't "
         "work, what I'm doing next, and blockers. This week there is also a short intro call with my project "
@@ -248,7 +248,7 @@ LANDSCAPE = [
         "B80_Next",
         "Standup card 'Mondays · 11 AM Eastern · from Mon 4 Jan'; four report headings with 'under 200 words'; "
         "'This week (27 Dec – 2 Jan)': intro call with my PM · 2 videos · report · slides. Tagged 'my own "
-        "account · my PM's email, 28 Dec'.",
+        "account of my PM's email'.",
         [{"at": "A weekly team standup", "event": "standup card"},
          {"at": "Before each call", "event": "four headings"},
          {"at": "This week there", "event": "this-week row"}]),
@@ -263,8 +263,7 @@ LANDSCAPE = [
 
 SHORT = [
     rem("B00", "INTRO",
-        "Hi, I am Boopesh M. This is a backfill for December twentieth to twenty-sixth, my week eleven, made on "
-        "December twenty-eighth. This is an AI voice reading my script.",
+        "Hi, I am Boopesh M. This is a backfill for December twentieth to twenty-sixth, my week eleven. This is an AI voice reading my script.",
         "ClaudeComposerAsk916",
         dict(COMPOSER, greeting="Hi, Boopesh", command=ASK, runningText="reading main…",
              output=[ASK_OUT[0], ASK_OUT[1]]),
@@ -272,11 +271,10 @@ SHORT = [
          {"at": 0.5, "event": "two result lines land"}]),
     man("B10", "NOTHING ON MAIN",
         f"That week, main changed {w(N['updates'])} times, and nothing from my folder reached it. My week "
-        "eleven report reached main on Monday, December twenty-eighth, two days after the week ended, so it "
-        "is labelled backfill.",
+        "eleven report reached main after the week ended, so it is labelled backfill.",
         "B10_NothingOnMain",
         "Portrait: seven day rows Sun 20 - Sat 26 with per-day merged PR counts; 'my folder: 0 changes'; "
-        "below the week, the #699 row Mon 28 Dec 5:34 pm with '(backfill)'.",
+        "below the week, the #699 row 'after the week ended' (no date shown) with '(backfill)'.",
         [{"at": "main changed", "event": "day rows"}, {"at": "nothing from my folder", "event": "0 changes"},
          {"at": "My week", "event": "#699 row"}, {"at": "labelled backfill", "event": "(backfill)"}]),
     man("B20", "MY WEEK",
@@ -303,10 +301,22 @@ SHORT = [
          {"at": "subscribe", "event": "SUBSCRIBE pill presses"}]),
 ]
 
-# backfill and the build date are said in the first beat of both films
+# backfill and the week covered are said in the first beat of both films
 for beats in (LANDSCAPE, SHORT):
     t = beats[0]["narration_text"]
-    assert "backfill" in t and "December twentieth to twenty-sixth" in t and "December twenty-eighth" in t
+    assert "backfill" in t and "December twentieth to twenty-sixth" in t
+# Boopesh's request (re-render, 28 Dec): the video never mentions 28 December -- not in narration, shots,
+# Remotion props or scene files (code comments aside, scene text is checked as rendered strings below)
+NO_28 = re.compile(r"twenty-eighth|\b28(th)? dec|dec(ember)? 28\b|\bmon 28\b|12-28|2026-12-28|five thirty-four|"
+                   r"5:34|two days after", re.I)
+for b in LANDSCAPE + SHORT:
+    assert not NO_28.search(b["narration_text"]), (b["beat_id"], "narration mentions 28 Dec")
+    assert not NO_28.search(json.dumps(b["shot"], ensure_ascii=False)), (b["beat_id"], "shot mentions 28 Dec")
+    assert not NO_28.search(b.get("visual_intent", "")), (b["beat_id"], "visual_intent mentions 28 Dec")
+for f in ("scenes.py", "short/scenes.py"):
+    src = "\n".join(l for l in (REEL / f).read_text().splitlines() if not l.lstrip().startswith("#"))
+    src = src.replace(str(REEL), "REEL")
+    assert not NO_28.search(src.split('"""', 2)[-1]), (f, "scene text mentions 28 Dec")
 
 # no fellow other than the narrator is named in any narration or on-screen string (every fellow folder on main)
 _repo = REEL.parents[2]

@@ -38,7 +38,7 @@ want to guess at anyone's name.
 
 | # | Beat | Claim (as spoken / shown) | Verdict | Source / derivation | Fix |
 |---|---|---|---|---|---|
-| 1 | B00 | "This is a backfill for the week of December twentieth to twenty-sixth, made on December twenty-eighth" | ✓ PASS | Week 11 = Sun 20 – Sat 26 Dec 2026; this folder was built on Mon 28 Dec 2026, New York time (code run 22:41 UTC = 17:41 EST, `code/determinism.txt`) | — |
+| 1 | B00 | "This is a backfill for the week of December twentieth to twenty-sixth" (the build date is not said in the video, at Boopesh's request) | ✓ PASS | Week 11 = Sun 20 – Sat 26 Dec 2026; this folder was built on Mon 28 Dec 2026, New York time (code run 22:41 UTC = 17:41 EST, `code/determinism.txt`) | — |
 | 2 | B00 | "this is an AI voice reading my script" | ✓ PASS | Kokoro `am_onyx`, metadata.voice_kokoro; the approval is recorded by the coordinator from Boopesh's own answer (not by this builder) | — |
 | 3 | B00 (screen) | "component 1 vs the true market: correlation 0.97"; "3-component hedge: 67% less risk (market only: 40%)"; "weakest driver, interest rates: only 0.71" | ✓ PASS | `main.corr[0][0]` 0.9746; `main.hedge.risk_drop.pca3` 0.6659, `market_only` 0.3953; `main.corr[2][2]` 0.7076 | — |
 | 4 | B10 | stocks move together because a few hidden forces push many at once: the whole market, a sector, interest rates | ✓ PASS (for this market) | That is how the synthetic market is built (`build()`); said as the idea of the film. Real markets are described this way in factor models (the cited papers), not shown here | — |
@@ -71,7 +71,7 @@ want to guess at anyone's name.
 | 31 | B70 | "PCA can't name what it finds: I could check only because this market is synthetic" | ✓ PASS | PCA returns unlabelled directions; the names come from comparing with the true drivers, which exist only because the market was simulated | — |
 | 32 | B70 / B90 (screen) | Read more: Connor & Korajczyk (1986), J. Financial Economics; Avellaneda & Lee (2010), Quantitative Finance | ✓ PASS (⚠️ papers not read) | bibliographic listings only (see Sources); cited for the idea, nothing quoted | — |
 | 33 | B80 | the viewer's guess: with only one month of data to learn from, does PCA still find the interest-rate driver? | ✓ PASS (answer: mostly not) | learning on the last 21 days before the test half: rates correlation 0.15 here (`main.windows.21`), median 0.32 over 200 markets; the market component stays at 0.97 | — |
-| 34 | B90 | outro: "Backfill for 20–26 Dec 2026, made 28 Dec 2026"; AI voice (Kokoro am_onyx); data: synthetic market; ideas: the two papers | ✓ PASS | rows 1, 2 and Sources | — |
+| 34 | B90 | outro: "Backfill for 20–26 Dec 2026"; AI voice (Kokoro am_onyx); data: synthetic market; ideas: the two papers | ✓ PASS | rows 1, 2 and Sources | — |
 
 ## What the numbers do not say
 - They are about one synthetic market and 200 more built the same way: normal draws, three drivers that never

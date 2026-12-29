@@ -1,6 +1,6 @@
 # Layout audit — scenes
 
-- snapshots inspected: **11**
+- snapshots inspected: **8**
 - errors: **0**  ·  warnings: **0**
 - safe area (half-extents): ±1.95 x / ±3.4 y
 

@@ -155,8 +155,8 @@ ASK_OUT = [f"component 1 vs the true market: correlation {CD[0]:.2f}",
 
 LANDSCAPE = [
     rem("B00", "INTRO",
-        "Hi, I am Boopesh M. This is a backfill for the week of December twentieth to twenty-sixth, made on "
-        "December twenty-eighth. Can AI find a market's hidden drivers? This is an AI voice reading my script.",
+        "Hi, I am Boopesh M. This is a backfill for the week of December twentieth to twenty-sixth. "
+        "Can AI find a market's hidden drivers? This is an AI voice reading my script.",
         "ClaudeComposerAsk",
         dict(COMPOSER, greeting="Hi, Boopesh", command=ASK,
              runningText="finding hidden drivers in a synthetic market…", output=ASK_OUT),
@@ -277,8 +277,8 @@ LANDSCAPE = [
 
 SHORT = [
     rem("B00", "INTRO",
-        "Hi, I am Boopesh M. This backfill covers December twentieth to twenty-sixth, made on December "
-        "twenty-eighth: can AI find a market's hidden drivers? This is an AI voice reading my script.",
+        "Hi, I am Boopesh M. This backfill covers December twentieth to twenty-sixth: "
+        "can AI find a market's hidden drivers? This is an AI voice reading my script.",
         "ClaudeComposerAsk916",
         dict(COMPOSER, greeting="Hi, Boopesh", command=ASK,
              runningText="finding hidden drivers…", output=ASK_OUT[:2], segment="Hidden Drivers"),
@@ -321,6 +321,17 @@ SHORT = [
         [{"at": 0.1, "event": "title and HAI mark land"},
          {"at": "Subscribe", "event": "SUBSCRIBE pill presses"}]),
 ]
+
+# Boopesh (29 Dec): the video must not say when it was made. The build date stays in the records
+# (README, BUILD-LOG, FACTCHECK, metadata "built") only. Keep "backfill" and the week covered.
+for _beats in (LANDSCAPE, SHORT):
+    _all = " ".join(b["narration_text"] for b in _beats).lower()
+    assert "twenty-eighth" not in _all and "28" not in _all and "made on" not in _all, "build date in narration"
+    assert "backfill" in _beats[0]["narration_text"].lower()
+    assert "december twentieth to twenty-sixth" in _beats[0]["narration_text"].lower()
+    for _b in _beats:
+        _props = json.dumps((_b["shot"].get("remotion") or {}).get("props", {}), ensure_ascii=False).lower()
+        assert "28 dec" not in _props and "twenty-eighth" not in _props, _b["beat_id"]
 
 KEEP_BEAT = ("actual_duration_s", "audio_file", "build", "render_duration_s")
 

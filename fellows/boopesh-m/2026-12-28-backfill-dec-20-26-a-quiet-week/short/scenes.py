@@ -1,5 +1,6 @@
 """short/scenes.py -- native 9:16 Manim scenes for "A Quiet Week, On the Record" (Short, Boopesh M., week 11,
-BACKFILL). Week covered: Sun 20 - Sat 26 Dec 2026. Built: Mon 28 Dec 2026, New York time.
+BACKFILL). Week covered: Sun 20 - Sat 26 Dec 2026. Built after the week ended (dates in README.md /
+BUILD-LOG.md); at Boopesh's request no build date and no week 11 merge date appear on screen.
 
 Its own layout, never a crop of the 16:9: frame 4.5 x 8 units, content between y = 3.3 and
 y = -2.5. Every number and time is read at render time from ../code/results.json
@@ -128,9 +129,9 @@ class B10_NothingOnMain(Scene):
         zt = VGroup(T("my folder:", 32, INK, SANS, "BOLD"),
                     T(f"{RES['my_folder_changes_in_window']} changes", 32, ACCENT, SANS, "BOLD")).arrange(
             RIGHT, buff=0.15).move_to(zero)
-        m = ny(P699["merged_ny"])
+        assert not P699["inside_its_week"]          # the date itself is not shown (re-render, Boopesh's request)
         rep = VGroup(T("week 11 report on main (#699)", 28, MUTED),
-                     T(f"{m.strftime('%a')} {m.day} Dec, {hm(m)}", 32, INK, SANS, "BOLD"),
+                     T("after the week ended", 32, INK, SANS, "BOLD"),
                      T("(backfill)", 34, ACCENT, MONO, "BOLD")).arrange(DOWN, aligned_edge=LEFT, buff=0.06)
         fit(rep, RX - LX).move_to([LX, -2.25, 0], aligned_edge=LEFT)
         rg = ghost(RX - LX + 0.2, 1.15).move_to([CX, -2.25, 0])
@@ -238,7 +239,7 @@ class B90_Outro(Scene):
         pt.move_to(pill.get_center())
         cr = VGroup(fit(T("Boopesh M., Brutalist team", 30, INK), 3.4), T("Humanitarians AI Fellow", 28, MUTED),
                     T("AI voice: Kokoro am_onyx", 28, MUTED), T("Data: git and GitHub PRs", 28, MUTED),
-                    T("Backfill: 20–26 Dec 2026", 28, MUTED), T("built Mon 28 Dec 2026", 28, MUTED)
+                    T("Backfill: 20–26 Dec 2026", 28, MUTED)
                     ).arrange(DOWN, buff=0.08).move_to([CX, -1.35, 0])
         self.add(title)
         # the pill fades in with the logo, not at the cue: a mid-fade pill read as low-contrast text to GATE T

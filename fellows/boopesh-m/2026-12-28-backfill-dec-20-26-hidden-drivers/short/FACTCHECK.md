@@ -13,7 +13,7 @@ the scenes read results.json at render time.
 
 | # | Beat | Claim | Verdict | Source / derivation | Fix |
 |---|---|---|---|---|---|
-| 1 | B00 | "This backfill covers December twentieth to twenty-sixth, made on December twenty-eighth" | ✓ PASS | week 11 = 20–26 Dec 2026; built Mon 28 Dec 2026, New York time (`../code/determinism.txt`) | — |
+| 1 | B00 | "This backfill covers December twentieth to twenty-sixth" (the build date is not said in the video, at Boopesh's request) | ✓ PASS | week 11 = 20–26 Dec 2026; built Mon 28 Dec 2026, New York time (`../code/determinism.txt`) | — |
 | 2 | B00 | "this is an AI voice reading my script" | ✓ PASS | Kokoro am_onyx; approval in metadata.approvals.voice (Boopesh, recorded by the coordinator) | — |
 | 3 | B00 (screen) | "component 1 vs the true market: correlation 0.97"; "3-component hedge: 67% less risk (market only: 40%)" | ✓ PASS | `main.corr[0][0]` 0.9746; `main.hedge.risk_drop` pca3 0.6659, market_only 0.3953 | — |
 | 4 | B20 | a synthetic market: fifty stocks pushed by three hidden drivers; PCA, an unsupervised method, saw only the returns | ✓ PASS | `build()` in `../code/hidden_drivers.py`; `pca()` receives only the learning-half returns | — |
