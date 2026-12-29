@@ -6,6 +6,12 @@
 **Project:** Relief Dispatch (the RL Environment project)
 **GitHub:** [@Poojith-Kotipalli](https://github.com/Poojith-Kotipalli)
 
+## December 14–20, 2026
+
+- [Weekly report and December 17 meeting materials](2026-12-17-weekly-presentation/README.md)
+- [December 19 · Time-expanded networks](https://github.com/nikbearbrown/humanitarians-youtube/pull/658) · Video source PR #658
+- [December 20 · Relief Dispatch project update](https://github.com/nikbearbrown/humanitarians-youtube/pull/658) · Video source PR #658
+
 ## Work by date
 
 - [October 26–November 1 · Weekly report](2026-11-01-weekly-report/README.md) — Project selection and the first team presentation.
