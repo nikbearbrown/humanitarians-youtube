@@ -1,0 +1,50 @@
+Can AI Find a Market's Hidden Drivers? -- SYNTHETIC market (not real data)
+python 3.13.18  numpy 2.6.0
+seed 20261228; 50 stocks; 3 hidden drivers (sd [1.0, 0.7, 0.5] % a day) + own noise (sd 1.0-2.0); 5 years learn + 5 years test (252 days a year)
+
+== main market
+   share of total variance, learning half, components 1..10: 0.273 0.092 0.031 0.023 0.022 0.022 0.021 0.021 0.020 0.019
+   top 3 explain 0.3962 (true systematic share 0.3515); on the test half the learned top 3 capture 0.3913; components 4..50 mean 0.0128 each
+   component 1: |corr| with drivers (market, sector, rates) on the test half 0.975 0.060 0.015
+   component 2: |corr| with drivers (market, sector, rates) on the test half 0.029 0.916 0.175
+   component 3: |corr| with drivers (market, sector, rates) on the test half 0.013 0.179 0.708
+   rebuild each driver from the top 3 (fit learn, score test): 0.975 0.931 0.732
+   stability (|cos| learned vs re-learned on test), components 1..10: 0.998 0.994 0.943 0.522 0.577 0.139 0.101 0.457 0.311 0.202
+   components 4..10, best |corr| with any driver: 0.151 0.046 0.036 0.047 0.098 0.038 0.076
+   10-stock portfolio, test-half daily risk: none 1.1325%  market-only 0.6849% (beta 0.948)  PCA-3 0.3783%  true-exposure hedge 0.3796%  (own noise as held, unhedged 0.4575%)
+   risk drop vs none: market-only 0.3953  PCA-3 0.6659  true-exposure 0.6648
+   risk drop with PCA-k, k = 1..10: 0.3729 0.6419 0.6659 0.6667 0.6667 0.6667 0.6670 0.6765 0.6868 0.6867
+   learn on the last   21 days: diag |corr| 0.969 0.850 0.145  best |corr| per driver 0.969 0.850 0.192  rebuild 0.969 0.832 0.260  PCA-3 drop 0.5723  market-only drop 0.3866
+   learn on the last   63 days: diag |corr| 0.967 0.881 0.062  best |corr| per driver 0.967 0.881 0.146  rebuild 0.974 0.911 0.149  PCA-3 drop 0.6440  market-only drop 0.3953
+   learn on the last  126 days: diag |corr| 0.972 0.900 0.158  best |corr| per driver 0.972 0.900 0.171  rebuild 0.975 0.912 0.190  PCA-3 drop 0.6361  market-only drop 0.3941
+   learn on the last  252 days: diag |corr| 0.972 0.900 0.602  best |corr| per driver 0.972 0.900 0.602  rebuild 0.975 0.920 0.616  PCA-3 drop 0.6588  market-only drop 0.3941
+   learn on the last 1260 days: diag |corr| 0.975 0.916 0.708  best |corr| per driver 0.975 0.916 0.708  rebuild 0.975 0.931 0.732  PCA-3 drop 0.6659  market-only drop 0.3953
+
+== same seed, own noise x2
+   top 3 share 0.1865 (true 0.1193); diag |corr| 0.908 0.746 0.076; rebuild 0.909 0.749 0.179; PCA-3 drop 0.4109 market-only 0.2863 true-exposure 0.4535
+
+== 200 more markets, own noise x1
+   top 3 share mean 0.4317 vs true 0.3928 (gap mean +0.0389, |gap| max 0.0555; above true in 200/200); test-half capture 0.4283
+   diag |corr| median 0.977 0.929 0.768  min 0.962 0.900 0.629  (component i best matches driver i in [200, 200, 200])
+   rebuild median 0.979 0.933 0.776  min 0.971 0.907 0.633
+   stability median, components 1..10: 0.998 0.993 0.964 0.350 0.264 0.240 0.178 0.215 0.185 0.207; component 4 best |corr| with a driver, median 0.066
+   risk drop mean: market-only 0.4213  PCA-3 0.6936  true-exposure 0.6945; PCA-3 within 2 points of true-exposure in 200/200; PCA-3 beats market-only in 200/200; PCA-4 beats PCA-3 in 165, PCA-10 beats PCA-3 in 200
+   risk drop mean by k = 1..10: 0.4183 0.6832 0.6936 0.6981 0.7032 0.7086 0.7135 0.7180 0.7234 0.7280
+   learn   21 days: diag |corr| median 0.970 0.841 0.318  rebuild median 0.974 0.889 0.308  PCA-3 drop 0.6122  market-only 0.4065  PCA-3 beats market-only 199/200
+   learn   63 days: diag |corr| median 0.975 0.909 0.598  rebuild median 0.977 0.920 0.598  PCA-3 drop 0.6709  market-only 0.4176  PCA-3 beats market-only 200/200
+   learn  126 days: diag |corr| median 0.976 0.918 0.693  rebuild median 0.978 0.927 0.706  PCA-3 drop 0.6848  market-only 0.4192  PCA-3 beats market-only 200/200
+   learn  252 days: diag |corr| median 0.977 0.924 0.741  rebuild median 0.979 0.930 0.751  PCA-3 drop 0.6893  market-only 0.4204  PCA-3 beats market-only 200/200
+   learn 1260 days: diag |corr| median 0.977 0.929 0.768  rebuild median 0.979 0.933 0.776  PCA-3 drop 0.6936  market-only 0.4213  PCA-3 beats market-only 200/200
+
+== 200 more markets, own noise x2
+   top 3 share mean 0.2024 vs true 0.1394 (gap mean +0.0630, |gap| max 0.0727; above true in 200/200); test-half capture 0.1935
+   diag |corr| median 0.918 0.759 0.245  min 0.884 0.698 0.006  (component i best matches driver i in [200, 200, 172])
+   rebuild median 0.919 0.764 0.261  min 0.885 0.700 -0.031
+   stability median, components 1..10: 0.991 0.958 0.482 0.290 0.224 0.229 0.171 0.236 0.217 0.197; component 4 best |corr| with a driver, median 0.115
+   risk drop mean: market-only 0.3069  PCA-3 0.4852  true-exposure 0.4942; PCA-3 within 2 points of true-exposure in 123/200; PCA-3 beats market-only in 200/200; PCA-4 beats PCA-3 in 178, PCA-10 beats PCA-3 in 200
+   risk drop mean by k = 1..10: 0.3002 0.4753 0.4852 0.4941 0.5031 0.5113 0.5199 0.5273 0.5358 0.5434
+   learn   21 days: diag |corr| median 0.862 0.320 0.056  rebuild median 0.872 0.452 0.092  PCA-3 drop 0.2999  market-only 0.2909  PCA-3 beats market-only 105/200
+   learn   63 days: diag |corr| median 0.902 0.588 0.091  rebuild median 0.904 0.637 0.111  PCA-3 drop 0.3952  market-only 0.3022  PCA-3 beats market-only 184/200
+   learn  126 days: diag |corr| median 0.912 0.681 0.099  rebuild median 0.914 0.698 0.129  PCA-3 drop 0.4419  market-only 0.3042  PCA-3 beats market-only 199/200
+   learn  252 days: diag |corr| median 0.916 0.723 0.126  rebuild median 0.917 0.733 0.144  PCA-3 drop 0.4629  market-only 0.3056  PCA-3 beats market-only 200/200
+   learn 1260 days: diag |corr| median 0.918 0.759 0.245  rebuild median 0.919 0.764 0.261  PCA-3 drop 0.4852  market-only 0.3069  PCA-3 beats market-only 200/200
