@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline-Induced Alpha: Weeks 4 and 5 update (Himanshu L., 31 Dec 2026)</title>
+<style>
+  :root { --bg:#faf9f5; --fg:#1f1e1d; --muted:#6b6a65; --accent:#2f6f4f; --warn:#a15c07; --line:#e3e1d9; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .slide { display:none; position:absolute; inset:0; padding:6vh 8vw; flex-direction:column; justify-content:center; }
+  .slide.on { display:flex; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:clamp(28px,5vw,56px); margin:0 0 2vh; line-height:1.1; }
+  h2 { font-family: Georgia, serif; font-weight:400; font-size:clamp(22px,3.4vw,40px); margin:0 0 3vh; }
+  p, li { font-size:clamp(16px,1.9vw,24px); line-height:1.45; }
+  ul { margin:0; padding-left:1.2em; } li { margin:.45em 0; }
+  .muted { color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2vw; margin-top:2vh; }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:2.5vh 1.6vw; background:#fff; }
+  .kpi b { display:block; font-family:Georgia,serif; font-weight:400; font-size:clamp(26px,3.6vw,46px); font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:clamp(13px,1.3vw,17px); }
+  table { border-collapse:collapse; font-size:clamp(14px,1.6vw,20px); margin-top:1vh; }
+  td, th { border-bottom:1px solid var(--line); padding:.5em .9em; text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  .ok { color:var(--accent); } .warn { color:var(--warn); }
+  a { color:var(--accent); }
+  .nav { position:fixed; bottom:2vh; right:3vw; color:var(--muted); font-size:14px; user-select:none; }
+  .nav button { background:none; border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; color:var(--fg); }
+  .bars td.b { width:50%; } .bar { height:14px; background:#3d3a2e; border-radius:2px; } .bar.hl { background:#c2603e; }
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <p class="muted">Weekly team meeting · 31 December 2026</p>
+  <h1>Pipeline-Induced Alpha<br>Weeks 4 and 5 of 14</h1>
+  <p>Himanshu L. · Project manager: Dev S.</p>
+  <p class="muted">Three trading agents (trader, risk manager, hedger) that learn using only what was public at the time.</p>
+</section>
+
+<section class="slide">
+  <h2>The data stage is finished</h2>
+  <div class="kpis">
+    <div class="kpi"><b>29 / 29</b><span>tasks done, Weeks 1–5</span></div>
+    <div class="kpi"><b>4,366</b><span>US companies, 2012 to 2026</span></div>
+    <div class="kpi"><b>20</b><span>features per stock and day</span></div>
+    <div class="kpi"><b>7 / 7</b><span>files identical after a full rebuild</span></div>
+  </div>
+  <p class="muted">Code written with Claude Code at my request; I have reviewed it.</p>
+</section>
+
+<section class="slide">
+  <h2>Week 4: ask what was known on any day</h2>
+  <ul>
+    <li>Pick a company and a date: the answer uses only what had been filed by then.</li>
+    <li>50 random values compared with the original filings: <b>50 of 50 match</b> (read by Claude).</li>
+    <li>That puts the true error rate probably under 6%, not at zero.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Mistake 1: thousands filed as dollars</h2>
+  <table>
+    <tr><th>Atmos Energy, total assets at 30 Sep 2010</th><th>Value</th></tr>
+    <tr><td>Annual report, Nov 2010</td><td>$6,763,791,000</td></tr>
+    <tr><td>Quarterly report, Feb 2011</td><td class="warn">$6,763,791</td></tr>
+    <tr><td>Quarterly report, May 2011</td><td>$6,763,791,000</td></tr>
+  </table>
+  <p>10,501 jumps of 500 times or more, at 1,225 companies. They now read as missing.</p>
+</section>
+
+<section class="slide">
+  <h2>Mistake 2: the stock-split trap</h2>
+  <table>
+    <tr><th>NVIDIA, June 2020</th><th>Company size</th></tr>
+    <tr><td>Filed shares × today's version of the old price</td><td class="warn">$5.8 billion</td></tr>
+    <tr><td>With later splits undone</td><td class="ok">$233.6 billion</td></tr>
+  </table>
+  <p>13% of tradable stock-days have a later split. <a href="https://claude.ai/artifact/NCYSjwPWPPaVMbKJ8Ru8jk">Try it on the dashboard</a>.</p>
+</section>
+
+<section class="slide">
+  <h2>Stocks an agent may trade on a typical day</h2>
+  <table class="bars">
+    <tr><td>2012</td><td class="b"><div class="bar hl" style="width:40%"></div></td><td>1,154</td></tr>
+    <tr><td>2014</td><td class="b"><div class="bar" style="width:48%"></div></td><td>1,400</td></tr>
+    <tr><td>2016</td><td class="b"><div class="bar" style="width:52%"></div></td><td>1,527</td></tr>
+    <tr><td>2018</td><td class="b"><div class="bar" style="width:59%"></div></td><td>1,733</td></tr>
+    <tr><td>2020</td><td class="b"><div class="bar" style="width:68%"></div></td><td>1,976</td></tr>
+    <tr><td>2022</td><td class="b"><div class="bar" style="width:77%"></div></td><td>2,260</td></tr>
+    <tr><td>2024</td><td class="b"><div class="bar" style="width:83%"></div></td><td>2,432</td></tr>
+    <tr><td>2026</td><td class="b"><div class="bar" style="width:100%"></div></td><td>2,919</td></tr>
+  </table>
+  <p class="muted">Part of the growth is survivorship: prices exist only for companies listed today. Stated, not fixed.</p>
+</section>
+
+<section class="slide">
+  <h2>Frozen before any training</h2>
+  <ul>
+    <li>Costs, time periods and pass marks are written down first.</li>
+    <li>Train on 2012–2019, tune on 2020–2021, test once on January 2022 to October 2026.</li>
+    <li>Every input file has a fingerprint, so a change would be noticed.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Next</h2>
+  <ul>
+    <li><b>Week 6 (4–10 Jan):</b> the simulated market the agents trade in.</li>
+    <li><b>Week 7 (11–17 Jan):</b> simple rules to beat, and the first day-by-day replay.</li>
+    <li><b>Weeks 8–10:</b> the trader, the risk manager and the hedger.</li>
+  </ul>
+  <p class="muted">Tracking issue: <a href="https://github.com/Nenyax-AI/team-work/issues/48">Nenyax-AI/team-work #48</a></p>
+</section>
+
+<div class="nav"><button id="prev" aria-label="Previous slide">&larr;</button> <span id="count"></span> <button id="next" aria-label="Next slide">&rarr;</button></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+  });
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  show(i);
+</script>
+</body>
+</html>
