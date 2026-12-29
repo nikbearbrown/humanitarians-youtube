@@ -6,7 +6,7 @@
 **Group project:** None. Pipeline-Induced Alpha is assigned to me as an individual project.
 **Project manager:** Dev S. ([program roster](../project-managers/README.md#program-roster))
 
-**Reporting period covered here:** 30 Nov – 20 Dec 2026 (project Weeks 1–3 of 14).
+**Reporting period covered here:** 30 Nov 2026 – 3 Jan 2027 (project Weeks 1–5 of 14).
 
 ## What this folder is
 
@@ -28,6 +28,8 @@ presentations and Frictional logs that point to that code.
 | 1 · 30 Nov – 6 Dec 2026 | [Stack set up, SEC data tested, scope revised](2026-12-06-pia-week-1-stack-and-sec-test/README.md) | None. I did not present slides this week. | [log](2026-12-06-pia-week-1-stack-and-sec-test/FRICTIONAL.md) |
 | 2 · 7 – 13 Dec 2026 | [Full SEC history loaded through Airflow](2026-12-10-pia-week-2-sec-backfill/README.md) | [slides.html](2026-12-10-weekly-presentation/slides.html), for the 10 Dec team meeting | [log](2026-12-10-pia-week-2-sec-backfill/FRICTIONAL.md) |
 | 3 · 14 – 20 Dec 2026 | [Every number dated; prices and coverage](2026-12-15-pia-week-3-bitemporal-prices/README.md) | [slides.html](2026-12-17-weekly-presentation/slides.html), for the 17 Dec team meeting | [log](2026-12-15-pia-week-3-bitemporal-prices/FRICTIONAL.md) |
+| 4 · 21 – 27 Dec 2026 | [What was known about any firm, on any day](2026-12-28-pia-week-4-point-in-time/README.md) | [slides.html](2026-12-31-weekly-presentation/slides.html), Weeks 4 and 5 together | [log](2026-12-28-pia-week-4-point-in-time/FRICTIONAL.md) |
+| 5 · 28 Dec 2026 – 3 Jan 2027 | [Features built, rules written, data frozen](2026-12-28-pia-week-5-features-freeze/README.md) | [slides.html](2026-12-31-weekly-presentation/slides.html), Weeks 4 and 5 together | [log](2026-12-28-pia-week-5-features-freeze/FRICTIONAL.md) |
 
 ## Other work folders
 
@@ -35,6 +37,8 @@ presentations and Frictional logs that point to that code.
   meeting deck, with its own [Frictional log](2026-12-10-weekly-presentation/FRICTIONAL.md).
 - [2026-12-17-weekly-presentation/](2026-12-17-weekly-presentation/): the Week 3
   meeting deck, with its own [Frictional log](2026-12-17-weekly-presentation/FRICTIONAL.md).
+- [2026-12-31-weekly-presentation/](2026-12-31-weekly-presentation/): the Weeks 4 and 5
+  meeting deck, with its own [Frictional log](2026-12-31-weekly-presentation/FRICTIONAL.md).
 
 ## Hours
 
@@ -42,8 +46,8 @@ presentations and Frictional logs that point to that code.
 
 ## Brutalist videos
 
-Weeks 1–2 made on 9 Dec 2026 and Week 3 on 15 Dec 2026, with the Brutalist toolkit (Kokoro voice `af_bella`, 4K).
-Renders are uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`; script, sources and
+Weeks 1–2 made on 9 Dec 2026, Week 3 on 15 Dec and Weeks 4–5 on 28 Dec, with the Brutalist toolkit (Kokoro voice `af_bella`, 4K).
+The Weeks 1–3 renders are uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`; the Weeks 4–5 uploads are pending. Script, sources and
 fact-check for each are in its folder.
 
 | Week | Type | Video | Folder |
@@ -54,6 +58,10 @@ fact-check for each are in its folder.
 | 2 | Progress | Pipeline-Induced Alpha, Week 2 (2 min 12 s) | [2026-12-10-pia-week-2-progress-video](2026-12-10-pia-week-2-progress-video/) |
 | 3 | STEM / AI | Two Clocks: Bitemporal Data, Explained (2 min 38 s) | [2026-12-15-bitemporal-data-video](2026-12-15-bitemporal-data-video/) |
 | 3 | Progress | Pipeline-Induced Alpha, Week 3 (2 min 9 s) | [2026-12-15-pia-week-3-progress-video](2026-12-15-pia-week-3-progress-video/) |
+| 4 | STEM / AI | Zero Errors in Fifty: What a Clean Check Proves (2 min 16 s) | [2026-12-28-zero-errors-video](2026-12-28-zero-errors-video/) |
+| 4 | Progress | Pipeline-Induced Alpha, Week 4 (2 min 10 s) | [2026-12-28-pia-week-4-progress-video](2026-12-28-pia-week-4-progress-video/) |
+| 5 | STEM / AI | The Split Trap: Prices That Know the Future (2 min 32 s) | [2026-12-28-split-trap-video](2026-12-28-split-trap-video/) |
+| 5 | Progress | Pipeline-Induced Alpha, Week 5 (2 min 9 s) | [2026-12-28-pia-week-5-progress-video](2026-12-28-pia-week-5-progress-video/) |
 
 Two toolkit quality checks were waived for these videos (frame fill, minimum
 label size); each folder's FRICTIONAL.md says why.
@@ -62,6 +70,6 @@ label size); each folder's FRICTIONAL.md says why.
 
 I used Claude (Claude Code) as a coding assistant throughout. In Week 2, Claude
 wrote most of the pipeline code at my direction while I was preparing for
-interviews. In Week 3, Claude wrote the week's code at my request. I have reviewed
-the code for both weeks. The Frictional logs say what Claude contributed and what I accepted, changed
+interviews. In Weeks 3, 4 and 5, Claude wrote the code at my request. I have reviewed
+the code for all of these weeks. The Frictional logs say what Claude contributed and what I accepted, changed
 or left open.

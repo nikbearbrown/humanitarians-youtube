@@ -10,6 +10,8 @@ Hours as reported by me, for my own record.
 | 1 | 30 Nov – 6 Dec 2026 | 26.0 | Final |
 | 2 | 7 – 13 Dec 2026 | 25.5 | Final |
 | 3 | 14 – 20 Dec 2026 | 25.0 | Final |
+| 4 | 21 – 27 Dec 2026 | 25.0 | Weekly total, approximate |
+| 5 | 28 Dec 2026 – 3 Jan 2027 | | In progress |
 
 ## Week 1: 30 Nov – 6 Dec 2026
 
@@ -49,3 +51,17 @@ Hours as reported by me, for my own record.
 | 19 Dec | Week 4 preparation | 3.0 | |
 | 20 Dec | Week 3 wrap-up | 2.0 | |
 | | **Week 3 total** | **25.0** | |
+
+## Week 4: 21 – 27 Dec 2026
+
+About 25 hours, recorded as a weekly total and not split by day.
+
+| | Hours |
+|---|---|
+| **Week 4 total** | **25.0** |
+
+## Week 5: 28 Dec 2026 – 3 Jan 2027
+
+| Date | Work | Hours | Evidence |
+|---|---|---|---|
+| 28 Dec | Point-in-time layer, features, rules and data freeze (Week 4 and 5 tasks); reviewed the code | | [commit bb05904](https://github.com/Nenyax-AI/team-work/commit/bb05904) · [commit 0ce0ceb](https://github.com/Nenyax-AI/team-work/commit/0ce0ceb) |

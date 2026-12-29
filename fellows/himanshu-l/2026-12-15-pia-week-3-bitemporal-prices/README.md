@@ -80,4 +80,8 @@ I have reviewed the code and set the universe: start 2012, N = 4,366.
 
 ## Hours
 
-Week 3 hours will be added to [HOURS.md](../HOURS.md) by me.
+Week 3 hours are in [HOURS.md](../HOURS.md).
+
+## Update, 28 Dec 2026
+
+The Week 3 commits were pushed on 16 Dec and the links above work. The first CI run on GitHub passed the same day.
