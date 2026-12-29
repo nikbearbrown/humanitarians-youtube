@@ -27,8 +27,7 @@ meeting with my new PM, slides not presented yet. Narration: AI voice (Kokoro `a
 | delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0; corrected render) | 44.80 s | `8294f9b61514cd38db96a54d9599e0e24a5d270f4f8e4cd7eb71d44db9216a03` |
 
 Drive: the [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link)
-(link given by Boopesh on 28 Dec) holds the first render; the corrected file replaces it in the same folder once
-Boopesh uploads it.
+(link given by Boopesh on 28 Dec) holds the **first render** only; the corrected render is not uploaded.
 
 Rebuild: see `../README.md` (Reproduce) — `./art run <reel>/short`, then
 `./art final <reel>/short --height 3840 --out <vertical dir>`.
