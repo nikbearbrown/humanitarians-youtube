@@ -26,8 +26,8 @@ Items with a link can be opened; items marked *(stated by me)* have no file in a
     [README](../2026-12-19-on-main-on-time/README.md) ·
     [Short](../2026-12-19-on-main-on-time/short/README.md)
   - MP4 files (16:9 and Short for both videos): [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link added 28 Dec). The *On Main, On Time*
-    files there are the first render. A corrected render, made on 28 Dec (it no longer says "I presented my work this
-    week"), replaces them once uploaded; see [its README](../2026-12-19-on-main-on-time/README.md).
+    files there are the first render, which wrongly says "I presented my work this week". A corrected render was made
+    on 28 Dec and is recorded in [its README](../2026-12-19-on-main-on-time/README.md); it is not uploaded to Drive.
 - **Video and code review for Raman Effect and AI+1.** Logged in the [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) *(stated by me)*.
 - **Presentation: not yet.** I did not meet my new Project Manager, Tanmay, this week. The slides below are ready, and
   I will present them later *(stated by me)*.

@@ -51,9 +51,9 @@ every repository count is **so far, as of Fri 18 Dec 2026, 9:23 pm New York time
 | File | Link | Duration | SHA-256 |
 |---|---|---|---|
 | 16:9 master `landscape/on-main-on-time-master.mp4` (+ `.verified.json`), corrected render | not uploaded | 126.75 s | `243859723af2f222a1d375329b9e1811306f552cba059acdbb7d64b7f896eba3` |
-| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec; it holds the first render — the corrected file replaces it in the same folder once Boopesh uploads it) | 126.80 s | `970fba03b91d9096fbf9edc67aee626576837b194e97dfd3a6755d6fc44cd5ed` |
+| 16:9 delivery `landscape/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec): holds the **first render** only; the corrected render is not uploaded | 126.80 s | `970fba03b91d9096fbf9edc67aee626576837b194e97dfd3a6755d6fc44cd5ed` |
 | 9:16 master `vertical/on-main-on-time-short-master.mp4` (+ `.verified.json`), corrected render | not uploaded | 44.75 s | `1d46c3775da08066eb4f6e546825ff6bb843c8c8f58df113032b80cace536c4b` |
-| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec; it holds the first render — the corrected file replaces it in the same folder once Boopesh uploads it) | 44.80 s | `8294f9b61514cd38db96a54d9599e0e24a5d270f4f8e4cd7eb71d44db9216a03` |
+| 9:16 delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0), corrected render | [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link) (link given by Boopesh on 28 Dec): holds the **first render** only; the corrected render is not uploaded | 44.80 s | `8294f9b61514cd38db96a54d9599e0e24a5d270f4f8e4cd7eb71d44db9216a03` |
 
 ## Reproduce
 - **Brutalist version:** `brutalist.art` @ `a99b5323`, not upgraded.
