@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 16 s, 10 beats
-- **Render:** 4K MP4, for the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad` (upload pending)
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 What a clean check of 50 random values does and does not prove: the rule of three, shown with this project's own Week 4 audit against SEC filings.
 

@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 9 s, 9 beats
-- **Render:** 4K MP4, for the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad` (upload pending)
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 What Week 5 built (20 features, written rules, frozen data), how the dates and the rebuild were checked, and why the freeze came before any training.
 

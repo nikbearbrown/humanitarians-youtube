@@ -4,7 +4,7 @@
 - **Project:** Pipeline-Induced Alpha
 - **Voice:** Kokoro `af_bella` (Bella), chosen by me on 9 Dec 2026
 - **Length:** about 2 min 32 s, 10 beats
-- **Render:** 4K MP4, for the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad` (upload pending)
+- **Render:** 4K MP4, uploaded to the shared fellows Drive folder `RL-Environment-Himanshu-Laddhad`
 
 Why multiplying a filed share count by a historical price gives the wrong company size after a stock split, and how that leaks the future into a backtest. Shown with NVIDIA.
 
