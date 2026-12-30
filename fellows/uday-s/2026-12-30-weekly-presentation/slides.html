@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly presentation · 2026-12-30 · Uday S. · Mycroft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --soft:#555; --accent:#C8102E; --panel:#F5F5F2; --line:#DDDDD6; --bg:#E4E4DF; --paper:#fff; --ok:#1F6F43; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); font-family:Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); overflow:hidden; }
+  code, .mono { font-family:"JetBrains Mono", Consolas, monospace; font-size:0.9em; white-space:nowrap; }
+  .slide { position:absolute; inset:0; margin:auto; width:min(100vw, 177.78vh); height:min(56.25vw, 100vh); overflow:hidden;
+           background:var(--paper); padding:4.5% 6% 5.5%; display:none; flex-direction:column; font-size:min(1.6vw, 2.85vh);
+           border-top:0.45em solid var(--ink); }
+  .slide.active { display:flex; }
+  .kick { font-size:0.72em; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:2.7em; font-weight:800; line-height:1.05; margin-top:0.45em; letter-spacing:-0.02em; }
+  h2 { font-size:1.8em; font-weight:800; line-height:1.15; margin-top:0.3em; letter-spacing:-0.01em; }
+  .sub { font-size:1.05em; color:var(--soft); margin-top:0.6em; line-height:1.45; max-width:48em; }
+  .rule { height:4px; width:3.5em; background:var(--accent); margin-top:1em; }
+  .meta { margin-top:auto; display:grid; grid-template-columns:auto 1fr; gap:0.4em 1.4em; font-size:0.95em; }
+  .meta b { font-weight:600; color:var(--soft); }
+  ul.list { list-style:none; margin-top:1em; }
+  ul.list li { padding:0.55em 0; border-bottom:1px solid var(--line); line-height:1.4; display:grid; grid-template-columns:11em 1fr; gap:1em; font-size:0.95em; }
+  ul.list li > span:first-child { font-weight:700; }
+  ul.bul { margin-top:0.9em; padding-left:1.1em; }
+  ul.bul li { line-height:1.45; margin-top:0.45em; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2em; margin-top:1.1em; flex:1; min-height:0; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:0.3em solid var(--ink); padding:0.8em 1em; }
+  .card.bad { border-left-color:var(--accent); }
+  .card.good { border-left-color:var(--ok); }
+  .card h3 { font-size:0.95em; font-weight:700; margin-bottom:0.35em; }
+  .card p { font-size:0.88em; line-height:1.45; color:var(--ink); }
+  .card + .card { margin-top:0.7em; }
+  .cols > .card + .card { margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8em; margin-top:1.1em; }
+  .stat { background:var(--panel); border:1px solid var(--line); padding:0.7em 0.85em; }
+  .stat .n { white-space:nowrap; font-size:1.9em; font-weight:800; color:var(--accent); line-height:1.05; }
+  .stat .l { font-size:0.74em; color:var(--soft); margin-top:0.4em; line-height:1.35; }
+  .big { margin-top:1.2em; font-size:1.25em; font-weight:700; line-height:1.35; max-width:40em; }
+  .big em { font-style:normal; color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:0.9em; margin-top:0.6em; }
+  th, td { text-align:left; padding:0.45em 0.6em; border-bottom:1px solid var(--line); }
+  th { font-size:0.78em; letter-spacing:0.08em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; }
+  tr.win td { color:var(--accent); }
+  .bar { height:0.7em; background:var(--ink); display:inline-block; vertical-align:middle; }
+  tr.win .bar { background:var(--accent); }
+  .note { margin-top:auto; font-size:0.72em; color:var(--soft); line-height:1.4; }
+  a { color:var(--accent); }
+  .foot { position:absolute; left:6%; right:6%; bottom:2.2%; display:flex; justify-content:space-between; font-size:0.62em; color:var(--soft); letter-spacing:0.04em; }
+  .hint { position:fixed; right:1em; bottom:0.8em; font-size:12px; color:#666; font-family:Inter, sans-serif; }
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html, body { overflow:visible; height:auto; background:#fff; }
+    .slide { display:flex !important; position:relative; width:1600px; height:900px; font-size:25.6px; page-break-after:always; break-after:page; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="kick">Weekly presentation · 24 – 30 Dec 2026</div>
+  <h1>Post for post</h1>
+  <div class="sub">This week I built step 4 of the Retail Investor Anxiety Index: a Python port of the original workflow's two cleaning stages. It produces the same posts as the original on every fixture, and a harness can prove that again on demand.</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <b>Project</b><span>Mycroft</span>
+    <b>Project Manager</b><span>Durga Sai Tanmay Sangam</span>
+    <b>Fellow</b><span>Uday S. (@Udaydsmls)</span>
+    <b>Date</b><span>30 December 2026</span>
+  </div>
+</section>
+
+<!-- 2. Week at a glance -->
+<section class="slide">
+  <div class="kick">The week at a glance</div>
+  <h2>Three pieces of work</h2>
+  <ul class="list">
+    <li><span>Mycroft code</span><span>Retail Investor Anxiety Index step 4 (transform and quality check). Commit <code>faa9a33</code> on <code>feat/retail-anxiety-index-step4</code>. The self-test passes 114/114, and 4 of 6 steps are built.</span></li>
+    <li><span>Progress video</span><span><em>Post For Post</em>: Mycroft weekly, episode 19, the fourth episode of the recipe arc. 12 beats, ~4:06.</span></li>
+    <li><span>STEM / AI video</span><span><em>Two Baselines</em>: what machine learning adds to video encoding, and why the answer depends on the comparison. 12 beats, ~4:54.</span></li>
+    <li><span>Frictional log</span><span><code>frictional-logs/2026-12-30-retail-anxiety-step4.md</code></span></li>
+  </ul>
+  <div class="note"><a href="https://drive.google.com/drive/folders/124fZ2oF4P3vw2JGIpig-Q1K1TcBCZX6G">This week's videos on Google Drive</a> · <a href="https://github.com/nikbearbrown/humanitarians-youtube/pull/712">nikbearbrown/humanitarians-youtube#712</a></div>
+</section>
+
+<!-- 3. What was built -->
+<section class="slide">
+  <div class="kick">What was built</div>
+  <h2>Two cleaning nodes, now one Python step</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Node 1A: structure</h3><p>Merges three subreddits, simplifies each post's structure and removes duplicates.</p></div>
+      <div class="card"><h3>Node 1B: language</h3><p>Drops very short titles, extracts ticker symbols, counts words and decides whether a post is a question.</p></div>
+      <div class="card good"><h3>Step 4's output</h3><p>One verified record per surviving post: the original's nine fields in its order, plus where the record came from and any quality flags.</p></div>
+    </div>
+    <div>
+      <div class="card"><h3>Three questions for any rewrite</h3><p>1. Does it produce exactly the same output as the original?<br>2. Can you prove that again tomorrow without doing it by hand?<br>3. What do you do where the original is wrong?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Parity -->
+<section class="slide">
+  <div class="kick">Question 1 · Same output?</div>
+  <h2>The port matches the original on both fixture sets</h2>
+  <div class="stats" style="grid-template-columns:repeat(3, 1fr)">
+    <div class="stat"><div class="n">24 / 24</div><div class="l">posts match on the clean set</div></div>
+    <div class="stat"><div class="n">10 / 10</div><div class="l">posts match on the defective set, where one source file won't parse</div></div>
+    <div class="stat"><div class="n">9 of 9</div><div class="l">original fields equal on every post</div></div>
+  </div>
+  <div class="big">Same posts, same order, same cleaned titles, same tickers. <em>I ran this comparison myself</em>, separately from the self-test.</div>
+</section>
+
+<!-- 5. Harness -->
+<section class="slide">
+  <div class="kick">Question 2 · Can you prove it again?</div>
+  <h2>A recorded reference, tied to exact files</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>The harness</h3><p>It runs the original's code nodes, unchanged, over the fixtures and saves what they produce. The parity check compares the port against that file.</p></div>
+      <div class="card"><h3>Seven hashes</h3><p>It also saves the SHA-256 of the workflow and all six fixtures. I recomputed all seven and they match.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>If someone edits the original</h3><p>The self-test compares the workflow's hash with the one step 1 recorded. An edited original fails the check, so the port is never compared against the wrong thing.</p></div>
+      <div class="card good"><h3>Cross-checked</h3><p>The harness was written separately from my week-1 test code, and the two agree exactly on what the original does.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Flag don't fix -->
+<section class="slide">
+  <div class="kick">Question 3 · Where the original is wrong</div>
+  <h2>Reproduce the mistake, then report it</h2>
+  <table>
+    <tr><th>Defect</th><th>What the original does silently</th></tr>
+    <tr><td>D05 · same post in two subreddits</td><td>drops the second copy</td></tr>
+    <tr><td>D06 · two identical posts with no id</td><td>keeps both, so the title is scored twice</td></tr>
+    <tr class="win"><td>D07 · score is the text <code>1.2k</code></td><td>turns it into null</td></tr>
+    <tr><td>D08, D09 · date in milliseconds; post nine days old</td><td>1B discards the dates, so neither is noticed</td></tr>
+    <tr><td>D10 · upvote ratio of 1.7</td><td>accepts it, though a ratio can't exceed 1</td></tr>
+    <tr><td>D11, D14 · three-word title; only a ticker and emoji</td><td>drops both without counting them</td></tr>
+  </table>
+  <div class="note" style="margin-top:0.9em">The port behaves the same way and flags all eight. They are exactly the eight the defect catalogue assigned to step 4 before this code existed. The clean set has no findings.</div>
+</section>
+
+<!-- 7. Tempting improvement -->
+<section class="slide">
+  <div class="kick">The design decision</div>
+  <h2>The tempting improvement was the wrong one</h2>
+  <div class="cols">
+    <div>
+      <div class="card bad"><h3>What a careful engineer would do</h3><p>Remove the duplicate pair with no id, and merge the subreddits alphabetically. Both look like improvements, and both move the output away from the original.</p></div>
+      <div class="card"><h3>What I did</h3><p>Kept the original's behaviour and flagged the pair. What happens to flagged posts is step 5's decision, made in the open.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>The checks catch it</h3><p>Those changes were planted in a copy of step 4 as part of a mutation run. All 8 planted bugs were caught by a named check, according to the commit.</p></div>
+      <div class="card good"><h3>Lesson</h3><p>Parity is what makes "flag, don't fix" safe. With a reference, any change from the original shows up immediately, even a well-meant one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Verified vs attributed -->
+<section class="slide">
+  <div class="kick">The recount</div>
+  <h2>What I checked, and what the commit says</h2>
+  <table>
+    <tr><th>Claim</th><th>Result</th><th>Source</th></tr>
+    <tr><td>Parity on both fixture sets</td><td class="num">24/24, 10/10</td><td>checked by me</td></tr>
+    <tr><td>Workflow and fixture hashes</td><td class="num">7 / 7</td><td>checked by me</td></tr>
+    <tr><td>Self-test (34 new checks), repository unchanged after</td><td class="num">114 / 114</td><td>checked by me</td></tr>
+    <tr class="win"><td>Planted bugs caught by a named check</td><td class="num">8 / 8</td><td>commit only</td></tr>
+    <tr class="win"><td><code>npm run verify</code></td><td class="num">passes</td><td>commit only</td></tr>
+  </table>
+  <div class="cols" style="margin-top:0.9em">
+    <div class="card bad"><h3>A repeated mistake</h3><p>I guessed the output field names before reading the schema, again, and briefly saw a parity failure that was my own doing. Print the keys first.</p></div>
+    <div class="card"><h3>JavaScript and Python differ in small ways</h3><p>Booleans, word boundaries and empty strings each needed a deliberate port. One difference is documented but not handled: <code>trim</code> and U+FEFF.</p></div>
+  </div>
+</section>
+
+<!-- 9. Explainer: what's optimised -->
+<section class="slide">
+  <div class="kick">STEM / AI video · Two Baselines</div>
+  <h2>The AI optimises the search, not the video</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>The bitrate ladder</h3><p>A streaming service encodes each video at several resolutions and bitrates. A ladder chosen for the specific content beats one fixed ladder for everything. That part isn't controversial, and it isn't AI.</p></div>
+      <div class="card good"><h3>What the machine learning does</h3><p>It predicts where an exhaustive search would have landed, so you don't have to run that search. The paper says so three separate times.</p></div>
+    </div>
+    <div>
+      <div class="stats" style="grid-template-columns:1fr 1fr; margin-top:0">
+        <div class="stat"><div class="n">564</div><div class="l">bitstreams for each source clip</div></div>
+        <div class="stat"><div class="n">169,200</div><div class="l">encoded shots across 300 videos</div></div>
+      </div>
+      <p class="note" style="margin-top:0.8em">That is what the exhaustive search cost in this benchmark (arXiv:2310.15163), and why a shortcut is worth having.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Explainer: two baselines -->
+<section class="slide">
+  <div class="kick">STEM / AI video · compared to what?</div>
+  <h2>On VMAF, one model is both a 5.6% gain and a 2.5% loss</h2>
+  <div class="cols">
+    <div>
+      <h3 style="font-size:0.95em">Best learned model, software encoding</h3>
+      <table>
+        <tr><th>Compared with</th><th>YPSNR</th><th>VMAF</th></tr>
+        <tr><td>One fixed ladder</td><td class="num">5.99% gain</td><td class="num">5.58% gain</td></tr>
+        <tr class="win"><td>Exhaustive encoding</td><td class="num">1.77% loss</td><td class="num">2.54% loss</td></tr>
+      </table>
+      <p class="note" style="margin-top:0.6em">Percentages are bitrate at equal measured quality. A lighter feature set meant for live streaming still gains 4.95% / 5.54% over the fixed ladder.</p>
+    </div>
+    <div>
+      <div class="card good"><h3>Takeaway</h3><p>Both numbers are true. Be sceptical when one appears without the other, because the baseline decides whether the method looks like a win or a compromise.</p></div>
+      <div class="card"><h3>Limits stated in the video</h3><p>Everything comes from one paper, and these figures are for one encoder and one model family; other rows are worse. Netflix's own posts returned a 403, so their well-known savings figures aren't used.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Open items -->
+<section class="slide">
+  <div class="kick">Open items for discussion</div>
+  <h2>What's still open</h2>
+  <ul class="list">
+    <li><span>Steps 5 and 6</span><span>Not built. Step 5 has to catch the last two planted defects: D12 (<code>YOLO</code> and <code>WSB</code> read as tickers) and D13 (an empty subreddit scored as 50).</span></li>
+    <li><span>Flagged posts</span><span>Step 5 has to decide what to do with them, such as the duplicate pair that the original scores twice.</span></li>
+    <li><span>Known gap</span><span>JavaScript's <code>trim</code> also strips U+FEFF. This is documented, and no fixture exercises it.</span></li>
+    <li><span>Branch</span><span>The work is on <code>feat/retail-anxiety-index-step4</code> @ <code>faa9a33</code>. Steps 1–3 are merged.</span></li>
+  </ul>
+  <div class="note">Report and links: fellows/uday-s/2026-12-30-weekly-presentation/README.md</div>
+</section>
+
+<div class="hint">← → / space / click · P to print</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  slides.forEach((s, n) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = '<span>Mycroft · Uday S. · PM: Durga Sai Tanmay Sangam</span><span>' + (n + 1) + ' / ' + slides.length + '</span>';
+    s.appendChild(f);
+  });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P') window.print();
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+</script>
+</body>
+</html>
