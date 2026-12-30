@@ -6,13 +6,13 @@
 **Project:** Brutalist ([brutalist.art](https://github.com/nikbearbrown/brutalist.art)) — fellow videos made with the Brutalist toolkit
 **GitHub:** [@BoopeshMohanraj](https://github.com/BoopeshMohanraj)
 **Group:** Brutalist team
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-28
 
 ## Quick Review
 
 - [Renewal request](renewal-requests/2026-11-24-renewal-request.md).
 - [Weekly hours and evidence index](weekly-hours/README.md).
-- **Weekly reports:** [22–28 Nov (backfill)](2026-11-28-weekly-report-backfill/README.md) · [29 Nov – 5 Dec, week 8 (backfill, with slides)](2026-12-05-weekly-report-backfill/README.md) · [6–12 Dec, week 9 (backfill, with slides)](2026-12-12-weekly-report/README.md) · [13–19 Dec, week 10](2026-12-19-weekly-report/README.md).
+- **Weekly reports:** [22–28 Nov (backfill)](2026-11-28-weekly-report-backfill/README.md) · [29 Nov – 5 Dec, week 8 (backfill, with slides)](2026-12-05-weekly-report-backfill/README.md) · [6–12 Dec, week 9 (backfill, with slides)](2026-12-12-weekly-report/README.md) · [13–19 Dec, week 10](2026-12-19-weekly-report/README.md) · [20–26 Dec, week 11 (backfill)](2026-12-26-weekly-report-backfill/README.md).
 - **Videos:** [Google Drive folder](https://drive.google.com/drive/folders/1NSKnM6dnnNGqD1_srGPBfVaaS-EXPWXi?usp=sharing).
 - **Project Manager:** Tanmay (from Dec 2026; previously Sanjana R.)
 - **Review records:** [Video Review Logs](https://docs.google.com/spreadsheets/d/1ovAQ1N19bqlFgjhSuC8Aw4wnvSKzbTsFxt5qtOYzaY4/edit?gid=1576859820#gid=1576859820) (Raman Effect and AI+1).
@@ -47,6 +47,8 @@ Rendered MP4s are on Google Drive, not in GitHub.
 | Dec 6–12 (built 7–12 Dec) | [2026-12-13-five-papers-one-lesson/](2026-12-13-five-papers-one-lesson/README.md) | Progress: a review of the AI-in-finance series, one result per paper (2:33 + Short 0:56) |
 | Dec 13–19 (built 18 Dec) | [2026-12-19-can-ai-forecast-volatility/](2026-12-19-can-ai-forecast-volatility/README.md) | STEM / AI in finance: GARCH and a learned model forecasting volatility on a synthetic market (2:22 + Short 0:49) |
 | Dec 13–19 (built 18 Dec) | [2026-12-19-on-main-on-time/](2026-12-19-on-main-on-time/README.md) | Progress: getting every weekly report onto main (2:06 + Short 0:43) |
+| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-hidden-drivers/](2026-12-28-backfill-dec-20-26-hidden-drivers/README.md) | STEM / AI in finance: PCA finds a synthetic market's hidden drivers (2:17 + Short 0:47) |
+| Dec 20–26 (backfill, made Dec 28) | [2026-12-28-backfill-dec-20-26-a-quiet-week/](2026-12-28-backfill-dec-20-26-a-quiet-week/README.md) | Progress: Christmas week from the repository's record (2:13 + Short 0:44) |
 | Weekly reports | [2026-11-28-weekly-report-backfill/](2026-11-28-weekly-report-backfill/README.md) · [2026-12-05-weekly-report-backfill/](2026-12-05-weekly-report-backfill/README.md) | Backfilled weekly reports for 22–28 Nov and 29 Nov – 5 Dec (week 8 slides included) |
 
 All ten folders were built and delivered in their weeks. Their commits are dated 2026-11-24, because

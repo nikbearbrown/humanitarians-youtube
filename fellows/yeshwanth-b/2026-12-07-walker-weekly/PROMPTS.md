@@ -1,6 +1,6 @@
 # PROMPTS — claude-hai-walker-weekly
 
-**Brief:** the 17-slide "Walker Weekly Update" outline from Yeshwanth Balaji. It was used as content only. The
+**Brief:** the 17-slide "Walker Weekly Update" outline from Yeshwanth B. It was used as content only. The
 format is the repo's ai-explainer spine, not the slide style.
 
 **Your Turn (B14), the prompt typed in the composer and read aloud:**

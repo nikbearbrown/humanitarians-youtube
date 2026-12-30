@@ -9,7 +9,7 @@ Built 2026-10-31 with `brutalist.art`, Fellow Tier, **$0.00**.
 
 | | 16:9 | 9:16 |
 |---|---|---|
-| `claude-for-astronomy_OmMali_30_10_2026.mp4` | 3840 × 2160 · 158.93 s · 3814 frames · 18.0 MB | — |
+| `mp4/claude-for-astronomy_OmMali_30_10_2026.mp4` | 3840 × 2160 · 158.93 s · 3814 frames · 18.0 MB | — |
 | `satellite-collision-avoidance-9x16.mp4` | — | 2160 × 3840 · 158.93 s · 3814 frames · 19.9 MB |
 
 24 fps, h264 + AAC, −21.0 LUFS integrated, both cuts sharing one audio mix.

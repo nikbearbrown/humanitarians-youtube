@@ -20,7 +20,3 @@ Discussed the direction with Prof. Nina and started exploring possible datasets 
 - Survey the existing influencer-vetting tools to confirm there is a real gap.
 - Set up the project repository and the data foundation.
 
-## Placeholder for evidence
-
-- Project direction notes (with Karishma): [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]

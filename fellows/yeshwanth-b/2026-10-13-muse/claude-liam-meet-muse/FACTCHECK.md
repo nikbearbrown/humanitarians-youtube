@@ -1,10 +1,10 @@
 # FACTCHECK — Meet Muse: What It Is and Why It's Useful
 
-**Source of every Muse claim:** Yeshwanth Balaji's brief, 2026-10-13. Claims are stated as the brief describes them; no performance, speed or quality number appears anywhere.
+**Source of every Muse claim:** Yeshwanth B.'s brief, 2026-10-13. Claims are stated as the brief describes them; no performance, speed or quality number appears anywhere.
 
 | Beat | Claim | Source | Status |
 |---|---|---|---|
-| B00 | Liam, an AI voice, presenting for Yeshwanth Balaji (AI narration disclosed) | fellows guide | as stated |
+| B00 | Liam, an AI voice, presenting for Yeshwanth B. (AI narration disclosed) | fellows guide | as stated |
 | B01, B05 | Muse is a cloud AI agent; you give it a goal; it plans, works the steps, and checks in before anything consequential | brief | per the brief |
 | B06 | Runs on its own virtual machine; uses none of your computer's memory or disk; works around the clock until its token allowance runs out | brief | per the brief |
 | B08 | Can install and run Blender, including headless; makes 3D models and art | brief | per the brief |

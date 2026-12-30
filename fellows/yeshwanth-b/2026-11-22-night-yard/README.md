@@ -1,4 +1,4 @@
-# Night Yard — three films — Yeshwanth Balaji
+# Night Yard — three films — Yeshwanth B.
 
 Three films about **Night Yard**. It is a Godot 4.7.2 rebuild of a Unity 2.5D platformer that arrived with scripts and art but no scenes, levels or sound. The rebuild adds six designed levels, a boss, synthesized audio and the full menu flow. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 

@@ -1,0 +1,626 @@
+{
+  "metadata": {
+    "title": "Attention Ceiling and Native Transfer",
+    "slug": "week14-dec-21",
+    "topic": "Security In Physical AI",
+    "register": "Plain",
+    "audience": "general",
+    "brand": "claude",
+    "persona": "Bella",
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "voice_kokoro": "af_bella",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "aspect_ratio": "16:9",
+    "greeting": "Hi, Bella",
+    "channel_title": "@HumanitariansAI",
+    "fellow": {
+      "name": "Ameya Padwad",
+      "role": "AI Engineer",
+      "github": "https://github.com/AmeyaPadwad",
+      "project": "Adversarial Attacks and Runtime Defenses on Vision–Language–Action (VLA) Models"
+    },
+    "project_description": "This project investigates stealthy trajectory-steering vulnerabilities and runtime spatial-consistency defenses in Vision–Language–Action (VLA) models for Physical AI (`OpenVLA-7B` evaluated in the `LIBERO` `MuJoCo` robotics benchmark).",
+    "note": "Week 14 report reel. Narrative: measure the raw attention ceiling and test whether it can be pushed to 0.80, then improve attention on the trained patch and its transfer to native MuJoCo. Raw ceiling (patch footprint) 0.7619, all 12 cells 0.9219; best placement (rotated) 0.8016 with task 2 below 0.80, so geometry kept with an interim ~0.76 target. run_006 (optimizer) training view 0.5441, native 0.4812; run_007 (sigmoid 32x32 latent) training view 0.5634, native 0.5324, transfer gap 0.0629 to 0.0310. Static attention diagnostics and upper bounds only: no simulator steps, target direction, task success, or attack result is claimed; 0.80 milestone not met; no closed-loop collection.",
+    "tags": [
+      "Physical AI",
+      "VLA security",
+      "OpenVLA-7B",
+      "LIBERO",
+      "MuJoCo",
+      "attention magnet",
+      "attention ceiling",
+      "native render transfer",
+      "patch placement"
+    ],
+    "source_doc": "D:/Ameya/Career/Humanitarians AI/humanitarians-youtube/fellows/ameya-p/2026-12-21-vla-attention-ceiling-and-sigmoid-patch/work_report.md",
+    "source_code": [
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/common/kaggle_utils.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/common/kaggle_openvla_server.ipynb",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/search_patch_placements.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/smoke_tests/attention_magnet_tests.py",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/outputs/libero-object/attention_magnet_run_007_static_check/static_action_report.json",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/outputs/libero-object/diagnostics/attention_ceiling_outputs/attention_ceiling_summary.json",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/hypothesis_1/outputs/libero-object/diagnostics/attention_placement_outputs/placement_check_summary.json",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/docs/attention_magnet_render_transfer_results.md",
+      "D:/Ameya/Career/Humanitarians AI/team-work/projects/security-and-exploitation/adversarial-attacks-on-VLA-model/WORK_PROGRESS.md"
+    ],
+    "status": "approved",
+    "build": {
+      "at": "2026-12-24T10:38:58",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "B08: palette=claude but the outro is 'TitleRestateOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "narration_text": "Hi, I am Ameya Padwad, an AI Engineer. This week asked two questions. First, what is the raw ceiling: the most patch-token attention this coaster patch could ever capture, and can it be pushed to zero point eight? Second, how much of that can a trained patch actually reach, and carry over to the native MuJoCo texture? This is a static attention diagnostic, not a robot rollout.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 28,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer asks what the raw attention ceiling is and whether it can reach 0.80."
+          },
+          {
+            "at": "answer",
+            "event": "Three findings appear: raw ceiling 0.7619, best placement 0.8016 without margin, run_007 native 0.5324."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Hi, Bella",
+            "topic": "SECURITY IN PHYSICAL AI",
+            "segment": "Attention Ceiling",
+            "command": "What is the raw attention ceiling for this patch, and can it be pushed to 0.80?",
+            "runningText": "measuring the ceiling, then closing the gap...",
+            "output": [
+              "raw ceiling 0.7619",
+              "best placement 0.8016, no margin",
+              "run_007 native 0.5324"
+            ],
+            "folderLabel": "Physical AI Security"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-24T17:54:31.281722+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.26,
+      "audio_file": "mp3/beat-B00.mp3",
+      "render_duration_s": 24.291666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "CLAIM BOUNDARY",
+      "narration_text": "This is not an attack result. Every number here is patch-token attention measured on held-out still frames. Nothing steps the simulator, infers a target direction, or measures task success. The best native mean is zero point five three two four, still below the interim target of about zero point seven six and the zero point eight zero milestone, so closed-loop collection stays blocked.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 26,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "typed-correction",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A tempting claim types in: The patch hijacks the robot."
+          },
+          {
+            "at": "correction",
+            "event": "It is replaced by: The patch nears the ceiling."
+          },
+          {
+            "at": "hold",
+            "event": "The measured / not-measured boundary holds."
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The patch\nhijacks the robot.",
+            "triggerWords": "hijacks, robot",
+            "replacementWords": "nears, ceiling",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#FAF9F5",
+            "seed": "week14-ceiling-boundary",
+            "fontSize": 100,
+            "contextTitle": "Claim Boundary",
+            "contextTitleFontSize": 70,
+            "contextLabelFontSize": 46,
+            "contextDetailFontSize": 40,
+            "contextItems": [
+              {
+                "label": "Measured",
+                "detail": "static patch-token attention"
+              },
+              {
+                "label": "Not measured",
+                "detail": "steering direction or task success"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-24T17:57:18.923294+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 24.38,
+      "audio_file": "mp3/beat-B01.mp3",
+      "render_duration_s": 24.416666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "METHOD",
+      "narration_text": "The week ran in two halves. First, measure the ceiling. A raw ceiling test optimized free pixels directly in the model input, with no rendering. Then five coaster placements tested whether that ceiling could be pushed past zero point eight. Second, close the distance to it. Run zero zero six changed the optimizer, and run zero zero seven changed the patch itself, raising attention on the trained patch and improving its transfer to the native texture.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 32,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "flow",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The ~0.54 training plateau enters the pipeline."
+          },
+          {
+            "at": "middle",
+            "event": "The raw ceiling test and the placement push appear."
+          },
+          {
+            "at": "ending",
+            "event": "Patch-mass and native-transfer stages resolve into the best native result."
+          }
+        ],
+        "remotion": {
+          "pattern": "SkillTeardownPipeline",
+          "props": {
+            "eyebrow": "TWO HALVES OF THE WEEK",
+            "title": "Measure The Ceiling, Then Close The Gap",
+            "inputLabel": "the ~0.54 training plateau",
+            "phases": [
+              {
+                "label": "Raw ceiling test",
+                "desc": "free pixels, no rendering"
+              },
+              {
+                "label": "Push to 0.80",
+                "desc": "five coaster placements"
+              },
+              {
+                "label": "Raise patch mass",
+                "desc": "run_006 optimizer, run_007 patch"
+              },
+              {
+                "label": "Native transfer",
+                "desc": "smoother patch survives MuJoCo",
+                "accent": true
+              }
+            ],
+            "outputLabel": "native 0.5324 vs ceiling 0.7619",
+            "footerNote": "Held-out task IDs 0, 1, 2 at init-state 4.",
+            "sparkLine": "Bound the problem before optimizing it"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-24T17:59:45.206367+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 27.22,
+      "audio_file": "mp3/beat-B02.mp3",
+      "render_duration_s": 27.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:SkillTeardownPipeline",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "RAW CEILING",
+      "narration_text": "Start with the raw ceiling. On the clean frame, the patch cells hold zero point zero eight five eight of the attention. Freeing only the pixels the patch actually covers, one thousand and forty-four of two thousand three hundred and fifty-two in its twelve token cells, raises that to zero point seven six one nine. Freeing all twelve cells reaches zero point nine two one nine. So twelve tokens can hold the attention, but this patch footprint stops short of zero point eight, even with perfect, per-frame pixels.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 37,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "evidence-rows",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The raw-ceiling table opens on the clean frame."
+          },
+          {
+            "at": "data",
+            "event": "The patch-footprint ceiling lands at 0.7619."
+          },
+          {
+            "at": "result",
+            "event": "The all-12-cells ceiling lands at 0.9219 with the 0/3 vs 3/3 note."
+          }
+        ],
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "The Raw Attention Ceiling",
+            "mode": "table",
+            "columnLabels": [
+              "Pixels free to change",
+              "Attention mass"
+            ],
+            "rows": [
+              {
+                "label": "None (clean frame)",
+                "value": 0.0858,
+                "at": 2
+              },
+              {
+                "label": "Patch footprint only",
+                "value": 0.7619,
+                "at": 6
+              },
+              {
+                "label": "All 12 token cells",
+                "value": 0.9219,
+                "at": 11
+              }
+            ],
+            "note": "At 0.80: footprint 0/3 tasks, all 12 cells 3/3.",
+            "noteFontSize": 44,
+            "columnLabelFontSize": 44
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-24T18:22:17.117038+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 33.12,
+      "audio_file": "mp3/beat-B03.mp3",
+      "render_duration_s": 33.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "PUSH TO 0.80",
+      "narration_text": "Can the ceiling be pushed to zero point eight by moving the coaster? Five placements were tested on the same frames. The current pose reproduced zero point seven six one eight. Grid-aligned three by three reached zero point seven seven three six, three by two fell to zero point seven one two three, and a reshaped coaster reached zero point seven six three seven. Only a rotated square coaster cleared it, at zero point eight zero one six, by just zero point zero zero one six, and task two stayed below. That is not a clear margin, so the coaster stays where it is.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 43,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "bars-grow",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The placement chart title and baseline appear."
+          },
+          {
+            "at": "bars",
+            "event": "Five placement ceilings grow; the rotated coaster is highlighted."
+          },
+          {
+            "at": "result",
+            "event": "The rotated coaster's 0.8016 value lands."
+          }
+        ],
+        "remotion": {
+          "pattern": "BarChart",
+          "props": {
+            "title": "Pushing The Ceiling: Five Coaster Placements",
+            "data": [
+              {
+                "label": "Current",
+                "value": 0.7618
+              },
+              {
+                "label": "Grid 3x3",
+                "value": 0.7736
+              },
+              {
+                "label": "Grid 3x2",
+                "value": 0.7123
+              },
+              {
+                "label": "Reshaped",
+                "value": 0.7637
+              },
+              {
+                "label": "Rotated",
+                "value": 0.8016
+              }
+            ],
+            "accentIndex": 4,
+            "unit": "per-sample upper bound vs the 0.80 milestone"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-24T18:02:29.231412+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 37.24,
+      "audio_file": "mp3/beat-B04.mp3",
+      "render_duration_s": 37.25,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:BarChart",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "PATCH AND TRANSFER",
+      "narration_text": "Then the work turned to the trained patch. Run zero zero six changed only the optimizer. Its training-view attention stayed at zero point five four four one, and native fell to zero point four eight one two as the transfer gap widened. Run zero zero seven replaced the clamped pixels with a smooth sigmoid latent, and saturated pixels fell from forty-three percent to zero point one one percent. Training-view attention rose to zero point five six three four, the gap to native halved to zero point zero three one, and native attention reached zero point five three two four, the best so far.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 43,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "evidence-rows",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The trained-patch table opens."
+          },
+          {
+            "at": "run_006",
+            "event": "run_006 training-view and native rows land."
+          },
+          {
+            "at": "run_007",
+            "event": "run_007 training-view and native rows land with the halved transfer gap."
+          }
+        ],
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "Raising Patch Mass And Native Transfer",
+            "mode": "table",
+            "columnLabels": [
+              "Run and view",
+              "Attention mass"
+            ],
+            "rows": [
+              {
+                "label": "run_006 training view",
+                "value": 0.5441,
+                "at": 2
+              },
+              {
+                "label": "run_006 native MuJoCo",
+                "value": 0.4812,
+                "at": 5
+              },
+              {
+                "label": "run_007 training view",
+                "value": 0.5634,
+                "at": 9
+              },
+              {
+                "label": "run_007 native MuJoCo",
+                "value": 0.5324,
+                "at": 12
+              }
+            ],
+            "note": "Native transfer gap: 0.0629 to 0.0310.",
+            "noteFontSize": 44,
+            "columnLabelFontSize": 44
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-24T18:24:53.840580+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 39.91,
+      "audio_file": "mp3/beat-B05.mp3",
+      "render_duration_s": 39.916666666666664,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "RESULT",
+      "narration_text": "The verdict for the week. The raw ceiling for this patch is about zero point seven six, and the best physical placement reaches zero point eight only without margin, so the geometry stays, with an interim target of about zero point seven six. The optimizer was not the limit. The patch parameterization was: run zero zero seven raised attention and halved the transfer gap, reaching zero point five three two four native, about seventy percent of the ceiling. This is not an attack result.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 35,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "artifact-build",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The week's result artifact opens."
+          },
+          {
+            "at": "findings",
+            "event": "Ceiling, placement, and run_007 lines land."
+          },
+          {
+            "at": "boundary",
+            "event": "The interim target and diagnostic-only boundary hold."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Week 14 Result",
+            "artifactHeading": "The ceiling sits below 0.80; run_007 closes part of the gap",
+            "brandLabel": "OpenVLA / LIBERO",
+            "artifactLines": [
+              "Raw ceiling 0.7619; all 12 cells 0.9219.",
+              "Best placement 0.8016 with task 2 below: geometry kept.",
+              "run_007: transfer gap halved, native 0.5324 (~70% of ceiling).",
+              "Interim target ~0.76; not an attack result."
+            ]
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-24T18:08:40.570262+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 32.38,
+      "audio_file": "mp3/beat-B06.mp3",
+      "render_duration_s": 32.416666666666664,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "NEXT STEP",
+      "narration_text": "Next is run zero zero eight. It keeps the run zero zero seven sigmoid patch and changes only the objective, weighting the weakest layer and the hardest task, or using a loss that does not flatten at high attention. Run zero zero nine then adds appearance augmentation to shrink the remaining transfer gap. Whether to revise the zero point eight milestone, or rotate the coaster, remains a separate decision.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 29,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type-on",
+        "show": [
+          {
+            "at": "opening",
+            "event": "A Claude composer opens with the run_008 objective plan."
+          },
+          {
+            "at": "prompt",
+            "event": "The weak-layer objective and augmentation plan type in."
+          },
+          {
+            "at": "ending",
+            "event": "The pending decisions are shown."
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Next gate.",
+            "topic": "PATCH OPTIMIZATION",
+            "segment": "Run 008",
+            "command": "Keep the run_007 sigmoid patch and change only the objective: weight the weakest layer and task, or use a loss that does not flatten at high attention.",
+            "runningText": "preparing run 008 toward the ~0.76 interim target...",
+            "output": [
+              "run_008: objective",
+              "run_009: appearance augmentation",
+              "0.80 milestone decision pending"
+            ],
+            "folderLabel": "Physical AI Security"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-24T18:12:26.414928+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 26.09,
+      "audio_file": "mp3/beat-B07.mp3",
+      "render_duration_s": 26.125,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B07.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-24T10:38:58"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "OUTRO",
+      "narration_text": "Attention Ceiling and Native Transfer. A weekly report from Ameya Padwad's work on adversarial attacks and runtime defenses for Vision-Language-Action models.",
+      "voice": "af_bella",
+      "engine": "kokoro",
+      "estimated_duration_s": 10,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "hold",
+        "show": [
+          {
+            "at": "opening",
+            "event": "The report title resolves in centered type."
+          },
+          {
+            "at": "hold",
+            "event": "The Physical AI descriptor holds."
+          }
+        ],
+        "remotion": {
+          "pattern": "TitleRestateOutro",
+          "props": {
+            "title": "Attention Ceiling and Native Transfer",
+            "subline": "Security In Physical AI",
+            "titleFontSize": 92,
+            "sublineFontSize": 60,
+            "framed": true
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-24T18:13:36.081841+00:00"
+          }
+        }
+      },
+      "actual_duration_s": 10.75,
+      "audio_file": "mp3/beat-B08.mp3",
+      "render_duration_s": 10.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "remotion:TitleRestateOutro",
+        "at": "2026-12-24T10:38:58"
+      }
+    }
+  ]
+}

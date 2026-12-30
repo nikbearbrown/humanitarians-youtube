@@ -1,7 +1,7 @@
 # CHECKS-REPORT — SAGE: The AI Compliance Assistant That Shows Its Evidence
 
 Written before the slate (ai-explainer SKILL.md). Skill: `ai-explainer`, channel `claude-hai`, narrated as Yeshwanth
-Balaji (Kokoro `am_onyx`, speed 0.9), `@HumanitariansAI` as ink serif text. Greeting: "Hallo, Yeshwanth" (German).
+B. (Kokoro `am_onyx`, speed 0.9), `@HumanitariansAI` as ink serif text. Greeting: "Hallo, Yeshwanth" (German).
 
 ## Subject and pin
 

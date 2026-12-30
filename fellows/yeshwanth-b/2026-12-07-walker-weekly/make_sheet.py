@@ -1,5 +1,5 @@
 """Builds beat_sheet.json for claude-hai-walker-weekly — "Walker Weekly Update" (ai-explainer, claude-hai:
-Yeshwanth Balaji, @HumanitariansAI), on the repo's ai-explainer spine (skills/make/ai-explainer/SKILL.md), the same
+Yeshwanth B., @HumanitariansAI), on the repo's ai-explainer spine (skills/make/ai-explainer/SKILL.md), the same
 bookends as claude-hai-walker-review and claude-hai-llm-trust: cold open (ClaudeComposerAsk, "Ciao, Yeshwanth") →
 hesitant-writer BLUF → Claude-palette body (WalkerBoard evidence beats, spark line, HAI bug, status tag) → verdict
 artifact page → HANDOFF (Your Turn) → title-restate outro (ChannelTitleOutro).
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 EV = REEL / 'evidence'
 
 SLUG = 'claude-hai-walker-weekly'
@@ -102,7 +102,7 @@ def board(eyebrow, heading, spark, pages, pagesP=None, headingP=None, center=Fal
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk', tail=1.0,
-  narration=("Ciao, this is Yeshwanth Balaji with the Walker weekly update from Humanitarians AI: one fix shipped for "
+  narration=("Ciao, this is Yeshwanth B. with the Walker weekly update from Humanitarians AI: one fix shipped for "
              "review this week, and one proposal for what comes next."),
   props=dict(greeting='Ciao, Yeshwanth', topic=KICKER, segment='Walker · Weekly Update',
              command='What shipped in Walker this week, and what comes next?',
@@ -432,11 +432,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': LONG_TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.9, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'Italian (Ciao)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi', 'Ciao': 'ʧˈaʊ'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Ciao': 'ʧˈaʊ'},
         'audience': 'students, faculty and Walker maintainers: a weekly contribution update, evidence first',
         'source': (f'Walker (github.com/nikbearbrown/walker) main {REV}; PR #2 head {PR_HEAD} '
                    '(YeshwanthBalaji0412:fix/macos-requirements); evidence/run_evidence.sh'),

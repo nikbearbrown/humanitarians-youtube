@@ -9,7 +9,7 @@ Built 2026-10-23 with `brutalist.art`, Fellow Tier, **$0.00**.
 
 | | 16:9 | 9:16 |
 |---|---|---|
-| `claude-for-astronomy_OmMali_23_10_2026.mp4` | 3840 × 2160 · 155.07 s · 3721 frames · 15.8 MB | — |
+| `mp4/claude-for-astronomy_OmMali_23_10_2026.mp4` | 3840 × 2160 · 155.07 s · 3721 frames · 15.8 MB | — |
 | `stellar-spectra-labels-9x16.mp4` | — | 2160 × 3840 · 155.07 s · 3721 frames · 18.7 MB |
 
 24 fps, h264 + AAC, −21.0 LUFS integrated (LRA 2.8 LU), both cuts sharing one

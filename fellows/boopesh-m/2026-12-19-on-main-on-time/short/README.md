@@ -1,7 +1,7 @@
 # On Main, On Time — Short (9:16) — Boopesh M.
 
 **Week covered:** 13–19 Dec 2026
-**Built:** 18–19 Dec 2026
+**Built:** 18–19 Dec 2026; corrected render 28 Dec 2026
 
 Native 2160×3840 Short: its own beat sheet (`beat_sheet.json`, written by `../make_sheet.py`) and its own
 portrait scenes (`scenes.py`), not a crop of the landscape film. Same data: `../code/results.json`
@@ -13,14 +13,21 @@ Key facts: PR #605 (week 9 report, slides, videos, corrections) open 4.8 days, m
 meeting with my new PM, slides not presented yet. Narration: AI voice (Kokoro `am_onyx`), approved by Boopesh in chat on 18 Dec 2026
 (recorded by the coordinator).
 
-> **Note (18 Dec, 11 pm New York time):** the narration and a card say "I presented my work this week". When this
-> video was built I had not presented yet: the slides were ready, and I will present them later (see the weekly report).
+> **Correction (28 Dec 2026, New York time):** this is a corrected render, made on 28 Dec 2026 to replace the first
+> render (18–19 Dec). The first render wrongly said "I presented my work" in beat B30 (narration, and a card
+> "Presented / my work"; the 16:9 said "I presented my work this week"). I did not present in week 10 and have not
+> presented yet. The narration now says "My week ten slides are ready, but I have not presented them yet." and the
+> card reads "Slides ready / not presented yet".
+> Nothing else in the story or the numbers changed.
 
 ## Watch and review
 | File | Duration | SHA-256 |
 |---|---|---|
-| master `vertical/on-main-on-time-short-master.mp4` | 42.92 s | `9addf5afb9b81f0f6e3a68fc2eb767e381276510f9368707e8b3b560500314e6` |
-| delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.1 LUFS) | 43.00 s | `6f8ddb308095e96fe5d42bce1c78397d4c1910a8707a9ed189a8f06cffb087d7` |
+| master `vertical/on-main-on-time-short-master.mp4` (corrected render) | 44.75 s | `1d46c3775da08066eb4f6e546825ff6bb843c8c8f58df113032b80cace536c4b` |
+| delivery `vertical/OnMainOnTime_BoopeshM.mp4` (−14.2 LUFS, TP −1.0; corrected render) | 44.80 s | `8294f9b61514cd38db96a54d9599e0e24a5d270f4f8e4cd7eb71d44db9216a03` |
+
+Drive: the [Google Drive folder](https://drive.google.com/drive/folders/1mVKazJtelZKoM8ldQZhM9TWd-KUIoVHf?usp=drive_link)
+(link given by Boopesh on 28 Dec) holds the **first render** only; the corrected render is not uploaded.
 
 Rebuild: see `../README.md` (Reproduce) — `./art run <reel>/short`, then
 `./art final <reel>/short --height 3840 --out <vertical dir>`.

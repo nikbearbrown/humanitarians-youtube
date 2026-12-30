@@ -1,12 +1,12 @@
 """Single source of truth for the Muse intro film: narration + on-screen text.
 
-Content follows the presenter's brief (Yeshwanth Balaji, Humanitarians AI fellows
+Content follows the presenter's brief (Yeshwanth B., Humanitarians AI fellows
 playlist). Capabilities are stated as described in that brief. Terminology rule: never "model"
 alone -- "AI model" for the AI, "3D model" for the mesh, "Muse" for the agent.
 """
 SLUG = 'claude-liam-meet-muse'
 TITLE = "Meet Muse: What It Is and Why It's Useful"
-PRESENTER = 'Yeshwanth Balaji'
+PRESENTER = 'Yeshwanth B.'
 HANDLE = '@HumanitariansAI'
 
 TERMS_A = [
@@ -22,7 +22,7 @@ TERMS_B = [
 
 BEATS = [
  dict(id='B00', kind='composer',
-  narration=("Hi. I'm Liam, an AI voice, presenting for Yeshwanth Balaji. This video is about Muse: what it is, "
+  narration=("Hi. I'm Liam, an AI voice, presenting for Yeshwanth B. This video is about Muse: what it is, "
              "what it can do, and why it's useful for building games and 3D assets.")),
  dict(id='B01', kind='writer', lead=0.8, tail=1.5,
   narration=("Muse is a cloud AI agent. You give it a goal, and it works through the steps on its own computer in "
@@ -89,8 +89,8 @@ BEATS = [
   narration=("Your turn. Paste this into Claude: I'm a game engineering student. Give me three small, low-risk "
              "tasks I could hand to a cloud AI agent: one in Blender, one in Godot, and one asset step. For each, "
              "tell me exactly how I'd check the result by hand. That last part is the point: if you can't say how "
-             "you'd check it, don't hand it off. Liam, for Yeshwanth Balaji.")),
- dict(id='B16', kind='outro', tail=1.0, narration=f'{TITLE}. Yeshwanth Balaji, at Humanitarians AI.'),
+             "you'd check it, don't hand it off. Liam, for Yeshwanth B.")),
+ dict(id='B16', kind='outro', tail=1.0, narration=f'{TITLE}. Yeshwanth B., at Humanitarians AI.'),
 ]
 
 COMPOSER = dict(greeting='Hi, Yeshwanth', topic='HUMANITARIANS AI · FELLOWS', segment='Meet Muse',

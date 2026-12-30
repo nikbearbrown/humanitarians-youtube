@@ -20,7 +20,3 @@ Submitted the generator design and the split plan through Gru before writing any
 - Build the independent generator, fit only on the training split.
 - Run the full validation against the held-out split using the pre-registered ≥0.90 threshold.
 
-## Placeholder for evidence
-
-- Gru submission: independent generator + 80/20 split design: [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]

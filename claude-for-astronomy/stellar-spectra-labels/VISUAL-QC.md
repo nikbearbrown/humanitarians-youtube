@@ -12,7 +12,7 @@ Ep. 14 · `stellar-spectra-labels` · both cuts read by eye, 2026-10-23
 
 | Cut | Frames | BLOCKER | MAJOR | Report |
 |---|---|---|---|---|
-| 16:9 `claude-for-astronomy_OmMali_23_10_2026.mp4` | 28 | 0 | 0 | `_qc/REPORT-16x9.md` |
+| 16:9 `mp4/claude-for-astronomy_OmMali_23_10_2026.mp4` | 28 | 0 | 0 | `_qc/REPORT-16x9.md` |
 | 9:16 `stellar-spectra-labels-9x16.mp4` | 28 | 0 | 0 | `_qc/REPORT-9x16.md` |
 
 Both run with an explicit `--mp4`. Contact sheets: `_qc/contact_sheet-16x9.png`,

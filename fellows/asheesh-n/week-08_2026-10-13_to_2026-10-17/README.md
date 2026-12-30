@@ -20,7 +20,3 @@ For the weekly videos, produced episodes in the SurveyMind series explaining the
 - Decide how to close SurveyMind: what is finished and what is left on record.
 - Start looking at the next project direction within Madison.
 
-## Placeholder for evidence
-
-- SurveyMind GitHub README (methods, results, limitations): [ADD LINK]
-- SurveyMind video series episodes: [ADD LINK]

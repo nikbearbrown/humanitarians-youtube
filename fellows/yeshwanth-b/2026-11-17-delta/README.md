@@ -1,4 +1,4 @@
-# Delta — three films — Yeshwanth Balaji
+# Delta — three films — Yeshwanth B.
 
 Three films about **Delta**. It is a Godot 4.7.2 rebuild of a Unity first-person puzzle game: a space station folded into two layers, energy cells carried between machines, and an unstable core taken past two guardians. The Unity source arrived with scripts and art but no scenes, levels or audio; the rebuild adds twelve designed levels, synthesized audio and the full menu flow. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 
@@ -8,7 +8,7 @@ Three films about **Delta**. It is a Godot 4.7.2 rebuild of a Unity first-person
 | Delta, Every Feature, Played | godot-waikthrough walker | 3840×2160, 11:39 | 2160×3840 |
 | Delta: Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:10 | 2160×3840 |
 
-This folder is the recipe only: the GDD, scripts and records. The videos are on Drive.
+This folder is the recipe only: the GDD, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1lU_3Bod4WCJ5E8H9JTuzIznD0VNzYa4K?usp=drive_link).
 
 ## This week's contribution
 
@@ -89,12 +89,12 @@ This folder is the recipe only: the GDD, scripts and records. The videos are on 
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape (`delta-gdd_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 380.9 s | `eb47375f4eb57ea6b6af58eac2f610f38ef197d7c884c9d6624892c2ef60d635` |
-| Walkthrough, landscape (`delta-walkthrough_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 699.1 s | `d633d1b680e62b33adfcc926d9b0a5dd0747e2ac2ff6c8ac41f365a0fbeea7cd` |
-| Gamedev, landscape (`delta-gamedev_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 370.1 s | `312deb9c3cbaa1bde0788294ce3d2453b9ae1a1f4b717f1cf8cb929b0b756a06` |
-| GDD, vertical (`delta-gdd_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 380.9 s | `9d6b94282e86236f7de30b0572f757d5908f9f4fd2758b7ee1c5658720f03380` |
-| Walkthrough, vertical (`delta-walkthrough_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 699.1 s | `91c4167129df7d5f772d13fce87df9119f6272ab3c43311ebc5115d1bf169ad7` |
-| Gamedev, vertical (`delta-gamedev_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 370.1 s | `859a1fc054d216ece9638ed8363c7d55c3b7f6299067e0c384ea90c8b4d407e6` |
+| GDD, landscape (`delta-gdd_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1tC2Nk5JUNgSvbC6fyqIuTLPG4GDSFoUr/view) | 3840×2160 | 380.9 s | `eb47375f4eb57ea6b6af58eac2f610f38ef197d7c884c9d6624892c2ef60d635` |
+| Walkthrough, landscape (`delta-walkthrough_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1skk6xHvBKYTwwr0j2bUoSKzQVSReEz8V/view) | 3840×2160 | 699.1 s | `d633d1b680e62b33adfcc926d9b0a5dd0747e2ac2ff6c8ac41f365a0fbeea7cd` |
+| Gamedev, landscape (`delta-gamedev_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1k2hUxOmvP5DLWJdm1mTkG9oIv91BIdWU/view) | 3840×2160 | 370.1 s | `312deb9c3cbaa1bde0788294ce3d2453b9ae1a1f4b717f1cf8cb929b0b756a06` |
+| GDD, vertical (`delta-gdd_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1TjKUznz54aOCoYG7JeWG7AfzDjWm86IN/view) | 2160×3840 | 380.9 s | `9d6b94282e86236f7de30b0572f757d5908f9f4fd2758b7ee1c5658720f03380` |
+| Walkthrough, vertical (`delta-walkthrough_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/18KjnbJj8w4Lo7L_iGEMQ43zoIZExpsik/view) | 2160×3840 | 699.1 s | `91c4167129df7d5f772d13fce87df9119f6272ab3c43311ebc5115d1bf169ad7` |
+| Gamedev, vertical (`delta-gamedev_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/16KigvtkZ-_VwdLbE1wXeR76xSErrkp4E/view) | 2160×3840 | 370.1 s | `859a1fc054d216ece9638ed8363c7d55c3b7f6299067e0c384ea90c8b4d407e6` |
 
 **How the verticals were made.** They are native 9:16, not crops of the landscape films. Narration and timing are identical to landscape.
 

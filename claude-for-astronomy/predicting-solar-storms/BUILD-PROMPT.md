@@ -241,7 +241,7 @@ cp "$REEL"/short/predicting-solar-storms-short.mp4 "$REEL"/predicting-solar-stor
 
 **`final_frame_check.py` given only a folder takes `glob("*.mp4")[0]`**, which
 is whichever filename happens to sort first. Against the build-time name it
-picks the WRONG one: `predicting-solar-storms-9x16.mp4` beats
+picks the WRONG one: `mp4/predicting-solar-storms-9x16.mp4` beats
 `predicting-solar-storms.mp4` because `-` precedes `.`, which is how
 Ep. 10 lost a re-render to a phantom regression. Against the delivered name it
 happens to pick the right one, because `claude-` beats `generative-`. **Do not

@@ -11,8 +11,8 @@ Updated 2026-11-13.
 
 | file | spec |
 |---|---|
-| `claude-for-astronomy_OmMali_13_11_2026.mp4` | **3840 × 2160**, 24 fps, 159.49 s |
-| `scheduling-the-night-9x16.mp4` | **2160 × 3840**, 24 fps, 159.49 s |
+| `mp4/claude-for-astronomy_OmMali_13_11_2026.mp4` | **3840 × 2160**, 24 fps, 159.49 s |
+| `mp4/scheduling-the-night-9x16.mp4` | **2160 × 3840**, 24 fps, 159.49 s |
 
 Runtime **2:39.5** — under the 3:00 ceiling. The 9:16 is a separate build, not
 a crop: Manim re-rendered at 2160×3840 and Remotion's own `*916` compositions.

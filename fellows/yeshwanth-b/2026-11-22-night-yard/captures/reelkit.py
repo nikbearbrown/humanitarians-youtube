@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 FPS = 30
 HERE = Path(__file__).resolve().parent
 TAKES = HERE / 'takes'
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 FONT_DIR = TOOLKIT / 'runtime/fonts'
 INTER = FONT_DIR / 'Inter/static/Inter_28pt-Medium.ttf'
 INTER_REG = FONT_DIR / 'Inter/static/Inter_28pt-Regular.ttf'

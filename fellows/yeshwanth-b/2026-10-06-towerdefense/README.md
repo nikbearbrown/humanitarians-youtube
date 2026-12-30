@@ -1,14 +1,14 @@
-# Walker Tower Defense: three films — Yeshwanth Balaji
+# Walker Tower Defense: three films — Yeshwanth B.
 
 These are three films about `walker-towerdefense`, a Godot 4.7.2 rebuild of a recovered Unity tower-defense game. Each film was made with a Brutalist Godot skill, run with the `walker` modifier:
 
 | Film | Skill | Landscape | Vertical |
 |---|---|---|---|
-| Walker Tower Defense: The Design Document Came Last | godot-gdd walker | 3840×2160, 5:45 | 2160×3840 (pending render) |
-| Walker Tower Defense: Every Feature, Played | godot-waikthrough walker | 3840×2160, 4:20 | 2160×3840 (pending render) |
-| Walker Tower Defense: Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:41 | 2160×3840 (pending render) |
+| Walker Tower Defense: The Design Document Came Last | godot-gdd walker | 3840×2160, 5:45 | 2160×3840 (on Drive) |
+| Walker Tower Defense: Every Feature, Played | godot-waikthrough walker | 3840×2160, 4:20 | 2160×3840 (on Drive) |
+| Walker Tower Defense: Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:41 | 2160×3840 (on Drive) |
 
-This folder is the recipe only: source, scripts and records. The videos are on Drive.
+This folder is the recipe only: source, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1a7bzW3lV0ErbsJpUeDWHX8Zb74cIfYQ8?usp=drive_link).
 
 ## This week's contribution
 
@@ -73,11 +73,11 @@ This folder is the recipe only: source, scripts and records. The videos are on D
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape | _add link_ | 3840×2160 | 344.6 s | `b01edeb784f254b67a52ba1a7842a6b07bea0f4a2a45e352a6edbabad7077032` |
-| Walkthrough, landscape | _add link_ | 3840×2160 | 259.6 s | `033523aea820d38de6b5ef335ba3be57460dec214d494c98abe5349fe59a230d` |
-| Gamedev, landscape | _add link_ | 3840×2160 | 401.3 s | `8c2814739d691c0ebe61fb9f8c83f76d7f2b0c0e4252935c3b8b94ddc6857671` |
+| GDD, landscape | [video](https://drive.google.com/file/d/17ZSB-bTErJwIpLrmLMwEm1qaL2ptv_-6/view) | 3840×2160 | 344.6 s | `b01edeb784f254b67a52ba1a7842a6b07bea0f4a2a45e352a6edbabad7077032` |
+| Walkthrough, landscape | [video](https://drive.google.com/file/d/1wH1aO70Ddlpt0FdJSQ6Tpv-wtSUB0wS0/view) | 3840×2160 | 259.6 s | `033523aea820d38de6b5ef335ba3be57460dec214d494c98abe5349fe59a230d` |
+| Gamedev, landscape | [video](https://drive.google.com/file/d/1K9YIHkkUK6-Ld2A9OiQFfYfcGLzJSz6j/view) | 3840×2160 | 401.3 s | `8c2814739d691c0ebe61fb9f8c83f76d7f2b0c0e4252935c3b8b94ddc6857671` |
 
-Vertical links and hashes: _added when rendered_.
+Vertical cuts: [GDD](https://drive.google.com/file/d/1m-O31z10jk8nrx8muoBGuCO2ipi9uFae/view) · [Walkthrough](https://drive.google.com/file/d/1onFO1i7pF1c4VNkdKuL3VJxnd0bCGAzk/view) · [Gamedev](https://drive.google.com/file/d/1B7ZdNeHjz3Dghtgl6E1OoiuIThQqRKk1/view) (hashes not recorded here).
 
 | Review step | Status |
 |---|---|

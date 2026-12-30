@@ -1,10 +1,10 @@
 # Walker, Reviewed: What It Does, What's Broken, How to Fix It
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-01
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-01
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** Walker, github.com/nikbearbrown/walker, at `origin/main` `a596b23`.
 
-Videos (Google Drive): _add link_
+Videos (Google Drive): https://drive.google.com/drive/folders/1_4iAxs4oyW4CPnsfL5uYRmBuaT2fDVj8?usp=drive_link
 
 ---
 
@@ -80,8 +80,8 @@ It is a contribution review of Walker, Humanitarians AI's framework for building
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| Landscape (`walker-review_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160, 15 MB | 251.8 s | `a48f2c53934ef1fd9e167940afd461b5543c45675cdd374e4470d480a11153db` |
-| Vertical (`walker-review_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840, 17 MB | 251.8 s | `f8f7b88d52cd1d0d6a8f05a6f8fa0e2c134dd87c5928a9b2bbba253fc3beb633` |
+| Landscape (`walker-review_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1G6VWtII2FzrleumNR78HyUE-grZjHliu/view) | 3840×2160, 15 MB | 251.8 s | `a48f2c53934ef1fd9e167940afd461b5543c45675cdd374e4470d480a11153db` |
+| Vertical (`walker-review_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1feaN8YiLlZUQm4OwL3Y7euv0GijMDdmQ/view) | 2160×3840, 17 MB | 251.8 s | `f8f7b88d52cd1d0d6a8f05a6f8fa0e2c134dd87c5928a9b2bbba253fc3beb633` |
 
 The vertical is a native 9:16 cut, not a crop: same narration and timing, its own page breaks, and the toolkit's 916 compositions for the composer, writer, recap and outro.
 

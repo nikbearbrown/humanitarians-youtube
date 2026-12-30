@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent  # content only: the boards below are imported by make_sheet.py
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 SLUG = 'hai-walker-review'
 TITLE = "Walker: what it does, what's broken, how to fix it"
 FPS = 30

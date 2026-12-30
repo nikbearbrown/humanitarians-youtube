@@ -1,0 +1,30 @@
+Real local demo -- floor_effect_demo.py
+N = 100000 simulated items per scenario, seed = 20261223
+
+==============================================================================
+  A) FLOOR EFFECT -- baseline=5, Medium boundary score>=5 (floor == boundary)
+==============================================================================
+Low: 0 / 100000   Medium: 100000 / 100000
+Every item, even zero real signal, scores >= 5 -- Low is unreachable.
+
+==============================================================================
+  B) FIXED -- baseline=5, Medium boundary moved to score>=6 (floor < boundary)
+==============================================================================
+Low: 42731 / 100000   Medium: 57269 / 100000
+Zero-signal items (score=5) now correctly fall through to Low.
+
+==============================================================================
+  C) MERELY RARE -- Low requires a rare, uncorrelated condition (p=0.004)
+==============================================================================
+Low: 387 / 100000   Other: 99613 / 100000
+Low is uncommon but NOT impossible -- it shows up a nonzero number of
+times. This is the contrast with scenario A: 'rare' is a fact about the
+data; 'floor == boundary' is a fact about the instrument's own formula.
+
+==============================================================================
+  ALGEBRAIC PROOF -- scenario A's zero is not a sampling artifact
+==============================================================================
+signal_points tested: 0..999 (integers). Counterexamples where baseline+signal_points < boundary: 0
+Zero counterexamples -- Low is unreachable for EVERY possible input, not just the ones sampled above. This is what makes a floor effect provable from the scorer's definition alone, before touching any live data.
+
+Summary: scenario A (floor==boundary) -> 0/100000 Low, proven impossible for all inputs, not merely unsampled. Scenario B (floor<boundary, the one-number fix) -> 42731/100000 Low, correctly populated. Scenario C (merely rare, no floor effect) -> 387/100000 Low, uncommon but reached. This is the same shape as the real K1 fix (baseline 5, Medium threshold raised from >=5 to >=6) confirmed by direct read of /Users/pranavijs/mycroft/scripts/regulatory-intel/K1-VERIFICATION.md on 2026-12-23 -- this script is a separate, synthetic illustration of the general mechanism, not a re-run of the real K1 data.

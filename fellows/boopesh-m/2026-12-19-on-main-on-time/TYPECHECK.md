@@ -1,6 +1,6 @@
 # TYPECHECK.md — GATE T
 
-Reel: `on-main-on-time`  |  Checked: 2026-12-19T03:18  |  Overall: PASS  |  Beats checked: 9  |  FAILs: 0
+Reel: `on-main-on-time`  |  Checked: 2026-12-28T23:35  |  Overall: PASS  |  Beats checked: 9  |  FAILs: 0
 
 Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-height.  Contrast: 4.5:1 WCAG.  Kern threshold: 3.5× expected advance.  Wordy budget: 2 elements.
 
@@ -12,7 +12,7 @@ Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-heigh
 | B30 | ? | light | min-size §8.1: min text-run height 56px >= floor 41px | PASS | — |
 | B40 | ? | dark | min-size §8.1: min text-run height 53px >= floor 41px | PASS | — |
 | B50 | ? | light | min-size §8.1: min text-run height 87px >= floor 41px | PASS | — |
-| B60 | ? | light | min-size §8.1: min text-run height 53px >= floor 41px | PASS | — |
+| B60 | ? | light | min-size §8.1: min text-run height 54px >= floor 41px | PASS | — |
 | B80 | ? | light | min-size §8.1: hand-drawn pattern (ClaudeComposerAsk) — §8.1 hachure/crossbar fragments ar… | PASS | — |
 | B90 | ? | light | min-size §8.1: min text-run height 77px >= floor 41px | PASS | — |
 

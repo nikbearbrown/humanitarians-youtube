@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly presentation · 2026-12-23 · Uday S. · Mycroft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111; --soft:#555; --accent:#C8102E; --panel:#F5F5F2; --line:#DDDDD6; --bg:#E4E4DF; --paper:#fff; --ok:#1F6F43; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:var(--bg); font-family:Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); overflow:hidden; }
+  code, .mono { font-family:"JetBrains Mono", Consolas, monospace; font-size:0.9em; white-space:nowrap; }
+  .slide { position:absolute; inset:0; margin:auto; width:min(100vw, 177.78vh); height:min(56.25vw, 100vh); overflow:hidden;
+           background:var(--paper); padding:4.5% 6% 5.5%; display:none; flex-direction:column; font-size:min(1.6vw, 2.85vh);
+           border-top:0.45em solid var(--ink); }
+  .slide.active { display:flex; }
+  .kick { font-size:0.72em; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:2.7em; font-weight:800; line-height:1.05; margin-top:0.45em; letter-spacing:-0.02em; }
+  h2 { font-size:1.8em; font-weight:800; line-height:1.15; margin-top:0.3em; letter-spacing:-0.01em; }
+  .sub { font-size:1.05em; color:var(--soft); margin-top:0.6em; line-height:1.45; max-width:48em; }
+  .rule { height:4px; width:3.5em; background:var(--accent); margin-top:1em; }
+  .meta { margin-top:auto; display:grid; grid-template-columns:auto 1fr; gap:0.4em 1.4em; font-size:0.95em; }
+  .meta b { font-weight:600; color:var(--soft); }
+  ul.list { list-style:none; margin-top:1em; }
+  ul.list li { padding:0.55em 0; border-bottom:1px solid var(--line); line-height:1.4; display:grid; grid-template-columns:11em 1fr; gap:1em; font-size:0.95em; }
+  ul.list li > span:first-child { font-weight:700; }
+  ul.bul { margin-top:0.9em; padding-left:1.1em; }
+  ul.bul li { line-height:1.45; margin-top:0.45em; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:2em; margin-top:1.1em; flex:1; min-height:0; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:0.3em solid var(--ink); padding:0.8em 1em; }
+  .card.bad { border-left-color:var(--accent); }
+  .card.good { border-left-color:var(--ok); }
+  .card h3 { font-size:0.95em; font-weight:700; margin-bottom:0.35em; }
+  .card p { font-size:0.88em; line-height:1.45; color:var(--ink); }
+  .card + .card { margin-top:0.7em; }
+  .cols > .card + .card { margin-top:0; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8em; margin-top:1.1em; }
+  .stat { background:var(--panel); border:1px solid var(--line); padding:0.7em 0.85em; }
+  .stat .n { white-space:nowrap; font-size:1.9em; font-weight:800; color:var(--accent); line-height:1.05; }
+  .stat .l { font-size:0.74em; color:var(--soft); margin-top:0.4em; line-height:1.35; }
+  .big { margin-top:1.2em; font-size:1.25em; font-weight:700; line-height:1.35; max-width:40em; }
+  .big em { font-style:normal; color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:0.9em; margin-top:0.6em; }
+  th, td { text-align:left; padding:0.45em 0.6em; border-bottom:1px solid var(--line); }
+  th { font-size:0.78em; letter-spacing:0.08em; text-transform:uppercase; color:var(--soft); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; }
+  tr.win td { color:var(--accent); }
+  .bar { height:0.7em; background:var(--ink); display:inline-block; vertical-align:middle; }
+  tr.win .bar { background:var(--accent); }
+  .note { margin-top:auto; font-size:0.72em; color:var(--soft); line-height:1.4; }
+  a { color:var(--accent); }
+  .foot { position:absolute; left:6%; right:6%; bottom:2.2%; display:flex; justify-content:space-between; font-size:0.62em; color:var(--soft); letter-spacing:0.04em; }
+  .hint { position:fixed; right:1em; bottom:0.8em; font-size:12px; color:#666; font-family:Inter, sans-serif; }
+  @media print {
+    @page { size:1600px 900px; margin:0; }
+    html, body { overflow:visible; height:auto; background:#fff; }
+    .slide { display:flex !important; position:relative; width:1600px; height:900px; font-size:25.6px; page-break-after:always; break-after:page; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="kick">Weekly presentation · 17 – 23 Dec 2026</div>
+  <h1>One defect<br>behind another</h1>
+  <div class="sub">This week I built step 3 of the Retail Investor Anxiety Index, which validates the data step 2 carried in. The key decision wasn't what it catches. It was what it refuses to throw away, because a validator that removes too much hides the next validator's work.</div>
+  <div class="rule"></div>
+  <div class="meta">
+    <b>Project</b><span>Mycroft</span>
+    <b>Project Manager</b><span>Durga Sai Tanmay Sangam</span>
+    <b>Fellow</b><span>Uday S. (@Udaydsmls)</span>
+    <b>Date</b><span>23 December 2026</span>
+  </div>
+</section>
+
+<!-- 2. Week at a glance -->
+<section class="slide">
+  <div class="kick">The week at a glance</div>
+  <h2>Three pieces of work</h2>
+  <ul class="list">
+    <li><span>Mycroft code</span><span>Retail Investor Anxiety Index step 3 (validate data shape). Commit <code>5cbdda6</code> on <code>feat/retail-anxiety-index-step3</code>, now that step 2 is merged. The self-test passes 80/80 and a rerun is byte-identical.</span></li>
+    <li><span>Progress video</span><span><em>One Defect Behind Another</em>: Mycroft weekly, episode 18, the third episode of the recipe arc. 12 beats, ~4:17.</span></li>
+    <li><span>STEM / AI video</span><span><em>The Coach Was A Person</em>: what the randomised evidence says about AI helping you manage spending. 10 beats, ~4:06.</span></li>
+    <li><span>Frictional log</span><span><code>frictional-logs/2026-12-23-retail-anxiety-step3.md</code></span></li>
+  </ul>
+  <div class="note">Videos: Google Drive folder for this week · Repository: nikbearbrown/humanitarians-youtube PR #667</div>
+</section>
+
+<!-- 3. The risk -->
+<section class="slide">
+  <div class="kick">The step</div>
+  <h2>A validator can hide the next validator's defects</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>What's new in step 3</h3><p>Step 2 carried everything in untouched. Step 3 is allowed to judge: it checks the shape of every listing and promotes only usable posts into <code>data/verified/</code>.</p></div>
+      <div class="card bad"><h3>The new way to fail</h3><p>Drop every row that looks wrong, and you drop rows the next step needed to find its own defects. The later check comes back clean, and one defect is hidden behind another.</p></div>
+    </div>
+    <div>
+      <div class="card"><h3>Three questions</h3><p>1. Did it catch what it promised, and only that?<br>2. What did it remove, and who downstream needed it?<br>3. What does a clean result from this stage actually mean?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Caught its own five -->
+<section class="slide">
+  <div class="kick">Question 1 · Its own defects, and only those</div>
+  <h2>Five assigned, the same five caught</h2>
+  <table>
+    <tr><th>Planted defect</th><th>Reported in</th></tr>
+    <tr><td>Unparseable (truncated) file</td><td>parse errors</td></tr>
+    <tr><td>Post with no data object</td><td>shape errors</td></tr>
+    <tr><td>Blank title</td><td>missing fields</td></tr>
+    <tr><td>Missing id</td><td>missing fields</td></tr>
+    <tr class="win"><td>Listing declares 8 posts, holds 7 (D15)</td><td>record count</td></tr>
+  </table>
+  <div class="note" style="margin-top:0.9em">I checked the catalogue myself: the manifest assigns exactly these 5 of the 15 planted defects to step 3, and step 3 reports no others. A stage that reports other stages' findings is as broken as one that misses its own.</div>
+</section>
+
+<!-- 5. Withhold vs keep -->
+<section class="slide">
+  <div class="kick">Question 2 · What it removed, and who needed it</div>
+  <h2>Same kind of finding, opposite decision</h2>
+  <div class="stats" style="grid-template-columns:repeat(3, 1fr)">
+    <div class="stat"><div class="n">15</div><div class="l">posts in the defective set</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">promoted to the verified layer</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">withheld: no data object, and blank title</div></div>
+  </div>
+  <div class="cols">
+    <div class="card bad"><h3>Blank title: withheld</h3><p><code>row_withheld: true</code>. Nothing downstream can score an empty title.</p></div>
+    <div class="card good"><h3>No id: reported and kept</h3><p><code>row_withheld: false</code>. The two id-less posts are duplicates of each other, which is D06, graded at step 4. Withholding them would have made step 4 come back clean.</p></div>
+  </div>
+</section>
+
+<!-- 6. A rule copied -->
+<section class="slide">
+  <div class="kick">The design decision</div>
+  <h2>A rule copied from the last pipeline can be wrong for this one</h2>
+  <div class="cols">
+    <div>
+      <div class="card bad"><h3>The obvious rule</h3><p>"Withhold every post with a missing required field." That is the market-sentiment pattern, and it was right there. Here it would remove both id-less posts and silently break step 4.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>The rule used</h3><p>Withhold only what nothing downstream can use: no record, no data, or no title. Report everything else and promote it. The manifest already defines a fallback identity for id-less posts.</p></div>
+      <div class="card"><h3>What showed it</h3><p>The defect catalogue. D06 is graded at step 4, so step 3 has to let it through.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Clean means -->
+<section class="slide">
+  <div class="kick">Question 3 · What a clean result means</div>
+  <h2>Clean isn't "pass"</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>What step 3 didn't check, listed in its output</h3><p>Duplicates, value types, timestamps, value ranges, slang read as tickers, empty subreddits. All of these belong to steps 4 and 5.</p></div>
+      <div class="card good"><h3>The audit's last sentence</h3><p>"Their absence above is not a finding."</p></div>
+    </div>
+    <div>
+      <div class="stats" style="grid-template-columns:1fr 1fr; margin-top:0">
+        <div class="stat"><div class="n">24 → 24</div><div class="l">clean set: posts in → promoted</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">findings on the clean set</div></div>
+      </div>
+      <p class="note" style="margin-top:0.8em">The audit still doesn't call that a pass. Whether the result is adequate is the human decision at gate 3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Verified + recount -->
+<section class="slide">
+  <div class="kick">What I verified, and the recount</div>
+  <h2>It judges without editing</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Promoted clean posts identical to step 2's raw posts, field for field</td><td class="num">24 / 24</td></tr>
+    <tr><td><code>1.2k</code> (D07) in the verified layer</td><td class="num">still a string</td></tr>
+    <tr><td>Self-test (29 new checks, graded against the manifest's catalogue)</td><td class="num">80 / 80</td></tr>
+    <tr><td>On the defective set, the run halts</td><td class="num">after reporting all</td></tr>
+  </table>
+  <div class="cols" style="margin-top:0.9em">
+    <div class="card bad"><h3>Two of my own mistakes</h3><p>Counting the word "pass" found one per file. It was the sentence saying the audit doesn't say pass. I also guessed two output field names before reading the schema, which gave empty results I nearly reported as missing findings.</p></div>
+    <div class="card"><h3>Not reproduced</h3><p>The mutation run (7/7 planted bugs caught by name) is the commit's claim. One of those planted bugs was itself buggy and crashed the step; it was rewritten before it counted.</p></div>
+  </div>
+</section>
+
+<!-- 9. Explainer evidence -->
+<section class="slide">
+  <div class="kick">STEM / AI video · The Coach Was A Person</div>
+  <h2>The randomised evidence is for a human coach</h2>
+  <div class="cols">
+    <div>
+      <h3 style="font-size:0.95em">Offered coaching vs control (Urban Institute trial, via CFPB)</h3>
+      <table>
+        <tr><th>The Financial Clinic</th><th>Effect</th></tr>
+        <tr><td>Deposits into savings</td><td class="num">+32%</td></tr>
+        <tr><td>Using a spending plan</td><td class="num">+36%</td></tr>
+        <tr class="win"><td>Savings balance</td><td class="num">+$1,187</td></tr>
+        <tr><td>Past-due debt in collections</td><td class="num">−$633</td></tr>
+        <tr><td>Credit score</td><td class="num">+21 pts</td></tr>
+      </table>
+      <p class="note" style="margin-top:0.5em">At Branches, total debt fell by $10,644. The average client earned $22,000 a year.</p>
+    </div>
+    <div>
+      <div class="card"><h3>What the coach does</h3><p>Asks questions, helps set goals, co-develops a plan, and holds the client accountable over months. Coaches typically don't promote specific products.</p></div>
+      <div class="card bad"><h3>AI coaching</h3><p>The only matching paper is a three-arm study design with no results, no sample size and no effect sizes, in a journal I couldn't verify. It contributes no numbers to the video.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Explainer limits -->
+<section class="slide">
+  <div class="kick">STEM / AI video · limits and takeaway</div>
+  <h2>Measured: a person holding you accountable</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Limits stated in the video</h3><p>The figures are a government summary of someone else's trial. The clients were low-income US adults at two programmes. The results are intention-to-treat (the effect of being offered coaching). The budgeting-app trial for young people returned a 403, so the comparison is one-sided.</p></div>
+    </div>
+    <div>
+      <div class="card good"><h3>Be excited about</h3><p>Explaining, categorising and drafting a plan cheaply, for people who will never be assigned a human coach.</p></div>
+      <div class="card bad"><h3>Be sceptical of</h3><p>The claim that a model substitutes for accountability. Nobody has published whether it can.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Open items -->
+<section class="slide">
+  <div class="kick">Open items for discussion</div>
+  <h2>What's still open</h2>
+  <ul class="list">
+    <li><span>Steps 4–6</span><span>Not built. Step 4 has to catch D06 (the duplicate id-less posts) and D07 (<code>1.2k</code>).</span></li>
+    <li><span>Full sample run</span><span>Step 3 correctly halts on the unparseable file, so a completed run for promotion needs an envelope that names only the clean set. Still to be decided.</span></li>
+    <li><span>Mutation run</span><span>The 7/7 result hasn't been reproduced independently.</span></li>
+    <li><span>Branch</span><span>The work is on <code>feat/retail-anxiety-index-step3</code> @ <code>5cbdda6</code>; step 2 is merged.</span></li>
+  </ul>
+  <div class="note">Report and links: fellows/uday-s/2026-12-23-weekly-presentation/README.md</div>
+</section>
+
+<div class="hint">← → / space / click · P to print</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  slides.forEach((s, n) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = '<span>Mycroft · Uday S. · PM: Durga Sai Tanmay Sangam</span><span>' + (n + 1) + ' / ' + slides.length + '</span>';
+    s.appendChild(f);
+  });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) ? start - 1 : 0);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P') window.print();
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    show(e.clientX < window.innerWidth / 3 ? i - 1 : i + 1);
+  });
+</script>
+</body>
+</html>

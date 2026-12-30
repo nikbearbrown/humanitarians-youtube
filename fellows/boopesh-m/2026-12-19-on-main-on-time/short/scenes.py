@@ -1,5 +1,7 @@
 """short/scenes.py -- native 9:16 Manim scenes for "On Main, On Time" (Short, Boopesh M., week 10).
 Week covered: 13-19 Dec 2026. Built: 18-19 Dec 2026 (counts so far, as of Fri 18 Dec, 9:23 pm New York).
+Corrected render 28 Dec 2026: B30's second card reads "Slides ready / not presented yet" (it wrongly
+said "Presented / my work").
 
 Its own layout, never a crop of the 16:9: frame 4.5 x 8 units, content between y = 3.3 and
 y = -2.5. Every number and time is read at render time from ../code/results.json
@@ -176,7 +178,7 @@ class B30_MyWeek(Scene):
     def construct(self):
         c = Clock(self, "B30")
         head = header("MY WEEK", "My own account")
-        items = [("Reviews", "videos and code", 1.85), ("Presented", "my work", 0.85),
+        items = [("Reviews", "videos and code", 1.85), ("Slides ready", "not presented yet", 0.85),
                  ("No meeting", "with my new PM", -0.15)]
         cards, ghosts, txt = [], [], []
         for a, b, y in items:
@@ -192,7 +194,7 @@ class B30_MyWeek(Scene):
         self.add(head, *ghosts, tag, src)
         c.until("reviews")
         c.run(FadeOut(ghosts[0]), FadeIn(cards[0]), FadeIn(txt[0]), rt=0.6)
-        c.until("I presented")
+        c.until("My week ten slides")
         c.run(FadeOut(ghosts[1]), FadeIn(cards[1]), FadeIn(txt[1]), rt=0.6)
         c.until("I did not meet")
         ul = Line([LX, -1.48, 0], [RX, -1.48, 0], color=ACCENT, stroke_width=4)

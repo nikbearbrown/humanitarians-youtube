@@ -1,0 +1,621 @@
+{
+  "metadata": {
+    "slug": "claude-gatekeeper-hardening",
+    "title": "404 For A Week",
+    "topic": "Provenance Gatekeeper",
+    "purpose": "Provenance Gatekeeper Development Log, Week 16 — production hardening after a week of blind telemetry: /metrics restored, a real readiness probe, deterministic startup with service_healthy, rate limiting at the edge, and the detection gap that let a 404 run for seven days.",
+    "skill": "ai-explainer",
+    "channel": "claude-gatekeeper",
+    "persona": "Onkar",
+    "folderLabel": "@HumanitariansAI",
+    "greeting": "Namaste, Onkar",
+    "greeting_note": "hello lexicon: Hindi, one word. Wagwan rule is Bear-only and does not apply to this channel.",
+    "register": "Teardown",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude-liam",
+    "clock": "narration",
+    "audience": "Humanitarians AI fellows following the Provenance Gatekeeper build",
+    "playlist": "Provenance Gatekeeper Development Log",
+    "source": "Week 16: Production Hardening — Healthchecks, Rate Limiting & Telemetry Recovery — 5-scene script, supplied 2026-12-25.",
+    "aspect": "16:9",
+    "runtime_target": "2:45",
+    "dual_render": "16:9 master + 9:16 companion. Every pattern has a registered <Pattern>916 variant. ZERO new components. Built straight to ./art final — no review cut, so no beat chip or timecode is ever drawn and GATE V runs on both aspects.",
+    "color_semantics": "Claude FIDELITY skin — cream #FAF9F5 / stage #F2F0E9, warm ink #3D3929, terracotta #D97757 as the ONE accent. Prometheus, nginx, Redis and Docker are named in narration and render as labelled panels, never their marks or chrome.",
+    "channel_note": "Narrated in the FIRST PERSON by Onkar Bhujbal. Kokoro am_onyx is a synthetic read of Onkar's own script, not a clone of his voice.",
+    "series_note": "CONTINUITY PAYOFF: this week's hook — /metrics returning 404 to every scrape for a week — is precisely the failure the Week 12 STEM reel predicted ('a flat line means healthy OR the scraper is dead') and the one Week 12's Gatekeeper reel said nothing would catch, because no alerting exists. Week 14 noted the Prometheus link was never separately evidenced; Week 15 said five containers running is not five working. All four land here. The added beat is that the FIX is real but the DETECTION GAP is unchanged — it was found by reading logs, not by an alert.",
+    "authoring_note": "ThreeStageBand spark lines COUNTED at ≤18 chars; readyLine/failLine ≤40. Hesitant-writer replacement checked for article agreement. Pattern order: Ask, Writer, Code, Band, Compare, Band, Code, Ask, Outro.",
+    "tags": [
+      "healthchecks",
+      "readiness",
+      "Prometheus",
+      "nginx",
+      "rate limiting",
+      "Docker Compose",
+      "service_healthy",
+      "Provenance Gatekeeper",
+      "Humanitarians AI",
+      "Onkar Bhujbal"
+    ],
+    "build": {
+      "at": "2026-12-25T21:02:26",
+      "cut": "master",
+      "filled": 9,
+      "of": 9,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'HaiTitleOutro' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "SCENE 1 — HOOK",
+      "lane": "bookend",
+      "estimated_duration_s": 27,
+      "narration_text": "Hi, I am Onkar Bhujbal. Last week I put the whole five-service stack behind nginx and everything looked green. It was not. Buried in the logs, Prometheus had been scraping slash metrics every five seconds and getting a four oh four — every time, for a week. Twelve thousand scrapes, none of them collecting anything. The dashboards were not wrong, they were empty, and empty renders as calm. This week: fix the telemetry, add real health checks, and throttle the edge.",
+      "new_visual_element": "Cold open — the 404 nobody saw",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "ClaudeComposerAsk: greeting 'Namaste, Onkar'; the question types itself in"
+          },
+          {
+            "at": 0.48,
+            "event": "send arms terracotta; running indicator reads 'counting the scrapes…'"
+          },
+          {
+            "at": 0.66,
+            "event": "output lands — every scrape refused, for seven days"
+          },
+          {
+            "at": 0.85,
+            "event": "the last line names it: 404 FOR A WEEK"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Namaste, Onkar",
+            "topic": "Provenance Gatekeeper",
+            "segment": "404 For A Week",
+            "command": "How many metrics has Prometheus actually collected from the Gatekeeper since I containerised it?",
+            "runningText": "counting the scrapes…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "GET /metrics -> 404 Not Found (every scrape)",
+              "samples stored: 0 · alerts fired: 0",
+              "404 FOR A WEEK."
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-26T01:49:35.948401+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "~12,000 is arithmetic on the script's own figures — a 5-second scrape interval over seven days is 120,960 attempts per day; the spoken number is kept deliberately round and low rather than precise, and is described as a count of scrapes, not a measurement taken from the logs. The 404 itself is reported as the script reports it.",
+      "actual_duration_s": 22.31,
+      "render_duration_s": 22.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF — executive summary",
+      "lane": "bookend",
+      "estimated_duration_s": 13,
+      "lead_silence_s": 0.8,
+      "narration_text": "I fixed the endpoint in about ten minutes. The part worth talking about is the seven days before that, because nothing in the system was ever going to tell me — and after this week, that is still true.",
+      "new_visual_element": "Hesitant-writer overview (EXECUTIVE-SUMMARY LAW)",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "0.8s of empty page before the first keystroke"
+          },
+          {
+            "at": 0.15,
+            "event": "line 1 types: 'The bug was the 404.'"
+          },
+          {
+            "at": 0.55,
+            "event": "'404' goes terracotta, deletes, retypes as 'silence'"
+          },
+          {
+            "at": 0.85,
+            "event": "corrected overview holds through the cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The bug was the 404.\nSeven days is the real one.",
+            "triggerWords": "404",
+            "replacementWords": "silence",
+            "seed": "hardening-2026-12-25",
+            "fontSize": 88,
+            "charMs": 32,
+            "mistakeRate": 6,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "align": "left",
+            "ink": "#3D3929",
+            "accent": "#D97757",
+            "bg": "#F2F0E9"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-26T01:50:52.220091+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Both readings are grammatical and true: 'The bug was the 404.' and, corrected, 'The bug was the silence.' — 'the' works before either, so the Week 15 article failure cannot recur.",
+      "actual_duration_s": 10.84,
+      "render_duration_s": 10.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "SCENE 2 — /metrics AND /health",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "The fix itself is small. The instrumentator is wired back in and told explicitly which path to expose, so slash metrics answers two hundred and Prometheus starts storing samples again. Next to it I added a health endpoint that does more than confirm Python is running — it pings Redis and queries the SQLite ledger, so the answer reflects whether this service can actually do its job.",
+      "new_visual_element": "Two endpoints, restored and new",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the explicit endpoint argument reveals — the line that was missing"
+          },
+          {
+            "at": 0.55,
+            "event": "the health probe lands beneath it"
+          },
+          {
+            "at": 0.8,
+            "event": "the closing note lands: one of these gates traffic"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "app/main.py",
+            "code": "Instrumentator().instrument(app) \\\n    .expose(app, endpoint=\"/metrics\")\n#            ^ the argument that was missing\n\n@app.get(\"/health\")\ndef health():\n    redis_client.ping()\n    db.execute(\"select 1 from logs limit 1\")\n    return {\"status\": \"ok\"}\n\n# 503 if either one throws.\n# Hold that thought — see the last beat.",
+            "sparkLine": "Ten minutes of code."
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-26T01:51:46.426825+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "Reconstructed from the script's description. The trailing comment flags the Redis-in-readiness problem that B06 corrects — the reel does not present this version as finished.",
+      "actual_duration_s": 20.69,
+      "render_duration_s": 20.708333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "SCENE 3 — DETERMINISTIC STARTUP",
+      "lane": "remotion",
+      "estimated_duration_s": 24,
+      "narration_text": "Then the startup order. A plain depends-on in Compose waits for a container to start, which tells you almost nothing — the process exists, the database inside it may be seconds away from accepting connections. So each service got a real healthcheck and the dependents got condition service healthy. FastAPI now waits until Redis actually answers PONG, and nginx waits until FastAPI passes its probe, rather than all three racing and one of them losing.",
+      "new_visual_element": "Started, versus actually answering",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.1,
+            "event": "the boot token enters the band"
+          },
+          {
+            "at": 0.2,
+            "event": "panel 01 REDIS lights once it answers"
+          },
+          {
+            "at": 0.45,
+            "event": "connector draws; panel 02 GATEKEEPER lights after its probe passes"
+          },
+          {
+            "at": 0.7,
+            "event": "panel 03 DASHBOARD lights last"
+          },
+          {
+            "at": 0.86,
+            "event": "mono line lands: nothing starts before its dependency answers"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Wait for PONG.",
+            "payloadLabel": "boot order",
+            "readyLine": "started is not the same as answering",
+            "stages": [
+              {
+                "index": "01",
+                "name": "REDIS",
+                "detail": "healthy only once it replies PONG"
+              },
+              {
+                "index": "02",
+                "name": "GATEKEEPER",
+                "detail": "waits on condition: service_healthy"
+              },
+              {
+                "index": "03",
+                "name": "DASHBOARD",
+                "detail": "nginx starts last, on a passing probe"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-26T01:53:10.869021+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 23.74,
+      "render_duration_s": 23.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "SCENE 4 — THE EDGE VALVE",
+      "lane": "remotion",
+      "estimated_duration_s": 25,
+      "narration_text": "And at the front, a rate limit. Ten requests a second per address, with a small burst allowance, and anything over that gets four twenty-nine from nginx — refused by the proxy for almost no cost, instead of queueing behind the inference engine. The honest scope: this stops a runaway loop from one client. It does not stop one very expensive request, and everybody behind a single shared address counts as one caller.",
+      "new_visual_element": "Refused at the door, or absorbed by the model",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "left panel lands: the unthrottled path"
+          },
+          {
+            "at": 0.3,
+            "event": "on 'queueing behind the inference engine', the saturated workers highlight terracotta IN PLACE"
+          },
+          {
+            "at": 0.4,
+            "event": "note lands beneath: every other user waits behind the loop"
+          },
+          {
+            "at": 0.54,
+            "event": "right panel reveals the limit_req config"
+          },
+          {
+            "at": 0.74,
+            "event": "ink stamp lands: 429 AT THE EDGE"
+          }
+        ],
+        "remotion": {
+          "pattern": "GuardrailCompare",
+          "props": {
+            "sparkLine": "One loop, everybody waits.",
+            "leftLabel": "NO LIMIT",
+            "leftText": "one client, 500 req/s\n  -> all workers busy\n  -> everyone else queues\n  -> p99 for real users: timeout",
+            "leftHot": "  -> p99 for real users: timeout",
+            "hotNote": "no attacker required — a retry loop does this",
+            "rightLabel": "dashboard/nginx.conf",
+            "code": "limit_req_zone $binary_remote_addr\n    zone=api:10m rate=10r/s;\n\nlocation /api/ {\n    limit_req zone=api burst=20 nodelay;\n    limit_req_status 429;\n    proxy_pass http://gatekeeper:8000/;\n}",
+            "stampText": "429 AT THE EDGE",
+            "stampBlocked": false,
+            "stampSub": "caps requests per address — not cost per request"
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-26T01:54:45.550101+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "honesty_note": "The burst and zone parameters are the reel's addition — `rate=10r/s` without a burst allowance rejects normal page loads, which fire several requests at once. The two stated limits (per-request cost, shared addresses) are scope the script does not give.",
+      "actual_duration_s": 20.84,
+      "render_duration_s": 20.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "remotion:GuardrailCompare",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "SCENE 4b — FALSIFIABILITY (added)",
+      "lane": "remotion",
+      "estimated_duration_s": 32,
+      "narration_text": "So here is what I want to be honest about. All of that fixes the endpoint. None of it fixes why I lost a week. In week twelve I argued that a flat metric line is ambiguous — healthy, or the collector is dead, and the dead one looks calmer. I said the fix was to alert when data stops arriving, and that no alerting existed here. It still does not. I found this by reading logs, seven days late. The rule I prescribed to myself would have caught it in two minutes.",
+      "new_visual_element": "The warning, and the week it took",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.12,
+            "event": "panel 01 ENDPOINT FIXED lights; the token enters"
+          },
+          {
+            "at": 0.42,
+            "event": "connector draws; on 'none of it fixes the reason', panel 02 takes the terracotta wash and ✕"
+          },
+          {
+            "at": 0.6,
+            "event": "the token STOPS — nothing would announce the next one"
+          },
+          {
+            "at": 0.74,
+            "event": "panel 03 shows how it was actually found"
+          },
+          {
+            "at": 0.84,
+            "event": "mono line lands: alert on absence · week 12's rule"
+          }
+        ],
+        "remotion": {
+          "pattern": "ThreeStageBand",
+          "props": {
+            "sparkLine": "Nothing paged.",
+            "payloadLabel": "a 404",
+            "failIndex": 1,
+            "failLine": "alert on absence · the week 12 rule",
+            "readyLine": "started is not the same as answering",
+            "stages": [
+              {
+                "index": "01",
+                "name": "ENDPOINT FIXED",
+                "detail": "/metrics returns 200 again"
+              },
+              {
+                "index": "02",
+                "name": "SO I AM COVERED",
+                "detail": "no alert rule exists — still none"
+              },
+              {
+                "index": "03",
+                "name": "HOW I FOUND IT",
+                "detail": "reading logs by hand, seven days late"
+              }
+            ]
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-26T01:56:10.253341+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "BEAT ADDED. The script treats the 404 as a bug that was found and fixed. It is better read as the Week 12 reel's prediction arriving on schedule: that reel said a dead collector is indistinguishable from a quiet system and prescribed alerting on absence, while recording that this project had none. It still has none. Saying so is the point — the channel has now predicted, suffered, and failed to prevent the same failure.",
+      "actual_duration_s": 22.14,
+      "render_duration_s": 22.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "remotion:ThreeStageBand",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "SCENE 5 — SCAFFOLDED TASK",
+      "lane": "remotion",
+      "estimated_duration_s": 21,
+      "narration_text": "So verify readiness, not uptime — and one correction to my own code. My health endpoint returns five oh three when Redis is down. But Redis is a cache with a fallback; the service works without it, slower. If that probe gates traffic, a blip removes a service that was fine. Degraded belongs in the body, not the status code.",
+      "new_visual_element": "The probe split in two",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "remotion",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "code card opens on a hard cut; traffic-light dot arms terracotta"
+          },
+          {
+            "at": 0.2,
+            "event": "the gating probe reveals — hard dependencies only"
+          },
+          {
+            "at": 0.55,
+            "event": "the degraded status lands separately, still 200"
+          },
+          {
+            "at": 0.8,
+            "event": "the TASK line lands: verify readiness, not just uptime"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeCodeBeat",
+          "props": {
+            "title": "the correction",
+            "code": "@app.get(\"/readyz\")          # gates traffic\ndef readyz():\n    db.execute(\"select 1\")   # cannot serve without it\n    return \"ok\"              # Redis NOT checked\n\n@app.get(\"/health\")          # for humans\ndef health():\n    ok = cache_alive()\n    return {\"cache\": \"up\" if ok else \"degraded\"}\n\n# TASK: verify readiness, not just uptime.",
+            "sparkLine": "A cache outage is not an outage."
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-26T01:57:16.374282+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "authoring_note": "Corrects the /health shown in B02. Week 11 built Redis as a cache with a ChromaDB fallback, so 503-ing on Redis contradicts the architecture; the companion STEM reel this week argues the general case.",
+      "actual_duration_s": 17.96,
+      "render_duration_s": 18.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "remotion:ClaudeCodeBeat",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "BHTF",
+      "act": "HANDOFF — your turn",
+      "lane": "bookend",
+      "estimated_duration_s": 22,
+      "narration_text": "Here is the prompt worth running against your own stack. Ask a model how long a monitoring endpoint could return a four oh four before anything in your system noticed — and what specifically would do the noticing. If the honest answer is you, reading logs, then your monitoring has the same hole mine does.",
+      "new_visual_element": "Handoff — the viewer's prompt, read aloud",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "composer reframes; greeting reads 'Your turn.'"
+          },
+          {
+            "at": 0.15,
+            "event": "prompt types in as the voice reads it verbatim"
+          },
+          {
+            "at": 0.7,
+            "event": "running indicator reads 'paste this into Claude…'"
+          }
+        ],
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "greeting": "Your turn.",
+            "topic": "Provenance Gatekeeper",
+            "segment": "404 For A Week",
+            "command": "How long could my /metrics endpoint return 404 before anything in my stack noticed — and name the specific rule or process that would do the noticing.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI",
+            "output": []
+          },
+          "rendered": {
+            "out": "media/BHTF.mp4",
+            "at": "2026-12-26T01:59:41.076085+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BHTF.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 15.72,
+      "render_duration_s": 15.75,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BHTF.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-25T21:02:26"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "SCENE 5 — CLOSE",
+      "lane": "bookend",
+      "estimated_duration_s": 12,
+      "narration_text": "A running container is not a healthy service — and a warning you gave yourself four months ago only counts once you write the rule. Onkar Bhujbal, for Humanitarians AI.",
+      "new_visual_element": "Title-restate outro — @HumanitariansAI",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "lane": "bookend",
+        "show": [
+          {
+            "at": 0.05,
+            "event": "Humanitarians AI mark fades up, full size"
+          },
+          {
+            "at": 0.2,
+            "event": "title restates in poster serif with the terracotta period"
+          },
+          {
+            "at": 0.5,
+            "event": "rule draws; @HumanitariansAI lands beneath"
+          },
+          {
+            "at": 0.68,
+            "event": "credit line lands on the spoken sign-off; hard cut"
+          }
+        ],
+        "remotion": {
+          "pattern": "HaiTitleOutro",
+          "props": {
+            "title": "404 For A Week",
+            "handle": "@HumanitariansAI",
+            "credit": "Onkar Bhujbal · Provenance Gatekeeper Dev Log · Week 16",
+            "logoFile": "logo-outro/humanitarians/humanitarians-logo-1.svg"
+          },
+          "rendered": {
+            "out": "media/BOUT.mp4",
+            "at": "2026-12-26T02:00:26.056627+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "actual_duration_s": 9.86,
+      "render_duration_s": 9.875,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\BOUT.mp4",
+        "filled_by": "remotion:HaiTitleOutro",
+        "at": "2026-12-25T21:02:26"
+      }
+    }
+  ]
+}

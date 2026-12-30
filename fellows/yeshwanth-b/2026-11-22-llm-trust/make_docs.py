@@ -28,7 +28,7 @@ for b in beats:
                f"Running line: {p['runningText']}", ''] + [f'- {o}' for o in p.get('output', [])] + ['']
 (REEL / 'PROMPTS.md').write_text('\n'.join(pr) + '\n')
 
-sc = [f'# Script — "{T}"', '', '**Narrator:** Yeshwanth Balaji, voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; '
+sc = [f'# Script — "{T}"', '', '**Narrator:** Yeshwanth B., voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; '
       'not a recording) · **Channel:** @HumanitariansAI · **Skill:** `ai-explainer` (claude-hai)', '',
       f'Full narration, every beat, exactly as synthesized. Total {total:.1f} s. The audio is the master clock.', '']
 for b in beats:

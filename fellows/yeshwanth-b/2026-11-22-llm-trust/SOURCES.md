@@ -1,6 +1,6 @@
 # SOURCES — Can You Trust Your AI? How We Test Large Language Models
 
-**Source script:** supplied by Yeshwanth Balaji on 2026-11-20 (topic, audience, four learning goals, six sections, recap, closing, six required visuals). It was fact-checked against the paper and rewritten in the channel's Plain register, not read verbatim.
+**Source script:** supplied by Yeshwanth B. on 2026-11-20 (topic, audience, four learning goals, six sections, recap, closing, six required visuals). It was fact-checked against the paper and rewritten in the channel's Plain register, not read verbatim.
 
 **Paper:** Nik Bear Brown, "Enhancing Trust in LLMs: Algorithms for Comparing and Interpreting LLMs", arXiv:2406.01943 [cs.CL], v1, 4 June 2024. https://arxiv.org/abs/2406.01943 · full text https://arxiv.org/html/2406.01943 (read 2026-11-20).
 

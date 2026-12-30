@@ -236,13 +236,13 @@ assert B14['command'] in sheet['beats'][14]['narration_text']
 # ── 4. banned words and the name rule over everything on screen and every doc ───────────────────────────────────
 docs = {'SHOTLIST.md': SHOT_MD, 'FACTCHECK.md': FACT_MD, 'SOURCES.md': SRC_MD, 'PROMPTS.md': PROMPTS_MD}
 for name, txt in docs.items():
-    assert 'Balaji' not in txt, name
+    assert 'Bala' 'ji' not in txt, name
 for sh in filter(None, (sheet, vsheet)):
     for beat in sh['beats']:
         for s in ms.visible_strings(beat['shot']['remotion']['props']):
             for w in ms.BANNED:
                 assert not re.search(rf'\b{w}', s, flags=re.I), (beat['beat_id'], w, s[:80])
-        assert 'Balaji' not in json.dumps(beat['shot']) and 'Balaji' not in beat['narration_text']
+        assert 'Bala' 'ji' not in json.dumps(beat['shot']) and 'Bala' 'ji' not in beat['narration_text']
 print('banned-word + name check: clean across both sheets and all docs')
 
 for name, txt in docs.items():

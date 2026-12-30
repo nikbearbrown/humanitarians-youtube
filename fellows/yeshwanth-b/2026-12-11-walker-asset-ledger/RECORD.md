@@ -3,8 +3,8 @@
 **Contributor:** Yeshwanth B. ([@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412))
 **Project:** Walker (github.com/nikbearbrown/walker) · **Reports to:** Nik Bear Brown
 **Issue:** [#3](https://github.com/nikbearbrown/walker/issues/3) · **Branch:** `feat/asset-ledger` on the fork, based on `upstream/main` `a596b23`
-**Status (2026-12-11):** built and tested; not yet committed; PR not yet opened
-**Related:** Mac install fix, Issue [#1](https://github.com/nikbearbrown/walker/issues/1) → PR [#2](https://github.com/nikbearbrown/walker/pull/2) (open)
+**Status (2026-12-11):** built and tested; committed as `2c7ee8b` on `feat/asset-ledger`; PR [#4](https://github.com/nikbearbrown/walker/pull/4) merged into `main` on 2026-12-18 (`1468f11`)
+**Related:** Mac install fix, Issue [#1](https://github.com/nikbearbrown/walker/issues/1) → PR [#2](https://github.com/nikbearbrown/walker/pull/2) (merged 2026-12-17)
 
 This file records what the update is, every decision behind it, every test with its saved output, and the next step. The evidence is in [`evidence/`](evidence/).
 

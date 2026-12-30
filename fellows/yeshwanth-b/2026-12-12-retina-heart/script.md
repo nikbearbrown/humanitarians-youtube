@@ -4,7 +4,7 @@ Narration as spoken (Kokoro `am_onyx`, speed 0.9). Spoken spellings for the voic
 
 ## B00 · ASK · `ClaudeComposerAsk` · 12.3 s
 
-Ola, I'm Yeshwanth Balaji, from Humanitarians AI. Today: an A I that looks at a photo of the back of your eye, and estimates your risk of a first heart attack or stroke.
+Ola, I'm Yeshwanth B., from Humanitarians AI. Today: an A I that looks at a photo of the back of your eye, and estimates your risk of a first heart attack or stroke.
 
 *On screen:* Claude composer greets "Ola, Yeshwanth" and types the question; three answer lines summarize the film
 

@@ -19,9 +19,3 @@ This was the central result of the project: a non-circular validation showing th
 
 - Write up Phase 1 (pipeline validation) and Phase 2 (generator results) in the project README with full numbers and known limitations.
 - Record the Agreeableness mismatch as an open item instead of glossing over it.
-
-## Placeholder for evidence
-
-- Generator notebook: [ADD LINK]
-- Phase 2 results (congruence, Jennrich, KS tables): [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]

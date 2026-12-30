@@ -21,8 +21,3 @@ This week Komal also set the weekly video reporting requirement: two videos ever
 - If it isn't, plan an alternative that still produces a real result.
 - Deliver this week's two required videos.
 
-## Placeholder for evidence
-
-- Notes on SurveyMind repo search: [ADD LINK]
-- Regeneration attempt notebook: [ADD LINK]
-- Weekly videos (topic + progress): [ADD LINK]

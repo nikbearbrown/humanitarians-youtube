@@ -1,6 +1,6 @@
 # SHOTLIST — Meet Muse
 
-Presented for Yeshwanth Balaji · @HumanitariansAI (Fellows playlist). 3840×2160 and 2160×3840, 30 fps. Body scenes, recap and outro come from `scenes.py`; B00, B01 and B15 are Remotion scenes.
+Presented for Yeshwanth B. · @HumanitariansAI (Fellows playlist). 3840×2160 and 2160×3840, 30 fps. Body scenes, recap and outro come from `scenes.py`; B00, B01 and B15 are Remotion scenes.
 
 | Beat | Duration | Visual |
 |---|---|---|

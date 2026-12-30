@@ -3,8 +3,8 @@
 **Project:** Walker (github.com/nikbearbrown/walker) · **Project manager:** Nik Bear Brown
 **Week:** December 7–13, 2026 · **Report:** [REPORT.md](REPORT.md) · **Slides:** [slides.html](slides.html)
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-07
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-07
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** Walker, github.com/nikbearbrown/walker: main `a596b23`; Issue #1 and PR #2 (`fix/macos-requirements`, head `687356c`); Issue #3 (ledger proposal).
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link

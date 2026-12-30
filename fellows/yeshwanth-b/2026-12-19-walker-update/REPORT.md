@@ -4,6 +4,7 @@
 **Project:** Walker (github.com/nikbearbrown/walker)
 **Reports to:** Nik Bear Brown
 **Week:** December 14–20, 2026
+**Reported in:** week 15 (Dec 21–27) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 28
 **Slides:** [slides.html](slides.html) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1HLJWkEFdX0suD5-XxCEiDx0ZEvXZ-reI?usp=drive_link) · **Video record:** [README.md](README.md)
 
 ## Summary

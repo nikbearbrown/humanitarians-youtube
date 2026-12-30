@@ -26,8 +26,9 @@ shared across volunteers. 20 hours every week, no exceptions, no week fell short
 | 2026-12-02 | 20 | The Alert That Trusted The Wrong Score (H1 fix); Multi-Head Models — When the Score and the Label Disagree |
 | 2026-12-07 | 20 | The Review That Never Got the Memo (I1 fix); Duplicated Gates — When the Same Rule Lives in Two Places |
 | 2026-12-15 | 20 | The Daily Digest That Lost Count (J1 fix); Training-Serving Skew — When Two Copies of the Same Logic Quietly Disagree |
+| 2026-12-23 | 20 | The Tier That Couldn't Exist (K1 fix); Floor Effects — When a Measurement's Minimum Erases the Category Below It |
 
-**Total documented: 420 hours** across these 21 weeks (26 Jul – 15 Dec 2026). The first four of
+**Total documented: 440 hours** across these 22 weeks (26 Jul – 23 Dec 2026). The first four of
 these (2–29 Aug) were spent on post-feedback video corrections and a full 4K/9:16 rebuild of the
 first three videos, not a new weekly engineering fix — the steady "one fix, two videos" cadence
 began 30 Aug and has continued every week since.

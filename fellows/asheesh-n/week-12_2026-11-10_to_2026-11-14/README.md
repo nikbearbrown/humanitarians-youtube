@@ -20,7 +20,3 @@ Started the Instagram/Madison video series this week, beginning with an episode 
 - Train and evaluate a first baseline classifier on TwiBot-20.
 - Start designing the explainable results view.
 
-## Placeholder for evidence
-
-- TwiBot-20 data preparation notebook: [ADD LINK]
-- Instagram series video (v1): [ADD LINK]

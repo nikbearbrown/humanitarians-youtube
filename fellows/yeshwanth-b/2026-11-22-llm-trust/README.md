@@ -1,7 +1,7 @@
 # Can You Trust Your AI? How We Test Large Language Models
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-11-20
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-11-20
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Based on:** Nik Bear Brown, "Enhancing Trust in LLMs: Algorithms for Comparing and Interpreting LLMs", arXiv 2406.01943 (June 2024).
 
 Videos (Google Drive): [AI topic videos](https://drive.google.com/drive/folders/1XhU4MUKToZgao9dtdw6Yh1uxFcJD63n1?usp=sharing)

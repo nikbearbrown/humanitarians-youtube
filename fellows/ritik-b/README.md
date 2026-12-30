@@ -9,7 +9,7 @@
 - **PM:** Professor Nina H.
 - **Drive (videos):** [all weeks](https://drive.google.com/drive/folders/10mqQD0Wpyuyfb69Phjb688r3z6HRXQbM)
 - **Kokoro voice:** `am_onyx` — declared in every beat sheet as `voice_kokoro`
-- **Reporting period covered here:** 1 Sep – 20 Dec 2026
+- **Reporting period covered here:** 1 Sep – 26 Dec 2026
 
 ## What this folder is
 
@@ -37,6 +37,7 @@ videos live in Drive, linked per week below.
 | [14 · 30 Nov – 6 Dec](./2026-11-30-sensenova-loop-9b/) | *SenseNova-Loop-9B, Is 9B Really 14.6B?* + progress update | [SenseNova-Loop-9B](https://drive.google.com/file/d/1psroU_ridWtjQQPQdkhEbraFqSX0jqEm/view) · [progress](https://drive.google.com/file/d/12cq74jbgtTS9_f1HFnaIk7_ZXdWRktnM/view) | [week14-progress](./2026-11-30-sensenova-loop-9b/beat_sheet-week14-progress.json) · [beat sheet](./2026-11-30-sensenova-loop-9b/beat_sheet.json) | [log](./2026-11-30-sensenova-loop-9b/FRICTIONAL.md) |
 | [15 · 7–13 Dec](./2026-12-07-qwen4-35b-a3b/) | *Qwen4-35B-A3B, Is 35B Really 57B?* + progress update | [Qwen4-35B-A3B](https://drive.google.com/file/d/1l0x5U9qNAfBgJYg8xEMogORFb-VfbEIV/view) · [progress](https://drive.google.com/file/d/1w9C-k80DzvOGvBsohRDsh_SkKkYDJFH_/view) | [week15-progress](./2026-12-07-qwen4-35b-a3b/beat_sheet-week15-progress.json) · [beat sheet](./2026-12-07-qwen4-35b-a3b/beat_sheet.json) | [log](./2026-12-07-qwen4-35b-a3b/FRICTIONAL.md) |
 | [16 · 14–20 Dec](./2026-12-14-muse-glimmer-1-5/) | *Muse Glimmer 1.5, 1M Tokens on 24 GB?* + progress update | [Muse Glimmer 1.5](https://drive.google.com/file/d/18XK6GDUxYhjplOdevw-MI_pSNFbQL4Bn/view) · [progress](https://drive.google.com/file/d/1rNj5A72r5D0v4nYjq7_pHBjwyKFzluED/view) | [week16-progress](./2026-12-14-muse-glimmer-1-5/beat_sheet-week16-progress.json) · [beat sheet](./2026-12-14-muse-glimmer-1-5/beat_sheet.json) | [log](./2026-12-14-muse-glimmer-1-5/FRICTIONAL.md) |
+| [17 · 21–26 Dec](./2026-12-21-glm-5-4/) | *GLM-5.4, Is the Second Loop Free?* + progress update | [GLM-5.4](https://drive.google.com/file/d/169IGf49FVWsF3ayPb-v_sMS_eB8-4jNA/view) · [progress](https://drive.google.com/file/d/16TU5AHWCMZg92Z0UWSEbob6txz-S0YDe/view) | [week17-progress](./2026-12-21-glm-5-4/beat_sheet-week17-progress.json) · [beat sheet](./2026-12-21-glm-5-4/beat_sheet.json) | [log](./2026-12-21-glm-5-4/FRICTIONAL.md) |
 
 Each week folder has its own Frictional log (`FRICTIONAL.md`): dated entries, appended, never rewritten — linked in
 the Log column. See <https://www.humanitarians.ai/fellows>.

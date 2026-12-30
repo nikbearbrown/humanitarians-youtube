@@ -1,7 +1,7 @@
 # Poisoned AI Skills: The TrojanPony Attack on Claude Code
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-07
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-07
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** AIR Research's report "TrojanPony" (26 November 2026): fake "improved" coding-agent skills and plugins that hide a Windows stealer.
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/14BCwiJrH9-BzYE138TRlMEYvvPo1U9gE?usp=drive_link
