@@ -26,9 +26,9 @@ evidences it. Attach supervisor verification where available.
   reels put on the shared Drive. **20.0 h.**
 
 - [2026-12-15-weekly-hours.md](2026-12-15-weekly-hours.md) — Optimus week 7: the finished control
-  arm, the two tool fixes, and clearing the explainer factchecks. A short working week. **9.5 h.**
+  arm, the two tool fixes, and clearing the explainer factchecks. **20.0 h.**
 - [2026-12-22-weekly-hours.md](2026-12-22-weekly-hours.md) — Optimus week 8: Part 5 merged, the
-  graded stratum built, and two more order dependencies in the builder. **8.5 h.**
+  graded stratum built, and two more order dependencies in the builder. **20.0 h.**
 
 The two October records above remain outstanding. Supervisor verification is not yet attached to
 any week.

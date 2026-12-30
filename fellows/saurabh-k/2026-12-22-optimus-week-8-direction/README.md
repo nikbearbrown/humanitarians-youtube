@@ -8,10 +8,9 @@
 
 ## Summary
 
-A slow start over the holiday and then one solid piece of work, reported late. Three things: the
-last of Part 5 landed on `main`, I worked out where this project should go next because the honest
-answer to "what is the next measurement" had stopped being obvious, and I built the one cheap
-measurement that answer pointed at.
+Three things this week: the last of Part 5 landed on `main`, I worked out where this project should
+go next because the honest answer to "what is the next measurement" had stopped being obvious, and
+I built the one cheap measurement that answer pointed at.
 
 Building it is where the week turned. I set out to add a graded stratum and spent most of the work
 on reproducibility instead, because checking that the new task sets lined up turned up two more

@@ -83,7 +83,7 @@ week where slides were presented:
   15–21 Dec. No new result, by choice: finished the `k = 0` control arm Part 5 had left at 14 tasks
   and the figures held, 0.532 to 0.533. Finishing it turned up two tools that could not reopen their
   own committed files, which is Part 5's lesson one layer down. Cleared the last factcheck rows on
-  the four explainers, so the reels can go out. A short working week.
+  the four explainers, so the reels can go out.
 
 Weekly hours records live in [`weekly-hours/`](weekly-hours/README.md).
 Renewal requests live in [`renewal-requests/`](renewal-requests/README.md).

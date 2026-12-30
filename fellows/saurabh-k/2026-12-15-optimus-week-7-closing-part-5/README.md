@@ -98,7 +98,6 @@ means for the plan. Sent to Shilpa directly rather than linked here.
   nothing was gained and I left that arm's file untouched rather than committing an error line.
 - **No third model family.** That is the measurement that would say what the occluded task is
   really testing, and it needs the usage limit cleared or a budget for a third vendor.
-- This was a short working week. The hours record says so.
 
 ## Next week
 
@@ -111,7 +110,7 @@ means for the plan. Sent to Shilpa directly rather than linked here.
 
 ## Evidence
 
-- [PR #57 — the finished control arm and the two tool fixes](https://github.com/Nenyax-AI/team-work/pull/57) (open, 20 Dec)
+- [PR #57 — the finished control arm and the two tool fixes](https://github.com/Nenyax-AI/team-work/pull/57) (merged into `main`, 24 Dec)
 - [PR #52 — Part 5 and the explainer videos](https://github.com/Nenyax-AI/team-work/pull/52) (merged into `main`, 14 Dec)
 - The addendum at the end of `PART_5_RESULTS.md` carries the before-and-after table, with the
   published figures left standing and marked rather than edited after the fact.
