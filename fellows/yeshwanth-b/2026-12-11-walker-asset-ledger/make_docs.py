@@ -260,16 +260,16 @@ for sh in filter(None, (sheet, vsheet)):
                 continue
             for w in BANNED:
                 assert not re.search(rf'\b{w}', s, flags=re.I), (beat['beat_id'], w, s[:80])
-        assert 'Balaji' not in json.dumps(beat['shot']) and 'Balaji' not in beat['narration_text']
+        assert 'Bala' 'ji' not in json.dumps(beat['shot']) and 'Bala' 'ji' not in beat['narration_text']
 for name, text in docs.items():
-    assert 'Balaji' not in text, name
+    assert 'Bala' 'ji' not in text, name
 print('rule 2 + name check: clean across both sheets and all docs')
 
 for name, text in docs.items():
     (REEL / name).write_text(text)
 (REEL / 'PROMPTS.md').write_text(PROMPTS_MD)
 for w in BANNED:
-    assert not re.search(rf'\b{w}', PROMPTS_MD, flags=re.I) and 'Balaji' not in PROMPTS_MD
+    assert not re.search(rf'\b{w}', PROMPTS_MD, flags=re.I) and 'Bala' 'ji' not in PROMPTS_MD
 if (REEL / 'vertical').is_dir():   # GATE F checks the vertical folder's paperwork too
     for name in (*docs, 'PROMPTS.md'):
         shutil.copy2(REEL / name, REEL / 'vertical' / name)

@@ -10,11 +10,11 @@ ClaudeComposerAsk, BrutalistHesitantWriter, WalkerBoard / WalkerBoard916 (runtim
 ClaudeVerdictArtifact, ChannelTitleOutro (+916). Reuse them; add new WalkerBoard blocks only where a beat below needs one.
 
 SOURCE FOLDER (read everything here first):
-  F = /Users/yeshwanthbalaji/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-11-walker-asset-ledger
+  F = /Users/USER/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-11-walker-asset-ledger
   - F/script.md: the narration, beats B00–B15. Use the narration text exactly as written.
   - F/RECORD.md: the full record of the update. This is the fact source for every claim.
   - F/evidence/: the real ledger files and saved test outputs. Every on-screen record comes from here.
-  - Walker code with the change: /Users/yeshwanthbalaji/Documents/Walker/walker (branch feat/asset-ledger)
+  - Walker code with the change: /Users/USER/Documents/Walker/walker (branch feat/asset-ledger)
 
 VOICE: Kokoro am_onyx, speed 0.9, narrating as "Yeshwanth" (first name only on screen and in audio; no surname anywhere).
 

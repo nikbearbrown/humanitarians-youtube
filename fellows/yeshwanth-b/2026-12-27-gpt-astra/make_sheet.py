@@ -1,5 +1,5 @@
 """Builds beat_sheet.json for claude-hai-gpt-astra — "GPT Astra: Can It Replace Us?"
-(ai-explainer, claude-hai: Yeshwanth Balaji, @HumanitariansAI), on the repo's ai-explainer spine, with the same bookends
+(ai-explainer, claude-hai: Yeshwanth B., @HumanitariansAI), on the repo's ai-explainer spine, with the same bookends
 as the earlier claude-hai films and concept beats from AstraTopic.tsx.
 
     python3 make_sheet.py author    # narration + shots; checks every on-screen value against evidence/pages/
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 EV = REEL / 'evidence/pages'
 
 SLUG = 'claude-hai-gpt-astra'
@@ -101,7 +101,7 @@ YT = ("Here is my job or course: [describe it]. List ten tasks I do in a typical
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk', tail=1.0,
-  narration=("Hey, I'm Yeshwanth Balaji, from Humanitarians AI. Today: G P T Astra, the A I people are making games and "
+  narration=("Hey, I'm Yeshwanth B., from Humanitarians AI. Today: G P T Astra, the A I people are making games and "
              "films with. What can it do, how far can it go, and can it replace us?"),
   props=dict(greeting='Hej, Yeshwanth', topic=KICKER, segment='AI in the News · GPT Astra',
              command='What is GPT Astra, and can it replace us?',
@@ -275,11 +275,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': LONG_TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.9, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'Swedish (Hej, spoken Hey)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ'},
         'audience': 'students and early-career viewers: plain, factual, show-don\'t-tell; what Astra does, its limits, and what the evidence says about jobs',
         'source': 'Pages saved 27 Dec 2026 in evidence/pages/: OpenAI launch post and system card, Willison, Nielsen, Remote Labor Index (Scale AI / CAIS), Stanford Digital Economy Lab, Spawn (Aftershock), Neurohive, MindStudio and others',
         'format_reference': 'skills/make/ai-explainer/SKILL.md spine; same bookends as claude-hai-sage',

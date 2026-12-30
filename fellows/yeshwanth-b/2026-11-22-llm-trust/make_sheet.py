@@ -1,4 +1,4 @@
-"""Builds beat_sheet.json for claude-hai-llm-trust (ai-explainer, claude-hai: Yeshwanth Balaji, @HumanitariansAI).
+"""Builds beat_sheet.json for claude-hai-llm-trust (ai-explainer, claude-hai: Yeshwanth B., @HumanitariansAI).
 
     python3 make_sheet.py author    # narration + shots (before Kokoro)
     python3 make_sheet.py finish    # after Kokoro: pad audio, set durations, place cues on the spoken phrases
@@ -30,7 +30,7 @@ EMB = json.loads((REEL / 'evidence/embed.json').read_text())
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk',
-  narration=("Ciao, this is Yeshwanth Balaji. AI can write an answer that sounds perfect and is completely wrong. "
+  narration=("Ciao, this is Yeshwanth B. AI can write an answer that sounds perfect and is completely wrong. "
              "So how do engineers decide whether a model can be trusted? Let's open the toolbox researchers use to test it."),
   props=dict(greeting='Ciao, Yeshwanth', topic=KICKER, segment='Can You Trust Your AI?',
              command='How do researchers decide whether a large language model can be trusted?',
@@ -256,11 +256,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.95, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'Italian (Ciao)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ'},
         'audience': 'students and early-career engineers who use AI tools daily but have never thought about how they are evaluated',
         'source': 'Nik Bear Brown, "Enhancing Trust in LLMs: Algorithms for Comparing and Interpreting LLMs", arXiv 2406.01943 (v1, 4 Jun 2024)',
         'note': ('ai-explainer film from a supplied script, fact-checked against the paper. B05 and B08 show real '

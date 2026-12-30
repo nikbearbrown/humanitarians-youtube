@@ -20,7 +20,7 @@ rows = ['# SHOTLIST — ' + s['metadata']['title'], '',
         'with its own page layouts. Every beat is a Remotion composition rendered at 4K: concept scenes drawn in code '
         '(SageEngine.tsx), toolkit icons and company or tool logos. The answer, code, test and eval values are real, '
         f'from the SAGE repo at commit {ms.COMMIT} and its saved runs. No stock footage, no screenshots, no generated '
-        'images. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth Balaji.', '',
+        'images. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth B.', '',
         '| Beat | Start | Length | Composition (16:9 / 9:16) | What the viewer sees |', '|---|---|---|---|---|']
 t = 0.0
 for b in beats:

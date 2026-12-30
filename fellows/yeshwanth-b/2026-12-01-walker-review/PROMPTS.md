@@ -22,4 +22,4 @@
 - **Its beat 4 becomes a quote card plus a method list.** The quote card shows the rule verbatim.
 - **Its beat 8 becomes three fix cards,** so each can be read.
 - **`rembg_matting.py:87` is added** as evidence for "the code already falls back to the CPU".
-- **Branding** is Yeshwanth Balaji and @HumanitariansAI, the channel default for these films.
+- **Branding** is Yeshwanth B. and @HumanitariansAI, the channel default for these films.

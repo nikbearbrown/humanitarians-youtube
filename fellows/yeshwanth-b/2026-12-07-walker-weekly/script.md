@@ -1,10 +1,10 @@
 # script — Walker Weekly Update: The Mac Fix and the Asset Ledger
 
-Narrated by Kokoro `am_onyx` (local AI voice) as Yeshwanth Balaji, @HumanitariansAI. Speed 0.9.
+Narrated by Kokoro `am_onyx` (local AI voice) as Yeshwanth B., @HumanitariansAI. Speed 0.9.
 
 ## B00 · ASK
 
-Ciao, this is Yeshwanth Balaji with the Walker weekly update from Humanitarians AI: one fix shipped for review this week, and one proposal for what comes next.
+Ciao, this is Yeshwanth B. with the Walker weekly update from Humanitarians AI: one fix shipped for review this week, and one proposal for what comes next.
 
 ## B01 · BLUF
 

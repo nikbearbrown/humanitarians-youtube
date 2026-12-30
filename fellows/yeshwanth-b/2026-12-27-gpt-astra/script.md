@@ -4,7 +4,7 @@ Narration as spoken (Kokoro `am_onyx`, speed 0.9). "G P T", "A I" and "U S" are 
 
 ## B00 · ASK · `ClaudeComposerAsk` · 12.6 s
 
-Hey, I'm Yeshwanth Balaji, from Humanitarians AI. Today: G P T Astra, the A I people are making games and films with. What can it do, how far can it go, and can it replace us?
+Hey, I'm Yeshwanth B., from Humanitarians AI. Today: G P T Astra, the A I people are making games and films with. What can it do, how far can it go, and can it replace us?
 
 *On screen:* Claude composer greets "Hej, Yeshwanth" and types "What is GPT Astra, and can it replace us?"; three answer lines summarize the film
 

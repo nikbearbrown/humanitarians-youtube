@@ -1,6 +1,6 @@
 # SHOTLIST — SAGE: The AI Compliance Assistant That Shows Its Evidence
 
-16:9 master 3840×2160, 30 fps, 362.2 s; a native 9:16 companion (2160×3840) is built from the same beats with its own page layouts. Every beat is a Remotion composition rendered at 4K: concept scenes drawn in code (SageEngine.tsx), toolkit icons and company or tool logos. The answer, code, test and eval values are real, from the SAGE repo at commit 5927166 and its saved runs. No stock footage, no screenshots, no generated images. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth Balaji.
+16:9 master 3840×2160, 30 fps, 362.2 s; a native 9:16 companion (2160×3840) is built from the same beats with its own page layouts. Every beat is a Remotion composition rendered at 4K: concept scenes drawn in code (SageEngine.tsx), toolkit icons and company or tool logos. The answer, code, test and eval values are real, from the SAGE repo at commit 5927166 and its saved runs. No stock footage, no screenshots, no generated images. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth B.
 
 | Beat | Start | Length | Composition (16:9 / 9:16) | What the viewer sees |
 |---|---|---|---|---|

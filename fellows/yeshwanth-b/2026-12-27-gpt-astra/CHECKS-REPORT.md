@@ -1,6 +1,6 @@
 # CHECKS-REPORT — GPT Astra: Can It Replace Us?
 
-Skill `ai-explainer`, channel `claude-hai`: Yeshwanth Balaji, @HumanitariansAI, Kokoro `am_onyx` at 0.9.
+Skill `ai-explainer`, channel `claude-hai`: Yeshwanth B., @HumanitariansAI, Kokoro `am_onyx` at 0.9.
 
 | Beats | Pattern | What it shows |
 |---|---|---|

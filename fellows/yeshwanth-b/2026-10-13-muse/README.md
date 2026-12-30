@@ -1,4 +1,4 @@
-# Meet Muse: What It Is and Why It's Useful — Yeshwanth Balaji
+# Meet Muse: What It Is and Why It's Useful — Yeshwanth B.
 
 This is a short explainer for the Humanitarians AI Fellows playlist, branded **@HumanitariansAI**. It introduces Muse, a cloud AI agent, to game engineering graduate students who have never used an AI agent. Built with the Brutalist `ai-explainer` skill.
 
@@ -31,13 +31,13 @@ This folder is the recipe only: source, scripts and records. The videos are on D
 - the topic, audience and content of the brief;
 - showing Muse as a labelled illustration;
 - making both 16:9 and 9:16;
-- the Fellows branding (Yeshwanth Balaji · @HumanitariansAI);
+- the Fellows branding (Yeshwanth B. · @HumanitariansAI);
 - that nothing is published from the toolkit.
 
 **AI tools and voices:**
 
 - Claude (Claude Code) wrote the narration, the beat sheet, the scene drawings (`scenes.py`) and these records, and ran the renders.
-- Narration is the AI voice "Liam" (Kokoro `am_onyx`, local). It says so in the first line ("I'm Liam, an AI voice, presenting for Yeshwanth Balaji"). It is not a recording of me.
+- Narration is the AI voice "Liam" (Kokoro `am_onyx`, local). It says so in the first line ("I'm Liam, an AI voice, presenting for Yeshwanth B."). It is not a recording of me.
 
 **On screen:** the Muse panel and the Blender and Godot editors are simplified drawings, each tagged "ILLUSTRATION". They are not recordings of real sessions. No account or payment detail appears. Claims about Muse follow my brief (`claude-liam-meet-muse/FACTCHECK.md`).
 

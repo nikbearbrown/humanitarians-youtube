@@ -8,10 +8,10 @@
 
 > I'm a game engineering student. Give me three small, low-risk tasks I could hand to a cloud AI agent: one in Blender, one in Godot, and one asset step. For each, tell me exactly how I'd check the result by hand.
 
-**Request.** From Yeshwanth Balaji (Humanitarians AI Fellows playlist), 2026-10-13: "Meet Muse: What It Is and Why It's Useful", about 4–5 minutes, for graduate students in game engineering. Choices made with them:
+**Request.** From Yeshwanth B. (Humanitarians AI Fellows playlist), 2026-10-13: "Meet Muse: What It Is and Why It's Useful", about 4–5 minutes, for graduate students in game engineering. Choices made with them:
 
 - Muse is shown as a labelled illustration.
-- Branded @HumanitariansAI; Liam (AI voice) presents for Yeshwanth Balaji.
+- Branded @HumanitariansAI; Liam (AI voice) presents for Yeshwanth B.
 - Both 16:9 and 9:16 versions.
 - A new Muse folder.
 

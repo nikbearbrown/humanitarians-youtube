@@ -20,10 +20,10 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
-F = Path('/Users/yeshwanthbalaji/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-11-walker-asset-ledger')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
+F = Path('/Users/USER/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-11-walker-asset-ledger')
 EV = F / 'evidence'
-W = Path('/Users/yeshwanthbalaji/Documents/Walker/walker')
+W = Path('/Users/USER/Documents/Walker/walker')
 
 SLUG = 'claude-hai-walker-asset-ledger'
 LONG_TITLE = 'Walker: The Asset Ledger, Built and Tested'

@@ -1,4 +1,4 @@
-# Fantasy Survival Crafting — three films — Yeshwanth Balaji
+# Fantasy Survival Crafting — three films — Yeshwanth B.
 
 Three films about **Fantasy Survival Crafting**. It is a Godot 4.7.2 rebuild of a partial Unity first-person survival-crafting prototype, completed into a one-night survival game. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 
@@ -8,7 +8,7 @@ Three films about **Fantasy Survival Crafting**. It is a Godot 4.7.2 rebuild of 
 | Fantasy Survival Crafting: Every Feature, Played | godot-waikthrough walker | 3840×2160, 6:05 | 2160×3840 |
 | Fantasy Survival Crafting: Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:08 | 2160×3840 |
 
-This folder is the recipe only: the GDD, scripts and records. The videos are on Drive.
+This folder is the recipe only: the GDD, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1cFEzZm0UiyxM5tWK6gkGDmj_0VJldFVw?usp=drive_link).
 
 ## This week's contribution
 
@@ -84,12 +84,12 @@ This folder is the recipe only: the GDD, scripts and records. The videos are on 
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape (`fantasy-gdd_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 357.0 s | `62c936776e7cf4f2e1ba9a9e48376feff03dd0c04f068e0135aff01f6fb23d64` |
-| Walkthrough, landscape (`fantasy-walkthrough_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 364.7 s | `53735a9cb7165fe0bff8ab38db72a5b46437483669d8754cbe3be4bcbdffbc05` |
-| Gamedev, landscape (`fantasy-gamedev_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 367.6 s | `fb8c408ae155de4634d364d786fa45f4e9d383930234a24fb15bfef4df35bb21` |
-| GDD, vertical (`fantasy-gdd_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 357.0 s | `be1e7a855b66da642dca7879ac537797abe86425cd681bc792970a144f7314db` |
-| Walkthrough, vertical (`fantasy-walkthrough_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 364.7 s | `f37c569017e2fba26b8ba2b880200c5ce9bf7962bc9a027b1984843efdaecaea` |
-| Gamedev, vertical (`fantasy-gamedev_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 367.6 s | `a11774de335ec8d1541fe3ab059583ae9449afa030f94a061e4baa75fa343c48` |
+| GDD, landscape (`fantasy-gdd_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1kwjSgn78JrccFhouT1NwiEyEb78l006O/view) | 3840×2160 | 357.0 s | `62c936776e7cf4f2e1ba9a9e48376feff03dd0c04f068e0135aff01f6fb23d64` |
+| Walkthrough, landscape (`fantasy-walkthrough_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1bwJ3NUmJZ3L0BwYAvSBgl888cPihRiD-/view) | 3840×2160 | 364.7 s | `53735a9cb7165fe0bff8ab38db72a5b46437483669d8754cbe3be4bcbdffbc05` |
+| Gamedev, landscape (`fantasy-gamedev_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1q0yLKHoW0xEiyHSNXVIyL-rsT_hUm2CI/view) | 3840×2160 | 367.6 s | `fb8c408ae155de4634d364d786fa45f4e9d383930234a24fb15bfef4df35bb21` |
+| GDD, vertical (`fantasy-gdd_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1Y87rVzatATIVXsI5VJK5uaQ0SanQ6T3T/view) | 2160×3840 | 357.0 s | `be1e7a855b66da642dca7879ac537797abe86425cd681bc792970a144f7314db` |
+| Walkthrough, vertical (`fantasy-walkthrough_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1XeVYK84_dhP3xlzGcs0NOXT-5lCdKhwU/view) | 2160×3840 | 364.7 s | `f37c569017e2fba26b8ba2b880200c5ce9bf7962bc9a027b1984843efdaecaea` |
+| Gamedev, vertical (`fantasy-gamedev_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1pjV1VcRn_FjQpECv1PA1e4Bi8ZRus9I2/view) | 2160×3840 | 367.6 s | `a11774de335ec8d1541fe3ab059583ae9449afa030f94a061e4baa75fa343c48` |
 
 **How the verticals were made.** They are native 9:16, not crops. Narration and timing are identical to landscape.
 

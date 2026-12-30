@@ -1,4 +1,4 @@
-"""Builds beat_sheet.json for the background-agents explainer (ai-explainer, claude-hai: Yeshwanth Balaji, @HumanitariansAI).
+"""Builds beat_sheet.json for the background-agents explainer (ai-explainer, claude-hai: Yeshwanth B., @HumanitariansAI).
 
     python3 make_sheet.py author    # narration + shots (before Kokoro)
     python3 make_sheet.py finish    # after Kokoro: pad audio, set durations, place cues on the spoken phrases
@@ -20,7 +20,7 @@ FPS = 30
 HANDLE = '@HumanitariansAI'
 LOGO = 'hai-wordmark-outlined.svg'
 # Voice-only pronunciation (the on-screen text is unchanged): Yesh-wunth ba-LAA-jee.
-PRONOUNCE = {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːdʒi'}
+PRONOUNCE = {'Yeshwanth': 'jˈɛʃwənθ'}
 BRAND = dict(handle=HANDLE, logo=LOGO, avatar='profile')
 
 GOAL = ('Fix the failing tests in this repo. Run them, find the cause, make the smallest fix, '
@@ -28,7 +28,7 @@ GOAL = ('Fix the failing tests in this repo. Run them, find the cause, make the 
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk',
-  narration=("Hola, this is Yeshwanth Balaji. You ask a chatbot a question, and it answers. You give an agent a goal, "
+  narration=("Hola, this is Yeshwanth B. You ask a chatbot a question, and it answers. You give an agent a goal, "
              "close your laptop, and come back to finished work. That shift is one of the biggest in AI right now. "
              "Let's break down how it actually works."),
   props=dict(greeting='Hola, Yeshwanth', topic='IRREDUCIBLY HUMAN · AGENTS', segment='Background AI Agents', command=GOAL,
@@ -160,7 +160,7 @@ BEATS = [
              "set of tools and permissions it needs, and give me a checklist for reviewing its work before anything "
              "ships. Look at the definition of done first: if Claude can't write one, the task isn't ready to delegate. "
              "Next time you have a task with clear steps and a clear finish line, try handing it to an agent. Then "
-             "review its work like you'd review a teammate's. I'm Yeshwanth Balaji, for Humanitarians AI."),
+             "review its work like you'd review a teammate's. I'm Yeshwanth B., for Humanitarians AI."),
   props=dict(greeting='Your turn.', topic='IRREDUCIBLY HUMAN · YOUR TURN', segment='Delegate One Task',
              command=("I want to try handing a task to an AI agent. Here's a task I do often: [describe it]. Rewrite it "
                       "as an agent goal with a clear definition of done, list the smallest set of tools and permissions "
@@ -220,13 +220,13 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': TITLE, 'topic': 'Irreducibly Human', 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'folderLabel': HANDLE, 'pronounce': PRONOUNCE,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'engine': 'kokoro', 'palette': 'claude', 'register': 'Teardown',
         'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop', 'captions': False,
         'caption_policy': 'none', 'greeting_language': 'Spanish (Hola)',
         'audience': "students and early-career engineers who have used chatbots but not autonomous agents",
-        'note': ('ai-explainer film from a supplied script, narrated as Yeshwanth Balaji by the local AI voice Kokoro am_onyx on @HumanitariansAI. The worked run (B04) shows real unittest output from '
+        'note': ('ai-explainer film from a supplied script, narrated as Yeshwanth B. by the local AI voice Kokoro am_onyx on @HumanitariansAI. The worked run (B04) shows real unittest output from '
                  'demo-repo/; the session around it is a reconstruction. No paid calls, no upload.'),
         'tags': ['AI agents', 'background agents', 'agent loop', 'prompt injection', 'Claude', 'Kokoro'],
     }, 'beats': beats}

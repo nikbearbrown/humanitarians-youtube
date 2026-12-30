@@ -4,11 +4,12 @@
 **Project:** Walker (github.com/nikbearbrown/walker)
 **Reports to:** Nik Bear Brown
 **Week:** December 21–27, 2026
+**Reported in:** week 16 (Dec 28–Jan 3) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 21
 **Slides:** [slides.html](slides.html) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link) · **Video record:** [README.md](README.md)
 
 ## Summary
 
-1. **Spend budget: built, PR open.** The budget I proposed in Issue #5 is now [PR #6](https://github.com/nikbearbrown/walker/pull/6), opened on 26 Dec. It is not merged yet.
+1. **Spend budget: built and merged.** The budget I proposed in Issue #5 is now [PR #6](https://github.com/nikbearbrown/walker/pull/6), opened on 26 Dec and merged into Walker's `main` on 30 Dec, after this report's week.
 2. **Asset ledger: more accurate.** The same PR fixes cases where the ledger recorded less than the provider charged, because the budget depends on those numbers.
 3. **Tested offline.** All checks pass with simulated providers, and a fresh agent on a small budget stopped and asked. No live paid call has been made yet.
 
@@ -52,6 +53,7 @@ Run on macOS at `dc249f1`, offline with simulated providers.
 | Charge and failure checks, including a real process kill | ✅ 64 / 64 ([charges.txt](evidence/tests/charges.txt)) |
 | Earlier ledger checks | ✅ 19 / 19 ([edge_cases.txt](evidence/tests/edge_cases.txt)) |
 | `publish.sh`: Godot, Bevy, Babylon × Claude, Codex | ✅ 6 / 6 ([publish.txt](evidence/tests/publish.txt)) |
+| Same checks on the merged `main` (`8318d70`), 30 Dec | ✅ all pass ([post_merge_check.txt](evidence/tests/post_merge_check.txt)) |
 | Live paid call | Not done yet |
 
 **Does an agent respect it?** I gave a fresh agent a 20¢ budget and asked for four images worth 28¢. It made two for 14¢, left the budget alone, and asked me what to do next ([evidence/agent-run/](evidence/agent-run/)). It worked out for itself that a third image would not fit, so this run did not trigger the refusal message; the budget checks cover that. The run used simulated images and was made before the ledger-accuracy commit.
@@ -67,10 +69,10 @@ Run on macOS at `dc249f1`, offline with simulated providers.
 
 | Item | Link | Status |
 |---|---|---|
-| Issue #5 (spend budget) | https://github.com/nikbearbrown/walker/issues/5 | open; PR #6 will close it |
-| PR #6 (spend budget) | https://github.com/nikbearbrown/walker/pull/6 | open; maintainer review pending |
+| Issue #5 (spend budget) | https://github.com/nikbearbrown/walker/issues/5 | closed by PR #6 |
+| PR #6 (spend budget) | https://github.com/nikbearbrown/walker/pull/6 | merged 2026-12-30 (`8318d70`) |
 
-Statuses are from GitHub on 2026-12-26 ([evidence/github_status.txt](evidence/github_status.txt)).
+Statuses are from GitHub on 2026-12-30. The film shows the status on 26 Dec, when the PR was open ([evidence/github_status.txt](evidence/github_status.txt)).
 
 ## Presented
 
@@ -80,4 +82,3 @@ Statuses are from GitHub on 2026-12-26 ([evidence/github_status.txt](evidence/gi
 ## Next week
 
 - Run one live check with a real key, about 2¢, to confirm the budget and ledger against a real provider.
-- Respond to review on PR #6.

@@ -4,7 +4,7 @@
 # each finished chunk (x264 crf 12), deletes it, and finally joins the chunks.
 set -u
 take="$1"; out="$2"; sd="$3"; here="${0:A:h}"
-GD=/Users/yeshwanthbalaji/Downloads/Godot.app/Contents/MacOS/Godot
+GD=/Users/USER/Downloads/Godot.app/Contents/MacOS/Godot
 rm -rf "$out"; mkdir -p "$out/frames" "$out/chunks"
 ( cd "$here/.." && caffeinate -dimsu "$GD" --path . --fixed-fps 60 --script res://harness/capture_driver.gd -- "$take" "$out" "seed=$sd" > "$out/run.log" 2>&1; echo $? > "$out/godot.rc" ) &
 k=0

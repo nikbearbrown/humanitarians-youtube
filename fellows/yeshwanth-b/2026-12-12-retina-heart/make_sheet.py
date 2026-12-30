@@ -1,5 +1,5 @@
 """Builds beat_sheet.json for claude-hai-retina-heart — "What Your Eyes Say About Your Heart: AI That Reads the Retina"
-(ai-explainer, claude-hai: Yeshwanth Balaji, @HumanitariansAI), on the repo's ai-explainer spine
+(ai-explainer, claude-hai: Yeshwanth B., @HumanitariansAI), on the repo's ai-explainer spine
 (skills/make/ai-explainer/SKILL.md), with the same bookends as the earlier claude-hai films:
 cold open (ClaudeComposerAsk, "Ola, Yeshwanth") → hesitant-writer BLUF → Claude-palette concept body (RetinaHeart.tsx)
 → verdict artifact page → HANDOFF (Your Turn) → title-restate outro (ChannelTitleOutro, serif handle, no logo).
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 EV = REEL / 'evidence'
 
 SLUG = 'claude-hai-retina-heart'
@@ -103,7 +103,7 @@ QUOTE_MW = ('“Retinal cameras are already in primary care clinics across the U
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk', tail=1.0,
-  narration=("Ola, I'm Yeshwanth Balaji, from Humanitarians AI. Today: an A I that looks at a photo of the back of your "
+  narration=("Ola, I'm Yeshwanth B., from Humanitarians AI. Today: an A I that looks at a photo of the back of your "
              "eye, and estimates your risk of a first heart attack or stroke."),
   props=dict(greeting='Ola, Yeshwanth', topic=KICKER, segment='AI in Health · Retina to Heart',
              command='Can a photo of my eye tell me anything about my heart?',
@@ -326,11 +326,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': LONG_TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.9, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'Portuguese (Ola)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ'},
         'audience': 'students and curious non-specialists: calm, factual, show-don\'t-tell; when AI helps and when it does not',
         'source': ('FDA 510(k) K262958 summary and record (Dr. Noon CVD, decision 11/23/2026); Poplin et al. 2018 '
                    '(arXiv 1708.09843); Mediwhale press release (Nov 2026); WashU OCTCube-M release (Jun 2026); '

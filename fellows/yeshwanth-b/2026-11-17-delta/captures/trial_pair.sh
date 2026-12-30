@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Headless trials of campaign1 then campaign2 from an empty save folder.
-W="${0:A:h}"; GD=/Users/yeshwanthbalaji/Downloads/Godot.app/Contents/MacOS/Godot
+W="${0:A:h}"; GD=/Users/USER/Downloads/Godot.app/Contents/MacOS/Godot
 rm -rf "$HOME/Library/Application Support/delta-filmcapture"
 "$W/assemble.sh" || exit 1
 cd "$W/capture"

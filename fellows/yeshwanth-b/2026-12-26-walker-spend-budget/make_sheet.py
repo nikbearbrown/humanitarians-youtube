@@ -16,10 +16,10 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 EV = REEL / 'evidence'
 WM = EV / 'walker-dc249f1'
-WALKER = Path('/Users/yeshwanthbalaji/Documents/Walker/walker')
+WALKER = Path('/Users/USER/Documents/Walker/walker')
 PIN = 'dc249f1'
 
 SLUG = 'claude-hai-walker-spend-budget'

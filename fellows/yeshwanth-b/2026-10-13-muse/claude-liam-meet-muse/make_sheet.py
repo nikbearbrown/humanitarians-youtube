@@ -54,14 +54,14 @@ def author():
             b['lead_silence_s'] = spec['lead']
         beats.append(b)
     sheet = {'metadata': {'slug': S.SLUG, 'title': S.TITLE, 'topic': 'Irreducibly Human', 'skill': 'ai-explainer',
-                          'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Liam (AI voice) presenting for Yeshwanth Balaji',
-                          'presenter': 'Yeshwanth Balaji', 'playlist': 'Humanitarians AI Fellows', 'folderLabel': '@HumanitariansAI', 'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'engine': 'kokoro',
+                          'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Liam (AI voice) presenting for Yeshwanth B.',
+                          'presenter': 'Yeshwanth B.', 'playlist': 'Humanitarians AI Fellows', 'folderLabel': '@HumanitariansAI', 'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'engine': 'kokoro',
                           'palette': 'claude', 'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160,
                           'aspect_ratio': '16:9', 'fit': 'crop', 'captions': False, 'caption_policy': 'none',
                           'greeting_language': 'English (Hi)',
                           'audience': ('graduate students in a game engineering / real-time 3D course who have never '
                                        'used an autonomous AI agent'),
-                          'source_doc': "Presenter's brief (Yeshwanth Balaji) describing Muse",
+                          'source_doc': "Presenter's brief (Yeshwanth B.) describing Muse",
                           'note': ('Muse, Blender and Godot screens are labelled illustrations, not captures. '
                                    'No paid calls, no upload.')},
              'beats': beats}

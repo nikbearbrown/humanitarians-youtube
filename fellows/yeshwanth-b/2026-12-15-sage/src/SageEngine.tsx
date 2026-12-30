@@ -5,7 +5,7 @@ import { CLAUDE, CLAUDE_FONT } from '../tokens/claude';
 
 /**
  * SageEngine — concept beats for "SAGE: The AI Compliance Assistant That Shows Its Evidence" (ai-explainer,
- * claude-hai). SAGE is Yeshwanth Balaji's project (Secure AI Governance Engine). Every component lays itself out for
+ * claude-hai). SAGE is Yeshwanth B.'s project (Secure AI Governance Engine). Every component lays itself out for
  * 16:9 (1920x1080) or 9:16 (1080x1920) from useVideoConfig, so one component backs the landscape id and its *916 id.
  *
  *   SageProblem    a policy question; two poor options (ask legal: slow; a generic chatbot: can invent policy) and

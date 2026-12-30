@@ -1,10 +1,10 @@
 # script — Poisoned AI Skills: The TrojanPony Attack on Claude Code
 
-Narrated by Kokoro `am_onyx` (local AI voice) as Yeshwanth Balaji, @HumanitariansAI. Speed 0.9. Spoken spellings (for the voice): "Trojan Pony", "Mops Stealer", "D L L", "E X E", "G T A six", "skills dot S H".
+Narrated by Kokoro `am_onyx` (local AI voice) as Yeshwanth B., @HumanitariansAI. Speed 0.9. Spoken spellings (for the voice): "Trojan Pony", "Mops Stealer", "D L L", "E X E", "G T A six", "skills dot S H".
 
 ## B00 · ASK
 
-Hi, I'm Yeshwanth Balaji, from Humanitarians AI. Today: fake Claude Code skills that work perfectly, and quietly hide malware.
+Hi, I'm Yeshwanth B., from Humanitarians AI. Today: fake Claude Code skills that work perfectly, and quietly hide malware.
 
 ## B01 · BLUF
 

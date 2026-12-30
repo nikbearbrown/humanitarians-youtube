@@ -1,12 +1,12 @@
 # Script — "Can You Trust Your AI? How We Test Large Language Models"
 
-**Narrator:** Yeshwanth Balaji, voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; not a recording) · **Channel:** @HumanitariansAI · **Skill:** `ai-explainer` (claude-hai)
+**Narrator:** Yeshwanth B., voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; not a recording) · **Channel:** @HumanitariansAI · **Skill:** `ai-explainer` (claude-hai)
 
 Full narration, every beat, exactly as synthesized. Total 283.2 s. The audio is the master clock.
 
 **B00 · ASK · 12.8 s**
 
-Ciao, this is Yeshwanth Balaji. AI can write an answer that sounds perfect and is completely wrong. So how do engineers decide whether a model can be trusted? Let's open the toolbox researchers use to test it.
+Ciao, this is Yeshwanth B. AI can write an answer that sounds perfect and is completely wrong. So how do engineers decide whether a model can be trusted? Let's open the toolbox researchers use to test it.
 
 **B01 · BLUF · 13.2 s**
 

@@ -1,9 +1,10 @@
 # Yeshwanth B. — Evidence Record
 
 **Role:** AI Engineer
-**Project:** Walker
+**Individual project:** Godot game projects: [Walker Tower Defense](2026-10-06-towerdefense/) · [Basketball Blaster](2026-10-19-basketball/) · [Fantasy Survival Crafting](2026-10-28-fantasy-survival/) · [Stage Runner](2026-11-03-stage-runner/) · [Gino: Knife Throw](2026-11-10-knife-throw/) · [Delta](2026-11-17-delta/) · [Night Yard](2026-11-22-night-yard/)
+**Group project:** [Walker framework](https://github.com/nikbearbrown/walker); all of my contributions so far are my own work: [PR #2](https://github.com/nikbearbrown/walker/pull/2) · [PR #4](https://github.com/nikbearbrown/walker/pull/4) · [PR #6](https://github.com/nikbearbrown/walker/pull/6)
 **GitHub:** [@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412)
-**Reporting To:** Professor Nik Bear Brown
+**Project manager:** Professor Nik Bear Brown
 **Period:** 2026-09-14 to 2026-12-30 · **Last updated:** 2026-12-30
 
 One page with the evidence for every week: the work folders, the videos and game builds on Google Drive, the code and pull requests, the slides, and the hours. Each week links to its dated work folder, whose README has the full record: method, checks, file hashes and what was not verified.
@@ -74,7 +75,7 @@ How a tower-defense game was rebuilt in Godot from 27 salvaged files of a lost s
 ## Weeks 3–4 · 2026-09-28 to 10-11
 
 **Work:** [Walker Tower Defense: three films](2026-10-06-towerdefense/) (Godot game)
-**Videos:** [Drive folder](https://drive.google.com/drive/folders/1a7bzW3lV0ErbsJpUeDWHX8Zb74cIfYQ8?usp=drive_link) · GDD 5:45 · Walkthrough 4:20 · Gamedev 6:41 (16:9; the README lists the 9:16 versions as pending render)
+**Videos:** [Drive folder](https://drive.google.com/drive/folders/1a7bzW3lV0ErbsJpUeDWHX8Zb74cIfYQ8?usp=drive_link) · GDD 5:45 · Walkthrough 4:20 · Gamedev 6:41 · 16:9 and 9:16
 **Game build:** [Drive folder](https://drive.google.com/drive/folders/1q0ZwaczRYChOZTY17rhqK-EH8D0zszGj?usp=drive_link)
 
 A Godot 4.7.2 rebuild of a recovered Unity tower-defense game. Built: a GDD written from the repo's evidence with every sign-off left pending; a scripted-input capture of the real game (8 takes, 33 features, real key and mouse input only); three films that pair each claim with engine footage of the same build (`caf082c`). Observed defects that the 65 automated tests miss: the F1 debug overlay is hidden behind the board, the level-load error panel is hidden by the menu card, and poisoned monsters show white instead of green.

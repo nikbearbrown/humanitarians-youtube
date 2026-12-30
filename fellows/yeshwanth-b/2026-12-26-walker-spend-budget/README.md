@@ -5,7 +5,7 @@
 
 **Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-26
 **Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth. It is not a recording of me.
-**Subject:** the optional spend budget for Walker's paid asset calls, proposed in Issue #5 and now open as PR #6 (not merged).
+**Subject:** the optional spend budget for Walker's paid asset calls, proposed in Issue #5 and merged as PR #6 on 2026-12-30. The film was made on 26 Dec, when the PR was open.
 Walker files shown are the PR's head commit, `dc249f1`.
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link
@@ -37,13 +37,14 @@ Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/
 
 ## The update in one paragraph
 
-**PR #6** (opened 26 Dec, open, 5 files, +206 −93, no new dependencies) adds one optional setting,
+**PR #6** (opened 26 Dec, merged 30 Dec as `8318d70`, 5 files, +206 −93, no new dependencies) adds one optional setting,
 `ASSET_GEN_BUDGET_CENTS`. Before each paid call, Walker adds the call's price to what the asset ledger says is already
 spent. If the total would go over the budget, the call is refused before the provider is contacted, and the agent stops
 and asks the user. With no budget set, no call is refused. The PR also makes the ledger more accurate, so that a paused
 or interrupted 3D job is recorded once at its full cost when it is resumed. It passes 46/46 budget checks, 64/64 charge
 checks, the 19 earlier ledger checks and 6/6 publish targets, all offline with simulated providers. It has not been
-tested with a live paid call.
+tested with a live paid call. The merged `main` passed the same checks again
+([post_merge_check.txt](evidence/tests/post_merge_check.txt)).
 
 ## Human and AI work
 
@@ -83,5 +84,5 @@ and uses the toolkit's 916 compositions.
 | Review step | Status |
 |---|---|
 | Professor review | pending |
-| Spend budget ([PR #6](https://github.com/nikbearbrown/walker/pull/6)) | open; maintainer review pending |
+| Spend budget ([PR #6](https://github.com/nikbearbrown/walker/pull/6)) | merged 2026-12-30 (`8318d70`); Issue #5 closed |
 | Live check with a real key | not done yet |

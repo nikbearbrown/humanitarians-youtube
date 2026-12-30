@@ -1,6 +1,6 @@
 # SHOTLIST — GPT Astra: Can It Replace Us?
 
-16:9 master 3840×2160, 30 fps, 258.9 s, plus a native 9:16 cut (2160×3840) of the same beats with its own layouts. Every beat is a Remotion composition rendered at 4K. The games, court, city and parrot are drawn in code (AstraTopic.tsx) as illustrations; no footage, screenshots or generated images are used. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth Balaji.
+16:9 master 3840×2160, 30 fps, 258.9 s, plus a native 9:16 cut (2160×3840) of the same beats with its own layouts. Every beat is a Remotion composition rendered at 4K. The games, court, city and parrot are drawn in code (AstraTopic.tsx) as illustrations; no footage, screenshots or generated images are used. Narration: Kokoro `am_onyx`, speed 0.9, as Yeshwanth B.
 
 | Beat | Start | Length | Composition (16:9 / 9:16) | What the viewer sees |
 |---|---|---|---|---|
