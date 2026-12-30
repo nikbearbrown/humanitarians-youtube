@@ -190,6 +190,9 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
 - [2026-12-23 — Weekly presentation](./2026-12-23-weekly-presentation/) —
   report for 17 – 23 Dec with the [slides](./2026-12-23-weekly-presentation/slides.html)
   presented to the project manager and team.
+- [2026-12-30 — Weekly presentation](./2026-12-30-weekly-presentation/) —
+  report for 24 – 30 Dec with the [slides](./2026-12-30-weekly-presentation/slides.html)
+  for the project manager and team.
 
 The two 2026-08-27 folders carry a `short/` subfolder: a derivative 1080×1920 cut
 for YouTube Shorts, reusing the parent's audio with only the funnel outro
