@@ -170,6 +170,14 @@ measured clock — see that episode's `BUILD-LOG.md`, "REVISION 2".
   explainer on managing spending: the intervention with randomised dollar-level
   evidence behind it is a human coach holding people accountable, and the one
   matching AI paper is a design with no results. 10 beats · ~4:06.
+- [2026-12-30 — Post For Post](./2026-12-30-mycroft-weekly-post-for-post/) —
+  weekly work report on `mycroft` @ `faa9a33`, **episode 19** and the fourth of
+  the recipe arc: the original's two cleaning nodes ported to Python and proven
+  to match, 24 of 24 and 10 of 10, against a hashed reference. 12 beats · ~4:06.
+- [2026-12-30 — Two Baselines](./2026-12-30-two-baselines/) —
+  explainer on machine learning in per-title video encoding: the same model is a
+  5.58% gain against a static ladder and a 2.54% loss against exhaustive
+  encoding, and what it optimises is the search. 12 beats · ~4:54.
 - [2026-12-04 — Weekly presentation](./2026-12-04-weekly-presentation/) —
   report for 30 Nov – 4 Dec with the [slides](./2026-12-04-weekly-presentation/slides.html)
   presented to the project manager and team.
@@ -199,7 +207,7 @@ closes on "gate 2 cannot clear"; ep 2 resolves two rows of that list; ep 3's
 falsifiability beat lands back on ep 1's frozen corpus; ep 4 closes the ledger
 at six of six steps and finds the same ep-1 defect one level up (a gate with
 nothing to fail). Watch them in order:
-`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3` → `fc94c49` → `5cbdda6`.
+`9ef4e7f` → `bdc1bc1` → `253ee74` → `aa0c0fe` → `4157a8e` → `8c13b87` → `fbd30b6` → `d85106b` → `93485c4` → `6428457` → `0358ab9` → `b425b19` → `08b92d3` → `20795b2` → `3afab8c` → `2aa82a3` → `fc94c49` → `5cbdda6` → `faa9a33`.
 
 **Dual-use note:** *The Gap You Can Actually Close* is a security topic handled
 defensively. It explains what the term names, reports published statistics, and
