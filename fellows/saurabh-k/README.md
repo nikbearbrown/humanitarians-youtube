@@ -10,7 +10,7 @@
 **Group:** Brutalist team (through 2026-10)  
 **Reports to:** Shilpa V. (Iacon Optimus, from 2026-11)  
 **Kokoro voice:** `am_onyx` — chosen for this series and kept across every episode  
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-30
 
 ## Status
 
