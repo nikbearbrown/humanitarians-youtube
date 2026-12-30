@@ -1,12 +1,12 @@
 # Script — Walker, Reviewed
 
-ai-explainer, claude-hai channel (Yeshwanth Balaji, @HumanitariansAI), on the repo's spine (skills/make/ai-explainer/SKILL.md): cold open → hesitant-writer BLUF → body → recap → Your Turn → title outro. Narration: local Kokoro voice `am_onyx` at speed 0.9, an AI voice narrating as Yeshwanth Balaji.
+ai-explainer, claude-hai channel (Yeshwanth B., @HumanitariansAI), on the repo's spine (skills/make/ai-explainer/SKILL.md): cold open → hesitant-writer BLUF → body → recap → Your Turn → title outro. Narration: local Kokoro voice `am_onyx` at speed 0.9, an AI voice narrating as Yeshwanth B.
 
 ## B00 · ClaudeComposerAsk · 0:00.0
 
 **On screen:** Claude composer types the review question; three answer lines summarize the film
 
-**Narration:** Hej, this is Yeshwanth Balaji. This is a review of Walker, Humanitarians AI's framework for building games with AI agents: what it does today, three problems I found and reproduced, and the fixes I'm proposing.
+**Narration:** Hej, this is Yeshwanth B. This is a review of Walker, Humanitarians AI's framework for building games with AI agents: what it does today, three problems I found and reproduced, and the fixes I'm proposing.
 
 ## B01 · BrutalistHesitantWriter · 0:15.0
 

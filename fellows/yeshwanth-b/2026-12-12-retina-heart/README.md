@@ -1,7 +1,7 @@
 # What Your Eyes Say About Your Heart: AI That Reads the Retina
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-12
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-12
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** AI that estimates heart risk from a photo of the retina ("oculomics"). The film centres on Mediwhale's Dr. Noon CVD, FDA 510(k) K262958, decision date 23 November 2026.
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/1ZzAXtA8plVpEL3ZGO1x0IEhy6jTjSk7_?usp=drive_link

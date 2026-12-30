@@ -1,4 +1,4 @@
-# Basketball Blaster: Fowl Play — three films — Yeshwanth Balaji
+# Basketball Blaster: Fowl Play — three films — Yeshwanth B.
 
 Three films about **Basketball Blaster: Fowl Play**, a Godot 4.7.2 port of a Unity 2D arena shooter, extended to three arenas. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 
@@ -8,7 +8,7 @@ Three films about **Basketball Blaster: Fowl Play**, a Godot 4.7.2 port of a Uni
 | Basketball Blaster: Every Feature, Played | godot-waikthrough walker | 3840×2160, 5:12 | 2160×3840 |
 | Basketball Blaster: Inside the Godot Code | godot-gamedev walker | 3840×2160, 7:03 | 2160×3840 |
 
-This folder is the recipe only: the GDD, source, scripts and records. The videos are on Drive.
+This folder is the recipe only: the GDD, source, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1yVan8yDe_8J9fZQ6gGEmJLjLOrfmOumu?usp=drive_link).
 
 ## This week's contribution
 
@@ -79,12 +79,12 @@ This folder is the recipe only: the GDD, source, scripts and records. The videos
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape (`basketball-gdd_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 368.9 s | `9398a72f62af478572dec57a226c7dd0c2dbadfc2077798f78b06b3f5c84ca2e` |
-| Walkthrough, landscape (`basketball-walkthrough_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 312.0 s | `19c33c5a30c7b2e24f0f866b6905e9b985aa11c49e20b63333d0aba97979517d` |
-| Gamedev, landscape (`basketball-gamedev_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 423.9 s | `86d9ec76ea295ebaf381fb463fc0ea5d3b44b4d56d8bf54cbfde622a0436b687` |
-| GDD, vertical (`basketball-gdd_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 368.9 s | `acbe0e2aa622c03807d7dd4f039faac4fc9662f9d88eba1d0f58f120341b4c17` |
-| Walkthrough, vertical (`basketball-walkthrough_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 312.0 s | `098234d1c5a41a8a7fcdadb63f8b20a493e307713060fac2e1881270fa652d02` |
-| Gamedev, vertical (`basketball-gamedev_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 423.9 s | `8395fc678a1cda7d4f409fdb31f351323e2cd73698617b3f091d8f46a742b861` |
+| GDD, landscape (`basketball-gdd_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1QJe3vpxoZlBbog5a9ptsqRCz6tE47Rlq/view) | 3840×2160 | 368.9 s | `9398a72f62af478572dec57a226c7dd0c2dbadfc2077798f78b06b3f5c84ca2e` |
+| Walkthrough, landscape (`basketball-walkthrough_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/16ydLiHd5IZSS4KkOwwEe75zeeOokh2ym/view) | 3840×2160 | 312.0 s | `19c33c5a30c7b2e24f0f866b6905e9b985aa11c49e20b63333d0aba97979517d` |
+| Gamedev, landscape (`basketball-gamedev_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1ms7CWtaAyPgyAxad15iIQMLDo1E2MP7K/view) | 3840×2160 | 423.9 s | `86d9ec76ea295ebaf381fb463fc0ea5d3b44b4d56d8bf54cbfde622a0436b687` |
+| GDD, vertical (`basketball-gdd_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1Uy_NxV0dRfRzts7ZWKfpMWdkaYhvWzrr/view) | 2160×3840 | 368.9 s | `acbe0e2aa622c03807d7dd4f039faac4fc9662f9d88eba1d0f58f120341b4c17` |
+| Walkthrough, vertical (`basketball-walkthrough_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1nX9RAm3NZh2nO9RWai5J6uCk94jevhFx/view) | 2160×3840 | 312.0 s | `098234d1c5a41a8a7fcdadb63f8b20a493e307713060fac2e1881270fa652d02` |
+| Gamedev, vertical (`basketball-gamedev_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1wf5JTKfpOBtgvqiiAxqXfsgd_kYdqbAr/view) | 2160×3840 | 423.9 s | `8395fc678a1cda7d4f409fdb31f351323e2cd73698617b3f091d8f46a742b861` |
 
 **How the verticals were made.** They are native 9:16, not crops. Narration and timing are identical to landscape.
 

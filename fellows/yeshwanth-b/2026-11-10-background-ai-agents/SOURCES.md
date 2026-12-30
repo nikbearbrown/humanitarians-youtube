@@ -1,6 +1,6 @@
 # SOURCES — Background AI Agents: How AI Works While You Don't
 
-**Source script:** supplied by Yeshwanth Balaji on 2026-11-10 (topic, audience, learning goals, five sections, recap, closing, four required visuals). It was fact-checked and rewritten in the Teardown register, not read verbatim.
+**Source script:** supplied by Yeshwanth B. on 2026-11-10 (topic, audience, learning goals, five sections, recap, closing, four required visuals). It was fact-checked and rewritten in the Teardown register, not read verbatim.
 
 ## Corrections and changes to the supplied script
 
@@ -35,4 +35,4 @@ No product names, version numbers, prices or usage statistics appear in the film
 
 ## Tools
 
-Kokoro `am_onyx` (local, speed 0.95; narrating as Yeshwanth Balaji), faster-whisper word alignment (`runtime/scripts/align.py`), Remotion 4.0.535, ffmpeg, Python 3.14. No paid calls, nothing published.
+Kokoro `am_onyx` (local, speed 0.95; narrating as Yeshwanth B.), faster-whisper word alignment (`runtime/scripts/align.py`), Remotion 4.0.535, ffmpeg, Python 3.14. No paid calls, nothing published.

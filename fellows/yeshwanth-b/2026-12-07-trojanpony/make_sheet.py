@@ -1,5 +1,5 @@
 """Builds beat_sheet.json for claude-hai-trojanpony — "Poisoned AI Skills: The TrojanPony Attack on Claude Code"
-(ai-explainer, claude-hai: Yeshwanth Balaji, @HumanitariansAI), on the repo's ai-explainer spine
+(ai-explainer, claude-hai: Yeshwanth B., @HumanitariansAI), on the repo's ai-explainer spine
 (skills/make/ai-explainer/SKILL.md), with the same bookends as claude-hai-llm-trust and claude-hai-walker-weekly:
 cold open (ClaudeComposerAsk, "Hi, Yeshwanth") → hesitant-writer BLUF → Claude-palette concept body (PoisonedSkills.tsx)
 → verdict artifact page → HANDOFF (Your Turn) → title-restate outro (ChannelTitleOutro, serif handle, no logo).
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
 
 SLUG = 'claude-hai-trojanpony'
 LONG_TITLE = 'Poisoned AI Skills: The TrojanPony Attack on Claude Code'
@@ -65,7 +65,7 @@ def short(line):          # "~/.claude/skills: 0 matches (gup.xml · ...)" → "
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk', tail=1.0,
-  narration=("Hi, I'm Yeshwanth Balaji, from Humanitarians AI. Today: fake Claude Code skills that work perfectly, "
+  narration=("Hi, I'm Yeshwanth B., from Humanitarians AI. Today: fake Claude Code skills that work perfectly, "
              "and quietly hide malware."),
   props=dict(greeting='Hi, Yeshwanth', topic=KICKER, segment='AI Security · TrojanPony',
              command='What is the TrojanPony attack, and how do I keep my coding agent safe?',
@@ -257,11 +257,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': LONG_TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.9, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'English (Hi)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ'},
         'audience': 'developers and students who use AI coding agents: calm, factual, show-don\'t-tell',
         'source': ('AIR Research, "TrojanPony" (air.security/blog-posts/trojanpony, 26 Nov 2026); Anthropic, '
                    '"Plugin security and trust" (code.claude.com/docs/en/plugins/security); evidence/check_indicators.sh'),

@@ -4,6 +4,7 @@
 **Project:** Walker (github.com/nikbearbrown/walker)
 **Reports to:** Nik Bear Brown
 **Week:** December 7–13, 2026
+**Reported in:** week 14 (Dec 14–20) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 29
 **Slides:** [slides.html](slides.html) · **Full record:** [RECORD.md](RECORD.md) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1Vdo0DjYjFp8l5egp1oh2kdwgkQV5vnf8?usp=drive_link)
 
 ## Summary
@@ -41,8 +42,8 @@ Apple Silicon Mac, Python 3.14.4, combined branch (Mac fix `687356c` plus the le
 | Item | Link | Status |
 |---|---|---|
 | Issue #3 (ledger) | https://github.com/nikbearbrown/walker/issues/3 | open |
-| Ledger PR | added once opened | branch `feat/asset-ledger` |
-| PR #2 (Mac fix) | https://github.com/nikbearbrown/walker/pull/2 | open |
+| PR #4 (ledger) | https://github.com/nikbearbrown/walker/pull/4 | merged 2026-12-18 (`1468f11`); commit `2c7ee8b` |
+| PR #2 (Mac fix) | https://github.com/nikbearbrown/walker/pull/2 | merged 2026-12-17 (`1f12c5c`) |
 | Full record and patch | [RECORD.md](RECORD.md) · [evidence/asset-ledger.patch](evidence/asset-ledger.patch) | — |
 
 ## Presented
@@ -52,6 +53,5 @@ Apple Silicon Mac, Python 3.14.4, combined branch (Mac fix `687356c` plus the le
 
 ## Next week
 
-- Open the ledger PR against `main`, linked to this folder's evidence.
 - Run the 2¢ live check (steps in [RECORD.md](RECORD.md) §6) and add its output to `evidence/`.
-- Respond to review on PR #2 and the ledger PR.
+- Done: PR #2 and PR #4 merged into `main`, re-checked after the merge ([post_merge_check.txt](evidence/tests/post_merge_check.txt)).

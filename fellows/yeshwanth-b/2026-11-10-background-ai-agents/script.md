@@ -1,12 +1,12 @@
 # Script — "Background AI Agents: How AI Works While You Don't"
 
-**Narrator:** Yeshwanth Balaji, voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; not a recording) · **Channel:** @HumanitariansAI · **Skill:** `ai-explainer`
+**Narrator:** Yeshwanth B., voiced by the local AI voice Kokoro `am_onyx` (speed 0.95; not a recording) · **Channel:** @HumanitariansAI · **Skill:** `ai-explainer`
 
 Full narration, every beat, exactly as synthesized. The audio is the master clock: visuals conform to these measured durations, never the reverse.
 
 ## B00 · ASK · `ClaudeComposerAsk` · 13.77 s
 
-> Hola, this is Yeshwanth Balaji. You ask a chatbot a question, and it answers. You give an agent a goal, close your laptop, and come back to finished work. That shift is one of the biggest in AI right now. Let's break down how it actually works.
+> Hola, this is Yeshwanth B. You ask a chatbot a question, and it answers. You give an agent a goal, close your laptop, and come back to finished work. That shift is one of the biggest in AI right now. Let's break down how it actually works.
 
 ## B01 · BLUF · `BrutalistHesitantWriter` · 12.27 s
 
@@ -54,7 +54,7 @@ Full narration, every beat, exactly as synthesized. The audio is the master cloc
 
 ## B12 · HANDOFF · `ClaudeComposerAsk` · 32.17 s
 
-> Your turn. Paste this into Claude: I want to try handing a task to an AI agent. Here's a task I do often, and then you describe it. Rewrite it as an agent goal with a clear definition of done, list the smallest set of tools and permissions it needs, and give me a checklist for reviewing its work before anything ships. Look at the definition of done first: if Claude can't write one, the task isn't ready to delegate. Next time you have a task with clear steps and a clear finish line, try handing it to an agent. Then review its work like you'd review a teammate's. I'm Yeshwanth Balaji, for Humanitarians AI.
+> Your turn. Paste this into Claude: I want to try handing a task to an AI agent. Here's a task I do often, and then you describe it. Rewrite it as an agent goal with a clear definition of done, list the smallest set of tools and permissions it needs, and give me a checklist for reviewing its work before anything ships. Look at the definition of done first: if Claude can't write one, the task isn't ready to delegate. Next time you have a task with clear steps and a clear finish line, try handing it to an agent. Then review its work like you'd review a teammate's. I'm Yeshwanth B., for Humanitarians AI.
 
 ## B13 · OUTRO · `ChannelTitleOutro` · 6.73 s
 

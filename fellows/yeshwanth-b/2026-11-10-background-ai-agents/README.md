@@ -1,9 +1,9 @@
 # Background AI Agents — How AI Works While You Don't
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-11-10
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-11-10
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 
-Videos (Google Drive): _add link_
+Videos (Google Drive): https://drive.google.com/drive/folders/1pMEhOlHJ5jYZVZ5pKT5hWkj4LxWG7kEF?usp=drive_link
 
 ---
 

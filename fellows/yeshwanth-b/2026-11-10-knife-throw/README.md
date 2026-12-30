@@ -1,4 +1,4 @@
-# Gino: Knife Throw — three films — Yeshwanth Balaji
+# Gino: Knife Throw — three films — Yeshwanth B.
 
 Three films about **Gino: Knife Throw**. It is a Godot 4.7.2 rebuild of a Unity 2D action platformer that arrived with scripts and art but no levels, scenes or sound; the rebuild adds three designed levels, synthesized audio and the full menu flow. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 
@@ -8,7 +8,7 @@ Three films about **Gino: Knife Throw**. It is a Godot 4.7.2 rebuild of a Unity 
 | Gino: Knife Throw, Every Feature, Played | godot-waikthrough walker | 3840×2160, 7:03 | 2160×3840 |
 | Gino: Knife Throw, Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:27 | 2160×3840 |
 
-This folder is the recipe only: the GDD, scripts and records. The videos are on Drive.
+This folder is the recipe only: the GDD, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1aI65UJm3sEdT4lwHwD5rzMWpYTNnrpSk?usp=drive_link).
 
 ## This week's contribution
 
@@ -85,12 +85,12 @@ This folder is the recipe only: the GDD, scripts and records. The videos are on 
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape (`knife-throw-gdd_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 373.8 s | `ccf87fbf28df6216fa8cecf31559cb1f7ea47fd41ed1ff6e08b5ed246d8802a2` |
-| Walkthrough, landscape (`knife-throw-walkthrough_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 422.8 s | `0fe5f55035a354851aa4e31945a32a781d031f2c3fa1a5af70ec5d873600ac1d` |
-| Gamedev, landscape (`knife-throw-gamedev_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 387.3 s | `4cedf556ff2315d6d9a427929df9d1b8e2b6f46dabe4a1cf03ca452432f9166d` |
-| GDD, vertical (`knife-throw-gdd_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 373.8 s | `c544d1fd628e9ec48b11751cbadd380cbffb69b5706781227b532152307eed57` |
-| Walkthrough, vertical (`knife-throw-walkthrough_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 422.8 s | `8d1486fa9d0e8aec55784baa8e6b40c0d8814c27c8b62b0c994a3c905ad9077e` |
-| Gamedev, vertical (`knife-throw-gamedev_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 387.3 s | `0163b1895880df769261283c6834d1edad165b0d7b579b8a14d0262a874ae399` |
+| GDD, landscape (`knife-throw-gdd_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1mKjQ5fJLOwvzCqPyK2H2CaU8hJuuoUr6/view) | 3840×2160 | 373.8 s | `ccf87fbf28df6216fa8cecf31559cb1f7ea47fd41ed1ff6e08b5ed246d8802a2` |
+| Walkthrough, landscape (`knife-throw-walkthrough_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1rxUJUVs51wbALJFgIB9Jie-gPOHSIXtV/view) | 3840×2160 | 422.8 s | `0fe5f55035a354851aa4e31945a32a781d031f2c3fa1a5af70ec5d873600ac1d` |
+| Gamedev, landscape (`knife-throw-gamedev_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1Lv0TxfOm_dftH4kpBY9Mhy7aZbHu91AG/view) | 3840×2160 | 387.3 s | `4cedf556ff2315d6d9a427929df9d1b8e2b6f46dabe4a1cf03ca452432f9166d` |
+| GDD, vertical (`knife-throw-gdd_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1mtjySYKw1pRusml5qW-WhiRNG4jB9v-o/view) | 2160×3840 | 373.8 s | `c544d1fd628e9ec48b11751cbadd380cbffb69b5706781227b532152307eed57` |
+| Walkthrough, vertical (`knife-throw-walkthrough_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1aP6nCxu2h5lcl-tr6KQ51w9LVYMJEKKl/view) | 2160×3840 | 422.8 s | `8d1486fa9d0e8aec55784baa8e6b40c0d8814c27c8b62b0c994a3c905ad9077e` |
+| Gamedev, vertical (`knife-throw-gamedev_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1ieVzfCAGV-07sugx_JZ7fm8GM1_Ppso7/view) | 2160×3840 | 387.3 s | `0163b1895880df769261283c6834d1edad165b0d7b579b8a14d0262a874ae399` |
 
 **How the verticals were made.** They are native 9:16, not crops of the landscape films. Narration and timing are identical to landscape.
 

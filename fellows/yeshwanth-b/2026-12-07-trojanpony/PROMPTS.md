@@ -1,6 +1,6 @@
 # PROMPTS — claude-hai-trojanpony
 
-**Brief:** "Poisoned AI Skills: The TrojanPony Attack on Claude Code", an 8-beat outline from Yeshwanth Balaji. It
+**Brief:** "Poisoned AI Skills: The TrojanPony Attack on Claude Code", an 8-beat outline from Yeshwanth B. It
 was used as content only. The format is the repo's ai-explainer spine, and the facts follow the AIR report
 (`FACTCHECK.md` lists each place the wording was changed).
 

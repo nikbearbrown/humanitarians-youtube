@@ -1,8 +1,9 @@
 # Weekly Report — Week of December 7, 2026
 
-**Name:** Yeshwanth Balaji
+**Name:** Yeshwanth B. ([@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412))
 **Project:** Walker (github.com/nikbearbrown/walker)
 **Project manager:** Nik Bear Brown
+**Reported in:** week 13 (Dec 7–13) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 26
 **Slides:** [slides.html](slides.html) · **Video:** [Drive folder](https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link) · **Video record:** [README.md](README.md)
 
 ## Summary

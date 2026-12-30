@@ -4,7 +4,7 @@ Narration as spoken (Kokoro `am_onyx`, speed 0.9). Spoken spellings for the voic
 
 ## B00 · ASK · `ClaudeComposerAsk` · 15.9 s
 
-Hallo, I'm Yeshwanth Balaji, from Humanitarians AI. Today, a project of my own: Sage, an A I compliance assistant I built and am upgrading right now. What it does, the tools behind it, and why companies need this kind of A I.
+Hallo, I'm Yeshwanth B., from Humanitarians AI. Today, a project of my own: Sage, an A I compliance assistant I built and am upgrading right now. What it does, the tools behind it, and why companies need this kind of A I.
 
 *On screen:* Claude composer greets "Hallo, Yeshwanth" and types "What is SAGE, and why would a company use it?"; three answer lines summarize the film
 

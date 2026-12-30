@@ -1,5 +1,5 @@
 """Builds beat_sheet.json for claude-hai-walker-review — "Walker, Reviewed." (ai-explainer, claude-hai:
-Yeshwanth Balaji, @HumanitariansAI), on the repo's ai-explainer spine (skills/make/ai-explainer/SKILL.md), the same
+Yeshwanth B., @HumanitariansAI), on the repo's ai-explainer spine (skills/make/ai-explainer/SKILL.md), the same
 as claude-hai-llm-trust: cold open (ClaudeComposerAsk, "Hej, Yeshwanth") → hesitant-writer BLUF → Claude-palette
 body (illustration / evidence beats, spark line, HAI bug) → verdict artifact page → HANDOFF (Your Turn) →
 title-restate outro (ChannelTitleOutro).
@@ -54,7 +54,7 @@ def board(old_id, *, eyebrow, heading, spark, headingP=None, drop_first_text=Fal
 
 BEATS = [
  dict(id='B00', act='ASK', pattern='ClaudeComposerAsk', tail=1.0,
-  narration=("Hej, this is Yeshwanth Balaji. This is a review of Walker, Humanitarians AI's framework for building games "
+  narration=("Hej, this is Yeshwanth B. This is a review of Walker, Humanitarians AI's framework for building games "
              "with AI agents: what it does today, three problems I found and reproduced, and the fixes I'm proposing."),
   props=dict(greeting='Hej, Yeshwanth', topic=KICKER, segment='Walker, Reviewed',
              command="Review Walker: what does it do, what's broken, and how would you fix it?",
@@ -221,11 +221,11 @@ def author():
         beats.append(b)
     sheet = {'metadata': {
         'slug': SLUG, 'title': LONG_TITLE, 'topic': KICKER, 'skill': 'ai-explainer',
-        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth Balaji', 'in_for_bear': False,
+        'channel': 'claude-hai', 'brand': 'claude-hai', 'persona': 'Yeshwanth B.', 'in_for_bear': False,
         'voice': 'am_onyx', 'voice_kokoro': 'am_onyx', 'speed': 0.9, 'engine': 'kokoro', 'palette': 'claude',
         'register': 'Plain', 'fps': FPS, 'width': 3840, 'height': 2160, 'aspect_ratio': '16:9', 'fit': 'crop',
         'captions': False, 'caption_policy': 'none', 'greeting_language': 'Swedish (Hej)',
-        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Balaji': 'bəlˈɑːʤi', 'Bevy': 'bˈɛvi', 'Codex': 'kˈoʊdɛks'},
+        'pronounce': {'Yeshwanth': 'jˈɛʃwənθ', 'Bevy': 'bˈɛvi', 'Codex': 'kˈoʊdɛks'},
         'audience': 'students and faculty: a contribution review of Walker, evidence first',
         'source': f'Walker (github.com/nikbearbrown/walker) origin/main {WC.REV}; evidence/run_evidence.sh',
         'format_reference': 'skills/make/ai-explainer/SKILL.md spine; same bookends as claude-hai-llm-trust',

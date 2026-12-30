@@ -1,4 +1,4 @@
-# Stage Runner — three films — Yeshwanth Balaji
+# Stage Runner — three films — Yeshwanth B.
 
 Three films about **Stage Runner**. It is a Godot 4.7.2 rebuild of a two-stage Unity vertical shooter, finished with lives, drops and a third boss stage. Each film was made with a Brutalist Godot skill, run with the `walker` modifier.
 
@@ -8,7 +8,7 @@ Three films about **Stage Runner**. It is a Godot 4.7.2 rebuild of a two-stage U
 | Stage Runner: Every Feature, Played | godot-waikthrough walker | 3840×2160, 5:23 | 2160×3840 |
 | Stage Runner: Inside the Godot Code | godot-gamedev walker | 3840×2160, 6:36 | 2160×3840 |
 
-This folder is the recipe only: the GDD, scripts and records. The videos are on Drive.
+This folder is the recipe only: the GDD, scripts and records. The videos are on Drive: [Drive folder](https://drive.google.com/drive/folders/1nP05_W4v5KcRTdGbkQ6N6xL_M7htp3LW?usp=drive_link).
 
 ## This week's contribution
 
@@ -87,12 +87,12 @@ This folder is the recipe only: the GDD, scripts and records. The videos are on 
 
 | Video | Drive link | Size | Duration | SHA-256 |
 |---|---|---|---|---|
-| GDD, landscape (`stage-runner-gdd_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 353.7 s | `76e17c51ca045c0c2a1f786f392cff1c89a318069cf53a64963284030ae7f74f` |
-| Walkthrough, landscape (`stage-runner-walkthrough_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 323.4 s | `79635c7488ce32253d45fdc223d1852a81db9592e83e1e107b1b8f9d3d17c01d` |
-| Gamedev, landscape (`stage-runner-gamedev_yeshwanth_16x9.mp4`) | _add link_ | 3840×2160 | 396.2 s | `8156d0b4d17a842d3b88a1a67dead9e2c19477f2dee9dc566c0947dd9b0b9a95` |
-| GDD, vertical (`stage-runner-gdd_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 353.7 s | `a4870fd163505fb70522c38c0dee013ce78438347c62be83da09158c3a03689e` |
-| Walkthrough, vertical (`stage-runner-walkthrough_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 323.4 s | `f3be614932762c600e402c869aa1decca450988acfb11d0e98860d7701bc91bd` |
-| Gamedev, vertical (`stage-runner-gamedev_yeshwanth_9x16.mp4`) | _add link_ | 2160×3840 | 396.2 s | `4569500072451ee083d3e6e6db4713b67a39e1cbfbd721a96b7e4dc4a2ca5e56` |
+| GDD, landscape (`stage-runner-gdd_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1p9Dceb7CiaXi3ViIU-xYnjgslGbc80-w/view) | 3840×2160 | 353.7 s | `76e17c51ca045c0c2a1f786f392cff1c89a318069cf53a64963284030ae7f74f` |
+| Walkthrough, landscape (`stage-runner-walkthrough_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/14hnywWZrD7uTLNTwTZkpjvyQ2I_GMAN9/view) | 3840×2160 | 323.4 s | `79635c7488ce32253d45fdc223d1852a81db9592e83e1e107b1b8f9d3d17c01d` |
+| Gamedev, landscape (`stage-runner-gamedev_yeshwanth_16x9.mp4`) | [video](https://drive.google.com/file/d/1SBtDUuTrSu86HNKQnjPy5hZuNezjNgyc/view) | 3840×2160 | 396.2 s | `8156d0b4d17a842d3b88a1a67dead9e2c19477f2dee9dc566c0947dd9b0b9a95` |
+| GDD, vertical (`stage-runner-gdd_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1hj02d5XccE8XZhT8WHg1wYXdHe-hOKvt/view) | 2160×3840 | 353.7 s | `a4870fd163505fb70522c38c0dee013ce78438347c62be83da09158c3a03689e` |
+| Walkthrough, vertical (`stage-runner-walkthrough_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1yl6K0rZnYz_vZJYuobFUshwIBrcXXueG/view) | 2160×3840 | 323.4 s | `f3be614932762c600e402c869aa1decca450988acfb11d0e98860d7701bc91bd` |
+| Gamedev, vertical (`stage-runner-gamedev_yeshwanth_9x16.mp4`) | [video](https://drive.google.com/file/d/1bAeU188M3xgcvstMwMEM0BbMpSZduTlb/view) | 2160×3840 | 396.2 s | `4569500072451ee083d3e6e6db4713b67a39e1cbfbd721a96b7e4dc4a2ca5e56` |
 
 **How the verticals were made.** They are native 9:16, not crops of the landscape films. Narration and timing are identical to landscape.
 

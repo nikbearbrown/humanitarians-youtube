@@ -55,7 +55,7 @@ and `BRUTALIST-PROMPT.md`, which sets the film's rules.
 **9:16 wording:** two portrait beats are worded differently from 16:9 to meet the type gates, from the same sources:
 B01's three lines are shortened to 12 words, and B13's recap carries fuller sourced lines (`FACTCHECK.md`).
 
-**Not done:** the 2¢ live check and the PR (next steps in the film). No maintainer has responded yet: Issue #3 and PR #2 are open with 0 comments (checked 2026-12-11).
+**Not done:** the 2¢ live check. The PR, a next step in the film, was opened as [PR #4](https://github.com/nikbearbrown/walker/pull/4) and merged into `main` on 2026-12-18 (`1468f11`); the Mac fix, PR #2, was merged on 2026-12-17. The merged `main` passed the same checks again ([post_merge_check.txt](evidence/tests/post_merge_check.txt)).
 YouTube 4K processing has not been checked.
 
 ## Reproduce
@@ -81,4 +81,4 @@ and uses the toolkit's 916 compositions.
 | Professor review | pending |
 | Maintainer approval of Issue #3 (ledger) | pending |
 | 2¢ live check | next |
-| Ledger PR | next |
+| Ledger PR | [PR #4](https://github.com/nikbearbrown/walker/pull/4), merged 2026-12-18 |

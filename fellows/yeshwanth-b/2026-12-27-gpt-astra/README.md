@@ -1,7 +1,7 @@
 # GPT Astra: Can It Replace Us?
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-27
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-27
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** OpenAI's GPT-6.3 Astra, released 11 December 2026: what people make with it, where it falls short, and whether AI can replace people.
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/15rCxwWgcjhdpZEao_KSTuYuSIw1uyuw-?usp=drive_link

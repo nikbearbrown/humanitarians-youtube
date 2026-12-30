@@ -3,7 +3,7 @@
 **Author:** Yeshwanth B · **Channel:** @HumanitariansAI · **Built:** 2026-09-14
 Voice: am_onyx (Kokoro), chosen series voice
 
-Videos (Google Drive): https://drive.google.com/drive/folders/1NssBvB7VNQPvtZwQYGXoV5tCF6s0iY32?usp=sharing
+Videos (Google Drive): https://drive.google.com/drive/folders/1IUymZNxubQgGCfbnnwrbdoZSt62KxgAJ?usp=drive_link
 
 ---
 

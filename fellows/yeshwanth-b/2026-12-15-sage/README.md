@@ -1,7 +1,7 @@
 # SAGE: The AI Compliance Assistant That Shows Its Evidence
 
-**Author:** Yeshwanth Balaji · **Channel:** @HumanitariansAI · **Built:** 2026-12-15
-**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth Balaji. It is not a recording of me.
+**Author:** Yeshwanth B. · **Channel:** @HumanitariansAI · **Built:** 2026-12-15
+**Voice:** Kokoro `am_onyx` (local AI voice) narrating as Yeshwanth B. It is not a recording of me.
 **Subject:** my own project, SAGE (Secure AI Governance Engine), a compliance assistant that answers employee policy questions with citations and checks every quote. The film is pinned to branch `feature/agent-mcp` at commit `5927166` (15 Dec 2026).
 
 Videos (Google Drive folder, both cuts): https://drive.google.com/drive/folders/1VymlEHeWq1qwfnC_j9VzsfLbIzTLnhMh?usp=drive_link
