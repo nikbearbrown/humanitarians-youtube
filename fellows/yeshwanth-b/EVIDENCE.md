@@ -4,7 +4,7 @@
 **Project:** Walker
 **GitHub:** [@YeshwanthBalaji0412](https://github.com/YeshwanthBalaji0412)
 **Reporting To:** Professor Nik Bear Brown
-**Period:** 2026-09-14 to 2026-12-20 · **Last updated:** 2026-12-15
+**Period:** 2026-09-14 to 2026-12-30 · **Last updated:** 2026-12-30
 
 One page with the evidence for every week: the work folders, the videos and game builds on Google Drive, the code and pull requests, the slides, and the hours. Each week links to its dated work folder, whose README has the full record: method, checks, file hashes and what was not verified.
 
@@ -33,6 +33,8 @@ One page with the evidence for every week: the work folders, the videos and game
 | 12 · Nov 30–Dec 6 | 23 | [Walker, Reviewed](2026-12-01-walker-review/) | [videos](https://drive.google.com/drive/folders/1_4iAxs4oyW4CPnsfL5uYRmBuaT2fDVj8?usp=drive_link) | — | [Issue #1](https://github.com/nikbearbrown/walker/issues/1) | — |
 | 13 · Dec 7–13 | 26 | [Walker Weekly Update](2026-12-07-walker-weekly/) · [TrojanPony](2026-12-07-trojanpony/) | [weekly](https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link) · [trojanpony](https://drive.google.com/drive/folders/14BCwiJrH9-BzYE138TRlMEYvvPo1U9gE?usp=drive_link) | — | [PR #2](https://github.com/nikbearbrown/walker/pull/2) · [Issue #3](https://github.com/nikbearbrown/walker/issues/3) | [slides.html](2026-12-07-walker-weekly/slides.html) |
 | 14 · Dec 14–20 | 29 | [Asset Ledger](2026-12-11-walker-asset-ledger/) · [Retina and Heart](2026-12-12-retina-heart/) | [ledger](https://drive.google.com/drive/folders/1Vdo0DjYjFp8l5egp1oh2kdwgkQV5vnf8?usp=drive_link) · [retina](https://drive.google.com/drive/folders/1ZzAXtA8plVpEL3ZGO1x0IEhy6jTjSk7_?usp=drive_link) | — | [PR #4](https://github.com/nikbearbrown/walker/pull/4) · [Issue #3](https://github.com/nikbearbrown/walker/issues/3) | [slides.html](2026-12-11-walker-asset-ledger/slides.html) |
+| 15 · Dec 21–27 | 28 | [SAGE](2026-12-15-sage/) · [Walker Update](2026-12-19-walker-update/) | [week 15](https://drive.google.com/drive/folders/1QPrElc-rBFcKqOUGmVeJ3ZnA_nIQjf-I?usp=drive_link) · [sage](https://drive.google.com/drive/folders/1VymlEHeWq1qwfnC_j9VzsfLbIzTLnhMh?usp=drive_link) · [walker update](https://drive.google.com/drive/folders/1HLJWkEFdX0suD5-XxCEiDx0ZEvXZ-reI?usp=drive_link) | — | [PR #2](https://github.com/nikbearbrown/walker/pull/2) · [PR #4](https://github.com/nikbearbrown/walker/pull/4) · [Issue #5](https://github.com/nikbearbrown/walker/issues/5) | [slides.html](2026-12-19-walker-update/slides.html) |
+| 16 · Dec 28–Jan 3 | 21 | [Spend Budget](2026-12-26-walker-spend-budget/) · [GPT Astra](2026-12-27-gpt-astra/) | [week 16](https://drive.google.com/drive/folders/18BkeUKXX7oUMW4Hbef8PAUt5rTKMYP09?usp=drive_link) · [budget](https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link) · [astra](https://drive.google.com/drive/folders/15rCxwWgcjhdpZEao_KSTuYuSIw1uyuw-?usp=drive_link) | — | [PR #6](https://github.com/nikbearbrown/walker/pull/6) · [Issue #5](https://github.com/nikbearbrown/walker/issues/5) | [slides.html](2026-12-26-walker-spend-budget/slides.html) |
 
 
 ---
@@ -239,9 +241,9 @@ A contribution review of Walker. Three problems found and reproduced: the GDD te
 
 | Item | Link | Status |
 |---|---|---|
-| PR #2: install CPU onnxruntime on macOS (Fixes #1) | https://github.com/nikbearbrown/walker/pull/2 · [diff](https://github.com/nikbearbrown/walker/pull/2/files) | open, not merged; 2 files, +5 −2 |
+| PR #2: install CPU onnxruntime on macOS (Fixes #1) | https://github.com/nikbearbrown/walker/pull/2 · [diff](https://github.com/nikbearbrown/walker/pull/2/files) | merged 2026-12-17 (`1f12c5c`); 2 files, +5 −2; Issue #1 closed |
 | Commit `687356c` | https://github.com/YeshwanthBalaji0412/walker/commit/687356cd22bb96718238e4161dbe98c77f161044 | on `fix/macos-requirements` |
-| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | open; PR #4 (week 14) closes it when merged |
+| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | closed 2026-12-18 by PR #4 (week 14) |
 
 The macOS fix was tested end to end on an Apple Silicon Mac in a fresh venv: install exit 0, imports OK, CoreML available, and a real background-removal cut-out. Recorded in [evidence/mac-test.txt](2026-12-07-walker-weekly/evidence/mac-test.txt). TrojanPony covers fake "improved" coding-agent skills that hide a Windows stealer, with a read-only check of my own skills folders.
 
@@ -265,16 +267,18 @@ The macOS fix was tested end to end on an Apple Silicon Mac in a fresh venv: ins
 
 | Item | Link | Status |
 |---|---|---|
-| PR #4: record every generation in `design/asset-ledger.jsonl` (Fixes #3) | https://github.com/nikbearbrown/walker/pull/4 · [diff](https://github.com/nikbearbrown/walker/pull/4/files) | open, not merged; 7 files, +186 −9; opened 2026-12-11 |
+| PR #4: record every generation in `design/asset-ledger.jsonl` (Fixes #3) | https://github.com/nikbearbrown/walker/pull/4 · [diff](https://github.com/nikbearbrown/walker/pull/4/files) | merged 2026-12-18 (`1468f11`); 7 files, +186 −9; opened 2026-12-11 |
 | Commit `2c7ee8b` | https://github.com/YeshwanthBalaji0412/walker/commit/2c7ee8b5b6463570bc7d2bb9b881fc0c5180ffae | on `feat/asset-ledger` |
-| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | open; PR #4 closes it when merged |
+| Issue #3: asset ledger proposal | https://github.com/nikbearbrown/walker/issues/3 | closed 2026-12-18 by PR #4 |
 
 The asset ledger (PR #4) makes every `asset_gen.py` call that saves a file or spends money append one JSON line to `design/asset-ledger.jsonl`, and `asset_gen.py ledger` turns it into the GDD sources table plus the total spend. Tested on a branch combining it with the Mac fix, with provider calls simulated offline: 19/19 edge cases, 60/60 parallel writes, 6/6 publish targets, and an end-to-end `/gdd w4` run. Testing also led to one fix: a timed-out rig job now records the 55¢ already charged. Full record in [RECORD.md](2026-12-11-walker-asset-ledger/RECORD.md).
+
+Both Walker PRs are now merged into `main`: PR #2 (Mac fix) on 2026-12-17 and PR #4 (ledger) on 2026-12-18. After the merge, `main` (`1468f11`) was checked again on a fresh Mac install: imports OK with CoreML, 6/6 publish targets, 19/19 edge cases and the basic flow passing ([post_merge_check.txt](2026-12-11-walker-asset-ledger/evidence/tests/post_merge_check.txt)).
 
 The retina film explains AI that estimates 10-year heart risk from a retina photo, built on the FDA's own 510(k) summary for Mediwhale's Dr. Noon CVD (K262958, cleared 23 November 2026), including its limits; 44 on-screen values are checked against the saved sources.
 
 **Hours:** 29
-**Work dates on record:** Dec 11, 12, 15 (so far). The ledger (finalised, tested and opened as PR #4 on Dec 11) and the retina video (built on Dec 12) were made in the days before this week began, and are reported here as the week 14 update.
+**Work dates on record:** Dec 11, 12, 15, 17, 18 (so far). The ledger (finalised, tested and opened as PR #4 on Dec 11) and the retina video (built on Dec 12) were made in the days before this week began, and are reported here as the week 14 update.
 
 **What the time covered:**
 
@@ -283,3 +287,59 @@ The retina film explains AI that estimates 10-year heart risk from a retina phot
 - Tests on a combined branch with the Mac fix, plus an end-to-end `/gdd w4` run · [evidence/](2026-12-11-walker-asset-ledger/evidence/) · [RECORD.md](2026-12-11-walker-asset-ledger/RECORD.md)
 - Video, slides and report · [folder](2026-12-11-walker-asset-ledger/)
 - Retina and heart: topic research from the FDA 510(k) summary, 44 on-screen values checked against saved sources, beat sheets, renders · [README](2026-12-12-retina-heart/README.md) · [videos](https://drive.google.com/drive/folders/1ZzAXtA8plVpEL3ZGO1x0IEhy6jTjSk7_?usp=drive_link)
+
+## Week 15 · 2026-12-21 to 12-27
+
+**Work:** [week 15 Drive folder](https://drive.google.com/drive/folders/1QPrElc-rBFcKqOUGmVeJ3ZnA_nIQjf-I?usp=drive_link)
+- [SAGE: The AI Compliance Assistant That Shows Its Evidence](2026-12-15-sage/) (STEM/AI topic video, on my own project) · [Drive folder](https://drive.google.com/drive/folders/1VymlEHeWq1qwfnC_j9VzsfLbIzTLnhMh?usp=drive_link) · 6:02 · 16:9 and native 9:16
+- [Walker Update: Two Updates Live, a Third Proposed](2026-12-19-walker-update/) (progress update) · [Drive folder](https://drive.google.com/drive/folders/1HLJWkEFdX0suD5-XxCEiDx0ZEvXZ-reI?usp=drive_link) · 4:28 · 16:9 and native 9:16 · [weekly report](2026-12-19-walker-update/REPORT.md) · [slides.html](2026-12-19-walker-update/slides.html)
+
+**Code:**
+
+| Item | Link | Status |
+|---|---|---|
+| PR #2: install CPU onnxruntime on macOS | https://github.com/nikbearbrown/walker/pull/2 | merged 2026-12-17 (`1f12c5c`); details in week 13 |
+| PR #4: record every generation in `design/asset-ledger.jsonl` | https://github.com/nikbearbrown/walker/pull/4 | merged 2026-12-18 (`1468f11`); details in week 14 |
+| Issue #5: spend budget proposal | https://github.com/nikbearbrown/walker/issues/5 | opened 2026-12-18; closed 2026-12-30 by PR #6 (week 16) |
+
+The SAGE film explains my compliance assistant, SAGE (Secure AI Governance Engine): the problem it solves, why compliance is moving to AI now, a real stored answer with verified quotes, the five-stage pipeline and the tools behind it, and the measured results for retrieval, grounding and guards. It also shows where SAGE is weak (65.2% risk accuracy) and what I am building next. It is pinned to `feature/agent-mcp` at `5927166`. The test suite and security eval were run on my laptop for the film, offline with no API key, and 87 on-screen values are checked against saved sources.
+
+The Walker update covers the two contributions merged into `main`, the Mac install fix (PR #2) and the asset ledger (PR #4), and the spend budget proposed in Issue #5. After the merges, `main` (`1468f11`) passed 19/19 edge cases, 6/6 publish targets and a fresh Mac install, with provider calls simulated offline ([post_merge_check.txt](2026-12-19-walker-update/evidence/post_merge_check.txt)).
+
+**Hours:** 28
+**Work dates on record:** Dec 15, 18. Both films were built in the days before this week began (SAGE on Dec 15, the Walker update on Dec 18), and are reported here as the week 15 update.
+
+**What the time covered:**
+
+- SAGE: repo read and pinned to `5927166`, local test and security-eval runs, industry sources saved and checked, 87 on-screen values checked, beat sheets, renders · [README](2026-12-15-sage/README.md) · [videos](https://drive.google.com/drive/folders/1VymlEHeWq1qwfnC_j9VzsfLbIzTLnhMh?usp=drive_link)
+- Walker: post-merge check of `main` and the spend budget proposal · [Issue #5](https://github.com/nikbearbrown/walker/issues/5) · [evidence/](2026-12-19-walker-update/evidence/)
+- Walker update video, slides and report · [folder](2026-12-19-walker-update/) · [videos](https://drive.google.com/drive/folders/1HLJWkEFdX0suD5-XxCEiDx0ZEvXZ-reI?usp=drive_link)
+
+## Week 16 · 2026-12-28 to 2027-01-03
+
+**Work:** [week 16 Drive folder](https://drive.google.com/drive/folders/18BkeUKXX7oUMW4Hbef8PAUt5rTKMYP09?usp=drive_link)
+- [Walker: The Spend Budget, Built and Tested](2026-12-26-walker-spend-budget/) (progress update) · [Drive folder](https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link) · 3:33 · 16:9 and native 9:16 · [weekly report](2026-12-26-walker-spend-budget/REPORT.md) · [slides.html](2026-12-26-walker-spend-budget/slides.html)
+- [GPT Astra: Can It Replace Us?](2026-12-27-gpt-astra/) (AI topic video) · [Drive folder](https://drive.google.com/drive/folders/15rCxwWgcjhdpZEao_KSTuYuSIw1uyuw-?usp=drive_link) · 4:19 · 16:9 and native 9:16
+
+**Code:**
+
+| Item | Link | Status |
+|---|---|---|
+| PR #6: optional spend budget for paid calls (Fixes #5) | https://github.com/nikbearbrown/walker/pull/6 · [diff](https://github.com/nikbearbrown/walker/pull/6/files) | merged 2026-12-30 (`8318d70`); 5 files, +206 −93; opened 2026-12-26; Issue #5 closed |
+| Commit `d7fe626` (budget) | https://github.com/YeshwanthBalaji0412/walker/commit/d7fe626eaf081532bc37e90efe3fe71ba9134ffe | on `feat/spend-budget` |
+| Commit `dc249f1` (ledger accuracy) | https://github.com/YeshwanthBalaji0412/walker/commit/dc249f1c605d2995e06664d34b283ba9380b1d04 | on `feat/spend-budget` |
+| Issue #5: spend budget proposal | https://github.com/nikbearbrown/walker/issues/5 | closed by PR #6 |
+
+The spend budget (PR #6) adds one optional setting, `ASSET_GEN_BUDGET_CENTS`. A paid call that would take the ledger's total over it is refused before the provider is contacted, and the agent stops and asks. The PR also fixes cases where the ledger recorded less than was charged. Tested offline with simulated providers: 46/46 budget checks, 64/64 charge checks, 19/19 earlier ledger checks and 6/6 publish targets. A fresh agent with a 20¢ budget, asked for 28¢ of images, made 14¢ worth, then stopped and asked. After the merge on 2026-12-30, `main` (`8318d70`) passed the same checks again ([post_merge_check.txt](2026-12-26-walker-spend-budget/evidence/tests/post_merge_check.txt)). No live paid call has been made yet.
+
+The GPT Astra film covers OpenAI’s GPT-6.3 Astra: what people make with it, where it falls short, and whether AI can replace people. Its answer is some tasks, but not people on today’s evidence. 43 passages are checked against saved sources, and claims that rest only on a maker’s word are credited to that maker.
+
+**Hours:** 21
+**Work dates on record:** Dec 26, 27, 30. The spend budget (built, tested and pushed on Dec 26) and the GPT Astra video (built on Dec 27) were made in the days before this week began, and are reported here as the week 16 update. PR #6 was merged and `main` checked again on Dec 30.
+
+**What the time covered:**
+
+- Spend budget: build on `feat/spend-budget`, ledger-accuracy fixes, offline tests, fresh-agent run · [PR #6](https://github.com/nikbearbrown/walker/pull/6) · [evidence/](2026-12-26-walker-spend-budget/evidence/)
+- Spend budget video, slides and report · [folder](2026-12-26-walker-spend-budget/) · [videos](https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link)
+- PR #6 merged; post-merge check of `main` · [post_merge_check.txt](2026-12-26-walker-spend-budget/evidence/tests/post_merge_check.txt)
+- GPT Astra: topic research, 43 passages checked against saved sources, beat sheets, renders · [README](2026-12-27-gpt-astra/README.md) · [videos](https://drive.google.com/drive/folders/15rCxwWgcjhdpZEao_KSTuYuSIw1uyuw-?usp=drive_link)
