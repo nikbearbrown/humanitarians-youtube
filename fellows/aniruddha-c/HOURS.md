@@ -18,7 +18,8 @@
 | Week 5 | Dec 3 – Dec 9, 2026 | 23 | Time budget and accuracy-vs-budget study | [Week 5 details](#week-5--dec-3--dec-9-2026) · [PR #41](https://github.com/Nenyax-AI/team-work/pull/41) |
 | Week 6 | Dec 10 – Dec 16, 2026 | 22 | LLM agent loop, two conditions, anchoring metric and evaluation script | [Week 6 details](#week-6--dec-10--dec-16-2026) · [team-work PR #53](https://github.com/Nenyax-AI/team-work/pull/53) |
 | Week 7 | Dec 17 – Dec 23, 2026 | 24 | Local open-weights LLM evaluation vs baselines, prompt v1/v2 | [Week 7 details](#week-7--dec-17--dec-23-2026) · [team-work PR #60](https://github.com/Nenyax-AI/team-work/pull/60) |
-| **Total** | | **159** | | |
+| Week 8 | Dec 24 – Dec 30, 2026 | 25 | Prompt v3 (rotating worked example) and 5 vs 10 service scaling | [Week 8 details](#week-8--dec-24--dec-30-2026) · [team-work PR #66](https://github.com/Nenyax-AI/team-work/pull/66) |
+| **Total** | | **184** | | |
 
 Related work: [AIOpsLab](https://arxiv.org/abs/2501.06706) · [Cloud-OpsBench](https://arxiv.org/abs/2603.00468). These benchmarks evaluate agents on root cause analysis; this project isolates whether intervening beats observing.
 
@@ -136,6 +137,23 @@ Related work: [AIOpsLab](https://arxiv.org/abs/2501.06706) · [Cloud-OpsBench](h
 
 **Evidence:**
 - [team-work PR #60: local LLM evaluation, prompt v1/v2 vs baselines, 75 tests](https://github.com/Nenyax-AI/team-work/pull/60) (projects/causal-science/intervene-to-debug)
+
+---
+
+## Week 8 · Dec 24 – Dec 30, 2026
+
+**Actual hours:** 25
+
+**Work done:**
+- Prompt v3: replaced v2's single fixed worked example with a rotating one (random root cause per episode, never the true answer). Ran it on the same 30 held-out seeds with the same free local model (Qwen2.5-1.5B-Instruct Q4_K_M via llama.cpp).
+- Finding A: rotating the example did not stop copying. The model gave the example's answer 50–70% of the time, against about 22–27% expected if it ignored it. v3 accuracy 10% (budget 15) / 3% (no limit), below chance (20%). With intervene it still never submitted. This small model imitates the prompt instead of reasoning.
+- Larger systems: added an `n_services` option (5 or 10 services) to the simulator, default unchanged. Ran the baselines on 100 held-out seeds.
+- Finding B: with no time limit, experimenters still reach 94–100% on 10 services. At budget 15, experimenter v2 drops from 90% to 53% while the log-readers stay around 50–54%. Experiments cost more time in larger systems. Chance is 10% for 10 services.
+- Tests: 100 passing (25 new); default 5-service behaviour verified unchanged.
+- Next (Week 9): scale the budget with system size (e.g. 30 for 10 services), and try a prompt with no worked example or with placeholder service names.
+
+**Evidence:**
+- [team-work PR #66: prompt v3 (rotating example) and 5 vs 10 service scaling, 100 tests](https://github.com/Nenyax-AI/team-work/pull/66) (projects/causal-science/intervene-to-debug)
 
 ---
 
