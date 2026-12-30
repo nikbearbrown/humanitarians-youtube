@@ -17,7 +17,7 @@
 - [`2026-12-09-progress-week-05-time-budget/`](2026-12-09-progress-week-05-time-budget/): Week 5 progress update (12/03/2026 – 12/09/2026, 23 hours): beat sheet, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1ow1Qccenf1mCxCUg9TL6hRzfYsqe6rEP/view?usp=sharing).
 - [`2026-12-16-progress-week-06-llm-agent/`](2026-12-16-progress-week-06-llm-agent/): Week 6 progress update (12/10/2026 – 12/16/2026, 22 hours): beat sheet, slides, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/18fsAu-8nak9dTtMqUIlbO1p-LerCRLue/view?usp=sharing).
 - [`2026-12-23-progress-week-07-llm-eval/`](2026-12-23-progress-week-07-llm-eval/): Week 7 progress update (12/17/2026 – 12/23/2026, 24 hours): beat sheet, slides, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1zl-PYkri3UXtxpRk8X2PSBE6HoC4MXu4/view?usp=sharing).
-- [`2026-12-30-progress-week-08-v3-scale/`](2026-12-30-progress-week-08-v3-scale/): Week 8 progress update (12/24/2026 – 12/30/2026, 25 hours): beat sheet, slides, sources and Frictional log. Brutalist progress video: (link to be added).
+- [`2026-12-30-progress-week-08-v3-scale/`](2026-12-30-progress-week-08-v3-scale/): Week 8 progress update (12/24/2026 – 12/30/2026, 25 hours): beat sheet, slides, sources and Frictional log. Brutalist progress video: [Watch on Drive](https://drive.google.com/file/d/1bB3vM4TC28TKfMD5i0zhXdgE2j6y4ey9/view?usp=sharing).
 
 Other records: [HOURS.md](HOURS.md) (weekly hours and evidence) · [renewal-requests/](renewal-requests/) (renewal report, 2026-11-25).
 
