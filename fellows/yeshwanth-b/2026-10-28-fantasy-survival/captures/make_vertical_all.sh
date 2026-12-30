@@ -9,7 +9,7 @@ set -euo pipefail
 NAME=$1
 C="$(cd "$(dirname "$0")" && pwd)"
 R="$(dirname "$C")/claude-liam-fantasy-$NAME"
-ART=/Users/yeshwanthbalaji/Documents/Brutalist_Updated
+ART=/Users/USER/Documents/Brutalist_Updated
 PY=${PY:-python3}
 export PATH="$(dirname "$PY"):$PATH"
 

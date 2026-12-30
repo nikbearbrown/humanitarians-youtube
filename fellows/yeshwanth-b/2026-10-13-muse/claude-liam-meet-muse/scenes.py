@@ -18,7 +18,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-FONTS = Path(os.environ.get('BRUTALIST_HOME', '/Users/yeshwanthbalaji/Documents/Brutalist_Updated')) / 'runtime/fonts'
+FONTS = Path(os.environ.get('BRUTALIST_HOME', '/Users/USER/Documents/Brutalist_Updated')) / 'runtime/fonts'
 SERIF = FONTS / 'EB_Garamond/static/EBGaramond-Medium.ttf'
 SANS = FONTS / 'Inter/static/Inter_28pt-Medium.ttf'
 SANS_R = FONTS / 'Inter/static/Inter_28pt-Regular.ttf'

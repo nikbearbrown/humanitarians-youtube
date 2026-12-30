@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 2160, 3840, 30
 SX0, SX1, SY0, SY1 = 108, 2052, 192, 3302
-FONTS = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated/runtime/fonts')
+FONTS = Path('/Users/USER/Documents/Brutalist_Updated/runtime/fonts')
 SERIF = FONTS / 'EB_Garamond/static/EBGaramond-Medium.ttf'
 SANS = FONTS / 'Inter/static/Inter_28pt-Medium.ttf'
 SANS_R = FONTS / 'Inter/static/Inter_28pt-Regular.ttf'

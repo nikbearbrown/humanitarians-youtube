@@ -22,11 +22,11 @@ import sys
 from pathlib import Path
 
 REEL = Path(__file__).resolve().parent
-TOOLKIT = Path('/Users/yeshwanthbalaji/Documents/Brutalist_Updated')
-F = Path('/Users/yeshwanthbalaji/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-18-walker-update')
+TOOLKIT = Path('/Users/USER/Documents/Brutalist_Updated')
+F = Path('/Users/USER/Documents/AI_Content_submission/github/yeshwanth-b/2026-12-18-walker-update')
 EV = REEL / 'evidence'
 WM = EV / 'walker-1468f11'
-WALKER = Path('/Users/yeshwanthbalaji/Documents/Walker/walker')
+WALKER = Path('/Users/USER/Documents/Walker/walker')
 PIN = '1468f11'
 
 SLUG = 'claude-hai-walker-update'
