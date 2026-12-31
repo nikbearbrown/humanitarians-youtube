@@ -16,6 +16,7 @@
 | Week 9 | Week 9 progress video, choosing and re-choosing the topic, reading payment docs and websites, fact-check fixes, Monday and Thursday meetings, weekly report and slides | 10 | [What Happens When You Tap Pay Twice?](2026-12-07-what-happens-when-you-tap-pay-twice/README.md) | 10 | 20 |
 | Week 10 | Week 10 progress video, choosing the topic, reading Apple, Google and Amazon pages on Siri, "Hey Google" and Echo, fact checks, Monday and Thursday meetings, weekly report and slides | 10 | [Is My Phone Always Listening?](2026-12-14-is-my-phone-always-listening/README.md) | 10 | 20 |
 | Week 11 | Week 11 progress video, choosing and re-choosing the topic, reading GitHub, Google and Microsoft pages and the TOTP standard, airplane-mode test, fact-check fixes, Monday meeting, weekly report, standup report and slides | 10 | [How Does My Phone Authenticator Make a New Code Every 30 Seconds?](2026-12-21-how-my-phone-authenticator-makes-a-new-code/README.md) | 10 | 20 |
-| **Total so far** | | **111** | | **112.5** | **223.5** |
+| Week 12 | Week 12 progress video, choosing the topic, reading OpenAI's classifier page and the Stanford detector study, my own detector test, fact-check fixes, weekly report, standup report and slides | 10 | [Can a Tool Really Tell If AI Wrote Something?](2026-12-28-can-a-tool-really-tell-if-ai-wrote-something/README.md) | 10 | 20 |
+| **Total so far** | | **121** | | **122.5** | **243.5** |
 
 

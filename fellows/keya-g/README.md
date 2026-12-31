@@ -40,6 +40,9 @@ Work folders, one per report or video:
 - [2026-12-21-how-my-phone-authenticator-makes-a-new-code](2026-12-21-how-my-phone-authenticator-makes-a-new-code/README.md): Week 11 explainer, How Does My Phone Authenticator Make a New Code Every 30 Seconds?
 - [2026-12-21-week-11-progress](2026-12-21-week-11-progress/README.md): Week 11 progress video
 - [2026-12-21-week-11-presentation](2026-12-21-week-11-presentation/README.md): Week 11 weekly report, standup report and slides
+- [2026-12-28-can-a-tool-really-tell-if-ai-wrote-something](2026-12-28-can-a-tool-really-tell-if-ai-wrote-something/README.md): Week 12 explainer, Can a Tool Really Tell If AI Wrote Something?
+- [2026-12-28-week-12-progress](2026-12-28-week-12-progress/README.md): Week 12 progress video
+- [2026-12-28-week-12-presentation](2026-12-28-week-12-presentation/README.md): Week 12 weekly report, standup report and slides
 - [HOURS.md](HOURS.md): weekly hours
 - [RENEWAL.md](RENEWAL.md): renewal request and weekly evidence index
 
