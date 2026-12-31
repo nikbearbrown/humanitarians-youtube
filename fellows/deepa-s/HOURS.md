@@ -86,6 +86,9 @@ Arithmetic: **30 + 30 = 60; 187 + 60 = 247; 101 + 18 + 18 = 137; 86 + 12 + 12 = 
 | **Cumulative total (Weeks 1–13, estimated)** | | **215** | | **152** | **367** |
 | Week 14 — Dec 7–13, 2026 (reported estimate) | [Research, contributor reviews, metadata, progress production and reporting](2026-12-13-week-14-research-validation-lexicon-contributions-and-contributor-reviews/README.md) | 22 | [Every Group Improved. The Total Got Worse.](2026-12-13-week-14-every-group-improved-the-total-got-worse/README.md) | 13 | 35 |
 | **Cumulative total (Weeks 1–14, estimated)** | | **237** | | **165** | **402** |
+| Week 15 — Dec 14–20, 2026 (reported estimate) | [Research, progress production and workflow](2026-12-28-week-15-week-15-research-merges-explorer-access-and-phase-label-validation/README.md) | 18 | [One Word Changed the Data. The Research Conclusion Changed.](2026-12-28-week-15-one-word-changed-the-data-the-research-conclusion-changed/README.md) | 12 | 30 |
+| Week 16 — Dec 21–27, 2026 (reported estimate) | [Research, progress production and workflow](2026-12-28-week-16-week-16-human-label-validation-dashboard-rebuild-and-research-reproducibility/README.md) | 18 | [Two Humans, One Dataset. How Do We Know the Labels Are Right?](2026-12-28-week-16-two-humans-one-dataset-how-do-we-know-the-labels-are-right/README.md) | 12 | 30 |
+| **Cumulative total (Weeks 1–16, estimated)** | | **273** | | **189** | **462** |
 
 Weeks 10–11 are approximate user-proposed estimates pending confirmation from Deepa, not independently verified timer records or exact daily timesheets. The historical Weeks 1–9 estimate remains **137 progress/workflow + 110 STEM = 247 hours**. Including the proposed allocations gives **176 progress/workflow + 131 STEM = 307 estimated hours**. Video duration, render time, two aspect ratios, contributor entries and documentation mentions are not additional hours. Historical provenance and confirmations above remain unchanged.
 
@@ -138,3 +141,25 @@ Weeks 12–13 allocations were supplied by Deepa as approximate reported estimat
 These are Deepa’s requested reporting allocations, not independently audited timesheets or exact daily records. No finer activity allocation is inferred. The historical 367-hour subtotal remains unchanged: **215 + 22 = 237 progress/workflow; 152 + 13 = 165 STEM; 367 + 35 = 402 overall**. Review records, metadata, both aspect ratios and corrections are counted once within the weekly estimate. The earlier provisional Week 14 report checkpoints are superseded by this requested allocation, not by organizational approval.
 
 Entered December 14, 2026 for the intended December 15 submission. Weeks 10–14 are backfilled additions to the Fellows record; original reporting and production dates remain distinct. Historical subtotal rows are checkpoints, not additional hours.
+
+## Week 15 estimated breakdown — December 14–20, 2026
+
+| Activity | Estimated hours |
+|---|---:|
+| Progress/workflow: research, weekly progress production and reporting | 18 |
+| STEM: research, reproducible demonstration and original video production | 12 |
+| **Total** | **30** |
+
+Backfilled on December 30, 2026. These are Deepa’s supplied reporting estimates, not independently verified timer records. No finer activity-level or daily allocation is inferred. Both formats, corrections, QC and documentation are included once within the weekly allocation.
+
+## Week 16 estimated breakdown — December 21–27, 2026
+
+| Activity | Estimated hours |
+|---|---:|
+| Progress/workflow: research, weekly progress production and reporting | 18 |
+| STEM: research, reproducible demonstration and original video production | 12 |
+| **Total** | **30** |
+
+Backfilled on December 30, 2026. These are Deepa’s supplied reporting estimates, not independently verified timer records. No finer activity-level or daily allocation is inferred. Both formats, corrections, QC and documentation are included once within the weekly allocation.
+
+Cumulative reconciliation: **237 + 18 + 18 = 273 progress/workflow; 165 + 12 + 12 = 189 STEM; 402 + 30 + 30 = 462 overall**. Historical subtotal rows are checkpoints, not additional hours. Earlier reporting and provenance remain unchanged.
