@@ -22,6 +22,7 @@
 | Week 12 · [2026-12-04-training-loss-and-mrsa-auc](2026-12-04-training-loss-and-mrsa-auc/) | [16:9](2026-12-04-training-loss-and-mrsa-auc/beatsheet.16x9.json) · [9:16](2026-12-04-training-loss-and-mrsa-auc/beatsheet.9x16.json) | [report.md](2026-12-04-training-loss-and-mrsa-auc/report.md) |
 | Week 13 · [2026-12-11-hybrid-model-diagnosis](2026-12-11-hybrid-model-diagnosis/) | [16:9](2026-12-11-hybrid-model-diagnosis/beatsheet.16x9.json) · [9:16](2026-12-11-hybrid-model-diagnosis/beatsheet.9x16.json) | [report.md](2026-12-11-hybrid-model-diagnosis/report.md) |
 | Week 14 · [2026-12-18-hybrid-fix-test-plan](2026-12-18-hybrid-fix-test-plan/) | [16:9](2026-12-18-hybrid-fix-test-plan/beatsheet.16x9.json) · [9:16](2026-12-18-hybrid-fix-test-plan/beatsheet.9x16.json) | [report.md](2026-12-18-hybrid-fix-test-plan/report.md) |
+| Week 15 · [2026-12-25-hybrid-features-experiments](2026-12-25-hybrid-features-experiments/) | [16:9](2026-12-25-hybrid-features-experiments/beatsheet.16x9.json) · [9:16](2026-12-25-hybrid-features-experiments/beatsheet.9x16.json) | [report.md](2026-12-25-hybrid-features-experiments/report.md) |
 | Renewal request · [renewal-request](renewal-request/) | — | [2026-10-30.md](renewal-request/2026-10-30.md) |
 
 
@@ -43,3 +44,4 @@
 | Week 12: November 30 – December 4, 2026 | [FRICTIONAL.md](2026-12-04-training-loss-and-mrsa-auc/FRICTIONAL.md) |
 | Week 13: December 7 – 11, 2026 | [FRICTIONAL.md](2026-12-11-hybrid-model-diagnosis/FRICTIONAL.md) |
 | Week 14: December 14 – 18, 2026 | [FRICTIONAL.md](2026-12-18-hybrid-fix-test-plan/FRICTIONAL.md) |
+| Week 15: December 21 – 25, 2026 | [FRICTIONAL.md](2026-12-25-hybrid-features-experiments/FRICTIONAL.md) |
