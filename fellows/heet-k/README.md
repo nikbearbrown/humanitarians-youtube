@@ -13,7 +13,7 @@
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1f7r-1Iq3WEzqcWCu6B8TVNQvqt6fBLGo)
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared in every `claude-sri` beat sheet as `voice_kokoro`.
   See [voice note](#voice) below.
-- **Reporting period covered here:** 17 Aug – 27 Dec 2026
+- **Reporting period covered here:** 17 Aug 2026 – 3 Jan 2027
 
 ## What this folder is
 
@@ -51,6 +51,7 @@ live in Drive and are linked per week below, per the repo's
 | [7–13 Dec](./2026-12-10-spin-angular-momentum/) | **Spin & Angular Momentum** — a second topic through the automation skill; videos analysed, uploaded, and the skill refined on what the run showed | **Published and self-reviewed. No external confirmation claimed.** First week where output fed back into the tool. | [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) · [folder](./2026-12-10-spin-angular-momentum/) | [log](./2026-12-10-spin-angular-momentum/FRICTIONAL.md) |
 | [14–20 Dec](./2026-12-17-theme2-complete-and-channel-data/) | **Theme 2 completed** — Shorts #11–15 in 4K, all 15 live · Theme 3 planned · `youtube-seo` run on 90 days of channel data | **Published and self-reviewed.** Two recommendations made, not acted on; one tool defect filed, not fixed. No external confirmation claimed. | [Spin & Angular Momentum playlist](https://www.youtube.com/playlist?list=PLRJ4qYmMtFd0) · [folder](./2026-12-17-theme2-complete-and-channel-data/) | [log](./2026-12-17-theme2-complete-and-channel-data/FRICTIONAL.md) |
 | [21–27 Dec](./2026-12-24-faster-water-resequenced/) | **A format test on one video** — the Faster Water explainer re-cut: logo held readable, a "what you'll learn" beat, the phenomenon shown before the equation, a one-sentence recap · plus the team meeting on the channel's analytics | **Sent to the professor, not verified by him, and not published** — the live upload is still the original cut. One video, not fifteen: the format is tested before it is applied. | [the sequence, beat by beat](./2026-12-24-faster-water-resequenced/NOTES.md) · [the live original](https://www.youtube.com/shorts/P5afwrxSxrQ) · [folder](./2026-12-24-faster-water-resequenced/) | [log](./2026-12-24-faster-water-resequenced/FRICTIONAL.md) |
+| [28 Dec – 3 Jan](./2026-12-31-channel-analytics-and-template/) | **YouTube analytics tool** (views by content) and **video template improvements** — both just started, in progress | **Positive feedback from the professor on the analytics work, not a final sign-off.** Template unreviewed. Nothing claimed as finished. | Nothing openable yet, both are unfinished · [folder](./2026-12-31-channel-analytics-and-template/) | [log](./2026-12-31-channel-analytics-and-template/FRICTIONAL.md) |
 
 ## `sri-explainer` — chapter-to-video skill
 
@@ -110,7 +111,7 @@ and are not backdated onto weeks they did not apply to.
 
 ## Scope and notes
 
-- **Period.** This package covers 17 Aug – 27 Dec 2026 (Weeks 14–30). Weeks 4–11 are
+- **Period.** This package covers 17 Aug 2026 – 3 Jan 2027 (Weeks 14–31). Weeks 4–11 are
   referenced in the weekly reports but predate it.
 - **Attribution.** The Week 18–20 reports credit "the skill I created" for the branding.
   The skill is [`logo-motion`](./2026-10-01-intro-outro-brutalist-pass/#attribution--correcting-the-weekly-reports),
