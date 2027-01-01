@@ -1,0 +1,499 @@
+{
+  "metadata": {
+    "title": "How RAG Finds the Right Page",
+    "slug": "how-rag-works",
+    "topic": "Irreducibly Human",
+    "kind": "learning",
+    "skill": "ai-explainer",
+    "brand": "claude-hai",
+    "audience": "Students and practitioners learning to use and report on AI systems",
+    "register": "Plain",
+    "engine": "kokoro",
+    "voice_kokoro": "af_bella",
+    "palette": "humanitarians",
+    "style_preset": "claude",
+    "aspect_ratio": "16:9",
+    "captions": false,
+    "channel_title": "@HumanitariansAI",
+    "channel": "@HumanitariansAI",
+    "presenter": "Janvi (AI-generated narration, Kokoro af_bella)",
+    "persona": "Janvi",
+    "fellow": "Janvi Chitroda, AI Data Engineer volunteer, Medhavy project, Humanitarians AI",
+    "week": "Term 3 Week 5",
+    "source": "inbox/term3-week05/term3-week5-video-content.md (Term 3 Week 5); narration supplied verbatim and pre-approved by Janvi (2026-12-20)",
+    "pronounce": {
+      "Medhavy": "mɛdˈhɑːviː",
+      "Janvi": "dʒˈɑːnviː",
+      "MeSH": "mˈɛʃ",
+      "CCS": "sˌiːsˌiːˈɛs",
+      "RAG": "ɹˈæɡ",
+      "LangChain": "lˈæŋtʃeɪn",
+      "Orama": "ɔːɹˈɑːmə"
+    },
+    "note": "STEM/learning film, hai Plain register on the ai-explainer chassis. Thesis: embeddings map text to vectors whose angle (cosine similarity) tracks meaning; RAG indexes chunked documents as vectors and, at question time, retrieves the closest chunks into the prompt; overlap and MMR help; a retrieval miss still gives a wrong answer. Janvi STUDIED RAG this week; nothing was built. The source's cosine values (0.92, 0.45, 0.05) are illustrative and are NOT shown.",
+    "approvals": {},
+    "build": {
+      "at": "2026-12-21T12:47:18",
+      "cut": "master",
+      "filled": 10,
+      "of": 10,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "lane": "bookend",
+      "role_note": "COLD OPEN LAW — Claude composer, ask lands answered. Required intro line + AI-narration disclosure.",
+      "narration_text": "Hi, I am Janvi and this video is about retrieval-augmented generation, or RAG, and the embeddings that make it work. This narration is an AI-generated voice; I studied this topic this week.",
+      "speed": 0.95,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "How does a RAG system find the right passage before it answers?",
+            "topic": "Irreducibly Human",
+            "segment": "How RAG Finds the Right Page.",
+            "greeting": "Hi, Janvi",
+            "runningText": "reading how retrieval works…",
+            "folderLabel": "@HumanitariansAI",
+            "output": [
+              "Embeddings turn meaning into vectors",
+              "Retrieve the closest chunks",
+              "Answer from the retrieved text"
+            ]
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-21T17:37:21.948151+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Greeting 'Hi, Janvi'"
+          },
+          {
+            "at": 0.1,
+            "event": "The ask types"
+          },
+          {
+            "at": 0.45,
+            "event": "Running indicator"
+          },
+          {
+            "at": 0.6,
+            "event": "Three answer lines land"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 13.76,
+      "render_duration_s": 13.791666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "EMBEDDINGS",
+      "lane": "manim",
+      "role_note": "'apoptosis' → vector '[ … 1,536 numbers … ]'; model chip 'text-embedding-3-small'.",
+      "narration_text": "An embedding model turns text into a list of numbers, called a vector. OpenAI's text-embedding-3-small uses 1,536 of them. Texts with similar meaning get similar vectors.",
+      "speed": 0.95,
+      "visual_intent": "'apoptosis' → vector '[ … 1,536 numbers … ]'; model chip 'text-embedding-3-small'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B01_Embed",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "apoptosis → vector"
+          },
+          {
+            "at": 0.45,
+            "event": "text-embedding-3-small · 1,536 numbers"
+          },
+          {
+            "at": 0.8,
+            "event": "similar meaning → similar vectors"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 14.12,
+      "render_duration_s": 14.125,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B01.mp4",
+        "filled_by": "manim:B01_Embed",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "COSINE",
+      "lane": "manim",
+      "role_note": "Illustrative 2-D sketch: apoptosis near programmed cell death, farther from cellular respiration, far from French cooking; angle arc 'cosine similarity'.",
+      "narration_text": "Closeness is measured by the angle between two vectors, called cosine similarity. Apoptosis sits close to programmed cell death, a bit farther from cellular respiration, and far from French cooking.",
+      "speed": 0.95,
+      "visual_intent": "Illustrative 2-D sketch: apoptosis near programmed cell death, farther from cellular respiration, far from French cooking; angle arc 'cosine similarity'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B02_Cosine",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "angle = cosine similarity"
+          },
+          {
+            "at": 0.5,
+            "event": "programmed cell death: close"
+          },
+          {
+            "at": 0.7,
+            "event": "cellular respiration: farther"
+          },
+          {
+            "at": 0.9,
+            "event": "French cooking: far"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 13.25,
+      "render_duration_s": 13.25,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B02.mp4",
+        "filled_by": "manim:B02_Cosine",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "WHY RAG",
+      "lane": "manim",
+      "role_note": "Problem card 'models hallucinate · don't know your documents' → RAG: retrieve → put in prompt → answer.",
+      "narration_text": "Language models can hallucinate, and they don't know your documents. RAG fixes that: find the relevant passages from your own data, put them in the prompt, and let the model answer from them.",
+      "speed": 0.95,
+      "visual_intent": "Problem card 'models hallucinate · don't know your documents' → RAG: retrieve → put in prompt → answer.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B03_Why",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "hallucinate · don't know your documents"
+          },
+          {
+            "at": 0.5,
+            "event": "retrieve"
+          },
+          {
+            "at": 0.7,
+            "event": "put in prompt"
+          },
+          {
+            "at": 0.85,
+            "event": "answer"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 11.84,
+      "render_duration_s": 11.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B03.mp4",
+        "filled_by": "manim:B03_Why",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "INDEXING",
+      "lane": "manim",
+      "role_note": "INDEXING lane: load documents → split into chunks → embed each chunk → store vectors (e.g. Pinecone).",
+      "narration_text": "Indexing happens once, or whenever the content changes. Load the documents, split them into chunks, embed each chunk, and store the vectors, for example in Pinecone.",
+      "speed": 0.95,
+      "visual_intent": "INDEXING lane: load documents → split into chunks → embed each chunk → store vectors (e.g. Pinecone).",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B04_Index",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "once, or on content change"
+          },
+          {
+            "at": 0.4,
+            "event": "load → split"
+          },
+          {
+            "at": 0.65,
+            "event": "embed"
+          },
+          {
+            "at": 0.85,
+            "event": "store (e.g. Pinecone)"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 11.01,
+      "render_duration_s": 11.041666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B04.mp4",
+        "filled_by": "manim:B04_Index",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "CHUNKS",
+      "lane": "manim",
+      "role_note": "Two chunks with an overlap band; a fact spanning the boundary appears in both.",
+      "narration_text": "Chunks exist because a whole textbook won't fit in one prompt. Overlap between chunks keeps a fact that crosses a boundary from being lost.",
+      "speed": 0.95,
+      "visual_intent": "Two chunks with an overlap band; a fact spanning the boundary appears in both.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B05_Overlap",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "a textbook won't fit in one prompt"
+          },
+          {
+            "at": 0.55,
+            "event": "overlap"
+          },
+          {
+            "at": 0.8,
+            "event": "fact appears in both"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 9.02,
+      "render_duration_s": 9.041666666666666,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B05.mp4",
+        "filled_by": "manim:B05_Overlap",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "QUERY",
+      "lane": "manim",
+      "role_note": "QUERY lane: question → embed (same model) → top chunks → model + question → answer; chip 'MMR: relevant but not repetitive'.",
+      "narration_text": "At question time, embed the question with the same model, retrieve the closest chunks, and pass them to the model with the question. Maximal marginal relevance can keep the top chunks from all saying the same thing.",
+      "speed": 0.95,
+      "visual_intent": "QUERY lane: question → embed (same model) → top chunks → model + question → answer; chip 'MMR: relevant but not repetitive'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B06_Query",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "embed the question (same model)"
+          },
+          {
+            "at": 0.3,
+            "event": "closest chunks"
+          },
+          {
+            "at": 0.5,
+            "event": "model + question → answer"
+          },
+          {
+            "at": 0.8,
+            "event": "MMR: relevant but not repetitive"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 13.87,
+      "render_duration_s": 13.875,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B06.mp4",
+        "filled_by": "manim:B06_Query",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "COMPARE",
+      "lane": "manim",
+      "role_note": "Compare 'Medhavy today: Orama local hybrid search' vs 'Pinecone pipeline: server-side, flexible retrieval'; warning 'missed chunk → confident wrong answer'.",
+      "narration_text": "Medhavy already uses local hybrid search with Orama. A Pinecone pipeline would run server-side, with more flexible retrieval. And RAG isn't a cure: if retrieval misses the right chunk, the answer can still be wrong, just grounded in the wrong text.",
+      "speed": 0.95,
+      "visual_intent": "Compare 'Medhavy today: Orama local hybrid search' vs 'Pinecone pipeline: server-side, flexible retrieval'; warning 'missed chunk → confident wrong answer'.",
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "manim",
+        "motion": "build",
+        "manim": {
+          "scene_class": "B07_Compare",
+          "file": "scenes.py"
+        },
+        "show": [
+          {
+            "at": 0.1,
+            "event": "Medhavy today: Orama, local hybrid search"
+          },
+          {
+            "at": 0.35,
+            "event": "Pinecone: server-side, flexible retrieval"
+          },
+          {
+            "at": 0.75,
+            "event": "missed chunk → wrong answer"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 17.13,
+      "render_duration_s": 17.166666666666668,
+      "build": {
+        "status": "MANIM",
+        "src": "manim/B07.mp4",
+        "filled_by": "manim:B07_Compare",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "YOUR TURN",
+      "lane": "bookend",
+      "role_note": "HANDOFF LAW — suggested prompt typed in the composer.",
+      "narration_text": "Your turn. Ask a RAG system a question, then read the chunks it retrieved. If the answer isn't in them, the problem is retrieval, not generation.",
+      "speed": 0.95,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "type",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Show me the chunks you retrieved for my question before you answer.",
+            "topic": "Irreducibly Human",
+            "segment": "How RAG Finds the Right Page.",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@HumanitariansAI"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-21T17:38:58.027081+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": 0.0,
+            "event": "'Your turn.'; the prompt types"
+          },
+          {
+            "at": 0.6,
+            "event": "Prompt holds"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 10.01,
+      "render_duration_s": 10.041666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-21T12:47:18"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "OUTRO",
+      "lane": "bookend",
+      "role_note": "Humanitarians AI outro: OutroSeries (Term 2 reuse).",
+      "narration_text": "How RAG Finds the Right Page. Humanitarians AI.",
+      "speed": 0.95,
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "remotion",
+        "motion": "fade",
+        "remotion": {
+          "pattern": "OutroSeries",
+          "props": {
+            "eyebrow": "@HumanitariansAI",
+            "line": "How RAG Finds the Right Page."
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-21T17:39:14.832915+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": 0.0,
+            "event": "@HumanitariansAI eyebrow; title restated"
+          }
+        ]
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Mandated Humanitarians AI channel outro (OutroSeries, a fixed tracked component). Its layout is not reel-editable; only underfill and clustered are waived."
+      },
+      "actual_duration_s": 3.65,
+      "render_duration_s": 3.6666666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:OutroSeries",
+        "at": "2026-12-21T12:47:18"
+      }
+    }
+  ]
+}

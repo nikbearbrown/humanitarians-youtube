@@ -3,14 +3,17 @@
 **Agreement end date (per Fellows roster):** February 20, 2027
 
 **Role:** AI Data Engineer  
-**Project:** _to be filled in_  
+**Project:** Medhavy (AI-powered learning platform; cancer biology textbook keyword popups)  
 **GitHub:** [@JanviChitroda24](https://github.com/JanviChitroda24)
 
 ## What's in this folder
 
-No work in this folder yet. Each piece of work gets its own dated,
-lowercase-kebab subfolder — `YYYY-MM-DD-short-slug/` — holding its
-`beat_sheet.json`, README, sources and build assets.
+Each piece of work has its own dated folder holding its README, `beat_sheet.json` and `scenes.py`.
+
+- **Term 2 (Aug 1 – Oct 31, 2026):** 26 weekly videos (progress + learning, Weeks 1–13) and `renewal-term2.md`, added in pull request #311.
+- **Term 3 (Nov 1 – Dec 20, 2026):** 14 weekly videos (progress + learning, Weeks 1–7), folders `2026-11-01-*` to `2026-12-13-*`.
+
+Videos are on Drive: https://drive.google.com/drive/folders/1TyOJyQD23FSWNKqWZEDl_N24TOfyJV6U
 
 ## Frictional log
 
