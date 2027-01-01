@@ -84,6 +84,8 @@ for the full report series.
 | 2026-12-15 | [Training-Serving Skew: When Two Copies of the Same Logic Quietly Disagree](2026-12-15-training-serving-skew/) | Weekly STEM | General AI/STEM topic explainer |
 | 2026-12-23 | [The Tier That Couldn't Exist](2026-12-23-the-tier-that-couldnt-exist/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
 | 2026-12-23 | [Floor Effects: When a Measurement's Minimum Erases the Category Below It](2026-12-23-floor-effects/) | Weekly STEM | General AI/STEM topic explainer |
+| 2027-01-01 | [The Score That Didn't Get the Memo](2027-01-01-the-score-that-didnt-get-the-memo/) | Weekly work | Project 29 — Financial Regulatory Intelligence System (`mycroft`) |
+| 2027-01-01 | [Shotgun Surgery: When One Concept Hides in Two Places](2027-01-01-shotgun-surgery/) | Weekly STEM | General AI/STEM topic explainer |
 
 The first three were rebuilt 2026-08-26/28 for program-wide submission requirements: 4K (3840x2160), a title card + executive-summary opening beat, a 9:16 vertical companion (real Manim portrait relayout, not a crop), and self-assessment against each project's `PROOF.md`. Final deliverables are named per the fellowship convention (`Mycroft_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-work video, `<TopicName>_SaiPranaviJ_<date>_<aspect>.mp4` for the weekly-STEM videos) and live inside each project folder alongside the paperwork; code/paperwork for each is pushed to `github.com/nikbearbrown/humanitarians-youtube` on its own branch (see each project's `README.md` for the exact branch/commit).
 
@@ -222,6 +224,38 @@ new submission spec:
   answer, showing the reasoning genuinely doing causal work. Kept fully generic — no real model
   named or benchmarked. Named `ChainOfThoughtFaithfulness_SaiPranaviJ.mp4`. GATE V: 0
   BLOCKER/0 MAJOR on both masters — see its `README.md`/`BUILD-LOG.md`.
+
+A new real bug found and fixed this week (2027-01-01), on top of K1, plus a matching weekly-STEM
+report:
+
+- **Weekly work (10th in the Layer 1 series), "The Score That Didn't Get the Memo":** found that
+  the same `Keyword Analysis & Urgency Scoring` node K1 touched last week has its keyword scorer
+  maintaining TWO separate, independently-written keyword lists for the same two concepts
+  (enforcement, fraud) — a broader list that sets `is_enforcement`/the `fraud` flag (the columns
+  everything downstream treats as authoritative) and a narrower, hard-coded inline list that is all
+  that moves the displayed `urgency_score`. Fixed by making the scoring function reuse the single
+  `keywordMatches` object instead of its own separate list — one source of truth, structurally
+  unable to drift again. Verified live by re-deriving enforcement/fraud matches and scores directly
+  from the real stored `title`/`content` text for all 411 rows (not a re-aggregation of the stored
+  numeric columns): 3 hand-seeded fixture rows (ids 2, 3, 4) not reproducible by any version of this
+  function, disclosed not cherry-picked; of the 408 reproducible rows, 9 get a corrected higher
+  `urgency_score`, 0 change `impact_level` (a real accuracy fix, zero reclassification risk for
+  current data). Named `ScoreMemo_SaiPranaviJ.mp4`. GATE V: 0 BLOCKER/0 MAJOR on both masters — see
+  its `README.md`/`BUILD-LOG.md`. The mycroft fix behind this video is pushed to
+  `github.com/SaiPranaviJeedigunta/mycroft`, branch `feature/regulatory-intelligence-hardening`
+  (commit `d80ad57`), documented in `L1-VERIFICATION.md`.
+- **Weekly STEM, "Shotgun Surgery: When One Concept Hides in Two Places":** a framework-first
+  explainer on Martin Fowler's named code smell — a single concept or rule scattered across
+  multiple places in a codebase, so one conceptual change requires many small, easy-to-miss edits,
+  and missing one doesn't crash anything, just silently half-implements the change. Uses this
+  week's own L1 bug (two independently-maintained keyword lists for the same concept) as the
+  grounded worked example, with a from-scratch, reproducible demo script
+  (`verification/shotgun_surgery_demo.py`). Sourced from Wikipedia's "Code smell" article,
+  Refactoring.Guru, SourceMaking, and two peer-reviewed empirical studies (Olbrich et al., ESEM
+  2009; Palomba et al., IEEE TSE 2015) — one paper's PDF returned HTTP 403 and is cited via its
+  bibliographic record with that limitation disclosed, not worked around. Named
+  `ShotgunSurgery_SaiPranaviJ.mp4`. GATE V: 0 BLOCKER/0 MAJOR on both masters — see its
+  `README.md`/`BUILD-LOG.md`.
 
 ## Fellow folder rename
 

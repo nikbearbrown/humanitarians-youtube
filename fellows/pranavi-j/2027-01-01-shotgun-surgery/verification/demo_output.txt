@@ -1,0 +1,29 @@
+==============================================================================
+SHOTGUN SURGERY DEMO -- from-scratch synthetic corpus, seed 20270101
+==============================================================================
+
+SCENARIO A -- SHOTGUN SURGERY (one concept, two independent copies)
+  New phrasing ('consent order') added to the ONE broad/authoritative list only.
+  N = 200 synthetic items mentioning ONLY the new phrasing.
+  is_enforcement correctly flips True: 200/200 (100% -- sourced from the one edited place)
+  urgency score SILENTLY unchanged (pre-fix, narrow list untouched): 200/200 (100% divergence, 0 crashes, 0 failed type checks)
+
+SCENARIO B -- THE FIX (consolidate to one source of truth)
+  SAME one-line edit to the SAME single broad list; score function reuses
+  extract_keywords()'s already-computed result instead of its own copy.
+  urgency score unchanged despite the new phrasing: 0/200 (0% divergence -- structurally unable to drift apart again)
+
+SCENARIO C -- NOT SHOTGUN SURGERY (coincidental sharing, different concepts)
+  Retry-count default and pagination page-size default both happen to be 5 today.
+  N = 200 independent 'change the retry count for its own reason' requests.
+  Pagination page-size required to also change: 0/200 (0% -- different concepts never needed to agree; not a smell)
+
+==============================================================================
+CONCLUSION: shotgun surgery is diagnosed by asking 'is this the SAME
+CONCEPT, scattered?' -- not 'do these two things look similar?'. A true
+instance silently under-applies a conceptual change (Scenario A, 100%
+divergence, no error); consolidating to one source of truth eliminates
+the divergence entirely (Scenario B, 0%); coincidental sharing of a
+number or word across genuinely different concepts is not the smell
+and correctly requires no propagation at all (Scenario C, 0%).
+==============================================================================

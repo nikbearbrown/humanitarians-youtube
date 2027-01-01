@@ -1,0 +1,126 @@
+Session: 2027-01-01
+Target: localhost:5431/mycroft_intelligence (read-only, SELECT-only, local trust auth, no password)
+All queries re-run independently this session against the live regulatory_feeds table (411 rows),
+not merely copied from L1-VERIFICATION.md. Also independently re-derived enforcement/fraud matches
+and urgency scores from the real stored title/content text in Python (not a re-aggregation of the
+already-stored numeric columns), since this fix depends on what keywords a row's text actually
+contains.
+
+$ git -C /Users/pranavijs/mycroft fetch fork feature/regulatory-intelligence-hardening
+From https://github.com/SaiPranaviJeedigunta/mycroft
+ * branch            feature/regulatory-intelligence-hardening -> FETCH_HEAD
+
+$ git -C /Users/pranavijs/mycroft log fork/feature/regulatory-intelligence-hardening --oneline -3
+d80ad57 L1: urgency_score now counts every keyword is_enforcement/is_fraud already count
+68f7c2f K1: fix Medium/Low threshold overlap so Low impact_level is reachable
+4bd9a74 J1: match daily HTML digest's High Priority stat to H1's impact_level gate
+
+-- Confirms d80ad57 (L1) is already the tip of the fork remote, directly on top of 68f7c2f (K1).
+-- git status --short showed only the same two pre-existing, unrelated package-lock.json diffs
+   (Goal_Setting_System, Insider_Trading_System) -- nothing in scripts/regulatory-intel.
+
+$ git -C /Users/pranavijs/mycroft show d80ad57 --stat
+commit d80ad57b4b067878a16bc6e0a68917f34cc9ce52
+ scripts/regulatory-intel/L1-VERIFICATION.md | 124 +++++++++++++++++++++++
+ scripts/regulatory-intel/workflow.dev.json  |   2 +-
+ 2 files changed, 125 insertions(+), 1 deletion(-)
+
+$ git -C /Users/pranavijs/mycroft diff 4bd9a74 d80ad57 -- scripts/regulatory-intel/workflow.dev.json
+-- confirms the commit touches exactly: calculateBasicUrgency()'s signature (adds a third
+-- keywordMatches parameter), its enforcement/fraud conditionals (now read keywordMatches.enforcement
+-- / keywordMatches.fraud instead of re-testing a separate narrower word list inline), and the one
+-- call site passing keywordMatches through -- plus K1's already-landed Medium threshold (>=6).
+-- Nothing else in the workflow file changed.
+
+-- Query 1: row count --
+SELECT COUNT(*) FROM regulatory_feeds;
+ count
+-------
+   411
+
+-- Query 2: confirm a nonzero count of rows the broader category catches but the narrower
+-- score-boost check misses (enforcement) --
+SELECT COUNT(*) AS enforcement_broader_only
+FROM regulatory_feeds
+WHERE is_enforcement = true
+  AND (title || ' ' || COALESCE(content,'')) NOT ILIKE '%enforcement%'
+  AND (title || ' ' || COALESCE(content,'')) NOT ILIKE '%penalty%'
+  AND (title || ' ' || COALESCE(content,'')) NOT ILIKE '%fine%';
+
+ enforcement_broader_only
+--------------------------
+                       12
+(1 row)
+
+-- Query 3: same check for fraud --
+SELECT COUNT(*) AS fraud_broader_only
+FROM regulatory_feeds
+WHERE (keyword_matches->>'fraud')::boolean = true
+  AND (title || ' ' || COALESCE(content,'')) NOT ILIKE '%fraud%'
+  AND (title || ' ' || COALESCE(content,'')) NOT ILIKE '%manipulation%';
+
+ fraud_broader_only
+--------------------
+                  1
+(1 row)
+
+-- Confirms a nonzero count exists in both categories: the broader keyword lists (which set
+-- is_enforcement / the fraud category flag) catch rows that the narrower inline score-boost
+-- checks miss -- exactly the drift L1-VERIFICATION.md describes.
+
+-- Independent full re-derivation in Python (read-only; queried title/content/urgency_score/
+-- impact_level/is_enforcement/keyword_matches->>'fraud' for all 411 rows, then ported BOTH
+-- calculateBasicUrgency() (pre-L1) and the post-L1 version to Python, plus determineImpactLevel()
+-- at the pre-K1 threshold (>=5) that matches what's actually stored in the DB today, since the K1/L1
+-- workflow fixes change future scoring, not a retroactive backfill of already-ingested rows):
+
+1. Reproducibility check (pre-L1 calculateBasicUrgency + pre-K1 determineImpactLevel threshold
+   >=5, matching the actually-stored urgency_score/impact_level columns exactly):
+   408 of 411 rows reproduce their stored values exactly.
+   Not reproducible by ANY version of this function from their actual stored content: ids 2, 3, 4
+   -- an EXACT match to L1-VERIFICATION.md's disclosed hand-seeded-fixture set. Inspected these
+   rows directly: their content contains none of the enforcement/fraud keywords that would explain
+   their stored is_enforcement/elevated scores under any version of calculateBasicUrgency.
+
+2. Applied the L1 fix to the simulation and re-compared, holding K1's already-live >=6 Medium
+   threshold constant on BOTH sides (isolating L1's own incremental effect from K1's already-
+   verified one), across the 408 reproducible rows:
+
+   9 of 408 rows get a corrected (higher) urgency_score -- an EXACT match to
+   L1-VERIFICATION.md's reported id list:
+
+   id    pre  post  pre_impact  post_impact
+   112    6    8    High        High
+   153    5    8    Critical    Critical
+   338    5    7    High        High
+   347    5    7    High        High
+   483    5    7    High        High
+   555    5    7    High        High
+   1008   5    7    High        High
+   1028   9    10   Critical    Critical
+   1093   9    10   Critical    Critical
+
+   0 of the 9 rows change impact_level -- an EXACT match: every one was already High or Critical
+   via the pre-existing is_enforcement/is_fraud OR-conditions in determineImpactLevel(), so this is
+   a real scoring-accuracy correction (the displayed number changes for 9 rows) with zero
+   reclassification risk for current data -- not a no-op, but not a surprise reshuffle either.
+
+-- Spot-checked id 153's real stored title directly:
+   "SEC Charges 21 Individuals With Alleged Wide-Reaching Insider Trading Scheme"
+   -- matches the broader-list-only words "charged" and "insider trading", neither of which is in
+   calculateBasicUrgency's own narrower inline word list (pre-fix) -- an exact match to
+   L1-VERIFICATION.md's own worked example for this id.
+
+$ git -C /Users/pranavijs/mycroft status --short
+ M scripts/mycroft-main/Core_Components/Goal_Setting_System/frontend/package-lock.json
+ M scripts/mycroft-main/Core_Components/Insider_Trading_System/frontend/package-lock.json
+-- same two pre-existing, unrelated diffs found at the start of this session; nothing in
+-- scripts/regulatory-intel; no git add/commit/push run by this session in mycroft, beyond
+-- read-only log/diff/status/show/fetch.
+
+CONCLUSION: L1 (commit d80ad57) is independently confirmed committed AND pushed to the fork
+remote, with no caveat. This session's own from-scratch re-derivation (not a re-aggregation of
+stored columns) produces numbers that exactly match L1-VERIFICATION.md's own reported figures:
+411 total rows, 3 non-reproducible hand-seeded fixture rows (2/3/4), 408 reproducible rows, 9
+rows with a corrected urgency_score (112/153/338/347/483/555/1008/1028/1093), 0 impact_level
+reclassifications.
