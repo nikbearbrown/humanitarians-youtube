@@ -16,7 +16,7 @@ Leave the work so the next person can pick it up.
 | **Report** | [REPORT.md](REPORT.md) — results, findings G1–G8, handover |
 | **Slides** | [slides.html](slides.html) |
 | **Status** | Built · frame QC and type gate passed · fact-checked · **not published** |
-| **Video** | _Drive links to be added_ — `FinalSiteReviewHandover_MohanT.mp4` |
+| **Video** | [16:9 (1920×1080)](https://drive.google.com/file/d/1i90D_X3fxCZMCAOeTgROFDaQNGNUbzmk/view) · [9:16 (1080×1920)](https://drive.google.com/file/d/1fFBExSdTDlcE2gh3_QoC3CJY0qO_jbBW/view) — `FinalSiteReviewHandover_MohanT.mp4`, anyone with the link can view |
 
 ## Evidence of the work
 

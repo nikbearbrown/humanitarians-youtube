@@ -52,6 +52,7 @@
 | [2026-11-29-staging-setup-the-safe-way](2026-11-29-staging-setup-the-safe-way/) | [16:9](https://drive.google.com/file/d/1xU5Bo7NF08BCPR8lOtPZnj8ruuBvMCAm/view) | [9:16](https://drive.google.com/file/d/1CHW1WwfFw3B1CtbZBR3ICJbcqmM2QyFX/view) |
 | [2026-12-01-proving-the-backup-restores](2026-12-01-proving-the-backup-restores/) | [16:9](https://drive.google.com/file/d/11ZW9yrR8weHbIB0YN-QYTH-pHEHsMSXg/view) | [9:16](https://drive.google.com/file/d/1MGhr1qx264ZW9RhIHuZZCgvmXKX-uJPV/view) |
 | [2026-12-06-agents-and-jobs-site-review](2026-12-06-agents-and-jobs-site-review/) | [16:9](https://drive.google.com/file/d/1o60e2sPDQfe850A8TPRcNu5YzgG9ovpb/view) | [9:16](https://drive.google.com/file/d/1DHM5YsRDMcPi2WfwzbpDaEC6zodhn-c6/view) |
+| [2026-12-14-final-site-review-and-handover](2026-12-14-final-site-review-and-handover/) | [16:9](https://drive.google.com/file/d/1i90D_X3fxCZMCAOeTgROFDaQNGNUbzmk/view) | [9:16](https://drive.google.com/file/d/1fFBExSdTDlcE2gh3_QoC3CJY0qO_jbBW/view) |
 
 ## Frictional log
 
