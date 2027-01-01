@@ -22,15 +22,17 @@ weekly reports generated via Addams (Frictional Learning Journal).
 | 28 | 7–13 Dec | Spin & Angular Momentum videos created through the automation skill (9) · analysed and uploaded to the channel (6) · improved the automation skill — in progress (4) · self-review (1) | 20.0 | 2.0 | **22.0** |
 | 29 | 14–20 Dec | Spin & Angular Momentum Shorts #11–15 in 4K, completing Theme 2's 15 (7) · YouTube titles, descriptions and upload (2) · Theme 3 planned — Hydrogen, Atoms & Spectra (3) · `youtube-seo` run on 90 days of channel data — two recommendations and a tool defect filed (6) · self-review (1) | 19.0 | 2.0 | **21.0** |
 | 30 | 21–27 Dec | "Does Faster Water Mean Higher Pressure?" re-cut to a new sequence — logo hold, a plain-language "what you'll learn" beat, the phenomenon shown before the equation, a one-sentence recap (11) · new narration generated and loudness-matched to the original (4) · 4K rebuild, timing verification and write-up (3) · sent to the professor for review — **not yet verified by him** (1) · self-review (1) | 20.0 | 2.0 | **22.0** |
-| **Total** | | | **331.0** | **37.0** | **368.0** |
+| 31 | 28 Dec – 3 Jan | YouTube analytics tool: views by content, in progress (12) — **positive feedback from the professor, not a final sign-off** · video template improvements, in progress (7) · self-review (1) | 20.0 | 2.0 | **22.0** |
+| **Total** | | | **351.0** | **39.0** | **390.0** |
 
 Each week meets the 20-hour requirement at the stated split.
 
-Weeks 27 to 30 are each recorded before the week closed, from that week's
+Weeks 27 to 31 are each recorded before the week closed, from that week's
 report. Weeks 28 and 29 are self-reviewed only — no external confirmation is
 claimed for either. Week 30's output was sent to the professor for review and
-**has not been verified by him**; it is also the only week here where nothing
-was published.
+**has not been verified by him**, and was not published. Week 31's analytics
+work got positive feedback from him, which is not a final sign-off; that work and
+the template work are both still in progress.
 
 Professor confirmations (intros Week 14; intro+outro and the explainer Week 15;
 final outro Week 16; the Brutalist-skill intro/outro Week 19; the catalogue
