@@ -1,0 +1,339 @@
+{
+  "metadata": {
+    "title": "How vLLM Works: PagedAttention & LLM Serving",
+    "slug": "claude-liam-vllm-explained",
+    "topic": "LLM SYSTEMS \u00b7 VLLM & PAGEDATTENTION",
+    "register": "Teardown",
+    "audience": "Claude",
+    "brand": "claude-liam",
+    "persona": "Hrishikesh",
+    "voice": "am_onyx",
+    "engine": "kokoro",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "ground": "#FAF9F5",
+    "folderLabel": "RamanEffect",
+    "build": {
+      "at": "2027-01-01T21:05:35",
+      "cut": "master",
+      "filled": 11,
+      "of": 11,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "narration_text": "Namaste, this is Hrishikesh. Today we are taking apart vLLM \u2014 the open-source inference engine behind production LLM serving \u2014 to see how PagedAttention, block tables, prefix caching, and continuous batching deliver up to twenty-four times higher throughput.",
+      "estimated_duration_s": 14.5,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "dissect how vLLM works under the hood: PagedAttention virtual memory, block tables, Copy-on-Write prefix caching, continuous batching, chunked prefill, and preemption.",
+            "topic": "LLM SYSTEMS DEEP DIVE",
+            "segment": "How vLLM Works in Detail",
+            "greeting": "Namaste, Hrishikesh",
+            "runningText": "tracing KV cache memory layout, CUDA block-table kernels, and scheduler loop...",
+            "output": [
+              "\u2713 PagedAttention: cuts KV cache VRAM waste from 60\u201380% to <4%",
+              "\u2713 Copy-on-Write: shares system prompt KV blocks across requests",
+              "\u2713 Continuous Batching + Chunked Prefill: 2x\u201324x serving throughput"
+            ],
+            "folderLabel": "RamanEffect"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2027-01-02T02:50:15.645055+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 15.34,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "lead_silence_s": 0.8,
+      "narration_text": "Most engineers assume slow LLM serving is a GPU compute problem, when it is actually a KV cache memory fragmentation problem. Autoregressive decoding is memory-bandwidth bound, and traditional engines waste sixty to eighty percent of VRAM on contiguous buffers.",
+      "estimated_duration_s": 15.0,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The Real Serving Bottleneck:\nMost teams assume slow LLM serving\nis a GPU compute problem.\nDecode is memory-bandwidth bound:\ncontiguous KV cache buffers waste\n60% to 80% of precious GPU VRAM.",
+            "triggerWords": "is a GPU compute problem",
+            "replacementWords": "is a KV cache memory problem",
+            "fontSize": 52,
+            "charMs": 14,
+            "mistakeRate": 1,
+            "hesitateWithin": 1,
+            "hesitateBetween": 2,
+            "seed": "23"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2027-01-02T02:51:07.321624+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 15.98,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "narration_text": "vLLM borrows virtual memory paging from operating systems. Instead of reserving one giant contiguous buffer per request, PagedAttention slices each KV cache into fixed sixteen-token blocks. A per-request block table maps logical blocks to non-contiguous physical VRAM, cutting waste below four percent.",
+      "estimated_duration_s": 16.5,
+      "shot": {
+        "type": "MEDIA",
+        "motion": "hold"
+      },
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 18.71,
+      "build": {
+        "status": "STILL",
+        "src": "media/B02.png",
+        "filled_by": "still",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "narration_text": "Inside the engine, every sequence owns a lightweight block table. As a new token arrives, vLLM divides its position by the block size, allocates a physical block only when a boundary is crossed, and the PagedAttention CUDA kernel gathers those scattered blocks directly during attention.",
+      "estimated_duration_s": 15.5,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "RamanEffectCodeBlock",
+          "props": {
+            "filename": "paged_attention_block_table.py",
+            "language": "python",
+            "code": "# Logical-to-Physical KV Cache Mapping (block_size = 16 tokens)\nclass BlockManager:\n    def append_token(self, seq_id: int, token_pos: int):\n        logical_idx = token_pos // self.block_size\n        slot_offset = token_pos % self.block_size\n        table = self.block_tables[seq_id]\n        if logical_idx == len(table):          # allocate on demand\n            phys_id = self.free_physical_blocks.pop()\n            table.append(phys_id)\n        return table[logical_idx], slot_offset # CUDA kernel gathers K, V",
+            "topic": "PAGEDATTENTION \u00b7 BLOCK TABLE",
+            "segment": "On-Demand Physical Block Allocation"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2027-01-02T02:51:50.843084+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 16.73,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:RamanEffectCodeBlock",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "narration_text": "Decoupling logical blocks from physical memory unlocks zero-copy sharing. With Automatic Prefix Caching, requests sharing a system prompt hash to the same physical KV blocks with reference count two. When one request diverges, Copy-on-Write forks only the modified block.",
+      "estimated_duration_s": 15.5,
+      "shot": {
+        "type": "MEDIA",
+        "motion": "hold"
+      },
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 16.09,
+      "build": {
+        "status": "STILL",
+        "src": "media/B04.png",
+        "filled_by": "still",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "narration_text": "Memory efficiency is half the story; scheduling is the other half. Static batching forces fast requests to sit idle waiting for the slowest sequence to finish. vLLM's scheduler runs at iteration level, swapping finished requests out and new ones in at every single token step.",
+      "estimated_duration_s": 15.5,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "trace how vLLM's scheduler eliminates GPU idle bubbles across compute-bound prefill and memory-bound decode steps.",
+            "topic": "SCHEDULER ENGINE \u00b7 ITERATION LEVEL",
+            "segment": "Continuous Batching & Chunked Prefill",
+            "greeting": "Trace the scheduler.",
+            "runningText": "profiling iteration-level batching, chunked prefill budget, and CUDA graphs...",
+            "output": [
+              "\u2713 Continuous Batching: requests enter & exit every token step",
+              "\u2713 Chunked Prefill: splits long prompts to protect decode latency",
+              "\u2713 CUDA Graphs: removes Python dispatch overhead during decode"
+            ],
+            "folderLabel": "RamanEffect"
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2027-01-02T02:53:07.864047+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 16.19,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "narration_text": "Watch how the timeline transforms. Static batching leaves massive idle bubbles whenever one request runs long. vLLM packs active decodes alongside fixed-size prefill chunks in the same forward pass, delivering two to four times Orca's throughput and up to twenty-four times HuggingFace Transformers.",
+      "estimated_duration_s": 16.5,
+      "shot": {
+        "type": "MEDIA",
+        "motion": "hold"
+      },
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 17.79,
+      "build": {
+        "status": "STILL",
+        "src": "media/B06.png",
+        "filled_by": "still",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "narration_text": "What happens when traffic spikes and every physical block fills up? Instead of crashing with out-of-memory errors, vLLM preempts the newest running sequence \u2014 either evicting its KV blocks for cheap recomputation later, or swapping them to CPU RAM until space frees.",
+      "estimated_duration_s": 15.0,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Handling Burst Traffic:\nWhen every physical KV block fills up,\nvLLM crashes with a CUDA OOM error.\nInstead, the scheduler preempts LIFO:\nevict blocks to recompute later, or\nswap KV blocks cleanly to CPU RAM.",
+            "triggerWords": "vLLM crashes with a CUDA OOM error",
+            "replacementWords": "vLLM preempts instead of crashing",
+            "fontSize": 52,
+            "charMs": 14,
+            "mistakeRate": 1,
+            "hesitateWithin": 1,
+            "hesitateBetween": 2,
+            "seed": "42"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2027-01-02T02:53:59.375836+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 15.74,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "narration_text": "In production, you control all of these mechanisms through five core engine flags: set block size to sixteen, turn on prefix caching and chunked prefill, allocate ninety percent of GPU memory to the KV pool, and cap batched tokens per iteration to balance latency against throughput.",
+      "estimated_duration_s": 16.0,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "RamanEffectCodeBlock",
+          "props": {
+            "filename": "vllm_engine_config.py",
+            "language": "python",
+            "code": "from vllm import LLM, SamplingParams\n\nllm = LLM(\n    model=\"meta-llama/Llama-3.1-8B-Instruct\",\n    block_size=16,                  # PagedAttention KV block granularity\n    enable_prefix_caching=True,     # Hash & share system prompt KV blocks\n    enable_chunked_prefill=True,    # Mix prefill chunks + decode steps\n    gpu_memory_utilization=0.90,    # Reserve 90% VRAM for weights + KV pool\n    max_num_batched_tokens=8192,    # Per-iteration token budget\n)",
+            "topic": "PRODUCTION CONFIG \u00b7 VLLM",
+            "segment": "Five Knobs That Govern Throughput"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2027-01-02T02:54:41.973849+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 16.21,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:RamanEffectCodeBlock",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "narration_text": "Try this prompt on your own workload: Calculate my model's KV cache bytes per token, estimate maximum concurrent requests on my GPU under PagedAttention, and recommend vLLM flags for prefix caching and chunked prefill based on my prompt length. Your turn.",
+      "estimated_duration_s": 14.5,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Calculate my LLM's KV cache bytes/token (2 * layers * kv_heads * head_dim * dtype_bytes), estimate max concurrency on my GPU under PagedAttention, and tune enable_prefix_caching + max_num_batched_tokens for my traffic.",
+            "topic": "LLM SYSTEMS \u00b7 VLLM & PAGEDATTENTION",
+            "segment": "Your Turn",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude...",
+            "output": [],
+            "folderLabel": "RamanEffect"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2027-01-02T02:55:53.929249+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 15.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2027-01-01T21:05:35"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "narration_text": "Hrishikesh.",
+      "estimated_duration_s": 1.5,
+      "shot": {
+        "type": "REMOTION",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "How vLLM Works: PagedAttention & LLM Serving",
+            "slug": "claude-liam-vllm-explained"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2027-01-02T02:56:12.351303+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 1.22,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2027-01-01T21:05:35"
+      }
+    }
+  ]
+}
