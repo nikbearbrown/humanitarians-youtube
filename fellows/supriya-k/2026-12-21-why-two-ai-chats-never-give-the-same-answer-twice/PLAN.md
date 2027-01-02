@@ -3,8 +3,8 @@
 **Status: APPROVED 2027-01-01** (decisions 1–5 as suggested). NARRATION-SCRIPT + FACTCHECK + PEDAGOGY written; GATE P PASS 2027-01-01.
 Voice `af_bella` (Bella), persona none, narrator identity "Supriya", same as the last reels. Title "Why Two AI Chats
 Never Give the Same Answer Twice". Same depth standard: no unexplained jargon, no dumbed-down ideas.
-Finals: `2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice.mp4` (16:9) and
-`2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice-vertical.mp4` (9:16). Both genuine 4K; the 9:16 is full-length.
+Finals: `2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice.mp4` (16:9) and
+`2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice-vertical.mp4` (9:16). Both genuine 4K; the 9:16 is full-length.
 
 ## What's feasible locally (investigated 2027-01-01)
 

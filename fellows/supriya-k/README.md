@@ -30,7 +30,7 @@
 - `2026-11-30-why-more-data-doesnt-always-mean-a-better-model/`
 - `2026-12-07-what-a-vector-database-actually-does-differently/`
 - `2026-12-14-what-makes-an-ai-agent-different-from-a-chatbot/`
-- `2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice/`
+- `2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice/`
 
 Earlier versions, kept as uploaded:
 
@@ -74,5 +74,5 @@ performance review. See <https://www.humanitarians.ai/fellows> for what an entry
 | Week 18 (Nov 30-Dec 6) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-11-30-why-more-data-doesnt-always-mean-a-better-model.mp4` / `-vertical.mp4` |
 | Week 19 (Dec 7-13) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-07-what-a-vector-database-actually-does-differently.mp4` / `-vertical.mp4` |
 | Week 20 (Dec 14-20) | 23 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-14-what-makes-an-ai-agent-different-from-a-chatbot.mp4` / `-vertical.mp4` |
-| Week 21 (Dec 21-27) | 22 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice.mp4` / `-vertical.mp4` |
+| Week 21 (Dec 21-27) | 22 | [Drive folder](https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7) — `2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice.mp4` / `-vertical.mp4` |
 

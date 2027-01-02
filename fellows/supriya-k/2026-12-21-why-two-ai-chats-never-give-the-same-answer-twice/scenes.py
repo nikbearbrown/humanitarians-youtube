@@ -25,7 +25,7 @@ import re
 
 # run.sh's Gate A/W pre-flights execute an ISOLATED COPY of scenes.py in a temp dir,
 # so fall back to the reel's real location for those.
-_REEL = Path("/Users/supriyakushwaha/Documents/ai1-cli/brutalist.art/projects/2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice")
+_REEL = Path("/Users/supriyakushwaha/Documents/ai1-cli/brutalist.art/projects/2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice")
 HERE = Path(__file__).resolve().parent
 if not (HERE / "py").is_dir():
     HERE = _REEL

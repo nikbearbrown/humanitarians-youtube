@@ -20,7 +20,7 @@ config.frame_height = 8.0
 
 # Import the landscape module for data/timing. run.sh's Gate A/W pre-flights run an
 # ISOLATED COPY of this file in a temp dir, so fall back to the reel's real location.
-_REEL = Path("/Users/supriyakushwaha/Documents/ai1-cli/brutalist.art/projects/2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice")
+_REEL = Path("/Users/supriyakushwaha/Documents/ai1-cli/brutalist.art/projects/2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice")
 _parent = Path(__file__).resolve().parent.parent / "scenes.py"
 if not _parent.is_file() or not (_parent.parent / "py").is_dir():
     _parent = _REEL / "scenes.py"

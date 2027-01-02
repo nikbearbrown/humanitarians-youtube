@@ -1,14 +1,14 @@
 # Week 21: Why Two AI Chats Never Give the Same Answer Twice
 
-**Date:** 2026-12-28
+**Date:** 2026-12-21
 
 ## Videos
 Final masters are on Google Drive (not in git, per repo policy): https://drive.google.com/drive/folders/1hc5iSRgrSYF35AxXHg4GGKxZyQFdrHN7
 
 | File | SHA-256 |
 |---|---|
-| 2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice.mp4 (16:9) | ac5b6070f4fad13fd73141ff63e34396116d64558ea11e6990a026df029979c0 |
-| 2026-12-28-why-two-ai-chats-never-give-the-same-answer-twice-vertical.mp4 (9:16) | ef8cb23283319b5d67aae6beef44bcde61ceefbf8ce152ad7601539ebf524931 |
+| 2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice.mp4 (16:9) | ac5b6070f4fad13fd73141ff63e34396116d64558ea11e6990a026df029979c0 |
+| 2026-12-21-why-two-ai-chats-never-give-the-same-answer-twice-vertical.mp4 (9:16) | ef8cb23283319b5d67aae6beef44bcde61ceefbf8ce152ad7601539ebf524931 |
 
 Verify: `shasum -a 256 <file>` and compare to the hash above.
 
