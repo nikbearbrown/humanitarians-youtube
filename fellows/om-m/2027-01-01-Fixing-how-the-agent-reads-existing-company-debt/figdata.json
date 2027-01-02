@@ -1,0 +1,192 @@
+{
+  "_README": [
+    "Every number the reel draws is typed ONCE, here, read from the author's own",
+    "sources in this folder: README.md, report.md, narration_script.md, FRICTIONAL.md",
+    "and the four adt-w12-*.svg figures. build_beat_sheet.py reads this file and",
+    "nothing else, so a number cannot drift between the script and the frame.",
+    "",
+    "THE TRAP THIS WEEK: the PAIRED estimates are not the raw differences.",
+    "  recall    87.2 - 77.2 = 10.0 raw, but the paired estimate is +9.9",
+    "  recall    87.2 - 93.8 = -6.6 raw, but the paired estimate is -6.7",
+    "  precision 92.7 - 92.3 = +0.4 raw, but the paired estimate is +0.3",
+    "They differ because the paired figure is computed episode by episode on the",
+    "same 249 cases, not by subtracting two rounded percentages. Week 11 RECOMPUTED",
+    "its gap from the two recalls and asserted equality; doing that here would put a",
+    "number on the frame that the author's report does not contain. So the paired",
+    "values are typed from docs/v3_dev.md and the checker asserts only that each",
+    "sits within 0.2 of its raw difference -- close enough to prove no typo, far",
+    "enough to keep the author's arithmetic rather than mine."
+  ],
+
+  "week": {
+    "n": 12,
+    "date": "2027-01-01",
+    "covered": "2026-12-28 to 2027-01-03",
+    "extension_week": 2,
+    "extension_of": 6,
+    "fellow": "Om Mali",
+    "manager": "Durga Sai Tanmay Sangam",
+    "title": "Fixing how the agent reads existing company debt",
+    "companies_ai": 25
+  },
+
+  "fixes": {
+    "n": 3,
+    "chosen_on": "2026-12-25",
+    "chosen_from": "last week's sorted misses",
+    "rows": [
+      {"n": 1, "hot": true,
+       "title": "Rows that clearly name a bond are kept as bonds",
+       "note": "Devon: \u201c5.25% due September 15, 2024\u201d had been saved as \u201cother\u201d"},
+      {"n": 2, "hot": true,
+       "title": "Car-financing notes are not bonds",
+       "note": "Hertz's notes are now left out wherever the starting debt is read"},
+      {"n": 3, "hot": true,
+       "title": "Due dates in their own column are read",
+       "note": "when the column heading does not line up (HF Sinclair, Optimum)"},
+      {"n": 4, "hot": false,
+       "title": "Only the reading code changed",
+       "note": "the answer key and the grading are untouched"}
+    ],
+    "where": "src/ai_debt_tracker/graph/nodes/opening.py"
+  },
+
+  "protected": {
+    "matched": 53, "of": 53,
+    "copied": 145,
+    "by_hand_exit": 0,
+    "rereads": 1, "unchanged": 24,
+    "why": "the daily job runs version 2 from a locked copy outside the project",
+    "interrupted": "the scheduled run on 1 January ended before it read anything; it was run again by hand"
+  },
+
+  "reread": {
+    "reports": 471, "dev": 112, "practice": 359,
+    "model_asked_again": 0,
+    "why": "so only the code can explain a change"
+  },
+
+  "runs": {
+    "practice": {"ran": 300, "of": 300},
+    "dev": {"ran": 95, "of": 95},
+    "crashes": 0,
+    "minutes_practice": 6, "minutes_dev": 2
+  },
+
+  "result": {
+    "graded": 249,
+    "companies": 75,
+    "v3": {"recall": 87.2, "lo": 83.6, "hi": 90.4, "precision": 92.7, "principal": 88.4,
+           "new_bonds": 93, "removed": 53, "within_2pct": 88},
+    "v2": {"recall": 77.2, "lo": 71.9, "hi": 81.7, "precision": 92.3, "principal": 90.5,
+           "new_bonds": 88, "removed": 61, "within_2pct": 87},
+    "b0": {"recall": 93.8, "lo": 92.1, "hi": 95.3, "precision": 92.4, "principal": 90.0,
+           "new_bonds": 0, "removed": 1, "within_2pct": 119},
+    "of_new_bonds": 158, "of_removed": 127, "of_within": 267,
+
+    "gain": {"point": 9.9, "lo": 6.7, "hi": 13.5, "clear_of_zero": true,
+             "_raw_difference": 10.0},
+    "behind": {"point": -6.7, "lo": -10.3, "hi": -3.5, "clear_of_zero": true,
+               "_raw_difference": -6.6},
+    "precision_gap": {"point": 0.3, "lo": -0.0, "hi": 0.7, "spans_zero": true,
+                      "_raw_difference": 0.4}
+  },
+
+  "misses": {
+    "before": 621, "after": 345,
+    "named_bond": {"before": 240, "after": 77},
+    "hertz": {"before": 4, "after": 0},
+    "gains": [
+      {"name": "Optimum", "n": 46},
+      {"name": "Devon", "n": 45},
+      {"name": "O'Reilly", "n": 35},
+      {"name": "Danaher", "n": 32},
+      {"name": "Graphic Packaging", "n": 27}
+    ],
+    "side_effects": {
+      "repaid_kept": {"before": 62, "after": 69},
+      "start_removed": {"before": 5, "after": 10},
+      "principal": {"before": 90.5, "after": 88.4}
+    }
+  },
+
+  "ai25": {
+    "companies": 25, "graded": 45,
+    "v3": {"recall": 96.2, "lo": 94.1, "hi": 98.0, "precision": 93.5},
+    "v2": {"recall": 96.2, "lo": 94.1, "hi": 98.0, "precision": 93.7},
+    "b0": {"recall": 90.9, "precision": 92.8},
+    "precision_gap": {"point": -0.2, "lo": -0.6, "hi": 0.0, "spans_zero": true},
+    "note": "one extra wrong bond for Core Scientific",
+    "recall_unchanged": true
+  },
+
+  "tries": {
+    "n": 3,
+    "rows": [
+      {"n": 1, "what": "fixes 1 and 2 only",
+       "gain": 6.8, "lo": 4.2, "hi": 9.8, "kept": false,
+       "side": "no side effect found"},
+      {"n": 2, "what": "fix 3 added",
+       "gain": 9.9, "lo": 6.7, "hi": 13.5, "kept": false,
+       "side": "but Core Scientific's loans were read as bonds, about 10 worse on dev"},
+      {"n": 3, "what": "fix 3 kept off rows named as loans, financing, facilities or leases",
+       "gain": 9.9, "lo": 6.7, "hi": 13.5, "kept": true,
+       "side": "Core Scientific one worse; this is the version that was frozen"}
+    ],
+    "caught_on": "the practice data",
+    "archived": "all three tries are kept in the run log"
+  },
+
+  "week_rows": [
+    {"title": "The daily job is protected", "hot": false,
+     "note": "it runs the earlier version from a locked copy, so code changes cannot stop it"},
+    {"title": "Three fixes, tried on practice data only", "hot": false,
+     "note": "three tries; the first version of fix 3 misread loans and was narrowed"},
+    {"title": "Outside AI: 77.2% to 87.2% of bonds found", "hot": false,
+     "note": "and no change on the 25 AI companies"},
+    {"title": "Version 3 frozen after my review", "hot": false,
+     "note": "locked so that next week's one test is fair"},
+    {"title": "Next week: test version 3 once on new reports", "hot": true,
+     "note": "the September 2026 reports, beside version 2"}
+  ],
+
+  "freeze": {
+    "files": 56,
+    "plus_model": true,
+    "where": "manifests/v3_freeze.json",
+    "approved_on": "2027-01-01",
+    "why": "freezing locks the code, so it cannot be tuned after seeing new results"
+  },
+
+  "gate": {
+    "state": "CLEARED",
+    "by": "Om Mali",
+    "after": "after reviewing the practice-set report and approving the freeze",
+    "where": "manifests/week12_gate.json, 2027-01-01"
+  },
+
+  "tests": {"added": 8, "pass": 226},
+
+  "next": {
+    "what": "version 3 runs once on the September 2026 reports, beside version 2",
+    "why": "that is the fair test of whether these fixes hold up",
+    "when": "week 13"
+  },
+
+  "open": {
+    "items": [
+      "whether the gain holds on new reports",
+      "the last 6.7 points to copying forward: Mastercard's bonds grouped by issue year",
+      "the wrong table or report picked: Owens Corning, Novelis, AMC",
+      "the first grade of a record made before its report existed waits for February to April 2027",
+      "8 September-quarter replay cases wait for the December notes data"
+    ],
+    "defects": ["P74", "P66", "P67", "P71"]
+  },
+
+  "judgments": {"model": "qwen3:4b",
+                "what": "which filings matter and which table rows are instruments",
+                "what_is_code": "the fixes, the grades and the sorting"},
+
+  "hours": {"total": 21.0, "project": 18.0, "video": 3.0}
+}
