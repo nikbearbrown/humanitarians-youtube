@@ -22,7 +22,7 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 - [Renewal request](./RENEWAL.md) (sent 2026-09-28, approved) · [renewal index](./renewal-requests/README.md)
 - [Weekly hours](./weekly-hours/README.md): one file per week · [summary table](./HOURS.md)
 - [Research and project plan](./research-plan.md), with status
-- Latest week: [2026-12-25](#week-of-2026-12-25)
+- Latest week: [2027-01-01](#week-of-2027-01-01)
 
 ## How this folder is built
 
@@ -33,6 +33,17 @@ Lyrical Literacy (November), then an editing pipeline (by mid-December).
 Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Renders (narration, beat clips and the 4K masters) go to Google Drive, one dated folder per week, and each work folder's README links its own. Anything used to *build* a video (captures, pantry stills, sfx, evidence data) is committed beside it, per the [fellows README](../README.md).
 
 Every master is 4K: `./art final <reel>` (3840×2160) and `./art final <reel>/vertical --height 3840` (2160×3840).
+
+## Week of 2027-01-01
+
+Two technical explainers, built Fri 1 Jan. Both 16:9 (3840×2160) and native 9:16 (2160×3840), in HyperFrames with three.js
+scenes, each built on a test written for it and run on my own computer.
+Masters in Drive, [`2027-01-01/`](https://drive.google.com/drive/folders/1Loe7tS731v7kSZ--phyDKZojIz075uDe) (`landscape/`, `vertical/`), named per [FELLOWS-SUBMISSION](https://github.com/nikbearbrown/brutalist.art/blob/main/docs/FELLOWS-SUBMISSION.md).
+Hours: [20](./weekly-hours/2026-12-28-weekly-hours.md).
+Weekly presentation: [2027-01-01-weekly-presentation/](./2027-01-01-weekly-presentation/).
+
+- [How AI Text Watermarks Work](./2027-01-01-how-ai-text-watermarks-work/): a small model's stories marked and checked on my own computer: found in 99 of 100, still found in 71 after a light rewrite and 2 after retelling from notes (`AITextWatermarks_RohanV.mp4`)
+- [How Tailscale Works](./2027-01-01-how-tailscale-works/): how two devices behind home routers connect directly, tested with the real key exchange, a small model of two routers and the delays on my own network (`Tailscale_RohanV.mp4`)
 
 ## Week of 2026-12-25
 
