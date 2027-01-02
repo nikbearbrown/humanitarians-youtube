@@ -14,9 +14,10 @@ model's own next-word probabilities, with a factual question compared
 against an open-ended one.
 
 **What I tried, and what I expected:** Expected temperature 0 to give
-identical answers and the default to vary, and expected Ollama's
-reported odds to change with the temperature setting, so I could show
-the reshaping directly from the model.
+identical answers and the default to vary. Claude's working assumption,
+which it set out to test rather than something I told it to expect, was
+that Ollama's reported odds would change with the temperature setting,
+so the reshaping could be shown directly from the model.
 
 **Where it resisted:** Determinism and variation both held: the ocean
 question gave ten different sentences at the default and one sentence
@@ -56,11 +57,12 @@ servers juggle many requests", accept the bitrates, and sign off the
 pronunciation after listening.
 
 **What I understand now, and what I still don't:** I understand now
-that the variation isn't the model changing its mind: its odds are the
-same every time, and the randomness is a deliberate dice roll on top of
-them, which temperature sharpens or flattens. Where the model is sure,
-as with Canberra, the dice barely matter; where it's torn, as with the
-ocean's second word, they decide everything that follows. I still don't
-fully understand the hosted case -- why batching many users' requests
-together can change a temperature-0 answer -- beyond the fact that it
-does, or how providers choose default settings for a chatbot.
+that the variation isn't the model changing its mind: its odds are
+essentially the same every time, and the randomness is a deliberate
+dice roll on top of them, which temperature sharpens or flattens. Where
+the model is sure, as with Canberra, the dice barely matter; where it's
+torn, as with the word after "The ocean", they decide everything that
+follows. I still don't fully understand the hosted case -- why batching
+many users' requests together can change a temperature-0 answer --
+beyond the fact that it does, or how providers choose default settings
+for a chatbot.
