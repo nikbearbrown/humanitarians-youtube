@@ -10,7 +10,8 @@ Reconstructed after each week from dated work records (commits, documents, messa
 | 16–22 Nov | [Project week 3: multi-week traffic, RL against HPA](2026-11-22-when-to-keep-spare-servers/README.md) | 16.0 | [When history misleads](2026-11-22-when-history-misleads/README.md) | 4.0 | 20.0 |
 | 23–29 Nov | [Project week 4: web traffic the agents never saw](2026-11-29-tested-on-web-traffic/README.md) | 16.0 | [When test data looks different](2026-11-29-when-test-data-looks-different/README.md) | 4.0 | 20.0 |
 | 30 Nov – 6 Dec | [Project week 5: calibrated servers, honest tests](2026-12-06-real-servers-honest-tests/README.md) | 16.0 | [Look at the test set only once](2026-12-06-test-set-once/README.md) | 4.0 | 20.0 |
-| **To date** | | **98.0** | | **20.0** | **118.0** |
+| 7–13 Dec | [Project week 6: what we tried, and what we found](2026-12-13-what-we-tried/README.md) | 16.0 | [Compare at the same cost](2026-12-13-compare-at-the-same-cost/README.md) | 4.0 | 20.0 |
+| **To date** | | **114.0** | | **24.0** | **138.0** |
 
 **Eng. hrs** is engineering, research and onboarding for the predictive autoscaling project. **Reporting hrs** is the weekly progress video, explainer production and documentation.
 
@@ -88,5 +89,18 @@ Evidence for each week's work (reports, videos, Frictional logs) is in [README.m
 | Evaluation with confidence ranges, and a locked test that is logged | 2.0 | `scripts/evaluate.py` |
 | Experiments to improve the agent, and a check of where it does not win | 3.5 | `results/` |
 | Weekly RL meeting and preparation | 1.5 | [slides](2026-12-03-weekly-presentation/slides.html) |
+| Progress video and topic explainer, weekly report | 4.0 | week folders |
+| **Total** | **20.0** | |
+
+### 7–13 Dec (project week 6)
+
+| Activity | Hours | Record / artifact |
+|---|---|---|
+| Stricter scoring: each app against HPA at 76 targets at the same cost, ranges from resampling apps and runs, pass criteria | 3.0 | `scripts/evaluate.py` |
+| Forecast, rise and match inputs from yesterday's traffic; 60 training runs on Modal | 4.0 | [rl-autoscaler commit aea2690](https://github.com/lakshdhamija/rl-autoscaler/commit/aea2690) |
+| Scoring all 13 versions of the agent and finding why they stop at the same level | 3.5 | `results/evaluate-val-*.json` |
+| Removing unused code and data | 1.0 | [rl-autoscaler commit aea2690](https://github.com/lakshdhamija/rl-autoscaler/commit/aea2690) |
+| Research: fine-tuning for each app, and possible next environments | 2.0 | |
+| Weekly RL meeting and preparation | 2.5 | [slides](2026-12-10-weekly-presentation/slides.html) |
 | Progress video and topic explainer, weekly report | 4.0 | week folders |
 | **Total** | **20.0** | |
