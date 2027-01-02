@@ -20,6 +20,24 @@ Rebuild with [brutalist.art](https://github.com/nikbearbrown/brutalist.art). Ren
 - [weekly-hours/](weekly-hours/README.md) — weekly hours records
 - [renewal-requests/](renewal-requests/2026-09-28-renewal-request.md) — renewal request
 
+## Week of 2026-12-21
+
+[Weekly report](weekly-reports/2026-12-21-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-21-weekly-hours.md)
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [GPT-6.3 Astra: The AI That Works All Day](./2026-12-23-gpt-6-3-astra-the-ai-that-works-all-day/) — how OpenAI's Persistent mode keeps an AI working on one task for hours, and the limits to set first (`GPT63AstraTheAIThatWorksAllDay_LikhithR.mp4`)
+- [How Your Login Codes Work: One Secret, One Clock](./2026-12-23-how-your-login-codes-work-one-secret-one-clock/) — how your phone and the server make the same 6-digit code from one secret and one clock, and why passkeys are stronger (`TOTPHowYourLoginCodesWork_LikhithR.mp4`)
+
+## Week of 2026-12-14
+
+[Weekly report](weekly-reports/2026-12-14-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-14-weekly-hours.md)
+
+Two STEM explainers, both 16:9 (3840×2160) and native 9:16 (2160×3840).
+
+- [OpenAI Skydive: ChatGPT Takes the Mouse](./2026-12-15-openai-skydive-chatgpt-takes-the-mouse/) — how ChatGPT now operates your computer from live desktop video, and why 17× faster actions make tasks about 5× faster (`OpenAISkydiveChatGPTTakesTheMouse_LikhithR.mp4`)
+- [ARTEX: Faster Attacks, Same Fixes](./2026-12-18-artex-faster-attacks-same-fixes/) — how an AI agent framework speeds up old attacks, and the precautions that still stop them (`ARTEXFasterAttacksSameFixes_LikhithR.mp4`)
+
 ## Week of 2026-12-07
 
 [Weekly report](weekly-reports/2026-12-07-weekly-report/REPORT.md) · [Hours](weekly-hours/2026-12-07-weekly-hours.md)
