@@ -7,6 +7,10 @@
 **Reported in:** week 16 (Dec 28–Jan 3) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 21
 **Slides:** [slides.html](slides.html) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1CqscMDXCl_zivKrNVD9AW1Pur3nuGrRe?usp=drive_link) · **Video record:** [README.md](README.md)
 
+**Independent check:** Not yet. I am the only contributor on this work. I built, tested and merged the spend budget (PR #6) myself, with Claude's help, and tested it again on `main` after the merge. The tests used simulated providers, not a live paid call.
+
+**Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
+
 ## Summary
 
 1. **Spend budget: built and merged.** The budget I proposed in Issue #5 is now [PR #6](https://github.com/nikbearbrown/walker/pull/6), opened on 26 Dec and merged into Walker's `main` on 30 Dec, after this report's week.

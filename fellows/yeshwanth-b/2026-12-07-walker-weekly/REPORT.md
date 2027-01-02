@@ -6,6 +6,10 @@
 **Reported in:** week 13 (Dec 7–13) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 26
 **Slides:** [slides.html](slides.html) · **Video:** [Drive folder](https://drive.google.com/drive/folders/138kAwhOLhUc0BtKCrIvhff46KC8HyHep?usp=drive_link) · **Video record:** [README.md](README.md)
 
+**Independent check:** Not yet. I am the only contributor on this work. I built, tested and merged the Mac install fix (PR #2) myself, with Claude's help, and tested it again on `main` after the merge.
+
+**Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
+
 ## Summary
 
 1. Fixed the asset-gen install failure on macOS: Issue #1 opened, fix sent as PR #2, tested end to end on a Mac.
