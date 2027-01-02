@@ -39,12 +39,11 @@ L1 nearly saturates with a greedy rule, so it tests reliable execution. L3 is wh
 
 ## Videos
 
-- Progress Brutalist video: to be recorded and uploaded Dec 27, 2026 — link will be added here.
-- STEM/AI Brutalist video: to be recorded and uploaded Dec 27, 2026 — link will be added here.
+- Brutalist videos (progress update and STEM/AI topic): uploaded Jan 2, 2027 to Drive folder, anyone with the link can view: https://drive.google.com/drive/folders/1Edy7JlC16b2ltEK4oXSm0BmzBh0khfK6
 
 ## Hours
 
-- Hours this week: to be added with the video links on Dec 27, 2026.
+- Hours this week: 20 hours.
 
 ## Next week
 
