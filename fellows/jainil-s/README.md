@@ -11,7 +11,7 @@
 - **Channel:** [@HumanitariansAI](https://www.youtube.com/@HumanitariansAI)
 - **Drive (renders):** [all weeks](https://drive.google.com/drive/folders/1TE1Tsb9a2cinvKQfFg5C7Pj_7idTJWQr) — the mp4s are not in this repository, per the GitHub-for-source / Drive-for-renders rule.
 - **Kokoro voice:** `am_onyx` ("Onyx") — declared as `voice_kokoro` in every beat sheet here.
-- **Reporting period covered here:** 18 Sep – 25 Dec 2026
+- **Reporting period covered here:** 18 Sep 2026 – 1 Jan 2027
 
 ## Weekly reports
 
@@ -20,6 +20,7 @@ evidence, and points to the Frictional log of the work it covers.
 
 | Week ending | Report | Deck | Status |
 |---|---|---|---|
+| [1 Jan 2027](./2027-01-01-weekly-report/) | [report](./2027-01-01-weekly-report/README.md) | [slides](./2027-01-01-weekly-report/slides.html) | Posted in-week |
 | [25 Dec 2026](./2026-12-25-weekly-report/) | [report](./2026-12-25-weekly-report/README.md) | [slides](./2026-12-25-weekly-report/slides.html) | Posted in-week |
 | [18 Dec 2026](./2026-12-18-weekly-report/) | [report](./2026-12-18-weekly-report/README.md) | [slides](./2026-12-18-weekly-report/slides.html) | Posted in-week |
 | [11 Dec 2026](./2026-12-11-weekly-report/) | [report](./2026-12-11-weekly-report/README.md) | [slides](./2026-12-11-weekly-report/slides.html) | **Backfilled** — posted 18 Dec 2026 |
@@ -79,6 +80,9 @@ build assets.
 | [`2026-12-18-ai-cant-beat-your-labels`](2026-12-18-ai-cant-beat-your-labels) | educational (STEM / AI) | Wrong labels cap what your evaluation can report, and training to convergence drags the model down to meet that cap — after it already reached fourteen points above it |
 | [`2026-12-25-ai-only-happens-at-scale`](2026-12-25-ai-only-happens-at-scale) | educational (STEM / AI) | A rare defect does not start at scale; the test was never big enough to meet it, and a clean run on 1,000 rows is compatible with about 1,200 failures a week |
 | [`2026-12-25-ai-five-queries-five-numbers`](2026-12-25-ai-five-queries-five-numbers) | educational (STEM / AI) | Five correct queries over one frozen table return five different totals, and the decision teams argue about is worth 0.04% while the one nobody raises is worth 74% |
+| [`2027-01-01-ai-your-unique-count-is-a-guess`](2027-01-01-ai-your-unique-count-is-a-guess) | educational (STEM / AI) | Warehouses estimate distinct counts, the error is the same every run so it never averages out, and a true +1% day-over-day move reads as a decline 13.8% of the time |
+| [`2027-01-01-ai-your-split-isnt-fifty-fifty`](2027-01-01-ai-your-split-isnt-fifty-fifty) | educational (STEM / AI) | An unsalted hash puts every user in the same A/B arm forever, inflating a real +5% effect to +13.37% while every health check passes |
+| [`2027-01-01-ai-not-measuring-similarity`](2027-01-01-ai-not-measuring-similarity) | educational (STEM / AI) | Drop the division by vector length and your search ranks by document length, with 100% of results drawn from the longest tenth of the corpus |
 
 **Video files are not in this repo.** They are delivered separately. Everything
 here is the record of how they were built and why each claim in them holds.
