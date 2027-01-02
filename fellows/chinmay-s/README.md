@@ -10,7 +10,7 @@ Remotion, Manim; no API keys).
 
 ## What's in this folder
 
-18 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
+23 video projects, each in a dated `YYYY-MM-DD-short-slug/` subfolder holding its
 `beat_sheet.json`, README, gate paperwork, build sources and `FRICTIONAL.md`.
 
 Master MP4s are **not** committed — this repository keeps large distribution media out of
@@ -36,6 +36,11 @@ Git. The beat sheet is the source of truth and each reel rebuilds from it.
 | 2026-12-04 | [Making It Small](2026-12-04-making-it-small/) | 5:16 | 17 |
 | 2026-12-07 | [Finding the Right Page](2026-12-07-finding-the-right-page/) | 6:16 | 19 |
 | 2026-12-08 | [Guessing What Comes Next](2026-12-08-guessing-what-comes-next/) | 5:32 | 17 |
+| 2026-12-14 | [The Straight Road](2026-12-14-the-straight-road/) | 5:24 | 14 |
+| 2026-12-16 | [Learning by Falling Over](2026-12-16-learning-by-falling-over/) | 5:22 | 13 |
+| 2026-12-21 | [A Memory That Never Grows](2026-12-21-a-memory-that-never-grows/) | 4:20 | 11 |
+| 2026-12-23 | [More Ideas Than Room](2026-12-23-more-ideas-than-room/) | 4:49 | 11 |
+| 2026-12-28 | [A Map With No Holes](2026-12-28-a-map-with-no-holes/) | 5:01 | 11 |
 
 Two strands run through these. The **teardowns** check a notebook's own claims by
 re-running its code — three of them found real defects, and the figures on screen are
@@ -61,6 +66,26 @@ zero. **Guessing What Comes Next** gives the guessing job to a deliberately terr
 draft model and asserts that the finished text is byte-identical either way — the point
 being that speculative decoding buys speed without spending any accuracy, which is the
 one claim worth proving rather than asserting.
+
+The five reels added at the end of December 2026 take the same habit into territory
+where the embarrassing result is the *whole* lesson. **The Straight Road** trains a
+flow-matching model on lines that are all dead straight, then measures the road it
+actually takes and finds it bends — 0.682 where a ruler would score 1.0 — because an
+average over every possible ending cannot point anywhere but the middle. Straightening
+it fixes the one-step case outright, and the reel then prints the row nobody puts on a
+slide: given a hundred steps the straightened model is *worse* than the one it copied,
+0.0018 against 0.0015, because it learned to imitate a road instead of the pictures.
+
+**Learning by Falling Over** lets the cleverest of three reinforcement learners come
+last, and names the notebook's own unfair setup rather than claiming the result is
+about the algorithms. **A Memory That Never Grows** shows a state space model holding a
+sequence in one fixed-size suitcase — 0.25 MB where attention needs 15,625 MB at a
+million tokens — while keeping the one-layer, one-head caveat on screen so the chart
+cannot be read as a clean win. **More Ideas Than Room** packs twenty features into five
+dimensions and then finds that the sparse autoencoder which reconstructs best recovers
+the *fewest* true features, so the number everyone reports is the one that misleads.
+**A Map With No Holes** ends on the trade in plain sight: the sharper copier is the one
+that cannot draw, and the tidier map is the one you can actually walk across.
 
 ## Frictional log
 
