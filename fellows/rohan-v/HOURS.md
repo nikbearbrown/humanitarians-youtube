@@ -27,7 +27,8 @@ reports I wrote at the time). From 28 Sep each week also has its own file in
 | 7–11 Dec | We Will Be finished; Finishing the We Will Be Music Video and How Green Screens Work (built Fri 11 Dec) | 20 |
 | 14–18 Dec | How Touchscreens Work and How ZIP Files Work (late: built Wed 23 Dec) | 20 |
 | 21–25 Dec | How Prompt Injection Works and How AI Agents Are Scored (built Wed 23 Dec) | 20 |
-| **Total** | | **414** |
+| 28 Dec – 1 Jan | How AI Text Watermarks Work and How Tailscale Works (built Fri 1 Jan) | 20 |
+| **Total** | | **434** |
 
 Hours include video research and production, reviewing Brutalist videos, Lyrical
 Literacy meetings and coordination, and tool testing. Evidence for each week (videos,
