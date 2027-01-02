@@ -7,6 +7,10 @@
 **Reported in:** week 14 (Dec 14–20) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 29
 **Slides:** [slides.html](slides.html) · **Full record:** [RECORD.md](RECORD.md) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1Vdo0DjYjFp8l5egp1oh2kdwgkQV5vnf8?usp=drive_link)
 
+**Independent check:** Not yet. I am the only contributor on this work. I built, tested and merged the asset ledger (PR #4) myself, with Claude's help, and tested it again on `main` after the merge.
+
+**Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
+
 ## Summary
 
 1. Built the asset ledger proposed in Issue #3. Every generated asset now leaves a record, and one command produces the GDD sources table and the total spend.

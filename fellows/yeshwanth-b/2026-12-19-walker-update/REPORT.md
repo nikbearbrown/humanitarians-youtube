@@ -7,6 +7,10 @@
 **Reported in:** week 15 (Dec 21–27) of [EVIDENCE.md](../EVIDENCE.md) · **Hours for that week:** 28
 **Slides:** [slides.html](slides.html) · **Evidence:** [evidence/](evidence/) · **Video:** [Drive folder](https://drive.google.com/drive/folders/1HLJWkEFdX0suD5-XxCEiDx0ZEvXZ-reI?usp=drive_link) · **Video record:** [README.md](README.md)
 
+**Independent check:** Not yet. I am the only contributor on this work. I built, tested and merged the Mac install fix (PR #2) and the asset ledger (PR #4) myself, with Claude's help, and tested both again on `main` after the merges.
+
+**Frictional log:** [FRICTIONAL.md](FRICTIONAL.md)
+
 ## Summary
 
 1. **Mac install fix: live.** PR #2 was merged into Walker's `main` on 17 Dec, closing Issue #1.
