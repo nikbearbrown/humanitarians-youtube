@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walker — The Playtester, Proposed</title>
+<style>
+  :root {
+    --paper: #f1efe8;
+    --ink: #0a0a0a;
+    --accent: #ff3d00;
+    --rule: 0.9vmin;
+    --sans: "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--ink); }
+  body { font-family: var(--sans); color: var(--ink); overflow: hidden; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    background: var(--paper);
+    border: var(--rule) solid var(--ink);
+    padding: 4vmin 6vmin 5vmin;
+  }
+  .slide.active { display: flex; }
+  .slide.inv { background: var(--ink); color: var(--paper); border-color: var(--accent); }
+  .slide.hot { background: var(--accent); color: var(--ink); }
+
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 0.4vmin solid currentColor; padding-bottom: 1.2vmin;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3vmin; padding-top: 3vmin; }
+
+  h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.92; }
+  h1 { font-size: clamp(40px, 15vmin, 220px); }
+  h2 { font-size: clamp(30px, 8.5vmin, 120px); }
+  h2 .a, h1 .a, .a { color: var(--accent); }
+  .inv .a { color: var(--accent); }
+  .hot .a { color: var(--paper); }
+
+  p.lead { font-size: clamp(18px, 3.6vmin, 46px); font-weight: 700; line-height: 1.2; max-width: 80vw; }
+  .mono, code { font-family: var(--mono); }
+  code { background: var(--ink); color: var(--paper); padding: 0.1em 0.35em; font-size: 0.9em; }
+  .inv code { background: var(--paper); color: var(--ink); }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-weight: 700;
+    font-size: clamp(12px, 2vmin, 24px); text-transform: uppercase; letter-spacing: 0.1em;
+    border: 0.4vmin solid currentColor; padding: 0.6vmin 1.4vmin; align-self: flex-start;
+  }
+
+  .rows { display: flex; flex-direction: column; border-top: 0.5vmin solid currentColor; }
+  .row {
+    display: grid; grid-template-columns: 1fr auto; gap: 3vmin; align-items: center;
+    border-bottom: 0.5vmin solid currentColor; padding: 1.6vmin 0;
+    font-size: clamp(16px, 3.4vmin, 42px); font-weight: 700;
+  }
+  .row .v { font-family: var(--mono); font-size: 0.8em; }
+  .row .v.ok { background: var(--ink); color: var(--paper); padding: 0.3vmin 1.2vmin; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vmin; }
+  .box { border: 0.6vmin solid currentColor; padding: 2.4vmin; }
+  .box .k { font-family: var(--mono); font-size: clamp(11px, 1.8vmin, 20px); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1vmin; }
+  .box .t { font-size: clamp(16px, 3.4vmin, 40px); font-weight: 800; line-height: 1.15; }
+  .box.fill { background: var(--ink); color: var(--paper); }
+
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .flow .step {
+    font-family: var(--mono); font-weight: 700; font-size: clamp(13px, 2.6vmin, 32px);
+    border: 0.5vmin solid var(--ink); background: var(--paper); padding: 1.2vmin 2vmin;
+  }
+  .flow .step.fill { background: var(--ink); color: var(--paper); }
+  .flow .step.hot { background: var(--accent); color: var(--ink); border-color: var(--ink); }
+  .flow .arrow { font-family: var(--mono); font-weight: 900; font-size: clamp(14px, 2.6vmin, 30px); padding: 0.3vmin 0 0.3vmin 2.4vmin; line-height: 1; }
+
+  .huge-num { font-size: clamp(60px, 26vmin, 360px); font-weight: 900; line-height: 0.85; letter-spacing: -0.05em; }
+  .strike { text-decoration: line-through; text-decoration-thickness: 1.2vmin; text-decoration-color: var(--accent); }
+
+  .foot { font-family: var(--mono); font-size: clamp(11px, 1.7vmin, 18px); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 0.9vmin; background: var(--accent); z-index: 10; transition: width 0.15s linear; }
+  #hint { position: fixed; right: 2vmin; bottom: 2.2vmin; font-family: var(--mono); font-size: 11px; color: #888; z-index: 10; }
+
+  @media print {
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    .slide { display: flex !important; position: relative; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+    #progress, #hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 01 -->
+<section class="slide inv">
+  <div class="bar"><span>Humanitarians AI · Fellows · Week of Dec 28, 2026</span><span class="n"></span></div>
+  <div class="body">
+<h1>Walker<span class="a">.</span></h1><h2>The playtester, proposed</h2><p class="lead">Yeshwanth B. · AI Engineer<br><span class="mono" style="font-weight:400">Reports to: Nik Bear Brown · Issue #7</span></p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="bar"><span>This week</span><span class="n"></span></div>
+  <div class="body">
+<div class="rows"><div class="row"><span>Playtester <span class="mono" style="font-weight:400">· Issue #7</span></span><span class="v">PROPOSED</span></div><div class="row"><span>Spend budget <span class="mono" style="font-weight:400">· PR #6</span></span><span class="v ok">MERGED 30 DEC</span></div></div><p class="foot">Proposed = an open issue, nothing built yet</p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / The idea</span><span class="n"></span></div>
+  <div class="body">
+<span class="tag">Proposed · Issue #7</span><h1>Let the<br>agent<br>play<span class="a">.</span></h1>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="slide">
+  <div class="bar"><span>Context · Walker's loop</span><span class="n"></span></div>
+  <div class="body">
+<div class="flow"><div class="step ">Game brief → Build</div><div class="arrow">↓</div><div class="step hot">PLAYTEST · still done by a person</div><div class="arrow">↓</div><div class="step ">Inspect → Revise → Export</div></div><p class="lead">“Judge progress from the running game, never from a clean build”</p><p class="foot">prompts/runtime.md:10 · nothing in Walker plays the game</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="bar"><span>Why · Tower Defense</span><span class="n"></span></div>
+  <div class="body">
+<h2>Every check passed.<br><span class="a">The keys did nothing.</span></h2><div class="grid2" style="grid-template-columns:repeat(3,1fr)"><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">56</div><p class="lead">checks passed</p></div><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">1</div><p class="lead">key pressed</p></div><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">0</div><p class="lead">response</p></div></div><p class="foot">No check had ever pressed a key · the keyboard has since been fixed</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide">
+  <div class="bar"><span>Why · Seven known faults</span><span class="n"></span></div>
+  <div class="body">
+<div class="rows"><div class="row"><span>Tower Defense · keyboard did nothing</span><span class="v">fixed since</span></div><div class="row"><span>Basketball · “click to continue” ignores clicks</span><span class="v">open</span></div><div class="row"><span>Stage Runner · script error on restart</span><span class="v">open</span></div><div class="row"><span>Knife Throw · script error on restart</span><span class="v">open</span></div><div class="row"><span>Delta · pause menu ignores the mouse</span><span class="v">open</span></div><div class="row"><span>Delta · R, N and Esc do nothing while paused</span><span class="v">open</span></div><div class="row"><span>Night Yard · pause key stops pausing after Options</span><span class="v">open</span></div></div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide inv">
+  <div class="bar"><span>Why · What I already have</span><span class="n"></span></div>
+  <div class="body">
+<div class="grid2" style="grid-template-columns:repeat(3,1fr)"><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">7</div><p class="lead">scripted players</p></div><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">6,197</div><p class="lead">lines</p></div><div><div class="huge-num" style="font-size:clamp(50px,18vmin,260px)">11</div><p class="lead">shared functions</p></div></div><h2>Build it <span class="a">once.</span></h2><p class="foot">Every new game gets it · evidence/driver_count.txt</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="slide">
+  <div class="bar"><span>Proposed · Part 1</span><span class="n"></span></div>
+  <div class="body">
+<h2>The <span class="a">sweep.</span></h2><div class="flow"><div class="step ">Boot · start the game</div><div class="arrow">↓</div><div class="step ">Menus · click the buttons it can reach</div><div class="arrow">↓</div><div class="step ">Controls · press every input</div><div class="arrow">↓</div><div class="step ">Pause · pause, resume, pause again</div><div class="arrow">↓</div><div class="step hot">Restart</div></div><p class="foot">One command · any Godot game · menus without Godot buttons need a short script</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide">
+  <div class="bar"><span>Proposed · Part 2</span><span class="n"></span></div>
+  <div class="body">
+<h2>Design <span class="a">tests.</span></h2><p class="mono" style="font-size:clamp(11px,2.4vmin,28px);background:var(--ink);color:var(--paper);padding:2vmin;line-height:1.6"># T-04: the player can't fire while paused<br>await press("pause")<br>await press("fire")<br><span class="a">expect(count("bullets") == 0, "T-04", "no bullet while paused")</span></p><p class="foot">Walker already gives each edge case a T-xx ID · gdd/commands/s4.md:11</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="bar"><span>Proposed · Part 3</span><span class="n"></span></div>
+  <div class="body">
+<h2>One <span class="a">report.</span></h2><div class="rows"><div class="row"><span>Each check: ID, result, what happened</span><span class="v">PLAYTEST.md</span></div><div class="row"><span>Anything that needs fixing</span><span class="v">+ screenshot</span></div><div class="row"><span>A test without a script</span><span class="v">“not run”</span></div><div class="row"><span>Every report says</span><span class="v">scripted run</span></div></div><p class="foot">Then the agent fixes what it found and plays again</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="bar"><span>Proposed · Fair play</span><span class="n"></span></div>
+  <div class="body">
+<div class="rows"><div class="row"><span>Real key presses and clicks only</span><span class="v">like a person</span></div><div class="row"><span>Runs on a copy</span><span class="v">saves untouched</span></div><div class="row"><span>Paid calls</span><span class="v">0</span></div><div class="row"><span>New dependencies</span><span class="v">0</span></div></div><p class="foot">Never moves the player or changes the game state directly</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="bar"><span>The test plan</span><span class="n"></span></div>
+  <div class="body">
+<h2>Target: <span class="a">6 of 7.</span></h2><div class="rows"><div class="row"><span>Same sweep on all seven games</span><span class="v">known faults</span></div><div class="row"><span>Every reported failure checked by hand</span><span class="v">false alarms</span></div><div class="row"><span>Fix one fault on a copy, run again</span><span class="v">fail → pass</span></div><div class="row"><span>A fresh agent finds and uses the skill</span><span class="v">not told</span></div></div><p class="foot">Misses and false alarms will be published · not run yet</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide inv">
+  <div class="bar"><span>What it leaves to people</span><span class="n"></span></div>
+  <div class="body">
+<h2>The script checks<br>that it works.</h2><h2><span class="a">A person decides<br>if it’s good.</span></h2><p class="foot">Out of scope: fun, whole levels, Bevy, Babylon.js</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide hot">
+  <div class="bar"><span>Walker / Next</span><span class="n"></span></div>
+  <div class="body">
+<h1>Build<span class="a">→</span><br>Test<span class="a">→</span><br>PR<span class="a">.</span></h1><p class="lead">Next week, on my seven games</p><p class="foot" style="opacity:1">github.com/nikbearbrown/walker · issue #7 · evidence: fellows/yeshwanth-b/2027-01-02-walker-playtester</p>
+  </div>
+</section>
+
+<div id="progress"></div>
+<div id="hint">← → to navigate</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const pad = n => String(n).padStart(2, '0');
+  slides.forEach((s, i) => {
+    const n = s.querySelector('.bar .n');
+    if (n) n.textContent = pad(i + 1) + ' / ' + pad(total);
+  });
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(total - 1);
+  });
+  document.addEventListener('click', e => show(cur + (e.clientX > innerWidth / 2 ? 1 : -1)));
+  window.addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
